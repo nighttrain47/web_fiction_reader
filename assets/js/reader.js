@@ -8,10 +8,13 @@
   var currentStory = null;
   var galleryIndex = 0;
   var saveTimer = null;
+  var lastScrollY = 0;
 
   var els = {
     vibeStyle: document.getElementById('story-vibe-style'),
     progressBar: document.getElementById('progressBar'),
+    readerBack: document.querySelector('.reader-back'),
+    controlsBar: document.querySelector('.controls'),
     fontDec: document.getElementById('fontDec'),
     fontInc: document.getElementById('fontInc'),
     themeToggle: document.getElementById('themeToggle'),
@@ -71,17 +74,38 @@
     return Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
   }
 
+  function setFloatingBarsHidden(hidden) {
+    if (els.readerBack) els.readerBack.classList.toggle('is-hidden', hidden);
+    if (els.controlsBar) els.controlsBar.classList.toggle('is-hidden', hidden);
+  }
+
   function handleScroll() {
+    var scrollY = window.scrollY || document.documentElement.scrollTop || 0;
     var pct = computeScrollPercent();
     els.progressBar.style.width = pct + '%';
-    els.scrollTopBtn.hidden = (window.scrollY || 0) < 420;
+    els.scrollTopBtn.hidden = scrollY < 420;
+
+    // Auto-hide floating bars when scrolling down on mobile/narrow screens
+    if (window.innerWidth <= 900) {
+      var delta = scrollY - lastScrollY;
+      if (scrollY <= 80 || pct >= 98) {
+        setFloatingBarsHidden(false);
+      } else if (delta > 12) {
+        setFloatingBarsHidden(true);
+      } else if (delta < -8) {
+        setFloatingBarsHidden(false);
+      }
+    } else {
+      setFloatingBarsHidden(false);
+    }
+    lastScrollY = scrollY;
 
     if (!currentStory) return;
     if (saveTimer) clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
       VKStorage.saveStoryProgress(currentStory.id, {
         percent: pct,
-        scrollY: window.scrollY || 0
+        scrollY: scrollY
       });
       updateFinishedButton();
     }, 300);

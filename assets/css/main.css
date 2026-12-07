@@ -622,8 +622,12 @@ body {
     font-size: 2.3rem;
   }
   .top-controls {
-    top: 12px;
+    top: calc(12px + env(safe-area-inset-top, 0px));
     right: 12px;
+  }
+  .search-input {
+    font-size: 16px;
+    padding: 12px 14px 12px 40px;
   }
   .continue-card {
     flex-direction: column;
@@ -634,5 +638,10 @@ body {
   }
   .filter-select {
     flex: 1 1 auto;
+    font-size: 16px;
+    min-height: 40px;
+  }
+  .pill-btn {
+    padding: 7px 14px;
   }
 }

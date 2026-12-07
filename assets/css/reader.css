@@ -36,9 +36,21 @@ body {
 /* Top-left Back to Library pill */
 .reader-back {
   position: fixed;
-  top: 20px;
+  top: calc(20px + env(safe-area-inset-top, 0px));
   left: 24px;
   z-index: 90;
+  transition: transform 0.26s ease, opacity 0.26s ease;
+}
+
+.controls {
+  transition: transform 0.26s ease, opacity 0.26s ease;
+}
+
+.reader-back.is-hidden,
+.controls.is-hidden {
+  transform: translateY(calc(-100% - 28px));
+  opacity: 0;
+  pointer-events: none;
 }
 
 .reader-pill-link {
@@ -335,9 +347,45 @@ body {
 }
 
 @media (max-width: 680px) {
+  body {
+    padding: calc(16px + env(safe-area-inset-top, 0px)) 6px calc(60px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .book-sheet {
+    padding: 54px 20px 44px !important;
+  }
+  .book-sheet::before {
+    inset: 6px !important;
+  }
   .reader-back {
-    top: 12px;
-    left: 12px;
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    left: 10px;
+  }
+  .controls {
+    top: calc(12px + env(safe-area-inset-top, 0px)) !important;
+    right: 10px !important;
+    padding: 5px 8px !important;
+  }
+  .reader-pill-link {
+    padding: 8px 13px;
+    font-size: 13px;
+  }
+  .controls button {
+    padding: 6px 9px !important;
+    font-size: 13px !important;
+  }
+  .resume-toast {
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    max-width: calc(100vw - 24px);
+    white-space: normal;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 8px;
+    border-radius: 16px;
+    padding: 10px 14px;
+  }
+  .scroll-top-btn {
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    right: 14px;
   }
   .story-nav {
     grid-template-columns: 1fr;

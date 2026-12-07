@@ -24,6 +24,10 @@
   --vk-control: var(--control-bg, rgba(20, 22, 27, 0.88));
 }
 
+[hidden] {
+  display: none !important;
+}
+
 /* Fallback base styles before story CSS is injected */
 body {
   min-height: 100vh;
@@ -229,9 +233,20 @@ body {
   background: transparent;
   border: none;
   color: var(--vk-ink-m);
-  font-size: 1rem;
+  font-size: 1.2rem;
+  line-height: 1;
   cursor: pointer;
-  padding: 0 4px;
+  min-width: 32px;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+}
+
+.toast-close:hover {
+  background: var(--vk-emphasis);
+  color: var(--vk-ink);
 }
 
 /* Scroll to top button */

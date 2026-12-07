@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="vi" data-vibe="lullaby-lavender">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giọng Chúc Ngủ Ngon Cũng Là Của Tôi — Stella</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* Vibe tùy chỉnh: Buổi sáng ngủ nướng êm ái, sắc oải hương dịu và lời thì thầm bên tai */
+    :root,
+    [data-vibe="lullaby-lavender"] {
+      --bg-outer: #eeedf5;
+      --bg-glow: radial-gradient(ellipse 78% 48% at 82% 0%, rgba(218, 212, 246, 0.62) 0%, rgba(238, 237, 245, 0) 72%);
+      --bg-paper: #fbfafd;
+      --paper-border: rgba(124, 114, 168, 0.17);
+      --paper-shadow: 0 24px 70px rgba(36, 30, 62, 0.08), 0 2px 10px rgba(36, 30, 62, 0.04);
+      --ink-primary: #24212e;
+      --ink-secondary: #625c78;
+      --ink-muted: #938da8;
+      --accent: #7b72a8;
+      --accent-line: rgba(123, 114, 168, 0.28);
+      --dialogue-color: #181521;
+      --emphasis-bg: rgba(123, 114, 168, 0.07);
+      --control-bg: rgba(251, 250, 253, 0.88);
+      --font-size: 18px;
+    }
+
+    [data-theme="dark"] {
+      --bg-outer: #0e0d15;
+      --bg-glow: radial-gradient(ellipse 72% 45% at 85% 0%, rgba(140, 128, 196, 0.16) 0%, rgba(14, 13, 21, 0) 72%);
+      --bg-paper: #161420;
+      --paper-border: rgba(176, 168, 214, 0.13);
+      --paper-shadow: 0 28px 80px rgba(0, 0, 0, 0.6);
+      --ink-primary: #dbd8e6;
+      --ink-secondary: #9891ad;
+      --ink-muted: #655f78;
+      --accent: #a89ed4;
+      --accent-line: rgba(168, 158, 212, 0.25);
+      --dialogue-color: #f1eff7;
+      --emphasis-bg: rgba(168, 158, 212, 0.09);
+      --control-bg: rgba(22, 20, 32, 0.88);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-outer);
+      background-image: var(--bg-glow);
+      background-attachment: fixed;
+      color: var(--ink-primary);
+      font-family: 'Noto Serif', 'Georgia', 'Times New Roman', serif;
+      font-size: var(--font-size);
+      line-height: 1.98;
+      letter-spacing: 0.01em;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 20px 80px;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, transparent, var(--accent));
+      z-index: 100;
+      transition: width 0.1s linear;
+    }
+
+    .controls {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--control-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--paper-border);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+      z-index: 90;
+    }
+
+    .controls button {
+      background: transparent;
+      border: none;
+      color: var(--ink-secondary);
+      font-family: 'Noto Serif', serif;
+      font-size: 13px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .controls button:hover {
+      background: var(--emphasis-bg);
+      color: var(--ink-primary);
+    }
+
+    .controls .sep {
+      width: 1px;
+      height: 14px;
+      background: var(--accent-line);
+    }
+
+    .book-sheet {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--bg-paper);
+      border: 1px solid var(--paper-border);
+      box-shadow: var(--paper-shadow);
+      padding: 80px 76px 72px;
+      position: relative;
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .book-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid var(--paper-border);
+      pointer-events: none;
+    }
+
+    header.book-header {
+      text-align: center;
+      padding-bottom: 40px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--accent-line);
+    }
+
+    .ornament-top {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      opacity: 0.82;
+      margin-bottom: 22px;
+    }
+
+    .jp-title {
+      font-family: 'Shippori Mincho', 'Noto Serif', serif;
+      font-size: 0.92rem;
+      letter-spacing: 0.24em;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+      font-weight: 400;
+    }
+
+    h1.vi-title {
+      font-family: 'Cormorant Garamond', 'Noto Serif', serif;
+      font-size: 2.28rem;
+      font-weight: 500;
+      line-height: 1.26;
+      letter-spacing: 0.015em;
+      color: var(--dialogue-color);
+      margin-bottom: 18px;
+    }
+
+    .meta-line {
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      letter-spacing: 0.05em;
+    }
+
+    .meta-line span.dot {
+      margin: 0 10px;
+      color: var(--ink-muted);
+    }
+
+    aside.author-note {
+      margin: 0 auto 44px;
+      padding: 14px 22px;
+      background: var(--emphasis-bg);
+      border-left: 2px solid var(--accent);
+      font-size: 0.86rem;
+      line-height: 1.78;
+      color: var(--ink-secondary);
+      font-style: italic;
+    }
+
+    aside.author-note strong {
+      font-style: normal;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    article.story p {
+      margin-bottom: 1.12em;
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+
+    article.story p.opening::first-letter {
+      font-family: 'Cormorant Garamond', 'Noto Serif', serif;
+      font-size: 2.6em;
+      float: left;
+      line-height: 0.88;
+      padding-right: 10px;
+      padding-top: 4px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    p.dialogue {
+      color: var(--dialogue-color);
+      margin: 1.25em 0;
+      padding-left: 1.05em;
+      border-left: 2px solid var(--accent-line);
+      letter-spacing: 0.01em;
+      text-align: left;
+    }
+
+    p.dialogue + p.dialogue {
+      margin-top: -0.68em;
+    }
+
+    p.dialogue.whisper {
+      font-style: italic;
+      color: var(--ink-primary);
+      opacity: 0.94;
+    }
+
+    .end-ornament {
+      text-align: center;
+      margin: 56px 0 36px;
+      color: var(--accent);
+      opacity: 0.75;
+      letter-spacing: 0.5em;
+      font-size: 0.9rem;
+      user-select: none;
+    }
+
+    footer.colophon {
+      margin-top: 24px;
+      padding-top: 28px;
+      border-top: 1px solid var(--accent-line);
+      font-size: 0.8rem;
+      line-height: 1.8;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    footer.colophon a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--accent-line);
+    }
+
+    footer.colophon .note {
+      max-width: 540px;
+      margin: 10px auto 0;
+      font-style: italic;
+      color: var(--ink-secondary);
+      opacity: 0.85;
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 24px 12px 60px; }
+      .book-sheet { padding: 56px 26px 48px; }
+      .book-sheet::before { inset: 8px; }
+      h1.vi-title { font-size: 1.8rem; }
+      .controls { top: 12px; right: 12px; }
+    }
+
+    @media print {
+      body { background: #ffffff !important; color: #111111 !important; padding: 0; font-size: 11.5pt; line-height: 1.8; }
+      .controls, .progress-bar { display: none !important; }
+      .book-sheet { box-shadow: none; border: none; padding: 20mm 18mm; max-width: 100%; }
+      .book-sheet::before { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <nav class="controls" aria-label="Tùy chỉnh hiển thị">
+    <button type="button" id="fontDec" title="Thu nhỏ chữ">A−</button>
+    <button type="button" id="fontInc" title="Phóng to chữ">A+</button>
+    <span class="sep"></span>
+    <button type="button" id="themeToggle" title="Chuyển chế độ sáng/tối">Đêm</button>
+  </nav>
+
+  <main class="book-sheet">
+    <header class="book-header">
+      <div class="ornament-top" aria-hidden="true">
+        <!-- Minimalist gentle soundwave & lullaby moon motif -->
+        <svg width="56" height="24" viewBox="0 0 56 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round">
+          <path d="M6 12 H11 M45 12 H50" opacity="0.4" />
+          <path d="M16 10 V14 M20 7.5 V16.5 M24 5.5 V18.5 M28 4 V20 M32 5.5 V18.5 M36 7.5 V16.5 M40 10 V14" opacity="0.85" />
+        </svg>
+      </div>
+      <div class="jp-title">おやすみの声も、わたしのもの</div>
+      <h1 class="vi-title">Giọng Chúc Ngủ Ngon Cũng Là Của Tôi</h1>
+      <div class="meta-line">
+        Nguyên tác: Stella<span class="dot">·</span>Gakuen Idolmaster<span class="dot">·</span>Misuzu × Temari
+      </div>
+    </header>
+
+    <aside class="author-note">
+      <strong>Lời tác giả:</strong> Không đời nào có chuyện để cậu ấy ngủ thiếp đi nhờ giọng nói của ai khác ngoài tôi được.<br />
+      Câu chuyện về Temari nghiện nghe ASMR và bị Misuzu bắt gặp. Nếu Mari-chan ngủ nhờ giọng ai khác ngoài mình chắc Misuzu sẽ <em>「Không tha thứ đâu」</em> mất. Thậm chí kể cả có nghe giọng của chính Misuzu (nhạc hay bản thu âm) chắc cậu ấy cũng giận dỗi bảo <em>「Rõ ràng tớ đang ở ngay bên cạnh mà」</em>.<br />
+      Muốn có ASMR của Hataya Misuzu quá (nguyện vọng).
+    </aside>
+
+    <article class="story">
+      <p class="dialogue">「Tớ về rồi đây.」</p>
+
+      <p class="opening">Dù là ngày nghỉ thì nếp sinh hoạt của tôi vẫn không thay đổi. Sáng dậy tôi làm cơm hộp cho hai người, rồi vừa mang về đến phòng.</p>
+
+      <p class="dialogue">「Mari-chan?」</p>
+
+      <p>Chẳng thấy tiếng <em>「Mừng cậu về」</em> như mọi khi đâu cả. Giày vẫn còn ở đây mà lạ ghê — tôi nghiêng đầu thắc mắc bước vào phòng.</p>
+
+      <p class="dialogue whisper">「Khò…… ưm…… ưư……」</p>
+
+      <p>Ở đó là Temari đang ngủ say sưa.</p>
+
+      <p>Nếp sinh hoạt không đổi thì cậu ấy cũng giống hệt tôi. Chắc chắn cũng như mọi khi, sáng sớm đi chạy bộ rồi về tắm rửa. Chỉ có điều hôm nay cậu ấy lại lỡ ngủ nướng thêm giấc nữa mất rồi, mặc nguyên bộ đồ ở nhà cuộn tròn trong chăn.</p>
+
+      <p>Thấy mấy lọn tóc rủ xuống mặt có vẻ vướng víu, tôi ngồi xuống bên mép giường đưa tay vén lên giúp cậu ấy.</p>
+
+      <p class="dialogue">「Ôi chao…… không được đeo tai nghe khi ngủ thế này đâu nhé.」</p>
+
+      <p>Đằng sau mái tóc vừa vén lên là chiếc tai nghe không dây màu trắng. Nghĩ bụng để thế sẽ hại tai mất, tôi nhẹ nhàng tháo ra rồi nhìn sang bên cạnh — quả nhiên điện thoại vẫn đang mở sáng trưng. Chắc là đang nghe nhạc nhỉ — tôi vô tình liếc nhìn màn hình vẫn còn sáng.</p>
+
+      <p class="dialogue">「………………Ôi chao.」</p>
+
+      <p>Hiện lên trên màn hình là một người phụ nữ xa lạ. Vị đó có vóc dáng đầy đặn, mái tóc dài, gương mặt thanh tú, đang ngồi đối diện một chiếc micro mô phỏng hình đầu người. Và vừa làm điệu bộ thì thầm gì đó, vừa ngoáy tai.</p>
+
+      <p>Đó chính là thứ người ta gọi là ASMR.</p>
+
+      <p>Tiếng lửa trại tí tách, tiếng nhai, giọng thì thầm…… mục đích là dùng những âm thanh dễ chịu để dễ vào giấc ngủ hoặc tăng khả năng tập trung. Điều đó tôi hiểu, và cũng biết dạo gần đây có đủ loại video như thế.</p>
+
+      <p class="dialogue">「Thật tình, đúng là đứa trẻ hư mà.」</p>
+
+      <p>Không chút do dự, tôi bấm dừng video. Hủy đăng ký kênh xong xuôi rồi mới đóng ứng dụng lại.</p>
+
+      <p class="dialogue">「Mari-chan, Mari-chan ơi.」</p>
+
+      <p>Tôi khẽ lay nhẹ người cậu ấy. Nghĩ đến chuyện cậu ấy đang chìm trong giấc mơ được bao bọc bởi giọng nói của một kẻ xa lạ nào đó thật khiến tôi chẳng vui chút nào. Giấc mơ kiểu ấy, tôi phải đánh thức cậu ấy dậy càng sớm càng tốt mới được.</p>
+
+      <p class="dialogue">「Ưư……? Mi, suzu…… mừng, cậu về…」</p>
+      <p class="dialogue">「Ừ. Tớ về rồi đây.」</p>
+      <p class="dialogue">「Ưmm…… tớ lỡ ngủ quên mất rồi.」</p>
+
+      <p>Dáng vẻ vươn vai uể oải. Thấy có chút ghèn mắt, tôi nhẹ nhàng dùng đầu ngón tay lau sạch cho cậu ấy. Temari hơi ửng đỏ má vì ngượng nhưng vẫn mỉm cười bảo <em>「Cảm ơn cậu」</em>.</p>
+
+      <p class="dialogue">「Ủa? Nãy tớ nhớ mình có đeo tai nghe mà……」</p>
+      <p class="dialogue">「Cậu tìm cái này à? Để nguyên tai nghe mà ngủ không tốt đâu đấy.」</p>
+      <p class="dialogue">「X-xin lỗi. Lần sau tớ sẽ chú ý.」</p>
+
+      <p>Đón lấy chiếc tai nghe, cậu ấy có vẻ hơi luống cuống sờ soạng xung quanh. Rồi vừa thấy chiếc điện thoại liền vội vã thu ngay về tay. Nhìn màn hình đã tắt tối om, cậu ấy thở phào nhẹ nhõm…… ít nhất trong mắt tôi là trông như vậy.</p>
+
+      <p class="dialogue">「Nhân tiện thì, Mari-chan này.」</p>
+
+      <p>Nhưng đừng hòng thoát khỏi tay tôi dễ dàng thế.</p>
+
+      <p>Tôi nhích sát lại gần cậu ấy đang vẫn còn mơ màng ngáp ngủ với vẻ dễ chịu.</p>
+
+      <p class="dialogue">「Giọng của chị gái xuất hiện trong video hẳn là tuyệt vời lắm nhỉ?」</p>
+      <p class="dialogue">「Ưực……!? Khụ, khụ khụ!」</p>
+
+      <p>Cổ họng còn đang ngái ngủ có vẻ bị sốc mà trục trặc, làm cậu ấy ho sặc sụa liên hồi. Gương mặt vừa đỏ lại vừa tái mét.</p>
+
+      <p>Tôi dịu dàng vỗ lưng, đưa nước cho cậu ấy uống, rồi ngồi xuống ngay bên cạnh Temari đang lảng mắt đi đầy lúng túng.</p>
+
+      <p class="dialogue">「Nào. Bình tĩnh lại rồi trình bày lời biện minh của cậu đi nào?」</p>
+      <p class="dialogue">「B-biện minh cái gì chứ…… tớ chỉ nghe video rồi ngủ quên thôi mà. Có làm gì xấu đâu.」</p>
+
+      <p>Đúng là nếu chỉ nghe mỗi câu đó thì vô tội thật. Dù có là bạn thân hay bạn thuở nhỏ đi nữa, cũng đâu có quyền cấm đoán sở thích xem video của đối phương.</p>
+
+      <p class="dialogue">「Nhưng mà, chuyện cậu ngủ thiếp đi nhờ giọng nói của ai khác ngoài tớ là điều tuyệt đối không thể chấp nhận được.」</p>
+      <p class="dialogue">「Lại bắt đầu cái lý lẽ kỳ quặc của Misuzu rồi đấy.」</p>
+      <p class="dialogue">「Chẳng hề kỳ quặc chút nào.」</p>
+
+      <p>Tôi khẽ lắc đầu, nhìn thẳng vào cậu ấy.</p>
+
+      <p class="dialogue">「Cả lời chúc ngủ ngon lẫn lời chào buổi sáng đều là của riêng tớ…… thế mà lại bị người khác cướp mất.」</p>
+      <p class="dialogue">「Ưưm……?」</p>
+
+      <p>Nói đến mức này rồi mà trông cậu ấy vẫn có vẻ chưa thuyết phục cho lắm.</p>
+
+      <p class="dialogue">「Hơn nữa, cái video chẳng đứng đắn chút nào đó…… nghĩ đến việc nó cho Mari-chan mơ thấy mấy giấc mơ bất chính là tớ không thể tha thứ được.」</p>
+      <p class="dialogue">「Cái— kh-không phải loại video như thế đâu!!」</p>
+      <p class="dialogue">「Vậy đó là loại video gì thế?」</p>
+      <p class="dialogue">「Cái đó……」</p>
+
+      <p>Khựng lại một thoáng, hàng mày cậu ấy liền cụp xuống. Trái ngược hẳn với khí thế hét to vài giây trước, gương mặt giờ trông yếu ớt vô cùng.</p>
+
+      <p class="dialogue">「……Chỉ là tiếng ngoáy tai bình thường thôi. Thỉnh thoảng có thêm chút giọng thì thầm nữa.」</p>
+      <p class="dialogue">「Người ta thì thầm gì với cậu thế?」</p>
+
+      <p>Tôi phải kiểm tra cho thật kỹ xem đó có phải lời thì thầm của ác quỷ không mới được. Lỡ bị nhồi nhét mấy lời chẳng hay ho gì cho giáo dục thì nguy to.</p>
+
+      <p class="dialogue">「G-gì cũng được chứ sao cậu phải hỏi kỹ thế!!」</p>
+
+      <p>Cơn xấu hổ bùng nổ khiến Temari nổi cáu. Cậu ấy đỏ bừng cả mặt, lườm tôi hét lớn.</p>
+
+      <p class="dialogue">「Với lại, Misuzu chẳng phải cũng có lúc vừa nghe video vừa ngủ quên đấy sao!?」</p>
+      <p class="dialogue">「Không hề. Tối nào tớ cũng nghe bài hát ru của Mari-chan rồi mới ngủ đấy nhé.」</p>
+
+      <p>Chiếc đĩa CD duy nhất trên thế giới, của riêng một mình tôi. Món quà cậu ấy tặng dịp sinh nhật vẫn luôn phát huy tác dụng tuyệt vời. Chẳng những mỗi tối mà ngay cả khi ngủ trưa thỉnh thoảng tôi cũng mở lên nghe.</p>
+
+      <p class="dialogue">「À đúng rồi, cậu có cái đó thật……!」</p>
+
+      <p>Temari ôm đầu gục xuống. Trông yếu ớt đến chẳng ai tin nổi vài giây trước cậu ấy vừa gào lên. Sau một hồi rên rỉ phân vân, cậu ấy ngẩng phắt mặt lên đầy cứng rắn.</p>
+
+      <p class="dialogue">「……Tớ thừa nhận là tớ có nghe ASMR. Nhưng tớ không có nghĩa vụ phải kể nội dung cho cậu nghe đâu nhé.」</p>
+      <p class="dialogue">「……Vậy thì chúng mình cùng kiểm tra nhé.」</p>
+
+      <p>Tôi rút điện thoại của mình trong túi ra, mở trang web video nọ lên.</p>
+
+      <p class="dialogue">「Còn lâu tớ mới cho cậu xem tiêu đề đấy.」</p>
+      <p class="dialogue">「……? Nãy tớ liếc qua một lần đã nhớ luôn rồi mà.」</p>
+
+      <p>Kể cả có nhớ nhầm đôi chữ thì tên kênh tôi đã ghi nhớ chính xác tuyệt đối, tìm lại dễ như trở bàn tay.</p>
+
+      <p class="dialogue">「À, tiện thể tớ cũng xem luôn lịch sử xem rồi đấy. Cậu không giấu nổi tớ đâu.」</p>
+
+      <p>Câu này thì hoàn toàn là đòn gió cực mạnh. Nhưng đối với Temari đang cuống quýt thì hiệu quả lại cao đến bất ngờ.</p>
+
+      <p class="dialogue">「Gừưư……! Đ-đợi đã! Biết rồi, tớ nói là được chứ gì, đừng tìm nữa!」</p>
+      <p class="dialogue">「Ôi chao. Cậu ngăn cản kịch liệt đến thế, chẳng lẽ là video không đứng đắn đến mức đó sao…… tớ lo quá đi mất.」</p>
+      <p class="dialogue">「Đã bảo không phải mà!!!」</p>
+
+      <p>Tôi nhẹ nhàng né khỏi bàn tay Temari đang cuống cuồng định giật lấy điện thoại. Tạm thời dừng gõ tìm kiếm, tôi giấu điện thoại ra sau lưng.</p>
+
+      <p class="dialogue">「Vậy, xin mời giải thích nào?」</p>
+      <p class="dialogue">「Chỉ là mấy kiểu phát âm tượng thanh bình thường, rồi……」</p>
+      <p class="dialogue">「Rồi gì nữa?」</p>
+      <p class="dialogue">「……Mấy kiểu hơi chiều chuộng một chút, đại loại thế. Dạo này tớ chỉ nghe tầm đó thôi.」</p>
+
+      <p>Cái này thì giờ tôi mới nghe lần đầu đấy.</p>
+
+      <p>Dù chính tôi là người thả mồi câu, nhưng chẳng ngờ cậu ấy lại cắn câu gọn ghẽ đến vậy. Tất nhiên tôi chẳng để lộ vẻ ngạc nhiên ra mặt đâu.</p>
+
+      <p class="dialogue">「Nhân tiện, là những lời như thế nào thế?」</p>
+      <p class="dialogue">「……Kiểu dỗ ngủ ấy. Như là “ngoan nào ngoan nào”…… hoàn toàn không phải mấy thứ đen tối đâu, chỉ là bình thường thôi!」</p>
+
+      <p>Nói xong đến đây có vẻ đã chạm tới giới hạn, Temari lấy hai tay che kín mặt. Cứ thế cậu ấy rên <em>「Ưưưưư」</em> rồi giãy đành đạch trên giường.</p>
+
+      <p class="dialogue">「Cậu muốn được dỗ ngủ sao?」</p>
+      <p class="dialogue">「Tại có mấy hôm tớ khó ngủ mà. Với lại nghe cái đó cũng dễ chịu thật…… kiểu hơi bị ghiền một chút…」</p>
+      <p class="dialogue">「…………Hừm.」</p>
+
+      <p>Tôi vốn biết từ lâu rằng cậu ấy hay lo âu, lại còn hay lạnh tay chân nên thường khó ngủ. Nhất là trước mấy buổi diễn lớn, tôi vẫn hay thức trò chuyện cùng cậu ấy.</p>
+
+      <p>Gần đây thấy ít đi, tôi cứ tưởng cậu ấy đỡ rồi — ai ngờ lại đi tìm một kẻ xa lạ nào đó thay thế cho tôi.</p>
+
+      <p>Thật là một hành vi ngang ngược khó lòng tha thứ.</p>
+
+      <p class="dialogue">「Mari-chan.」</p>
+      <p class="dialogue">「Gì thế…… á, khoan!」</p>
+
+      <p>Tôi ôm chầm lấy Temari đang nằm trên giường. Luồn tay kéo đầu cậu ấy vào lòng, như muốn bao bọc trọn vẹn bằng chính bản thân mình.</p>
+
+      <p class="dialogue">「Từ giờ trở đi, để tớ làm hết cho. Cả dỗ ngủ, cả thì thầm, đến cả ngoáy tai nữa, tất tần tật.」</p>
+      <p class="dialogue">「Sao tự dưng lại thành ra thế hả!? Với lại riêng chuyện đó thì tuyệt đối không được!!」</p>
+      <p class="dialogue">「Ôi chao…… tại sao chứ?」</p>
+
+      <p>Miệng thì cứng cỏi lắm, nhưng cơ thể lại chẳng hề chống cự. Hễ tôi ôm chặt lại một chút là cậu ấy lập tức thả lỏng người ngay.</p>
+
+      <p>Người dỗ cậu ấy ngủ suốt bao nhiêu năm nay chính là tôi mà. Cảm giác và mùi hương hẳn đã khắc sâu vào tận tâm trí lẫn cơ thể cậu ấy rồi. Có khi giống hiệu ứng chó của Pavlov cũng nên.</p>
+
+      <p>Làm gì có chuyện tôi lại chịu thua một cái video mới nổi nào đó được chứ.</p>
+
+      <p class="dialogue">「Cậu ghét tớ rồi sao?」</p>
+      <p class="dialogue">「Tớ có nói thế đâu!」</p>
+      <p class="dialogue">「Vậy tại sao lại không được chứ?」</p>
+
+      <p>Tôi dùng lòng bàn tay vỗ nhè nhẹ lên lưng cậu ấy. Vừa thì thầm <em>「Ngoan nào, ngoan nào」</em> dỗ dành vừa dịu dàng xoa đầu.</p>
+
+      <p class="dialogue">「……Tại tớ không muốn làm phiền Misuzu thêm nữa.」</p>
+      <p class="dialogue">「Tớ chưa bao giờ nghĩ hay nói rằng chăm sóc Mari-chan là “làm phiền” cả.」</p>
+      <p class="dialogue">「Tớ biết. Nhưng tớ không thích thế.」</p>
+
+      <p>Một lời thú nhận khe khẽ như đang xưng tội.</p>
+
+      <p class="dialogue">「Mấy đêm tớ khó ngủ, Misuzu lúc nào cũng thức nói chuyện với tớ. Nhưng trông cậu lúc nào cũng buồn ngủ rũ ra còn gì.」</p>
+      <p class="dialogue">「Chuyện đó……」</p>
+
+      <p>Điều này thì tôi không phủ nhận được. Tôi vốn thuộc tạng dễ ngủ, lại cần ngủ nhiều hơn người bình thường nên cứ khuya khuya là hay gà gật.</p>
+
+      <p class="dialogue">「Thế nên tớ mới thử đủ cách để tự ngủ được một mình chứ……」</p>
+      <p class="dialogue">「……Vì vậy mới bảo không thể để tớ dỗ ngủ sao?」</p>
+      <p class="dialogue">「Ừ. Nếu không thì lại thành công cốc mất.」</p>
+
+      <p>Sao đứa nhỏ này lúc nào cũng nghĩ theo hướng đó nhỉ?</p>
+
+      <p>Tôi thích được chăm sóc, nuông chiều cậu ấy, cũng thích được cậu ấy dựa dẫm vào. Tôi thích một <em>“Tsukimura Temari”</em> thật ngầu, nhưng tôi càng yêu một <em>“Mari-chan”</em> đáng yêu của riêng mình hơn gấp bội.</p>
+
+      <p>Cái giai đoạn thấy phiền phức ấy đã kết thúc từ hơn mười năm trước rồi.</p>
+
+      <p class="dialogue">「Tớ yêu tất tần tật mọi mặt đó của Mari-chan đấy nhé.」</p>
+      <p class="dialogue">「G-gì mà tự dưng nói thế……」</p>
+      <p class="dialogue">「Sự nghiêm khắc nỗ lực của cậu rất tuyệt vời…… nhưng dáng vẻ hay làm nũng, hơi lười biếng và đáng yêu của cậu, việc cậu dựa dẫm vào tớ mới khiến tớ thấy hạnh phúc biết bao.」</p>
+
+      <p>Tôi siết chặt vòng tay thêm một chút.</p>
+
+      <p class="dialogue">「Nhưng mà……」</p>
+      <p class="dialogue">「Không có nhưng nhị gì hết.」</p>
+
+      <p>Tôi ngắt lời trước khi câu chuyện lại rơi vào vòng luẩn quẩn.</p>
+
+      <p class="dialogue">「Nếu Mari-chan hoàn toàn tự lập…… nếu cậu đi làm nũng với một ai khác…… thì tớ……」</p>
+
+      <p>Tôi thấy như mình chẳng thể sống nổi nữa. Dù thực tế có xảy ra chuyện đó tôi cũng vẫn phải sống thôi, nhưng mà—</p>
+
+      <p>Ít nhất lúc này…… hễ tưởng tượng đến tương lai <em>“Mari-chan”</em> trở thành một người phụ nữ hoàn hảo không cần đến mình, hay dựa dẫm vào một kẻ chẳng rõ lai lịch nào đó, tôi liền có cảm giác mặt đất dưới chân mềm nhũn sụp đổ.</p>
+
+      <p class="dialogue whisper">「Cậu cứ làm nũng với tớ thêm một chút nữa…… có được không?」</p>
+      <p class="dialogue">「Sao Misuzu lại là người đi năn nỉ thế hả…」</p>
+      <p class="dialogue whisper">「Vì đây là lời thỉnh cầu cho riêng tớ mà.」</p>
+
+      <p><em>Cậu đồng ý nhé?</em> — tôi khẽ thì thầm ngay bên tai cậu ấy. Có lẽ đây mới chính là lời thì thầm của ác quỷ thật sự.</p>
+
+      <p class="dialogue">「……Đành chịu thôi vậy.」</p>
+      <p class="dialogue">「Fufu, cảm ơn cậu nhiều lắm.」</p>
+
+      <p>Tôi vuốt phẳng mấy cọng tóc ngủ dựng ngược, vỗ nhẹ lên lưng cậu ấy báo hiệu buổi nói chuyện nghiêm túc đến đây là hết.</p>
+
+      <p class="dialogue">「À nhân tiện thì, Mari-chan này.」</p>
+      <p class="dialogue">「Gì nữa?」</p>
+
+      <p>Vẫn còn một điều quan trọng nữa phải xác nhận cho rõ.</p>
+
+      <p>Chuyện kia thì đã giải quyết xong rồi, nhưng trong lòng tôi vẫn cứ còn một cục tức chưa xuôi.</p>
+
+      <p class="dialogue">「Người xuất hiện trong video đó là mẫu phụ nữ đúng gu của Mari-chan sao?」</p>
+      <p class="dialogue">「Hả?」</p>
+
+      <p>Đôi mắt tròn xoe ngơ ngác ngước nhìn lên tôi.</p>
+
+      <p class="dialogue">「Tớ đang hỏi xem có phải cậu thích kiểu chị gái tóc dài, mặt đẹp…… lại còn vòng một đầy đặn không đấy.」</p>
+      <p class="dialogue">「KHÔNG PHẢI CHUYỆN ĐÓ!!!」</p>
+      <p class="dialogue">「Đúng là mấy thứ đó tớ không có thật nhưng mà……」</p>
+      <p class="dialogue">「Kh-không phải mà!!!」</p>
+
+      <p>Tiếng hét lạc cả giọng vang dội khắp phòng. Tôi nhẹ nhàng vỗ lưng dỗ dành, cậu ấy liền đỏ bừng cả mặt lầm bầm lí nhí:</p>
+
+      <p class="dialogue">「Tớ đâu có chọn theo ngoại hình đâu.」</p>
+      <p class="dialogue">「Vậy cậu chọn theo tiêu chí gì?」</p>
+
+      <p>Giữa hàng vạn video ASMR nhan nhản trên đời, tôi nhất định phải biết lý do cậu ấy chọn đúng video đó.</p>
+
+      <p class="dialogue whisper">「……Tại giọng chị ấy… hơi giống Misuzu.」</p>
+      <p class="dialogue">「……Hả?」</p>
+      <p class="dialogue">「Ưưư~~! Thì tại tớ tìm video để thay thế cho Misuzu nên mới ra thế chứ sao nữa!?」</p>
+
+      <p>Thấy tôi đứng hình ngẩn người, cậu ấy có vẻ liều luôn mà đỏ mặt hét ầm lên:</p>
+
+      <p class="dialogue">「Sao cậu cứ phải ép tớ nói ra từng chữ một thế hả!? Đồ Misuzu ngốc! Tớ ghét cái tính đó của cậu lắm!」</p>
+
+      <p>Có vẻ cậu ấy hết chịu nổi rồi. Đang nằm ngoan trong vòng tay tôi bỗng vùng vẫy thoát ra, bỏ mặc tôi chạy thẳng về phía phòng rửa mặt.</p>
+
+      <p>Bị bỏ lại trơ trọi trên giường, tôi ngẩn ra mất vài giây. Rồi ngay sau đó, niềm vui sướng trào dâng khiến tôi run rẩy, đưa cả hai tay ôm lấy má.</p>
+
+      <p class="dialogue">「Ôi chao…… ôi chao……!」</p>
+
+      <p>Chẳng thể ngồi yên thêm giây nào nữa, tôi lập tức đuổi theo.</p>
+
+      <p>Tôi áp sát ôm lấy tấm lưng cậu ấy ngay lúc cậu ấy đang vốc nước tạt ào ào lên mặt, chẳng biết là để rửa mặt hay để hạ nhiệt nữa.</p>
+
+      <p class="dialogue">「Hyaa!? Khoan đã, Misuzu!」</p>
+      <p class="dialogue whisper">「Cậu thích giọng của tớ đến thế sao?」</p>
+      <p class="dialogue">「…………」</p>
+
+      <p>Tôi dụi dụi má lên vai cậu ấy từ phía sau.</p>
+
+      <p class="dialogue whisper">「Cậu muốn tớ thì thầm điều gì với cậu nào?」</p>
+      <p class="dialogue">「…………」</p>
+
+      <p>Cậu ấy đi chân trần lẹp bẹp bước sang khu bếp.</p>
+
+      <p class="dialogue whisper">「Tớ ngoáy tai cũng khéo lắm đấy nhé?」</p>
+      <p class="dialogue">「…………」</p>
+
+      <p>Có lẽ vì quá ngượng nên Temari im thin thít chẳng nói lời nào. Ngay cả lúc cậu ấy uống nước tôi vẫn dính chặt không rời, ghé sát mặt bên tai cậu ấy.</p>
+
+      <p class="dialogue whisper">「Mari-chan…… không, Temari. Tớ yêu cậu nhiều lắm.」</p>
+      <p class="dialogue">「Aaaaa thôi đi mà!!! Đã bảo cái tớ nghe không phải kiểu đó đâu!!!」</p>
+      <p class="dialogue whisper">「Fufufu. Ngoan nào ngoan nào…… đáng yêu quá đi mất. Cậu giỏi lắm, giỏi lắm nhé.」</p>
+
+      <p>Tôi ngồi sát rạt bên cạnh cậu ấy trên sofa đến mức vai chạm vai, tiếp tục khe khẽ thì thầm không ngừng.</p>
+
+      <p class="dialogue">「Cái đồ…… Misuzu này!!!」</p>
+
+      <p>Thế nhưng cậu ấy vẫn chẳng hề thật sự đẩy tôi ra. Điểm đó lại càng khiến cậu ấy đáng yêu đến không chịu nổi.</p>
+
+      <p>Tôi cứ thế xoa đầu, vỗ về, nuông chiều cậu ấy thật nhiều. Hết lần này đến lần khác, như muốn cẩn thận tô đè xóa sạch ký ức cậu ấy từng được ai khác ngoài tôi nói những lời đó.</p>
+
+      <p class="dialogue">「Cậu muốn yêu cầu câu thoại gì không? Tớ nhận hết đấy.」</p>
+      <p class="dialogue">「Đừng hòng nhé!」</p>
+      <p class="dialogue">「Sẵn tiện, hôm nào tớ thu âm thử xem nhé. Coi như quà đáp lễ món quà sinh nhật của cậu.」</p>
+      <p class="dialogue">「Ư…… kh-không cần làm đâu!」</p>
+      <p class="dialogue">「Cậu muốn có lắm đúng không?」</p>
+      <p class="dialogue">「KHÔNG MUỐN MÀ!!!」</p>
+    </article>
+
+    <div class="end-ornament" aria-hidden="true">· · ✦ · ·</div>
+
+    <footer class="colophon">
+      <div><strong>おやすみの声も、わたしのもの (Giọng Chúc Ngủ Ngon Cũng Là Của Tôi)</strong> · Stella</div>
+      <div class="note">
+        Thuộc series <em>学マス単発まとめ #10</em> · Nguyên tác đăng tải trên <a href="https://www.pixiv.net/novel/show.php?id=29719080" target="_blank" rel="noopener noreferrer">Pixiv (#29719080)</a> · Fandom: Gakuen Idolmaster (Misuzu × Temari).
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      const fontDec = document.getElementById('fontDec');
+      const fontInc = document.getElementById('fontInc');
+      const progressBar = document.getElementById('progressBar');
+
+      let fontSize = 18;
+      function updateFont(delta) {
+        fontSize = Math.min(24, Math.max(14, fontSize + delta));
+        root.style.setProperty('--font-size', fontSize + 'px');
+      }
+
+      fontDec.addEventListener('click', () => updateFont(-1));
+      fontInc.addEventListener('click', () => updateFont(1));
+
+      themeBtn.addEventListener('click', () => {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          root.removeAttribute('data-theme');
+          themeBtn.textContent = 'Đêm';
+        } else {
+          root.setAttribute('data-theme', 'dark');
+          themeBtn.textContent = 'Sáng';
+        }
+      });
+
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

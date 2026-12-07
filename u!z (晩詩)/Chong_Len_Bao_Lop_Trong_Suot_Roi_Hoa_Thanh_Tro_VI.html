@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="vi" data-vibe="sheer-ash">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chồng Lên Bao Lớp Trong Suốt, Rồi Hóa Thành Tro — u!z/晩詩</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* Vibe tùy chỉnh: Màn rèm trắng chồng lớp, sắc xám tro dịu của trời mưa trưa và sự trong suốt tĩnh lặng */
+    :root,
+    [data-vibe="sheer-ash"] {
+      --bg-outer: #eceff2;
+      --bg-glow: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 255, 255, 0.9) 0%, rgba(236, 239, 242, 0) 75%);
+      --bg-paper: #fbfcfd;
+      --paper-border: rgba(124, 136, 150, 0.17);
+      --paper-shadow: 0 24px 70px rgba(32, 40, 52, 0.07), 0 2px 10px rgba(32, 40, 52, 0.03);
+      --ink-primary: #252a30;
+      --ink-secondary: #636e7b;
+      --ink-muted: #939ea9;
+      --accent: #7a8b9e;
+      --accent-line: rgba(122, 139, 158, 0.26);
+      --dialogue-color: #181d23;
+      --emphasis-bg: rgba(122, 139, 158, 0.07);
+      --msg-bg: rgba(122, 139, 158, 0.08);
+      --control-bg: rgba(251, 252, 253, 0.88);
+      --font-size: 18px;
+    }
+
+    [data-theme="dark"] {
+      --bg-outer: #0e1115;
+      --bg-glow: radial-gradient(ellipse 75% 45% at 50% 0%, rgba(140, 158, 178, 0.12) 0%, rgba(14, 17, 21, 0) 72%);
+      --bg-paper: #15191f;
+      --paper-border: rgba(170, 184, 200, 0.12);
+      --paper-shadow: 0 28px 80px rgba(0, 0, 0, 0.58);
+      --ink-primary: #d6dce3;
+      --ink-secondary: #8e9aa8;
+      --ink-muted: #5d6775;
+      --accent: #95a9be;
+      --accent-line: rgba(149, 169, 190, 0.23);
+      --dialogue-color: #edf1f6;
+      --emphasis-bg: rgba(149, 169, 190, 0.08);
+      --msg-bg: rgba(149, 169, 190, 0.1);
+      --control-bg: rgba(21, 25, 31, 0.88);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-outer);
+      background-image: var(--bg-glow);
+      background-attachment: fixed;
+      color: var(--ink-primary);
+      font-family: 'Noto Serif', 'Georgia', 'Times New Roman', serif;
+      font-size: var(--font-size);
+      line-height: 1.98;
+      letter-spacing: 0.01em;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 20px 80px;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, transparent, var(--accent));
+      z-index: 100;
+      transition: width 0.1s linear;
+    }
+
+    .controls {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--control-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--paper-border);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+      z-index: 90;
+    }
+
+    .controls button {
+      background: transparent;
+      border: none;
+      color: var(--ink-secondary);
+      font-family: 'Noto Serif', serif;
+      font-size: 13px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .controls button:hover {
+      background: var(--emphasis-bg);
+      color: var(--ink-primary);
+    }
+
+    .controls .sep {
+      width: 1px;
+      height: 14px;
+      background: var(--accent-line);
+    }
+
+    .book-sheet {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--bg-paper);
+      border: 1px solid var(--paper-border);
+      box-shadow: var(--paper-shadow);
+      padding: 80px 76px 72px;
+      position: relative;
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .book-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid var(--paper-border);
+      pointer-events: none;
+    }
+
+    header.book-header {
+      text-align: center;
+      padding-bottom: 40px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--accent-line);
+    }
+
+    .ornament-top {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      opacity: 0.8;
+      margin-bottom: 22px;
+    }
+
+    .jp-title {
+      font-family: 'Shippori Mincho', 'Noto Serif', serif;
+      font-size: 0.92rem;
+      letter-spacing: 0.24em;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+      font-weight: 400;
+    }
+
+    h1.vi-title {
+      font-family: 'Cormorant Garamond', 'Noto Serif', serif;
+      font-size: 2.25rem;
+      font-weight: 500;
+      line-height: 1.26;
+      letter-spacing: 0.015em;
+      color: var(--dialogue-color);
+      margin-bottom: 18px;
+    }
+
+    .meta-line {
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      letter-spacing: 0.05em;
+    }
+
+    .meta-line span.dot {
+      margin: 0 10px;
+      color: var(--ink-muted);
+    }
+
+    aside.author-note {
+      margin: 0 auto 44px;
+      padding: 14px 22px;
+      background: var(--emphasis-bg);
+      border-left: 2px solid var(--accent);
+      font-size: 0.86rem;
+      line-height: 1.78;
+      color: var(--ink-secondary);
+      font-style: italic;
+    }
+
+    aside.author-note strong {
+      font-style: normal;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    article.story p {
+      margin-bottom: 1.12em;
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+
+    article.story p.opening::first-letter {
+      font-family: 'Cormorant Garamond', 'Noto Serif', serif;
+      font-size: 2.6em;
+      float: left;
+      line-height: 0.88;
+      padding-right: 10px;
+      padding-top: 4px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    p.dialogue {
+      color: var(--dialogue-color);
+      margin: 1.25em 0;
+      padding-left: 1.05em;
+      border-left: 2px solid var(--accent-line);
+      letter-spacing: 0.01em;
+      text-align: left;
+    }
+
+    p.dialogue + p.dialogue {
+      margin-top: -0.68em;
+    }
+
+    p.msg {
+      margin: 0.55em 0;
+      padding: 8px 16px;
+      background: var(--msg-bg);
+      border-radius: 6px;
+      font-size: 0.93em;
+      color: var(--dialogue-color);
+      text-align: left;
+      letter-spacing: 0.01em;
+    }
+
+    p.thought-break {
+      margin: 1.65em 0;
+      padding: 14px 22px;
+      background: var(--emphasis-bg);
+      border-left: 2px solid var(--accent);
+      font-style: italic;
+      color: var(--dialogue-color);
+      letter-spacing: 0.02em;
+      text-align: left;
+    }
+
+    p.stark {
+      color: var(--dialogue-color);
+      letter-spacing: 0.02em;
+      margin-bottom: 0.72em;
+    }
+
+    .scene-break {
+      text-align: center;
+      margin: 48px 0;
+      color: var(--accent);
+      opacity: 0.65;
+      letter-spacing: 0.6em;
+      font-size: 0.85rem;
+      user-select: none;
+    }
+
+    p.closing {
+      margin-top: 1.2em;
+      color: var(--dialogue-color);
+      text-align: left;
+    }
+
+    .end-ornament {
+      text-align: center;
+      margin: 56px 0 36px;
+      color: var(--accent);
+      opacity: 0.72;
+      letter-spacing: 0.5em;
+      font-size: 0.9rem;
+      user-select: none;
+    }
+
+    footer.colophon {
+      margin-top: 24px;
+      padding-top: 28px;
+      border-top: 1px solid var(--accent-line);
+      font-size: 0.8rem;
+      line-height: 1.8;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    footer.colophon a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--accent-line);
+    }
+
+    footer.colophon .note {
+      max-width: 540px;
+      margin: 10px auto 0;
+      font-style: italic;
+      color: var(--ink-secondary);
+      opacity: 0.85;
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 24px 12px 60px; }
+      .book-sheet { padding: 56px 26px 48px; }
+      .book-sheet::before { inset: 8px; }
+      h1.vi-title { font-size: 1.8rem; }
+      .controls { top: 12px; right: 12px; }
+    }
+
+    @media print {
+      body { background: #ffffff !important; color: #111111 !important; padding: 0; font-size: 11.5pt; line-height: 1.8; }
+      .controls, .progress-bar { display: none !important; }
+      .book-sheet { box-shadow: none; border: none; padding: 20mm 18mm; max-width: 100%; }
+      .book-sheet::before { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <nav class="controls" aria-label="Tùy chỉnh hiển thị">
+    <button type="button" id="fontDec" title="Thu nhỏ chữ">A−</button>
+    <button type="button" id="fontInc" title="Phóng to chữ">A+</button>
+    <span class="sep"></span>
+    <button type="button" id="themeToggle" title="Chuyển chế độ sáng/tối">Đêm</button>
+  </nav>
+
+  <main class="book-sheet">
+    <header class="book-header">
+      <div class="ornament-top" aria-hidden="true">
+        <!-- Minimalist overlapping translucent veils / umbrella arcs motif -->
+        <svg width="52" height="24" viewBox="0 0 52 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+          <path d="M4 12 H11 M41 12 H48" opacity="0.4" />
+          <circle cx="22" cy="12" r="7" opacity="0.65" />
+          <circle cx="30" cy="12" r="7" opacity="0.95" />
+        </svg>
+      </div>
+      <div class="jp-title">幾重にも透明を、そうして灰へ</div>
+      <h1 class="vi-title">Chồng Lên Bao Lớp Trong Suốt, Rồi Hóa Thành Tro</h1>
+      <div class="meta-line">
+        Nguyên tác: u!z/晩詩<span class="dot">·</span>Gakuen Idolmaster<span class="dot">·</span>Temari × Misuzu
+      </div>
+    </header>
+
+    <aside class="author-note">
+      <strong>Lời tác giả:</strong> Đây là Temamisu. Từ chữ “veil” (tấm voan / màn che), mình muốn viết một câu chuyện chẳng liên quan gì đến bài hát. Không phải thứ để vén lên, mà là thứ để chồng lớp lên nhau.
+    </aside>
+
+    <article class="story">
+      <p class="opening">Misuzu có hai chiếc đồng hồ.</p>
+
+      <p>Một chiếc đặt trên bàn học, chiếc còn lại để ở đầu giường. Chiếc đồng hồ vuông màu trắng trên bàn là thứ cậu ấy mua sau khi lên cao trung, còn chiếc đồng hồ báo thức tròn màu đen ở đầu giường thì đã khá cũ rồi. Trên tường phòng cũng treo thêm một chiếc nữa, nên chúng tôi đang sống trong một căn phòng có ba chiếc đồng hồ. Nếu tính cả đồng hồ đeo tay của tôi nữa thì coi như còn thêm vài chiếc.</p>
+
+      <p>Ấy thế mà, chiếc nào cũng chạy lệch nhau một chút.</p>
+
+      <p>Hồi trước từng có lần tôi chỉnh lại toàn bộ đồng hồ cho khớp giờ. Vậy mà đến giờ chiếc màu trắng đã chạy nhanh hơn khoảng ba phút, còn chiếc màu đen lại chậm đi chừng hai phút. Hôm đó tôi đã tháo cả chiếc đồng hồ treo tường xuống, xếp cả ba chiếc ngay ngắn trên bàn. Trong lúc tôi chỉnh kim từng chiếc một, Misuzu ngồi ngay bên cạnh lặng lẽ ngắm nhìn. Khi cả ba chiếc đều chỉ chung một khung giờ, chẳng hiểu sao đến cả Misuzu cũng trông vui vẻ hẳn lên.</p>
+
+      <p>Từ bé đồng hồ sinh học của Misuzu đã chuẩn xác đến lạ, nghe bảo chẳng cần nhìn đồng hồ cậu ấy cũng đoán được đại khái đang là mấy giờ. Hồi nhỏ thấy chuyện đó thú vị nên tôi cứ hỏi giờ suốt. Gần đây, những lúc đang nằm dài mà muốn biết mấy giờ, tôi lại gọi Misuzu. Misuzu cũng quen quá rồi, thậm chí có khi tôi còn chưa kịp mở miệng hỏi thì cậu ấy đã báo giờ luôn.</p>
+
+      <p>Buổi sáng đa phần tôi là người dậy trước. Lúc tôi từ phòng rửa mặt quay lại thì Misuzu vẫn còn đang ngủ, mãi đến tầm tôi thay đồ xong xuôi mới nghe thấy tiếng chào vọng ra từ trong chăn. Chỉ có những hôm nào có việc, hay mấy ngày nghỉ tôi cố tình ngủ nướng cho bõ thì Misuzu mới dậy trước. Nếu là ngày nghỉ, cứ nằm chờ thêm chút là sẽ được cậu ấy gọi dậy bảo cơm xong rồi.</p>
+
+      <p>Trước đây, có lần giữa bữa sáng thấy Misuzu ngáp, tôi mới bảo nếu buồn ngủ thế thì cứ ngủ thêm chút nữa cũng được mà. Misuzu vẫn cầm đũa, cười bảo <em>「Đúng thế nhỉ」</em>. Đến lúc tôi ăn xong rồi mà trên đĩa của Misuzu vẫn còn đến một nửa; cậu ấy lại bảo tôi cứ ăn từ từ thôi cũng được, khiến tôi tự dưng thấy như mình đang giục cậu ấy ăn nhanh vậy.</p>
+
+      <p>Cuối cùng hôm đó tôi lại ngủ cùng Misuzu đến tận trưa.</p>
+
+      <p>Ngay từ đầu tôi đã thắc mắc mãi, một người muốn dậy lúc nào là dậy được như Misuzu thì cần gì đến đồng hồ báo thức cơ chứ.</p>
+
+      <p class="dialogue">「Này, Misuzu. Đồng hồ lại chạy lệch nữa rồi kìa.」</p>
+      <p class="dialogue">「Chiếc nào cơ ạ?」</p>
+      <p class="dialogue">「Cả hai luôn. Hôm trước tớ vừa chỉnh lại rồi còn gì.」</p>
+      <p class="dialogue">「Vâng. Lúc đó cảm ơn cậu nhiều lắm.」</p>
+      <p class="dialogue">「…Tớ không chỉnh giùm nữa đâu đấy.」</p>
+      <p class="dialogue">「Ôi chao. Thế thì gay go quá nhỉ…」</p>
+
+      <p>Trông cậu ấy chẳng có vẻ gì là thấy gay go cả.</p>
+
+      <p>Trên viền chiếc đồng hồ báo thức màu đen có một vết xước do tôi gây ra. Lớp sơn bị bong tróc, để lộ riêng chỗ ấy hơi trắng ra. Hồi sơ trung, khi tôi cố gọi Misuzu mãi chẳng chịu dậy, tôi đã lỡ tay làm rơi nó xuống sàn.</p>
+
+      <p>Ngay cả Misuzu cũng bị tiếng động lúc đó làm giật mình. Hiếm khi thấy cậu ấy bật dậy ngay lập tức như thế, vậy mà vừa mở mắt ra cậu ấy đã nắm lấy hai tay tôi, lo lắng hỏi <em>「Cậu có bị thương ở đâu không?」</em> đến mức hơi làm quá. Tôi đã nhắc đi nhắc lại mấy lần là chỉ làm rơi đồng hồ thôi, thế mà cậu ấy vẫn bắt tôi xòe lòng bàn tay ra, kiểm tra kỹ cả từng kẽ ngón tay. Bàn tay Misuzu lúc mới ngủ dậy ấm áp vô cùng; rõ ràng gương mặt còn ngái ngủ hơn cả tôi, vậy mà cho đến khi chắc chắn tôi không sao cậu ấy mới chịu buông tay.</p>
+
+      <p>Xong rồi Misuzu lại chui tọt vào trong chăn ngủ tiếp.</p>
+
+      <p>Đã mất công tỉnh dậy rồi thì dậy luôn đi cho xong. Lúc đó đúng là tôi bực mình thật sự.</p>
+
+      <p>Chiếc đồng hồ trước ngày hôm ấy trông như thế nào, giờ tôi chẳng nhớ rõ nữa. Đã từng có một khoảng thời gian cậu ấy xoay mặt có vết xước hướng vào tường, vậy mà bây giờ nhìn từ giường tôi vẫn thấy nó rõ mồn một.</p>
+
+      <p class="dialogue">「À phải rồi, Mari-chan. Hôm nay tớ có quà cho cậu đấy.」</p>
+      <p class="dialogue">「Gì thế? Quà gì cơ?」</p>
+      <p class="dialogue">「Fufu, tớ nghĩ cậu sẽ thích lắm đấy.」</p>
+      <p class="dialogue">「Ơ, gì vậy? Cho xem mau đi!」</p>
+
+      <p>Chiếc túi giấy nhỏ Misuzu lấy ra từ trong cặp hơi bị móp mấy góc. Miếng dán niêm phong miệng túi chưa hề có dấu vết bị bóc. Chạm từ bên ngoài túi, tôi cảm nhận được bên trong có mấy thứ tròn tròn, cứng cứng.</p>
+
+      <p class="dialogue">「Hôm nay một người tập chung buổi học với tớ đã tặng đấy.」</p>
+      <p class="dialogue">「Của Misuzu mà.」</p>
+      <p class="dialogue">「Vâng. Nhưng tớ nghĩ muốn mang về cho Mari-chan.」</p>
+
+      <p>Chuyện tôi ăn bánh kẹo mà người khác tặng Misuzu vốn đã rất quen thuộc từ hồi sơ trung. Có những lần tôi cứ đinh ninh là người ta tặng cả phần của mình, mãi một lúc sau mới biết hóa ra đó là phần riêng của Misuzu.</p>
+
+      <p>Mùa hè nọ, có lần cậu ấy mang về một gói sô-cô-la đã chảy nhũn hết cả. Hình như do cậu ấy để cặp ở chỗ không bật điều hòa, đến lúc mở giấy gói ra thì chẳng còn nhận ra hình dáng ban đầu nữa. Misuzu bảo cứ cho vào tủ lạnh là ổn thôi, thế là hai đứa bỏ vào làm đông lại rồi ăn, ai dè nó lại đông cứng thành một lớp mỏng dính chặt vào mặt trong giấy gói, bóc mãi chẳng ra.</p>
+
+      <p>Bên cạnh tôi đang cằn nhằn bảo nó chảy đến mức này rồi thì cần gì phải mang về nữa, Misuzu vẫn gấp nhỏ tờ giấy gói lại rồi ăn sô-cô-la từ đó. Tôi cũng bắt chước theo. Cậu ấy bật cười bảo dính lên khóe môi tớ kìa, nhưng ngón tay Misuzu cũng dính be bét cả lên, tôi thấy chỉ mình tôi bị cười thì thật vô lý.</p>
+
+      <p>Hình như đó là loại sô-cô-la có nhân trái cây gì đó thì phải.</p>
+
+      <p class="dialogue">「Misuzu cũng ăn chứ?」</p>
+      <p class="dialogue">「Cùng ăn nào. Để tớ lấy đĩa nhé.」</p>
+      <p class="dialogue">「À, tớ muốn uống trà nữa!」</p>
+      <p class="dialogue">「Tớ biết ngay cậu sẽ nói thế mà.」</p>
+      <p class="dialogue">「……Để tớ pha cho. Misuzu cứ ngồi đó đi.」</p>
+      <p class="dialogue">「Ồ, vậy phiền cậu nhé.」</p>
+
+      <p>Muốn pha trà cho hai người thì phải cho bao nhiêu lá trà, đến khi tự tay làm tôi mới ngớ ra chẳng biết. Tôi từng ngồi ngay cạnh xem tay Misuzu pha trà rồi trò chuyện không biết bao nhiêu lần. Thế mà thứ tôi nhớ được toàn là những câu chuyện đã nói lúc đó. Rõ ràng tôi cũng đã nhìn lúc Misuzu cho trà vào ấm, vậy mà chẳng tài nào nhớ nổi cậu ấy dùng thìa xúc hay đổ thẳng từ hộp ra nữa.</p>
+
+      <p>Nghĩ thà ít còn hơn quá nhiều, tôi cho một lượng trà khá dè dặt. Trong lúc đợi nước sôi, cứ ngó vào trong ấm mấy lượt lại thấy có vẻ ít quá, thế là tôi xúc thêm một thìa nữa.</p>
+
+      <p class="dialogue">「Misuzu, cậu thích trà đậm hơn không?」</p>
+      <p class="dialogue">「Hôm nay cậu pha nhạt một chút cho tớ nhé?」</p>
+      <p class="dialogue">「Ừm, biết rồi.」</p>
+
+      <p>Tôi rót cốc của mình trước, còn cốc của Misuzu thì chế thêm nước nóng. Đặt cạnh nhau thấy màu nước chênh lệch rõ rệt, tôi bèn chế thêm nước nóng vào cả cốc của mình.</p>
+
+      <p>Hồi trước có lần tôi lỡ pha trà đặc kinh khủng, vậy mà Misuzu vẫn khen ngon rồi uống cạn sạch. Còn tôi uống chưa nổi một nửa đã phải tự chế thêm nước. Giá hồi đó tôi cũng chế thêm nước cho Misuzu thì tốt rồi.</p>
+
+      <p>Trên đĩa bày bốn chiếc bánh quy. Những chiếc bánh quy tròn dày dặn, bề mặt phủ một lớp đường hạt to. Vừa cắn xuống là phần viền đã vỡ tan giòn rụm. Hương bơ ngọt ngào lan tỏa trong khoang miệng, đến khi nuốt xuống rồi vẫn còn đọng lại chút vị mằn mặn nơi đầu lưỡi.</p>
+
+      <p>Ngọt, mà hơi mặn.</p>
+
+      <p class="dialogue">「Ngon quá, Misuzu ơi.」</p>
+      <p class="dialogue">「Ừ, ngon thật đấy.」</p>
+
+      <p>Misuzu mới chỉ ăn khoảng nửa chiếc đầu tiên.</p>
+
+      <p>Tôi cũng định ăn chậm lại, nên chiếc thứ hai chỉ cắn một nửa. Đang mải kể chuyện buổi tập hôm nay thì nửa còn lại bị vỡ vụn ngay chỗ ngón tay cầm, làm tôi phải vội vàng bỏ tọt vào miệng.</p>
+
+      <p class="dialogue">「Thế là đoạn cuối ấy, tớ hát chẳng ra làm sao cả…」</p>
+      <p class="dialogue">「Cổ họng cậu không được khỏe sao?」</p>
+      <p class="dialogue">「Ban đầu tớ cũng tưởng thế, nhưng mấy đoạn khác vẫn hát bình thường mà… à, đợi chút.」</p>
+
+      <p>Tôi phủi hết vụn đường dính trên ngón tay rồi cầm điện thoại lên.</p>
+
+      <p>Trong buổi tập hôm nay, đoạn mà buổi sáng tôi hát rất trôi chảy thì đến chiều lại không sao hát ổn được. Cuối cùng chính tôi cũng chẳng rõ mình thấy chưa ưng ở điểm nào nữa, nên mới định về phòng rồi nghe lại thử.</p>
+
+      <p class="dialogue">「Misuzu, nghe thử chút đi.」</p>
+
+      <p>Tôi định mở bản thu đầu tiên cho cậu ấy nghe, nhưng nghe lại mới thấy bản này cũng chẳng ổn lắm. Những chỗ lúc hát thấy rất đã tai thì giờ nghe lại phẳng lặng đến kỳ lạ. Phát được nửa chừng tôi liền chuyển sang bản khác, bảo cậu ấy nghe thử cái này cơ.</p>
+
+      <p class="dialogue">「Này, bản này nghe kỳ kỳ đúng không?」</p>
+      <p class="dialogue">「Có sao đâu, tớ cũng thích bản này lắm đấy.」</p>
+      <p class="dialogue">「Không phải chuyện thích hay không thích!」</p>
+      <p class="dialogue">「Mari-chan. Cậu mở lại từ đầu cho tớ nghe thêm lần nữa được không?」</p>
+      <p class="dialogue">「Hả? Chỗ nghe kỳ là ở ngay đây mà.」</p>
+      <p class="dialogue">「Tớ muốn nghe cả đoạn trước đó nữa.」</p>
+
+      <p>Đành chịu, tôi mở lại từ đầu.</p>
+
+      <p>Nghe giọng hát của chính mình ngay bên cạnh người khác, dù đã làm bao nhiêu lần tôi vẫn chẳng thể nào thấy tự nhiên được. Cứ đến gần đoạn mình băn khoăn là tôi lại bất giác muốn quay sang nhìn Misuzu. Misuzu đặt miếng bánh quy ăn dở xuống đĩa, lặng lẽ lắng nghe.</p>
+
+      <p class="dialogue">「So với bản vừa nãy, tớ thích bản này hơn đấy.」</p>
+      <p class="dialogue">「…Sao lại thế?」</p>
+      <p class="dialogue">「Vì Mari-chan ở bản này khiến tớ muốn được nghe tiếp câu chữ tiếp theo mà.」</p>
+
+      <p>Tôi chẳng hiểu gì cả.</p>
+
+      <p>Tôi nghe lại đúng đoạn đó một lần nữa. Trước khi Misuzu kịp nói thêm gì, tôi vặn nhỏ âm lượng rồi thử khẽ cất giọng hát theo. Quả nhiên là chỗ lấy hơi hơi sớm quá chăng? Phải chăng Misuzu đang nói đến chuyện đó? Không, chắc không phải đâu.</p>
+
+      <p class="dialogue">「……À, có khi tớ hiểu ra rồi.」</p>
+      <p class="dialogue">「Cậu nhận ra điều gì sao?」</p>
+      <p class="dialogue">「Đợi chút. Để tớ ghi lại trước khi quên.」</p>
+
+      <p>Mở ngăn kéo bàn học ra, cây bút chì đang lăn lóc tận phía trong. Tôi gạt cục tẩy và cây thước kẻ sang một bên để lấy nó. Ở đầu cây thước có ghi tên Misuzu. Chữ “Hata” đã bị mờ đi mất một nửa. Tôi chẳng nhớ mình đã mượn nó từ bao giờ nữa, mà giờ mới trả lại thì có vẻ hơi kỳ, nên tôi lại đẩy nó vào sâu trong ngăn kéo.</p>
+
+      <p>Tôi ghi dấu chỗ lấy hơi vào bản nhạc. Ghi xong lại thấy lấy hơi sau đó một nhịp có vẻ hay hơn, thế là tẩy đi viết lại.</p>
+
+      <p class="dialogue">「Mari-chan, cậu ăn thêm một chiếc nữa không?」</p>
+      <p class="dialogue">「Tớ ăn hai chiếc rồi, thôi! Misuzu cũng ăn đi chứ. Ngon thế mà.」</p>
+      <p class="dialogue">「Vậy để lát nữa tớ ăn nhé.」</p>
+
+      <p>Tôi còn nhờ Misuzu nghe hộ thêm vài lần nữa. Trong lúc tôi cứ hát đi hát lại đúng một đoạn, Misuzu đã quay về bàn của cậu ấy ngồi đọc sách. Thỉnh thoảng lại có tiếng lật trang giấy. Hễ tôi bắt chuyện là cậu ấy lại quay sang nhìn tôi, nhưng đến lúc tôi vừa dứt lời thì ngón tay cậu ấy đã đặt sẵn lên mép trang sách rồi.</p>
+
+      <p>Tôi đeo tai nghe vào nghe tiếp. Nghe được một đoạn lại tháo ra hát thử, rồi lại đeo vào. Cứ lặp đi lặp lại như thế một hồi, vết bút chì tẩy đi với nét mới viết lại dần khó mà phân biệt nổi nữa.</p>
+
+      <p class="dialogue">「Mari-chan, tớ bật đèn lên nhé.」</p>
+      <p class="dialogue">「À, ừ. Cảm ơn nhé.」</p>
+
+      <p>Ngẩng đầu lên, tôi mới chợt nhận ra căn phòng đã tối sầm từ lúc nào.</p>
+
+      <p>Khi đèn trong phòng bật sáng, phía bên kia tấm kính cửa sổ liền hiện ra thêm một căn phòng nữa. Bàn học, ghế ngồi, cả Misuzu đang cầm sách cũng đều ở trong đó. Ngoài trời vẫn còn sót lại chút sắc xanh thẫm, nhưng bị bóng dáng Misuzu phủ chồng lên nên chẳng nhìn rõ được.</p>
+
+      <p>Tấm rèm buông hai bên khung cửa sổ hôm nay trông trắng hơn mọi khi.</p>
+
+      <p class="dialogue">「Ơ, Misuzu. Cậu thay rèm cửa à?」</p>
+      <p class="dialogue">「Ừ, hôm qua tớ đã tranh thủ thay rồi.」</p>
+      <p class="dialogue">「Hả, hôm qua á?」</p>
+      <p class="dialogue">「Cậu không nhận ra sao?」</p>
+
+      <p>Hôm qua tôi cũng ngủ ở đây, sáng nay cũng thức dậy ở đây. Tôi đã thay đồ ở đây, và người kéo rèm ra chắc cũng là tôi.</p>
+
+      <p>Hôm nọ tôi từng chọn rèm cửa cùng Misuzu. Trên màn hình điện thoại nhỏ xíu xếp hàng loạt những mẫu màu na ná nhau, tôi nhớ mình đã bảo chọn cái nào cũng được. Thế nhưng vì Misuzu cứ đưa hết mẫu này đến mẫu kia cho tôi xem, nên cuối cùng chính tôi cũng đâm ra nghiêm túc chọn theo.</p>
+
+      <p>Hình như lúc đó còn có cả mẫu hơi ngả xanh hơn nữa thì phải.</p>
+
+      <p>Chất vải lần này mỏng hơn tấm rèm cũ, dọc theo gấu rèm còn thêu vài bông hoa nhỏ xíu. Chúng được khâu bằng loại chỉ trắng gần như tiệp màu với nền vải.</p>
+
+      <p>Khi tôi nhấc gấu rèm lên, từ giữa nền trắng khẽ nổi lên những bông hoa trắng.</p>
+
+      <p class="dialogue">「Có thêu cả mấy bông hoa này nữa cơ à.」</p>
+      <p class="dialogue">「Dễ thương đúng không?」</p>
+      <p class="dialogue">「Ừ. Hoa gì thế?」</p>
+      <p class="dialogue">「Chịu thôi…… hoa gì nhỉ?」</p>
+      <p class="dialogue">「Không biết mà cậu cũng mua à?」</p>
+      <p class="dialogue">「Ừ, tại tớ thích mà.」</p>
+
+      <p>Tôi ngồi xổm xuống ngó kỹ phần gấu rèm. Có bông năm cánh, có bông chỉ thấy bốn cánh. Ở phần nhụy hoa có một nút thắt nhỏ, chạm ngón tay vào thấy cưng cứng.</p>
+
+      <p>Nghĩ không biết mặt sau có bông hoa giống thế không, tôi liền lật gấu rèm lên xem. Rất nhiều sợi chỉ ngắn đan ngang qua lại, giữa cánh hoa này với cánh hoa kia cũng còn sợi chỉ nối. Một đầu chỉ thừa từ nút thắt vướng vào ngón tay tôi.</p>
+
+      <p class="dialogue">「Mari-chan. Không được kéo nó ra đâu nhé.」</p>
+      <p class="dialogue">「Tớ có kéo đâu.」</p>
+
+      <p>Misuzu bước lại gần, gỡ sợi chỉ đang vướng trên ngón tay tôi ra.</p>
+
+      <p class="dialogue">「Á, trà nguội mất rồi nhỉ.」</p>
+      <p class="dialogue">「Ừ, nhưng tớ uống thế này cũng được mà.」</p>
+
+      <p>Thấy Misuzu cầm chén trà lên nên tôi cũng uống cốc của mình. Trà đã nguội ngắt rồi. Lúc mới pha rõ ràng vừa miệng thế, giờ uống vào lại chẳng thấy mấy vị nữa.</p>
+
+      <p>Tôi quyết định tự kéo rèm lại. Khi tôi kéo hai bên vải vào chính giữa, Misuzu vẫn cầm chén trà, đưa tay vươn tới kéo mép rèm bên phải phủ chồng sang bên trái một chút.</p>
+
+      <p class="dialogue">「Chỗ này chồng lên nhau một chút thì tốt hơn đấy.」</p>
+      <p class="dialogue">「Biết rồi. Lần trước cậu cũng nói thế mà.」</p>
+      <p class="dialogue">「Fufu, đúng thế nhỉ.」</p>
+
+      <p>Cứ đến sáng là ánh nắng sẽ xuyên đúng qua khe hở đó rọi thẳng lên mặt Misuzu. Một vệt sáng mảnh hắt lên mí mắt Misuzu đang ngủ, rồi từ từ dịch chuyển dần xuống gò má. Từng có lần tôi nghĩ cứ kệ đấy thế nào cậu ấy cũng tự tỉnh, ai ngờ ngoảnh đi ngoảnh lại vệt nắng đã tự biến mất khỏi gương mặt Misuzu từ lúc nào.</p>
+
+      <p class="dialogue">「Rèm này buổi sáng không bị chói mắt chứ?」</p>
+      <p class="dialogue">「Tớ nghĩ sẽ ngủ ngon hơn tấm cũ đấy.」</p>
+      <p class="dialogue">「…Nhớ dậy cho đàng hoàng đấy nhé.」</p>
+      <p class="dialogue">「Vâng, vâng.」</p>
+
+      <p>Trong chén của Misuzu vẫn còn trà, nên tôi chỉ mang mỗi chén của mình đặt trên bàn đi rửa.</p>
+
+      <p class="dialogue">「Misuzu, bây giờ là mấy giờ rồi?」</p>
+      <p class="dialogue">「Khoảng sáu giờ hai mươi nhé.」</p>
+      <p class="dialogue">「Đã giờ đấy rồi cơ à?」</p>
+
+      <p>Mở nắp ấm trà ra, tôi lập tức hối hận vì đã tự đi pha trà.</p>
+
+      <p>Lá trà ngấm nước nở trương ra, dính bết hết cả xuống đáy ấm. Tôi dốc ngược ấm lắc mấy cái, nhưng chỉ có những mảng trà lớn rơi ra, còn vụn trà li ti vẫn mắc đầy trong lưới lọc. Xả nước vào tráng thì lần này bã trà lại dồn ứ hết ở miệng thoát nước. Muốn làm sạch cả trong ấm lẫn chỗ thoát nước thì chẳng biết phải xả nước bao nhiêu lần mới xong nữa.</p>
+
+      <p class="dialogue">「……Misuzu ơiii.」</p>
+      <p class="dialogue">「Gì thế?」</p>
+      <p class="dialogue">「Ấm trà không có cách nào rửa dễ hơn à?」</p>
+      <p class="dialogue">「Để tớ rửa giúp nhé?」</p>
+      <p class="dialogue">「Không, tớ tự làm được mà……」</p>
+
+      <p>Riêng mấy lúc thế này thì Misuzu lại ngoan ngoãn nghe lời đến lạ.</p>
+
+      <p>Xả nước từ mặt sau lưới lọc, vài mẩu lá trà mắc lại cuối cùng cũng trôi ra. Vẫn còn sót lại đúng một mảnh ở mép, tôi thử lấy đầu móng tay khều ra, ai ngờ nó lại dính sang ngón tay ướt của mình. Đến tận lúc Misuzu mang chén trà ra, tôi vẫn đang cắm cúi ngó vào trong ấm.</p>
+
+      <p class="dialogue">「Mari-chan, nước bắn lên người rồi kìa.」</p>
+      <p class="dialogue">「Á.」</p>
+
+      <p>Cổ tay áo tôi đã ướt sũng.</p>
+
+      <p>Misuzu đứng ngay cạnh tôi bắt đầu rửa chén trà. Trong lúc tôi xắn nốt tay áo bên kia lên cho khỏi ướt, cậu ấy đã rửa xong cả hai chiếc chén rồi.</p>
+
+      <p class="dialogue">「Aaa, mệt quá đi…」</p>
+      <p class="dialogue">「Vất vả cho Mari-chan rồi.」</p>
+      <p class="dialogue">「Lần sau mình dùng trà túi lọc đi được không?」</p>
+      <p class="dialogue">「Nhưng Mari-chan thích loại trà này lắm mà, đúng không?」</p>
+      <p class="dialogue">「…Thích thì có thích thật.」</p>
+      <p class="dialogue">「Biết đâu loại này cũng có dạng túi lọc đấy.」</p>
+      <p class="dialogue">「À, phải ha.」</p>
+
+      <p>Tôi cứ để nguyên ống tay áo bị ướt đang xắn dở như vậy quay về phòng.</p>
+
+      <p>Hôm nay vì đứng lâu từ sáng nên bắp chân tôi mỏi nhừ. Ngả lưng nằm lên giường Misuzu duỗi thẳng hai chân ra, tôi mới nhận ra lòng bàn chân mình nóng ran. Tôi định cởi tất ra, nhưng nghĩ để bừa trên giường Misuzu thế nào cũng bị cậu ấy nhắc, nên thôi cứ đi nguyên như vậy.</p>
+
+      <p>Vừa áp má xuống gối, một mùi hương khác mọi khi liền thoảng qua.</p>
+
+      <p>Ban đầu tôi tưởng Misuzu xịt thứ gì đó lên. Tôi kéo mép gối lại gần, vùi mặt vào ngửi thử. Một mùi hương ngọt dịu giống như mùi hoa. Hễ nhấc mặt lên là gần như chẳng ngửi thấy gì nữa, nên tôi lại dí chóp mũi sát vào.</p>
+
+      <p class="dialogue">「Misuzu, cậu đổi nước xả vải à?」</p>
+      <p class="dialogue">「Ồ, cậu tinh ý thật đấy.」</p>
+      <p class="dialogue">「Tại gối thơm mùi khác mà.」</p>
+      <p class="dialogue">「Hôm qua tớ vừa đổi sang loại mới đấy. Mari-chan không thích sao?」</p>
+
+      <p>Tôi lại vùi mặt vào chiếc gối lần nữa. Chỗ tôi vừa áp má đã ấm lên, còn phần mép gối chưa chạm vào vẫn lành lạnh dễ chịu.</p>
+
+      <p class="dialogue">「Không. Thích lắm, tớ thích mà.」</p>
+
+      <p>Phải bảo cậu ấy giặt gối của tôi bằng mùi này luôn mới được.</p>
+
+      <p>Khi tôi nằm nghiêng sang một bên, phần thừa của chiếc gối vừa khéo chạm vào má. Tóc rơi vào miệng nên tôi ngẩng đầu lên hất ra sau. Tóc dài đến lúc ngủ đúng là vướng víu đủ đường. Có khi tôi đè cánh tay dưới tóc mình, mỗi lần trở mình lại bị giật đau điếng. Hồi trước, có đêm tôi ngủ quên trên giường Misuzu, vừa định trở mình thì Misuzu liền khẽ kêu lên một tiếng. Hóa ra tóc của Misuzu bị kẹt dưới vai tôi.</p>
+
+      <p>Trời tối nên tôi chẳng nhìn rõ, nhưng Misuzu đã co ro nằm nép tận ngoài mép giường. Thấy áy náy quá tôi đã định kéo cậu ấy xích vào gần mình hơn, ấy thế mà sáng ra tôi lại chiếm trọn cả giữa giường. Rõ ràng phải nằm ở chỗ chật hẹp thế mà Misuzu vẫn bảo mình ngủ rất ngon.</p>
+
+      <p class="dialogue">「Mari-chan. Ngủ mất là không ăn cơm tối được đâu đấy.」</p>
+      <p class="dialogue">「Thôi nào, tớ không ngủ đâu mà.」</p>
+      <p class="dialogue">「Thật không đấy?」</p>
+      <p class="dialogue">「Thật!」</p>
+
+      <p>Tôi chỉ đang nhắm mắt nghỉ chút thôi mà.</p>
+
+      <p>Có tiếng Misuzu bước ra khỏi phòng. Trước khi cánh cửa khép hẳn, ngoài hành lang vọng vào tiếng ai đó nói chuyện. Không nghe rõ họ nói gì, nhưng là một giọng nói quen thuộc. Tôi luồn một tay xuống dưới gối. Mép vỏ gối cọ vào cổ tay khiến tôi phân vân chẳng biết nên rút tay ra hay cứ để nguyên. Mãi mới ủ ấm được chỗ này, tôi chẳng muốn nhấc mặt lên chút nào.</p>
+
+      <p>Có thứ gì đó mềm mại chạm vào lưng tôi.</p>
+
+      <p class="dialogue">「Mari-chan. Cậu xích vào thêm chút nữa được không?」</p>
+      <p class="dialogue">「Ưm…」</p>
+
+      <p>Misuzu đã ôm quần áo sạch quay lại phòng. Tôi thu người lại, thế là khoảng trống vừa nhường ra liền được chất đầy quần áo. Trên cùng là khăn tắm của tôi, còn phía dưới thò ra ống tay một chiếc áo màu trắng. Misuzu ngồi xuống mép giường, bắt đầu gấp quần áo ngay trên đầu gối. Mỗi lần cậu ấy giũ phẳng một món đồ là làn gió lại phả tới tận mặt tôi, mang theo mùi hương y hệt chiếc gối.</p>
+
+      <p class="dialogue">「Này, lần sau giặt đồ của tớ bằng loại này luôn đi.」</p>
+      <p class="dialogue">「Ừ, tất nhiên tớ định thế rồi.」</p>
+      <p class="dialogue">「Cậu để ở đâu thế?」</p>
+      <p class="dialogue">「Nước xả vải ấy hả?」</p>
+      <p class="dialogue">「Ừ. Để tớ còn biết mà tự giặt.」</p>
+      <p class="dialogue">「Ôi chao. Cậu cứ giao hết cho tớ cũng được mà?」</p>
+      <p class="dialogue">「Đã bảo là tớ muốn tự giặt rồi cơ mà!」</p>
+
+      <p>Misuzu bật cười.</p>
+
+      <p>Trong đống quần áo có bộ đồ ngủ của tôi. Bộ tôi mặc đến tận sáng nay giờ đã khô cong rồi.</p>
+
+      <p class="dialogue">「Cái đó để tớ gấp cho.」</p>
+      <p class="dialogue">「Sắp xong hết rồi mà.」</p>
+      <p class="dialogue">「Đồ của mình thì tự gấp chứ.」</p>
+
+      <p>Lúc tôi cầm lấy, một bên tay áo đang bị lộn vào trong. Chẳng biết Misuzu định gấp kiểu gì nên tôi giũ bung hết cả ra. Trong lúc tôi loay hoay gấp cho xong, trên đầu gối Misuzu đã vơi đi hai chiếc áo. Đặt bộ đồ ngủ tôi vừa gấp chồng lên trên, hai bên mép thừa ra lởm chởm.</p>
+
+      <p class="dialogue">「Mari-chan, cái đó để sang chồng đồ của cậu chứ.」</p>
+
+      <p>Định nhấc sang bên mình thì tôi lại lỡ nhấc theo cả áo của Misuzu. Hóa ra ống tay áo nằm dưới bị kẹp vào giữa đồ ngủ của tôi.</p>
+
+      <p class="dialogue">「Xin lỗi, làm bung mất rồi.」</p>
+      <p class="dialogue">「Không sao đâu mà.」</p>
+
+      <p>Tôi định gấp lại, nhưng Misuzu đã lấy chiếc áo từ tay tôi rồi tự tay gấp gọn gàng.</p>
+
+      <p class="dialogue">「Mari-chan. Nước xả vải tớ đặt ngay cạnh chai hay dùng nhé.」</p>
+      <p class="dialogue">「…Cảm ơn.」</p>
+
+      <p>Cậu ấy còn chỉ cho tôi cả màu chai nữa. Lần sau dùng chắc tôi lại quên mà hỏi tiếp thôi, nên tranh thủ lúc còn nhớ tôi nghĩ lát nữa phải ra xem trước một cái.</p>
+
+      <p class="dialogue">「À, Misuzu. Đứng yên chút nào.」</p>
+      <p class="dialogue">「Hửm?」</p>
+
+      <p>Tôi cầm lấy ống tay áo Misuzu đang mặc, đưa sát lên mũi ngửi. Mùi khác hẳn với đống quần áo vừa giặt. Chóp mũi chạm vào lớp vải, cảm nhận được cả hơi ấm từ cánh tay Misuzu bên trong truyền qua.</p>
+
+      <p class="dialogue">「Thôi nào, nhột quá đấy Mari-chan.」</p>
+      <p class="dialogue">「Áo này cũng giặt bằng nước xả mới à?」</p>
+      <p class="dialogue">「Không, cái này vẫn là mùi cũ đấy.」</p>
+      <p class="dialogue">「Ra thế.」</p>
+
+      <p>Nghe cậu ấy nói xong ngửi lại, đúng là mùi cũ thật. Thế nhưng lại khác với mùi trên quần áo của tôi. Rõ ràng tôi cũng dùng chung một loại nước xả vải cơ mà.</p>
+
+      <p class="dialogue">「Mari-chan, thế này thì chẳng gấp xong quần áo được đâu.」</p>
+      <p class="dialogue">「Rồi, rồi.」</p>
+
+      <p>Misuzu giật lại tay áo khỏi tay tôi.</p>
+
+      <p>Đó là một chiếc áo màu xanh nhạt, cổ khá rộng. Tôi cũng từng mượn mặc thử một lần. Phần vai mặc cứ thấy không được tự nhiên, mỗi lần soi gương tôi lại kéo cổ áo lên nên đến lúc cởi ra cứ cảm giác như một bên bị giãn mất rồi. Trước khi trả lại cho Misuzu tôi còn so thử hai bên mép áo xem có lệch không nữa.</p>
+
+      <p>Hồi đó tôi đã băn khoăn về bên vai nào ấy nhỉ?</p>
+
+      <p>Tôi nhìn lên vai Misuzu, nhưng cả hai bên trông đều chẳng sao cả.</p>
+
+      <p class="dialogue">「Mari-chan, cậu lấy giúp tớ chiếc áo đằng kia được không?」</p>
+      <p class="dialogue">「À, ừ.」</p>
+
+      <p>Bên dưới lớp áo trắng thấp thoáng lộ ra một mảng vải sẫm màu. Nhấc cả hai chiếc lên cùng lúc, tôi nhận ra mình quen chiếc áo nằm bên dưới.</p>
+
+      <p class="dialogue">「Này, Misuzu. Cậu mặc chiếc áo này rồi à?」</p>
+      <p class="dialogue">「Ừ.」</p>
+      <p class="dialogue">「Cậu mặc lúc nào thế?」</p>
+      <p class="dialogue">「Hôm nghỉ vừa rồi ấy. Lúc đi ra ngoài tớ có mặc mà.」</p>
+
+      <p>Đó là chiếc áo tôi đã chọn giúp lúc hai đứa đi mua sắm cùng nhau.</p>
+
+      <p>Rõ ràng hôm đó đi mua đồ cho Misuzu, vậy mà giữa chừng chẳng hiểu sao toàn chọn đồ cho tôi. Bị bắt thử hết bộ này đến bộ khác, đến lúc tôi bảo thôi đi xem đồ cho Misuzu đi thì chính chủ đã thấy thỏa mãn mất rồi.</p>
+
+      <p>Chân cũng bắt đầu mỏi nên trong lúc Misuzu vào phòng thử đồ, tôi ngồi trên chiếc ghế đặt bên ngoài chờ. Tấm rèm phòng thử đồ hở một khoảng bên dưới, để lộ đôi chân Misuzu đang tháo rồi xỏ giày. Tôi còn nhớ mình đã phải đứng dậy một lần để nhường đường cho người từ phòng thử bên cạnh bước ra.</p>
+
+      <p class="dialogue">「Mari-chan, cậu thấy thế nào?」</p>
+
+      <p>Tấm rèm kéo mở.</p>
+
+      <p>Nghe tôi khen hợp, Misuzu quay sang chiếc gương lớn đặt bên cạnh. Cậu ấy chỉnh lại gấu áo rồi xoay người ngắm nghía. Từ chỗ tôi ngồi, có thể nhìn thấy cùng lúc cả bóng lưng Misuzu lẫn gương mặt cậu ấy phản chiếu trong gương. Tôi bảo thôi lấy bộ đó được rồi, nhưng Misuzu cứ lưỡng lự bảo tớ cũng thấy ưng chiếc màu sáng hơn kia nữa, mãi chẳng chịu quyết.</p>
+
+      <p class="dialogue">「Chắc chắn bộ này hợp hơn mà!」</p>
+      <p class="dialogue">「Thế sao? Nhưng tớ cũng thích cả bộ kia nữa…」</p>
+      <p class="dialogue">「Vậy thì cậu lấy bộ kia đi?」</p>
+      <p class="dialogue">「Nhưng Mari-chan thích bộ này hơn đúng không?」</p>
+      <p class="dialogue">「Thôi, bộ nào cũng được!」</p>
+      <p class="dialogue">「Ôi chao.」</p>
+
+      <p>Cuối cùng cậu ấy mua luôn cả hai bộ.</p>
+
+      <p>Đến lúc rời khỏi cửa hàng thì bụng tôi đã đói meo, trong đầu chỉ còn quan tâm xem đi ăn ở đâu thôi.</p>
+
+      <p class="dialogue">「Hay mai tớ mặc thử nữa nhé?」</p>
+      <p class="dialogue">「Cũng chẳng cần đâu. Misuzu thích mặc gì thì mặc.」</p>
+      <p class="dialogue">「Thật không?」</p>
+      <p class="dialogue">「Ừ. …À, nhưng lần sau đi chơi chung với tớ thì nhớ mặc đấy.」</p>
+      <p class="dialogue">「Fufu, tớ hiểu rồi.」</p>
+
+      <p>Hôm đó Misuzu đi giày đồng phục của trường. Trên tóc lại kẹp chiếc kẹp quen thuộc nên tôi thấy màu có vẻ hơi sáng quá so với bộ đồ ấy. Không biết hôm vừa rồi đi ra ngoài cậu ấy đã phối đồ thế nào nhỉ?</p>
+
+      <p>Đang mải hình dung mấy đôi giày của Misuzu mà tôi biết thì nhận ra chiếc áo đáng lẽ phải đưa cho cậu ấy vẫn đang nằm trên tay mình. Sẵn tiện, tôi ướm thử nó lên trước người.</p>
+
+      <p class="dialogue">「Mari-chan cũng muốn mặc thử không?」</p>
+      <p class="dialogue">「Hả?」</p>
+      <p class="dialogue">「Sẵn tiện mà.」</p>
+      <p class="dialogue">「Thôi khỏi. Tớ chọn là vì thấy nó hợp với Misuzu cơ mà.」</p>
+
+      <p>Nói xong tự dưng tôi thấy ngượng chín cả người.</p>
+
+      <p>Lúc đưa áo trả lại cho Misuzu, tôi chẳng dám nhìn vào mặt cậu ấy.</p>
+
+      <p class="dialogue">「Mari-chan, hôm nay cậu muốn ăn gì nào?」</p>
+      <p class="dialogue">「Ưmm…… món gì ấm nóng ấy. Có cả thịt nữa nhé!」</p>
+      <p class="dialogue">「Vậy mình nấu súp nhé?」</p>
+      <p class="dialogue">「Được đấy!」</p>
+
+      <p>Thấy trên tay Misuzu vẫn còn chiếc khăn chưa gấp, tôi cầm lấy bảo phần còn lại cứ để tôi gấp cho. Sau khi Misuzu ra khỏi phòng trước, tôi chợt thấy trên bàn vẫn còn sót lại một chiếc bánh quy.</p>
+
+      <p>Định ăn luôn cho rồi, nhưng cuối cùng tôi vẫn bưng cả đĩa đi tìm Misuzu.</p>
+
+      <p class="dialogue">「Misuzu, cậu không ăn cái này à?」</p>
+      <p class="dialogue">「Tớ nhường cho Mari-chan đấy.」</p>
+      <p class="dialogue">「…Chia đôi đi.」</p>
+
+      <p>Tôi lấy tay bẻ đôi, ai ngờ một bên lại nhỏ hơn hẳn so với tôi tưởng.</p>
+
+      <p>Misuzu chẳng nói lời nào, cầm ngay lấy nửa nhỏ hơn.</p>
+
+      <p class="dialogue">「Á, miếng đó của tớ mà!」</p>
+
+      <p>Miếng bánh đã nằm gọn trong miệng Misuzu mất rồi.</p>
+
+      <p class="dialogue">「…Tớ định đưa miếng to hơn cho Misuzu cơ mà.」</p>
+      <p class="dialogue">「Fufu, cảm ơn Mari-chan nhé.」</p>
+
+      <p>Đành chịu, tôi ăn nốt miếng to còn lại.</p>
+
+      <p>Trong tủ lạnh còn mấy loại rau củ đang dùng dở, vừa khéo nấu hết được luôn. Bữa tối hôm nay quyết định là món súp gà nấu rau củ.</p>
+
+      <p>Trong lúc Misuzu thái thịt gà, tôi đứng ngay bên cạnh bóc vỏ hành tây.</p>
+
+      <p>Hành tây dù bóc bao nhiêu lần tôi vẫn chẳng biết phải bóc đến lớp nào mới đủ. Rõ ràng chỉ định bấm móng tay lột lớp vỏ nâu bên ngoài, vậy mà lớp thịt trắng bên dưới cũng cứ bị bong theo. Tưởng bóc sạch rồi thì trên bề mặt lại còn sót một lớp màng mỏng dính, ngứa mắt quá lại bóc thêm, cứ thế có khi củ hành nhỏ đi hẳn một hai vòng so với ban đầu.</p>
+
+      <p class="dialogue">「Misuzu, củ này thế này được chưa?」</p>
+      <p class="dialogue">「Ừ, củ đó ổn rồi đấy.」</p>
+      <p class="dialogue">「Còn củ này? Cảm giác vẫn còn dính vỏ sao ấy.」</p>
+      <p class="dialogue">「Cứ để nguyên thế cũng không sao đâu. Ăn được hết mà.」</p>
+
+      <p>Hóa ra trong đống tôi vừa bóc bỏ cũng có mấy phần ăn được. Ở góc thớt, lẫn trong đám vỏ nâu có vài miếng trắng. Misuzu nhặt một miếng từ trong đó lên rồi cho chung vào chỗ hành tây tôi vừa bóc xong.</p>
+
+      <p class="dialogue">「…Cái này khó phết nhỉ?」</p>
+      <p class="dialogue">「Tại Mari-chan bóc kỹ quá mà.」</p>
+      <p class="dialogue">「Lúc Misuzu làm trông dễ ợt thế cơ mà.」</p>
+      <p class="dialogue">「Lần sau chúng mình cùng bóc nhé?」</p>
+      <p class="dialogue">「Ừ. À, tiếp theo tớ làm gì nữa?」</p>
+      <p class="dialogue">「Vậy phiền cậu cắt cà rốt nhé.」</p>
+
+      <p>Tôi đã cố thái cà rốt đúng như lời Misuzu chỉ, nhưng càng về cuối miếng lại càng to dần. Xếp trên thớt nhìn lại thì miếng cuối dày gấp đôi miếng đầu tiên.</p>
+
+      <p class="dialogue">「Này, Misuzu. Ngày mai cậu có được nghỉ không?」</p>
+      <p class="dialogue">「Buổi sáng tớ có việc đấy.」</p>
+      <p class="dialogue">「Ơ, mai cũng bận à?」</p>
+      <p class="dialogue">「Ừ, từ trưa trở đi thì được nghỉ. Còn Mari-chan?」</p>
+      <p class="dialogue">「Tớ được nghỉ. Dù vẫn sẽ luyện tập.」</p>
+      <p class="dialogue">「Vậy trưa mai chúng mình cùng ăn cơm nhé?」</p>
+
+      <p>Tôi thái nhỏ lại mấy miếng to quá rồi đưa cho Misuzu.</p>
+
+      <p class="dialogue">「Khoảng mấy giờ cậu về?」</p>
+      <p class="dialogue">「Chắc tầm mười một giờ là tớ về đến nơi rồi.」</p>
+      <p class="dialogue">「Ừm. Biết rồi.」</p>
+
+      <p>Trong lúc nồi súp đang ninh, tôi dọn dẹp mấy thứ vừa dùng xong rồi bày sẵn bát đĩa cho hai người.</p>
+
+      <p>Buổi chiều có Misuzu ở nhà, lâu rồi hai đứa không cùng nhau ra ngoài đi chơi. Rõ ràng tôi từng có chỗ muốn đi, vậy mà đến lúc nghĩ lại thì mãi chẳng nhớ ra nổi.</p>
+
+      <p class="dialogue">「Mari-chan, cậu nếm thử giúp tớ được không?」</p>
+      <p class="dialogue">「Được á?」</p>
+
+      <p>Cậu ấy múc một ít súp ra chiếc đĩa nhỏ cho tôi. Vì nóng quá nên tôi thổi mấy hơi rồi mới nếm.</p>
+
+      <p class="dialogue">「Ngon quá!」</p>
+      <p class="dialogue">「Muối thế này vừa chưa?」</p>
+      <p class="dialogue">「Ừ. Tớ thấy vừa vặn lắm rồi.」</p>
+
+      <p>Misuzu cũng tự nếm lại một lần nữa rồi mới tắt bếp.</p>
+
+      <p>Mấy miếng cà rốt tôi cắt cũng đã chín mềm hẳn. Hành tây chỉ cần lấy đầu thìa ấn nhẹ là tự tách rời từng lớp một.</p>
+
+      <p class="dialogue">「À phải rồi. Misuzu, ngày mai cậu có muốn đi đâu không?」</p>
+      <p class="dialogue">「Mari-chan muốn đi đâu sao?」</p>
+      <p class="dialogue">「Không. Tự dưng hỏi vậy thôi.」</p>
+      <p class="dialogue">「Thế thì để mai hãy nghĩ nhé.」</p>
+      <p class="dialogue">「…Trông Misuzu cứ như mai ăn trưa xong là đi ngủ luôn ấy.」</p>
+      <p class="dialogue">「Ngủ trưa cũng thích mà.」</p>
+      <p class="dialogue">「Thật tình!」</p>
+
+      <p>Misuzu bật cười trông vui lắm.</p>
+
+      <p>Giữa bữa tối, tôi kể về một quán ăn từng thấy trên TV. Chẳng nhớ nổi quán đó nằm ở đâu, tôi cùng Misuzu tra thử trên mạng nhưng toàn hiện ra mấy quán tên na ná nhau.</p>
+
+      <p>Cuối cùng vẫn không tìm thấy.</p>
+
+      <p>Ăn xong, lúc tôi định chồng bát đĩa mang đi rửa thì Misuzu bảo chỉ cần mang đĩa thôi là được. Vì Misuzu vẫn đang uống nốt phần súp nên tôi mang phần của mình đi rửa trước. Chiếc ấm trà lúc chiều dùng để pha trà đang úp ở góc rổ đựng bát. Đặt đĩa lên thì bị vướng cái nắp ấm, tôi nhấc ấm lên định chuyển chỗ khác thì nước bên trong nhỏ tong tỏng xuống.</p>
+
+      <p class="dialogue">「Misuzu, cái này tớ lau khô luôn được không?」</p>
+      <p class="dialogue">「Ừ, cậu dùng chiếc khăn đằng kia nhé.」</p>
+
+      <p>Đến lúc tôi lau xong chiếc ấm trà thì Misuzu cũng vừa ăn xong.</p>
+
+      <p class="dialogue">「Mari-chan vào tắm trước đi nhé.」</p>
+      <p class="dialogue">「Còn Misuzu?」</p>
+      <p class="dialogue">「Để lát nữa tớ vào ngâm mình thong thả sau.」</p>
+      <p class="dialogue">「……Đừng có ngủ quên trong đấy đấy nhé?」</p>
+      <p class="dialogue">「Tớ đâu có ngủ trong phòng tắm đâu.」</p>
+      <p class="dialogue">「Hôm trước cậu ngủ còn gì!」</p>
+      <p class="dialogue">「Lúc đó tớ chỉ nhắm mắt thôi mà.」</p>
+
+      <p>Thì ban nãy tôi cũng chỉ nhắm mắt thôi chứ bộ.</p>
+
+      <p>Tắm xong, tôi xỏ tay vào bộ đồ ngủ lúc chiều tự gấp. Một bên tay áo vẫn bị lộn vào trong nên tôi đành phải rút tay ra chỉnh lại. Đồ mình tự gấp nên đành chịu vậy. Lúc ở phòng rửa mặt tôi cũng tiện ngó qua chai nước xả vải. Màu chai đúng y như Misuzu bảo, nhưng chai đặt ngay bên cạnh lại khác với màu tôi nhớ — hay là người ta đổi mẫu vỏ chai rồi nhỉ? Trong lúc Misuzu đi tắm, tôi ngồi bệt xuống sàn tập giãn cơ. Duỗi chân gập người về phía trước, cảm giác nặng nề ở bắp chân từ chiều đến giờ cũng đỡ đi phần nào. Giãn nốt bên chân còn lại xong, tôi nằm ngửa ra sàn.</p>
+
+      <p>Đèn trần chói mắt quá. Tôi giơ cánh tay lên che mắt, thấy mặt trong cánh tay vẫn còn nóng ran như lúc đang ngâm bồn.</p>
+
+      <p>Cánh cửa mở ra.</p>
+
+      <p class="dialogue">「Về rồi à, Misuzu.」</p>
+      <p class="dialogue">「Tớ về rồi đây.」</p>
+
+      <p>Misuzu vắt một chiếc khăn trên vai. Chiếc kẹp tóc quen thuộc đã tháo ra, mái tóc ướt xõa rủ xuống hai bên vai. Cậu ấy vừa nhìn tôi vừa lấy khăn thấm tóc, có vẻ chẳng hề để ý nước đang nhỏ giọt xuống sàn.</p>
+
+      <p class="dialogue">「Misuzu, tóc cậu nhỏ nước kìa.」</p>
+      <p class="dialogue">「Ôi chao.」</p>
+
+      <p>Misuzu cúi xuống nhìn dưới chân.</p>
+
+      <p class="dialogue">「Chỗ đó để tớ lau cho. Misuzu cứ lau tóc đi.」</p>
+      <p class="dialogue">「Cảm ơn cậu nhé.」</p>
+
+      <p>Tôi lấy khăn giấy dưới gầm bàn lau sạch sàn nhà. Suốt lúc đó Misuzu vẫn giữ khăn thấm tóc, nhưng đến khi tôi đứng dậy thì cậu ấy đã bước về phía bàn học rồi.</p>
+
+      <p class="dialogue">「Misuzu, tóc cậu không sấy à?」</p>
+      <p class="dialogue">「Để lát nữa tớ sấy.」</p>
+      <p class="dialogue">「Cậu định đọc sách chứ gì? …Thôi được rồi, để tớ sấy cho.」</p>
+      <p class="dialogue">「Phiền cậu nhé?」</p>
+      <p class="dialogue">「Ừ, ngồi xuống đi.」</p>
+
+      <p>Misuzu kéo ghế ngồi xuống, quay lưng về phía tôi.</p>
+
+      <p>Ngón tay tôi luồn vào cả phần tóc bình thường vẫn được kẹp gọn. Hất lớp tóc sau tai lên, cảm giác chạm vào khác hẳn phần đã lau khăn, giữa các kẽ ngón tay vẫn đọng lại hơi lạnh ẩm ướt.</p>
+
+      <p class="dialogue">「Nếu nóng quá thì bảo tớ nhé.」</p>
+      <p class="dialogue">「Ừ.」</p>
+
+      <p>Làn gió máy sấy thổi tung mái tóc của Misuzu.</p>
+
+      <p>Trong gương, một mảng sắc xanh nhạt bồng bềnh bung xòe ra, bao quanh gương mặt Misuzu ở chính giữa. Vừa tắt gió là mái tóc lại rủ xuống vai như chưa từng có chuyện gì xảy ra.</p>
+
+      <p>Tôi lại bật gió lên lần nữa. Misuzu nhìn vào trong gương cũng bật cười theo.</p>
+
+      <p>Không biết lúc sấy tóc cho tôi thì trông có giống thế này không nhỉ? Tóc tôi rõ ràng còn dài hơn, vậy mà tôi gần như chưa bao giờ thấy được phía sau đầu mình trông ra sao. Không lấy một tay giữ lại là tóc cứ bay tản ra khỏi chỗ muốn sấy, khó làm phết. Bề mặt bên ngoài đã khô rồi, vậy mà luồn tay xuống bên dưới vẫn thấy lành lạnh.</p>
+
+      <p>Trong gương, Misuzu dường như vừa nói gì đó.</p>
+
+      <p class="dialogue">「Hử? Gì cơ?」</p>
+
+      <p>Tôi tắt công tắc máy sấy.</p>
+
+      <p class="dialogue">「Tớ đang nghĩ hay mai lại nhờ cậu sấy giúp nữa nhé.」</p>
+      <p class="dialogue">「Ể… Misuzu tự sấy đi chứ…」</p>
+      <p class="dialogue">「Tiếc quá nhỉ.」</p>
+      <p class="dialogue">「Thỉnh thoảng thì tớ làm giúp cho cũng được.」</p>
+      <p class="dialogue">「Vậy để lần sau nhé.」</p>
+
+      <p>Tôi bật máy sấy lại.</p>
+
+      <p>Không biết có phải vì tay chẳng có gì làm không mà Misuzu cứ mân mê mấy ngón tay trên đùi. Hễ tôi nâng tóc lên là cậu ấy lại nghiêng đầu theo, lúc tôi chuyển sang bên kia thì chẳng cần nhắc cậu ấy cũng tự xoay đầu lại. Một lát sau cánh tay phải tôi bắt đầu mỏi nhừ. Đổi sang cầm máy sấy bằng tay trái thì gió lại cứ phả thẳng vào tay mình. Rõ ràng muốn sấy khô chân tóc cho Misuzu, cuối cùng mu bàn tay tôi lại nóng rát lên.</p>
+
+      <p class="dialogue">「Misuzu, cậu thấy đã khô chưa?」</p>
+      <p class="dialogue">「Ừ. Chỗ này cũng khô rồi đấy.」</p>
+      <p class="dialogue">「Thật không?」</p>
+      <p class="dialogue">「Mari-chan đúng là hay lo xa quá nhỉ.」</p>
+      <p class="dialogue">「Mi, Misuzu đừng có nói câu đó chứ!」</p>
+
+      <p>Tôi nâng phần tóc còn lại sau gáy lên kiểm tra. Đã khô ráo chẳng khác gì những chỗ khác rồi. Tắt máy sấy rồi dùng hai tay chải nhẹ lại, vài sợi tóc rụng liền vướng quanh cánh tay tôi.</p>
+
+      <p class="dialogue">「Rồi, xong rồi đấy!」</p>
+      <p class="dialogue">「Cảm ơn Mari-chan nhiều lắm.」</p>
+
+      <p>Misuzu đứng dậy, đưa tay xoa đầu tôi.</p>
+
+      <p class="dialogue">「…Thôi nào, tớ đâu phải trẻ con nữa.」</p>
+      <p class="dialogue">「Phần thưởng đấy.」</p>
+      <p class="dialogue">「Tớ cũng chẳng cần đâu.」</p>
+
+      <p>Tôi thầm mong không biết cậu ấy có xoa đầu mình thêm cái nữa không, nhưng Misuzu đã bắt đầu cất máy sấy đi rồi.</p>
+
+      <p>Trong lúc tôi gỡ mấy sợi tóc dính trên ngón tay, dây máy sấy đã được cậu ấy cuộn lại gọn gàng.</p>
+
+      <p>Misuzu lại ngồi đọc tiếp cuốn sách.</p>
+
+      <p>Tôi lên giường nghịch điện thoại. Trả lời tin nhắn của bạn bè gửi tới, rồi mở xem một đoạn video họ gửi. Tôi hỏi Misuzu xem mở tiếng có được không, cậu ấy chẳng ngẩng mặt khỏi trang sách mà đáp <em>「Cứ tự nhiên đi」</em>.</p>
+
+      <p>Xem đến giữa video, tôi bật cười thành tiếng.</p>
+
+      <p>Thấy Misuzu quay sang nhìn nên tôi cũng đưa cho cậu ấy xem, nhưng đến đúng đoạn tôi thấy buồn cười thì cậu ấy lại chẳng cười. Ngược lại, thấy chú chó xuất hiện ngay sau đó cậu ấy lại bảo <em>「Dễ thương quá nhỉ」</em>.</p>
+
+      <p class="dialogue">「Đâu phải chỗ đó đâu.」</p>
+      <p class="dialogue">「Thế sao?」</p>
+
+      <p>Định mở lại cho cậu ấy xem lần nữa, nhưng đến lần thứ hai thì chính tôi cũng chẳng thấy buồn cười như lúc nãy nữa.</p>
+
+      <p>Misuzu quay lại với cuốn sách, tôi quay lại với điện thoại. Được một lúc, Misuzu khẽ ngáp.</p>
+
+      <p class="dialogue">「Misuzu, mai mấy giờ cậu dậy?」</p>
+      <p class="dialogue">「Sáu giờ rưỡi nhé.」</p>
+      <p class="dialogue">「Sớm thế.」</p>
+      <p class="dialogue">「Còn Mari-chan mấy giờ?」</p>
+      <p class="dialogue">「Chắc tầm bảy giờ rưỡi.」</p>
+      <p class="dialogue">「Ngày nghỉ mà cũng dậy sớm thế sao?」</p>
+      <p class="dialogue">「Tớ đã bảo là vẫn sẽ luyện tập mà.」</p>
+      <p class="dialogue">「Vậy thì tối nay phải đi ngủ sớm mới được nhỉ.」</p>
+
+      <p>Tôi chẳng muốn bị Misuzu nhắc câu đó đâu.</p>
+
+      <p>Tôi đặt báo thức lúc bảy giờ rưỡi. Tiện tay xem luôn dự báo thời tiết ngày mai, thấy bảo từ chiều sẽ có mưa.</p>
+
+      <p class="dialogue">「Á, mai có mưa đấy.」</p>
+      <p class="dialogue">「Khoảng mấy giờ thế?」</p>
+      <p class="dialogue">「Quá trưa một chút…… sao đây? Ngày mai ấy.」</p>
+      <p class="dialogue">「Nếu trời mưa thì chúng mình ở trong phòng chơi thôi nhé?」</p>
+      <p class="dialogue">「Ể——」</p>
+      <p class="dialogue">「Cậu muốn đi ra ngoài chơi đúng không?」</p>
+      <p class="dialogue">「Tớ đã quyết định đâu!」</p>
+
+      <p>Trên lưng ghế của Misuzu đã treo sẵn bộ quần áo ngày mai mặc. Trên bàn cũng đặt sẵn cặp sách.</p>
+
+      <p class="dialogue">「Này, lúc đi thì gọi tớ dậy nhé.」</p>
+      <p class="dialogue">「Gọi Mari-chan á?」</p>
+      <p class="dialogue">「Ừ.」</p>
+      <p class="dialogue">「Khó lắm mới có ngày nghỉ, cậu cứ ngủ đi mà.」</p>
+      <p class="dialogue">「Ít ra cũng để tớ tiễn cậu chứ.」</p>
+      <p class="dialogue">「Lúc về tớ sẽ gọi cậu dậy nhé.」</p>
+      <p class="dialogue">「Lúc đấy thì tớ dậy từ đời nào rồi!」</p>
+
+      <p>Misuzu kẹp chiếc kẹp đánh dấu vào trang sách.</p>
+
+      <p class="dialogue">「Mari-chan, cậu sắp đi ngủ chưa?」</p>
+      <p class="dialogue">「Ừ. …Cuốn đó hay không?」</p>
+      <p class="dialogue">「Cuốn này á?」</p>
+
+      <p>Cậu ấy giơ bìa sách cho tôi xem. Một cái tên tác giả tôi chưa từng nghe qua.</p>
+
+      <p class="dialogue">「Ừ, tớ thích lắm đấy.」</p>
+      <p class="dialogue">「Đọc xong cho tớ mượn nhé.」</p>
+      <p class="dialogue">「Tất nhiên rồi.」</p>
+
+      <p>Trên bàn tôi cũng đang có mấy cuốn sách mượn của Misuzu mà chưa trả. Có một cuốn tôi đã đọc hết và nhớ mình từng kể cho Misuzu nghe đoạn tôi thấy hay. Còn một cuốn khác vẫn còn nguyên chiếc kẹp sách tôi kẹp dở. Giờ thậm chí tôi chẳng nhớ mình đã đọc đến đâu nữa, có khi phải đọc lại từ đầu mất.</p>
+
+      <p>Ngày mai nếu trời mưa thì lôi ra đọc vậy.</p>
+
+      <p class="dialogue">「Ngủ ngon.」</p>
+      <p class="dialogue">「Chúc ngủ ngon, Mari-chan.」</p>
+
+      <p>Sau khi tôi chui vào chăn rồi, trong phòng chỉ còn lại mỗi góc bàn của Misuzu sáng đèn.</p>
+
+      <p>Tôi xoay mặt vào tường nhắm mắt lại. Nãy giờ khoảng cách giữa những tiếng lật trang ngày càng thưa dần. Có lẽ Misuzu cũng bắt đầu buồn ngủ rồi chăng?</p>
+
+      <p class="dialogue">「Này, Misuzu.」</p>
+      <p class="dialogue">「Hửm?」</p>
+
+      <p>Ngày mai chúng mình định làm gì ấy nhỉ?</p>
+
+      <p class="dialogue">「…Không có gì đâu.」</p>
+      <p class="dialogue">「Cậu không ngủ được à?」</p>
+      <p class="dialogue">「Không. Ngủ được mà.」</p>
+      <p class="dialogue">「Ừ, ngủ ngon nhé.」</p>
+
+      <p>Tôi gạt lọn tóc bị đè dưới người ra.</p>
+
+      <p>Tôi chỉ còn nhớ được đến lúc Misuzu lật sang trang sách tiếp theo.</p>
+
+      <div class="scene-break" aria-hidden="true">· · ·</div>
+
+      <p>Khi tôi tỉnh dậy, Misuzu đã không còn ở trong phòng nữa.</p>
+
+      <p>Trên giường Misuzu vẫn phủ tấm chăn như thường lệ, trên gối cũng chẳng có gì. Bộ đồ treo trên lưng ghế lẫn chiếc cặp trên bàn đều đã biến mất.</p>
+
+      <p>Trên chiếc điện thoại đặt đầu giường có một tin nhắn từ Misuzu.</p>
+
+      <p class="msg">『Mari-chan, chào buổi sáng nhé. Tớ đi đây.』</p>
+
+      <p>Sáu giờ bốn mươi tám phút. Cậu ấy đi mất rồi à.</p>
+
+      <p class="msg">『Chào buổi sáng. Đi cẩn thận nhé.』</p>
+
+      <p>Tôi định nhắn thêm gì đó trách cậu ấy không gọi mình dậy, nhưng dù sao tôi cũng đâu có ngủ quên. Chưa đến bảy giờ mà đã thức dậy thế này, hôm nay tôi giỏi lắm rồi.</p>
+
+      <p>Tôi kéo mở hai bên tấm rèm hôm qua Misuzu đã gài chồng lên nhau. Có lẽ vì nhiều mây nên dù đã sáng mà căn phòng vẫn chẳng sáng lên là bao. Mở cửa sổ ra, luồng không khí lạnh ùa vào. Những lúc Misuzu còn đang ngủ tôi ít khi mở cửa sổ. Giường Misuzu kê sát cửa sổ nên hễ có gió lùa vào là cậu ấy lại chui tọt vào trong chăn.</p>
+
+      <p>Hôm nay thì mở ra cũng không sao.</p>
+
+      <p>Từ phòng rửa mặt quay về mà trong phòng vẫn lạnh ngắt. Đáng lẽ trước khi thay đồ tôi nên đóng cửa sổ lại thì hơn.</p>
+
+      <p>Trong tủ lạnh vẫn còn súp tối qua. Bánh mì cũng có, vậy bữa sáng cứ ăn thế này là ổn rồi. Phần của Misuzu thì sao nhỉ? Không biết cậu ấy đã ăn trước khi đi chưa. Tối qua cậu ấy chẳng dặn gì, mà lúc cậu ấy về cũng đã đến trưa rồi, chắc ăn hết luôn cũng chẳng sao đâu.</p>
+
+      <p>Bát súp hâm nóng lại còn ngọt hơn cả hôm qua. Mấy miếng cà rốt tôi cắt đã mềm nhừ đến mức sắp vỡ nát. Rõ ràng tôi định để dành ăn cùng cho hết bánh mì, vậy mà cuối cùng lại ăn hết súp trước.</p>
+
+      <p>Bát đĩa chỉ có đúng phần một người.</p>
+
+      <p>Đang tráng bát bằng nước nóng thì bất chợt từ phía trong phòng vang lên một tiếng kêu lớn.</p>
+
+      <p class="dialogue">「Úi trời!」</p>
+
+      <p>Tôi suýt nữa thì làm rơi cả bát. Giật mình tưởng tiếng gì, hóa ra là chuông báo thức. Đã dậy rồi mà vẫn cứ reo lên làm gì không biết. Tôi lau vội đôi tay ướt, đi về phía đầu giường cầm điện thoại.</p>
+
+      <p>Bảy giờ rưỡi.</p>
+
+      <p>Chạm tay vào màn hình, tiếng chuông liền tắt lịm. Căn phòng bỗng như rộng ra thêm hẳn một vòng.</p>
+
+      <p>Tĩnh lặng quá.</p>
+
+      <p>Hay tại nãy giờ tôi vẫn mở vòi nước nhỉ? Nhưng dẫu vậy, căn phòng này bình thường có yên ắng đến mức này đâu.</p>
+
+      <p class="stark">Có tiếng đồng hồ tích tắc.</p>
+      <p class="stark">Tiếng của chiếc đồng hồ kia nữa.</p>
+      <p class="stark">Ngoài hành lang có tiếng bước chân ai đó đi ngang qua.</p>
+
+      <p>Trên mu bàn tay tôi vẫn còn sót lại chút nước chưa lau khô. Tôi lấy ngón tay xoa xoa một lúc nó cũng khô dần, thế là tôi quay lại rửa nốt chỗ bát đĩa dở dang.</p>
+
+      <p>Mở vòi nước lên rồi thì không còn nghe thấy tiếng đồng hồ nữa. Được cất tiếng hát từ sáng sớm thật sảng khoái. Đóng cửa sổ lại rồi vận động một hồi, người tôi nóng bừng lên cứ như cái lạnh lúc nãy chỉ là chuyện giả vờ. Đoạn tôi ghi chú sửa lại hôm qua sáng nay vẫn chưa hát trôi chảy lắm, nhưng sau khi thử hát liền mạch từ đầu vài lượt, tôi lại phát hiện ra mấy chỗ khác cần chỉnh sửa. Đến giờ tôi cũng chẳng còn hiểu nổi vì sao hôm qua mình lại cứ bận tâm mãi mỗi một chỗ kia nữa.</p>
+
+      <p>Đã quá mười giờ rồi.</p>
+
+      <p>Không biết từ lúc nào chiếc áo khoác trên lưng ghế đã rơi xuống sàn.</p>
+
+      <p>Tôi nhặt lên khoác vào người. Vừa dừng luyện tập là đầu ngón chân chạm vào chân bàn liền thấy lạnh cóng.</p>
+
+      <p>Bên ngoài trời còn tối hơn cả lúc sáng. Đáng lẽ phải muộn hơn nữa mới mưa cơ mà.</p>
+
+      <p>Trên bàn của Misuzu vẫn đặt cuốn sách hôm qua.</p>
+
+      <p>Cậu ấy bảo đọc xong sẽ cho mượn, nhưng chắc xem thử mấy trang đầu thôi thì không sao đâu nhỉ.</p>
+
+      <p>Tôi tránh chỗ có kẹp đánh dấu, giở trang đầu tiên ra đọc.</p>
+
+      <p>Đó là câu chuyện diễn ra ở một vùng đất xa lạ.</p>
+
+      <p>Tên các nhân vật khó nhớ kinh khủng, cứ hễ quên mất người này là ai tôi lại phải lật ngược về trang trước. Misuzu đọc mấy cuốn thế này trước khi đi ngủ cơ à? Nếu là tôi chắc càng đọc càng tỉnh táo thêm mất. Nhân vật xuất hiện ở phần đầu lại vừa xuất hiện trở lại.</p>
+
+      <p>Lần này tôi nhớ được tên người đó nên thấy hơi vui vui.</p>
+
+      <p>Đọc được mười mấy trang thì đột nhiên có một nhân vật chết mất. Vì tôi còn chưa biết nhiều về người đó nên cũng chẳng thấy buồn lắm. Vậy mà tôi vừa mới cố nhớ được tên xong. Không biết lúc đọc đến đoạn này, Misuzu đã nghĩ gì nhỉ?</p>
+
+      <p>Tính đến lúc này thì tôi thấy chẳng hay lắm.</p>
+
+      <p>Có lẽ đọc thêm chút nữa sẽ thú vị hơn, nhưng bụng tôi cũng bắt đầu đói rồi nên chẳng muốn đọc tiếp nữa.</p>
+
+      <p>Gấp sách lại, mép bìa chạm xuống mặt bàn kêu khẽ một tiếng.</p>
+
+      <p>Chiếc kẹp đánh dấu Misuzu dùng hơi thò ra khỏi mép bìa một chút. Chẳng cần mở ra tôi cũng đoán được đại khái cậu ấy đã đọc tới đâu.</p>
+
+      <p>Tôi ngồi xuống giường thay tất. Đầu ngón chân lạnh có lẽ tại hôm nay tôi đi đôi tất mỏng hơn hôm qua. Trong ngăn kéo có bao nhiêu đôi tất màu na ná nhau. Lấy ra hai chiếc thì thấy độ dài lệch hẳn nhau. Tôi cất một chiếc lại rồi lục tìm chiếc còn lại cho đồng bộ.</p>
+
+      <p>Điện thoại khẽ rung lên.</p>
+
+      <p>Misuzu vừa nhắn tin trả lời.</p>
+
+      <p class="msg">『Mari-chan hôm nay dậy sớm quá nhỉ.』</p>
+      <p class="msg">『Tớ dậy trước cả lúc chuông báo thức reo đấy.』</p>
+      <p class="msg">『Ôi chao, giỏi quá đi mất.』</p>
+      <p class="msg">『Misuzu sắp xong việc chưa?』</p>
+      <p class="msg">『Ừ, tớ sắp được về rồi.』</p>
+      <p class="msg">『Đi cẩn thận nhé.』</p>
+      <p class="msg">『Cảm ơn cậu.』</p>
+
+      <p>Chiếc tất định thay vẫn đang nằm trên đầu gối tôi.</p>
+
+      <p>Nghĩ thấy lười đi tìm chiếc còn lại quá, nên hôm nay cứ thế này luôn vậy.</p>
+
+      <p class="dialogue">「Tớ về rồi đây.」</p>
+      <p class="dialogue">「Mừng cậu về!」</p>
+
+      <p>Misuzu về đến phòng lúc đồng hồ đã qua mười một giờ.</p>
+
+      <p class="dialogue">「Misuzu, ngoài trời có lạnh không?」</p>
+      <p class="dialogue">「Ừ, gió bắt đầu thổi nên cũng hơi lạnh một chút.」</p>
+      <p class="dialogue">「Trời có mưa không?」</p>
+      <p class="dialogue">「Vẫn chưa mưa đâu.」</p>
+
+      <p>Trên mái tóc Misuzu sau khi cởi áo khoác đang kẹp một chiếc kẹp tóc khác mọi khi. Hóa ra sáng nay cậu ấy đeo chiếc đó đi làm.</p>
+
+      <p class="dialogue">「Mari-chan đã ăn sáng chưa?」</p>
+      <p class="dialogue">「Ừ. Tớ ăn súp hôm qua rồi.」</p>
+      <p class="dialogue">「May quá, để dành lại thật đúng đắn.」</p>
+      <p class="dialogue">「Ơ, Misuzu cũng muốn ăn à?」</p>
+      <p class="dialogue">「Không. Là phần tớ chừa cho Mari-chan mà.」</p>
+      <p class="dialogue">「Ngon lắm đấy!」</p>
+
+      <p>Trong lúc Misuzu đi rửa tay, tôi bước ra bên khung cửa sổ.</p>
+
+      <p>Có thể thấy vài người đang đi bộ trước tòa nhà đối diện. Đã có người mang sẵn ô rồi. Hay là mình nên ra ngoài trước khi trời đổ mưa nhỉ?</p>
+
+      <p class="dialogue">「Này, Misuzu. Mình có hai chiếc ô đúng không?」</p>
+      <p class="dialogue">「Ừ, vẫn để ở chỗ cũ đấy.」</p>
+
+      <p>Giọng Misuzu vọng lại.</p>
+
+      <p>Nếu mang theo ô thì lúc về có thể tiện mua thêm gì đó cũng được. Dù một tay phải cầm ô nên chắc chẳng xách được nhiều đồ lắm.</p>
+
+      <p>Misuzu lấy từ trong cặp ra mấy tờ giấy đặt lên bàn. Mép giấy bị gập nên cậu ấy lấy tay vuốt phẳng lại, rồi treo cặp lên lưng ghế.</p>
+
+      <p>Nghe cậu ấy kể, người làm việc chung hôm nay rất thích đọc sách, nên hai người đã trò chuyện cả về cuốn sách cậu ấy đang đọc hôm qua.</p>
+
+      <p class="dialogue">「À, tớ cũng đọc thử cuốn đó rồi đấy.」</p>
+      <p class="dialogue">「Cậu thấy thế nào?」</p>
+      <p class="dialogue">「Tớ chẳng nhớ nổi tên nhân vật gì cả.」</p>
+      <p class="dialogue">「À… tại nhiều nhân vật quá mà.」</p>
+      <p class="dialogue">「Misuzu nhớ hết được sao?」</p>
+      <p class="dialogue">「Ban đầu tớ cũng phải lật lại đọc mấy lần đấy.」</p>
+      <p class="dialogue">「Gì chứ, hóa ra Misuzu cũng thế à.」</p>
+      <p class="dialogue">「Mari-chan thử đọc thêm chút nữa đi. Hay lắm đấy.」</p>
+
+      <p>Hình như người kia còn giới thiệu cho cậu ấy thêm một cuốn sách khác nữa. Cậu ấy đọc tên sách cho tôi nghe, nhưng đó cũng là một cái tên tôi chưa từng nghe bao giờ.</p>
+
+      <p>Lúc tôi đang cầm điện thoại tra thử thì Misuzu bật cười.</p>
+
+      <p class="dialogue">「Nghe bảo người đó cũng có cả đống sách đọc dở đấy.」</p>
+      <p class="dialogue">「Ồ.」</p>
+      <p class="dialogue">「Bảo là chưa kịp đọc xong cuốn này đã mua thêm cuốn tiếp theo rồi.」</p>
+      <p class="dialogue">「Giống hệt Misuzu luôn còn gì.」</p>
+      <p class="dialogue">「Ừ, nói chuyện hợp lắm cơ.」</p>
+
+      <p>Trông cậu ấy vui thật đấy.</p>
+
+      <p>Misuzu cầm cuốn sách trên bàn lên, giở ra cho tôi xem bảo hôm nay hai người đã nói về tầm đoạn này. Đó là phần ở rất xa về sau so với chỗ tôi đọc sáng nay.</p>
+
+      <p class="dialogue">「Tớ đã đọc đến đấy đâu mà hiểu được.」</p>
+      <p class="dialogue">「Vậy để tớ giữ bí mật trước nhé.」</p>
+
+      <p>Misuzu khép cuốn sách lại.</p>
+
+      <p class="stark">Tiếng đồng hồ tích tắc lại vang lên.</p>
+      <p class="stark">Chính là âm thanh tôi đã nghe suốt buổi sáng.</p>
+
+      <p>Misuzu vẫn đang tiếp tục kể chuyện. Trên màn hình điện thoại vẫn còn dòng chữ tôi gõ dở; định hỏi lại tên cuốn sách vừa nãy là gì nên tôi ngẩng mặt lên.</p>
+
+      <p>Misuzu đang cười.</p>
+
+      <p>Nhớ lại chuyện vừa trò chuyện với một người tôi không quen, kể về một cuốn sách tôi không biết, rồi nở nụ cười.</p>
+
+      <p>Misuzu thỉnh thoảng hay phát ra giọng nói như thể đã bật cười từ trước khi kịp cười thành tiếng. Dường như bản thân cậu ấy đã thấy câu chuyện mình sắp kể buồn cười sẵn rồi, làm cho tôi dù chưa nghe đoạn sau cũng bất giác thấy buồn cười theo.</p>
+
+      <p>Hôm nay cũng vậy.</p>
+
+      <p class="dialogue">「……Mari-chan?」</p>
+      <p class="dialogue">「Gì cơ?」</p>
+      <p class="dialogue">「Cậu có đang nghe tớ nói không đấy?」</p>
+      <p class="dialogue">「Có, tớ đang nghe mà.」</p>
+      <p class="dialogue">「Vậy tớ vừa kể chuyện gì nào?」</p>
+      <p class="dialogue">「……Xin lỗi.」</p>
+      <p class="dialogue">「Thật tình.」</p>
+
+      <p>Misuzu bật cười.</p>
+
+      <p>Nhiều năm về trước, Misuzu cũng từng cười như thế này. Hình như là trên đường đi đâu đó thì phải. Tôi cứ thao thao bất tuyệt bên cạnh mà chẳng nhận ra Misuzu cũng đang định nói điều gì đó, rồi sau đó thế nào nữa nhỉ? Rõ ràng người nói điều gì đó buồn cười phải là tôi cơ mà, vậy sao tôi chỉ toàn nhớ mỗi dáng vẻ Misuzu đang cười thôi.</p>
+
+      <p class="dialogue">「Misuzu.」</p>
+      <p class="dialogue">「Hửm?」</p>
+      <p class="dialogue">「……Lại đây đi.」</p>
+      <p class="dialogue">「Sao thế?」</p>
+      <p class="dialogue">「Cứ lại đây đi mà.」</p>
+
+      <p>Vừa thấy Misuzu đứng dậy, tôi liền nhào tới ôm chầm lấy cậu ấy.</p>
+
+      <p class="dialogue">「Ôi chao.」</p>
+
+      <p>Vòng tay Misuzu nhẹ nhàng vòng qua ôm lấy lưng tôi.</p>
+
+      <p class="dialogue">「Mari-chan?」</p>
+
+      <p>Tôi vùi mặt vào bờ vai cậu ấy.</p>
+
+      <p>Cổ áo của Misuzu cọ nhẹ vào má tôi. Cứ áp chặt má vào đó, một hơi ấm êm dịu liền lan tỏa ra từ chỗ ấy. Mùi hương khác với chiếc gối hôm qua, còn từ mái tóc ở ngay sát cạnh cũng tỏa ra một mùi thơm dịu nhẹ. Đêm qua khi tôi luồn tay vào sau tai cậu ấy vẫn còn thấy lành lạnh, vậy mà lúc này chạm vào đâu cũng đều ấm áp cả. Cánh tay tôi lúc đó mỏi nhừ. Vì chẳng ngờ sấy tóc lại mất thời gian đến thế nên giữa chừng tôi đã suýt bảo Misuzu tự sấy tiếp cho rồi.</p>
+
+      <p>Lúc ấy, tôi đã thầm mong không biết cậu ấy có xoa đầu mình thêm lần nữa không.</p>
+
+      <p>Bàn tay Misuzu đang đặt trên đỉnh đầu tôi.</p>
+
+      <p class="stark">À.</p>
+      <p class="stark">Vui quá.</p>
+      <p class="stark">Làm sao bây giờ, với Misuzu ấy.</p>
+      <p class="stark">Làm sao bây giờ…</p>
+
+      <p>Tóc Misuzu vương ngay bên miệng tôi. Khi tôi nghiêng mặt sang một bên, Misuzu liền vén lọn tóc của tôi ra sau tai.</p>
+
+      <p class="dialogue">「Mari-chan, mình ngồi xuống đây nhé?」</p>
+      <p class="dialogue">「…Không thích.」</p>
+      <p class="dialogue">「Hôm nay tớ phải đứng nhiều lắm đấy.」</p>
+      <p class="dialogue">「……Ừm.」</p>
+
+      <p>Hai đứa cùng ngồi xuống mép giường của Misuzu.</p>
+
+      <p>Misuzu duỗi thẳng hai chân, xoay cổ chân gập lên rồi duỗi xuống. Tôi ngồi cạnh cũng duỗi chân ra thử theo.</p>
+
+      <p class="dialogue">「Mari-chan, tất của cậu kìa.」</p>
+      <p class="dialogue">「À, kệ đi. Tại tớ không tìm thấy chiếc kia.」</p>
+      <p class="dialogue">「Cũng có chuyện đó nữa cơ à.」</p>
+      <p class="dialogue">「Misuzu cũng từng bị thế còn gì?」</p>
+      <p class="dialogue">「Tớ chưa bao giờ bị thế đâu nhé.」</p>
+
+      <p>Misuzu nhìn xuống đôi chân tôi rồi bật cười.</p>
+
+      <p class="dialogue">「Cậu mệt à?」</p>
+      <p class="dialogue">「Ừ. Hôm nay tớ còn dậy sớm nữa mà.」</p>
+      <p class="dialogue">「Cậu định ngủ trưa sao?」</p>
+      <p class="dialogue">「Mari-chan có muốn ngủ cùng không?」</p>
+      <p class="dialogue">「…Để sau đi.」</p>
+
+      <p>Thấy Misuzu vẫn duỗi chân chống tay ra sau, tôi liền nắm lấy bàn tay đang rảnh rỗi của cậu ấy.</p>
+
+      <p>Tôi nhớ bàn tay của Misuzu hồi còn bé. Có lúc dán băng cá nhân, cũng có lúc bị sứt một góc móng tay. Ở một nhà ga nào đó, tôi từng nhờ Misuzu cầm hộ hai tấm vé. Hồi đó hai đứa đi đâu ấy nhỉ? Trước cửa soát vé, Misuzu đưa cho tôi một tấm, rồi lúc bước ra phía bên kia hai đứa cứ tranh cãi xem ai là người ra trước. Tôi chẳng nhớ mình có chạy đua để làm chuyện đó không nữa, nhưng vì Misuzu cười nên tôi cũng cười theo.</p>
+
+      <p>Lúc đó là trên đường về chăng?</p>
+
+      <p>Bây giờ, trong tay Misuzu chẳng cầm thứ gì cả.</p>
+
+      <p>Khi tôi đan ngón tay vào, những ngón tay của Misuzu cũng tự nhiên luồn vào giữa kẽ tay tôi.</p>
+
+      <p>Không biết từ bao giờ, bàn tay tôi đã trở nên lớn hơn tay cậu ấy.</p>
+
+      <p>Hay không phải nhỉ?</p>
+
+      <p>Tôi chẳng thể nhớ nổi lần đầu tiên mình nắm tay Misuzu là lúc nào. Lần đầu tiên Misuzu gọi tôi là Mari-chan cũng vậy. Cậu ấy đã gọi tôi biết bao nhiêu lần, thế nhưng lần đầu tiên trong số đó nằm ở đâu tôi lại chẳng tài nào tìm thấy. Cứ nghĩ biết đâu hồi ấy giọng cậu ấy cao hơn bây giờ một chút, nhưng trong tai tôi lại chỉ văng vẳng giọng nói của Misuzu tối hôm qua — <em>Chúc ngủ ngon, Mari-chan.</em> Hồi đó chúng mình đã ngủ ở đâu nhỉ?</p>
+
+      <p>Tôi cũng từng ngủ bên cạnh Misuzu; chẳng nhớ là gối của ai, nhưng có lần gối của Misuzu thấp hơn gối của tôi. Hai đứa đã đổi cho nhau. Rõ ràng chính tôi đòi đổi, vậy mà sáng hôm sau dậy cổ đau ê ẩm, chuyện đó thì tôi lại nhớ rất rõ.</p>
+
+      <p>Misuzu thu chân lại.</p>
+
+      <p>Tôi cũng thu chân lại. Đầu gối hai đứa khẽ chạm vào nhau.</p>
+
+      <p>Nhìn gương mặt Misuzu, tôi chợt nhớ về quãng thời gian mình chẳng muốn nhìn mặt cậu ấy nữa. Hồi đó tôi không hề ngoảnh về phía Misuzu, nên tôi chẳng biết khi ấy cậu ấy đã mang vẻ mặt như thế nào. Dù đã đứng ở gần đến thế. Misuzu khi đó đã nói gì đó. Còn tôi lúc ấy đang nhìn đi đâu nhỉ? Có lẽ là nhìn xuống sàn nhà. Đến cả đôi giày Misuzu đi hôm đó tôi cũng không nhớ nổi.</p>
+
+      <p>Tôi siết chặt tay cậu ấy thêm một chút.</p>
+
+      <p>Sáng nay, trong lúc tôi vẫn đang ngủ, Misuzu đã chải tóc, cài chiếc kẹp tóc kia lên, đến sáu giờ bốn mươi tám phút đã nhắn tin cho tôi, rồi ở một nơi tôi không biết, cậu ấy nói chuyện về sách và mỉm cười. Tôi cũng biết gương mặt Misuzu khi lắng nghe ai đó nói chuyện trông ra sao. Không biết cậu ấy có mang vẻ mặt ấy không nhỉ? Người làm việc chung hôm nay liệu có nhận ra rằng Misuzu hay phát ra giọng nói như thể đã cười từ trước khi kịp cười không?</p>
+
+      <p class="thought-break">Tớ cũng muốn nhìn thấy quá.<br />Gương mặt Misuzu lúc cười ban nãy thì tớ nhớ rõ rồi.<br />Nhưng cả gương mặt khi ấy nữa, tớ cũng muốn được thấy.</p>
+
+      <p class="dialogue">「Misuzu.」</p>
+      <p class="dialogue">「Ừ.」</p>
+      <p class="dialogue">「Misuzu, Misuzu.」</p>
+      <p class="dialogue">「Tớ ở ngay đây mà.」</p>
+
+      <p>Tớ biết chứ.</p>
+
+      <p>Chuyện đó tớ biết rõ lắm mà.</p>
+
+      <p>Tôi đưa tay chạm lên má Misuzu. Đầu ngón tay vướng phải gì đó, tưởng là tóc nên tôi khẽ gạt sang phía vành tai. Misuzu nghiêng đầu trông có vẻ nhột. Tôi cũng bật cười theo, định chạm thêm lần nữa thì Misuzu đã nắm lấy tay tôi.</p>
+
+      <p class="dialogue">「Mari-chan cũng quay sang nhìn tớ đi nào.」</p>
+      <p class="dialogue">「…Gì thế?」</p>
+
+      <p>Misuzu áp tay lên má tôi.</p>
+
+      <p>Lòng bàn tay cậu ấy ấm áp vô cùng.</p>
+
+      <p>Tự dưng tôi lại thấy muốn khóc.</p>
+
+      <p>Rõ ràng chẳng có chuyện gì buồn cả, vậy mà chỉ vì thấy vui quá khi được Misuzu chạm vào, không muốn cậu ấy buông tay ra, tôi liền đặt tay mình chồng lên mu bàn tay Misuzu. Misuzu cười nên tôi cũng cười theo. Bị nhìn thấy bộ dạng này thật ngượng chín người, nhưng tôi vẫn cứ muốn ngắm mãi gương mặt Misuzu.</p>
+
+      <p class="dialogue">「……Tớ thích cậu.」</p>
+      <p class="dialogue">「Tớ cũng yêu Mari-chan nhiều lắm.」</p>
+      <p class="dialogue">「Tớ thích cậu nhiều hơn nữa cơ.」</p>
+      <p class="dialogue">「Tớ cũng thế mà.」</p>
+      <p class="dialogue">「……Thật tình.」</p>
+
+      <p>Nói thế làm tớ bật cười mất thôi.</p>
+
+      <p>Tôi vòng tay ôm lấy vai Misuzu.</p>
+
+      <p>Khi Misuzu khẽ thở ra, cơ thể cậu ấy khẽ động đậy trong vòng tay tôi. Sợ mình ôm chặt quá nên tôi hơi nới lỏng tay, nhưng Misuzu cũng vòng tay ôm lại lấy tôi, thế là hai cánh tay tôi lại bất giác siết chặt thêm nữa.</p>
+
+      <p class="stark">Hơn nữa.</p>
+
+      <p>Hôm qua cậu ấy chỉ xoa đầu tôi một cái rồi cất luôn máy sấy đi. Giá cậu ấy xoa thêm lần nữa cũng có sao đâu. Tôi đã muốn sấy khô tóc cho cậu ấy, chẳng muốn cậu ấy để tóc ướt đi ngủ, lại còn muốn được cậu ấy khen nữa; cứ mỗi lần định kết thúc lại chạm phải chỗ còn lạnh, rõ ràng thấy mãi chưa xong thật phiền phức, vậy mà sau khi nghe cậu ấy bảo khô rồi tôi vẫn cứ chạm mãi vào mái tóc ấy. Chắc lúc đó tóc đã khô hẳn rồi nhỉ. Hình như Misuzu muốn đọc tiếp cuốn sách. Tối qua tôi còn nhớ đến tận lúc cậu ấy lật sang trang tiếp theo, còn sau đó thì sao? Sáng nay lại có tiếng kêu lớn đến thế. Hồi làm rơi đồng hồ thì Misuzu nắm lấy tay tôi, còn sáng nay tôi suýt làm rơi bát đĩa, chẳng sao cả. Chẳng sao cả, ấy thế mà việc lúc ấy Misuzu buông tay tôi ra đến giờ tự dưng lại khiến tôi thấy không vui — không, hồi đó tôi bực hơn là chuyện Misuzu chẳng chịu dậy cơ.</p>
+
+      <p class="stark">Không còn nghe thấy tiếng đồng hồ nữa.</p>
+      <p class="stark">Chỉ là tôi không nghe thấy thôi.</p>
+
+      <p>Misuzu đang thở. Tóc tôi bị kẹt dưới cánh tay Misuzu, hơi đau một chút. Cậu ấy gạt tóc ra giúp rồi vòng tay ôm lại, thế là đúng chỗ ấy lại ấm lên như cũ. Tóc Misuzu chạm nhẹ vào má tôi. Hôm qua chính mái tóc này, trong tấm gương kia, một mảng sắc xanh nhạt bung xòe ra, tôi đã nói gì đó làm Misuzu cũng cười theo — mà là chuyện gì ấy nhỉ, sao lúc đó hai đứa lại cười thế?</p>
+
+      <p>Tôi nhấc mặt khỏi vai Misuzu.</p>
+
+      <p>Tôi muốn nhìn thấy khuôn mặt cậu ấy.</p>
+
+      <p>Một lọn tóc đang vướng bên tai Misuzu, nếu tôi chạm vào không biết cậu ấy có lại thấy nhột không? Đôi tai của Misuzu hồi nhỏ có giống thế này không nhỉ? Có lần đi đâu đó hai đứa cùng ăn kem, cây kem Misuzu cầm cứ chảy mãi, tôi định đưa cây của mình cho cậu ấy nhưng thấy vị cậu ấy ăn trông cũng ngon quá nên cuối cùng hai đứa đổi hẳn cho nhau. Hồi đó là kem vị gì ấy nhỉ? Tôi lau vết kem dính trên má Misuzu, rồi Misuzu cũng lau cho tôi — không, hình như người bị dính là tôi mới đúng. Trên má tôi lúc này là bàn tay Misuzu, ngay bây giờ, ấm áp lắm, tôi còn muốn cả bàn tay kia nữa, nhưng nếu cậu ấy chạm lên má tôi bằng cả hai tay thì tôi biết đặt tay mình vào đâu bây giờ?</p>
+
+      <p class="dialogue">「Mari-chan.」</p>
+
+      <p>Là tên của tôi.</p>
+
+      <p class="dialogue">「Misuzu.」</p>
+      <p class="dialogue">「Ừ.」</p>
+
+      <p>Tôi muốn cậu ấy gọi thêm lần nữa.</p>
+
+      <p>Tôi cũng muốn nghe Misuzu kể chuyện nữa. Tôi thích giọng nói lúc cậu ấy chẳng cần gọi tên tôi mà cứ vui vẻ kể về chuyện đã nói cùng người lạ kia, tôi muốn được nghe lại lần nữa. Tôi cũng muốn cậu ấy kể về tôi. Cả những chuyện tôi chưa biết, lẫn những chuyện tôi đã biết rồi.</p>
+
+      <p>Dẫu chẳng cần nói gì nữa cũng được.</p>
+
+      <p>Tôi đặt tay lên lưng Misuzu.</p>
+
+      <p>Vừa vuốt xuống thì vạt áo dưới lòng bàn tay bị xô lên. Tôi vuốt phẳng lại, rồi lại tiếp tục vuốt ve. Cứ mỗi lần tôi vuốt là áo Misuzu lại xê dịch, nên tôi cứ vuốt đi vuốt lại mãi một chỗ. Bên dưới lòng bàn tay ấm áp vô cùng. Cả phần da thịt vượt ra ngoài bàn tay tôi cũng ấm, tôi xòe rộng các ngón tay ra, muốn cảm nhận nhiều hơn nữa — ở gần đến thế này thì sẽ chẳng nhìn thấy mặt cậu ấy được nữa, vậy mà tôi vừa muốn nhìn thấy khuôn mặt ấy, vừa chẳng muốn rời xa chút nào.</p>
+
+      <p class="stark">Misuzu.</p>
+      <p class="stark">Tớ thích cậu.</p>
+
+      <p>Tôi tựa trán lên vai Misuzu rồi khẽ nhắm mắt lại.</p>
+
+      <p>Misuzu cũng đặt tay lên lưng tôi.</p>
+
+      <p>Cả hai cứ giữ nguyên như vậy một lúc lâu.</p>
+
+      <p class="dialogue">「Mari-chan.」</p>
+      <p class="dialogue">「Gì cơ?」</p>
+      <p class="dialogue">「Cậu có đói bụng chưa?」</p>
+
+      <p>Đói rồi.</p>
+
+      <p>Tách người ra, thấy trên vai áo Misuzu có vướng một sợi tóc của mình nên tôi nhặt xuống giúp cậu ấy.</p>
+
+      <p class="dialogue">「Misuzu muốn ăn gì?」</p>
+      <p class="dialogue">「Tớ muốn ăn mì soba nóng.」</p>
+      <p class="dialogue">「Được đấy! Đi ăn thôi nào.」</p>
+      <p class="dialogue">「Ừ.」</p>
+
+      <p>Nhìn ra ngoài cửa sổ, trời đã bắt đầu đổ mưa.</p>
+
+      <p class="dialogue">「Á, mưa rồi kìa.」</p>
+      <p class="dialogue">「Mưa mất rồi nhỉ.」</p>
+      <p class="dialogue">「Thì mình mang ô đi là được mà.」</p>
+      <p class="dialogue">「Vậy mình đi thôi nhé.」</p>
+
+      <p>Misuzu đứng trước gương chỉnh lại mái tóc. Tôi cũng khoác áo vào, nhưng nhìn ngoài trời có vẻ lạnh nên quyết định khoác thêm một lớp áo nữa.</p>
+
+      <p class="dialogue">「Misuzu, chiếc kẹp tóc đó dễ thương ghê, hôm nào cho tớ mượn nhé.」</p>
+
+      <p>Tôi cầm túi rồi bước ra khỏi phòng.</p>
+
+      <p>Đi sóng bước cùng Misuzu xuống cầu thang, tôi bỗng thấy thèm ăn mì soba ngay lập tức. Mì nóng thì ngon rồi, nhưng có thêm cả tempura nữa thì càng tuyệt.</p>
+
+      <p>Bên ngoài ký túc xá đã bắt đầu đọng thành những vũng nước nhỏ.</p>
+
+      <p>Hai tiếng bung ô vang lên.</p>
+
+      <p>Chiếc ô của Misuzu trong suốt, những giọt mưa nối đuôi nhau đọng dọc theo từng nan ô. Nhìn qua tán ô, mái tóc của Misuzu dù chưa hề ướt nhưng sắc màu lại trông sẫm hơn hẳn.</p>
+
+      <p>Mỗi lần ô của tôi và ô của Misuzu khẽ chạm vào nhau, nước mưa lại trượt xuống từ vành ô.</p>
+
+      <p class="dialogue">「Mari-chan, xích lại gần đây thêm chút nữa đi.」</p>
+      <p class="dialogue">「Ừ.」</p>
+
+      <p>Mép ô của Misuzu khẽ phủ chồng lên trên tán ô của tôi.</p>
+
+      <p>Trên bầu trời vẫn còn sót lại những khoảng trắng.</p>
+
+      <p class="dialogue">「À, Misuzu. Bây giờ là mấy giờ rồi?」</p>
+      <p class="dialogue">「Để xem nào……」</p>
+      <p class="closing">「Chắc khoảng mười hai giờ rưỡi đấy.」</p>
+    </article>
+
+    <div class="end-ornament" aria-hidden="true">· · ✦ · ·</div>
+
+    <footer class="colophon">
+      <div><strong>幾重にも透明を、そうして灰へ</strong> · u!z/晩詩</div>
+      <div class="note">
+        * Ghi chú nhan đề: 「幾重にも透明を、そうして灰へ」 (Chồng lên bao lớp trong suốt, rồi hóa thành tro) — gợi hình ảnh những lớp voan/rèm trắng, những tán ô trong suốt và bao mảnh ký ức thường nhật lặng lẽ chồng lớp lên nhau thành sắc xám tro dịu dàng của ngày mưa.<br />
+        Nguyên tác đăng tải trên <a href="https://www.pixiv.net/novel/show.php?id=29818789" target="_blank" rel="noopener noreferrer">Pixiv (#29818789)</a> · Fandom: Gakuen Idolmaster (Temari × Misuzu).
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      const fontDec = document.getElementById('fontDec');
+      const fontInc = document.getElementById('fontInc');
+      const progressBar = document.getElementById('progressBar');
+
+      let fontSize = 18;
+      function updateFont(delta) {
+        fontSize = Math.min(24, Math.max(14, fontSize + delta));
+        root.style.setProperty('--font-size', fontSize + 'px');
+      }
+
+      fontDec.addEventListener('click', () => updateFont(-1));
+      fontInc.addEventListener('click', () => updateFont(1));
+
+      themeBtn.addEventListener('click', () => {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          root.removeAttribute('data-theme');
+          themeBtn.textContent = 'Đêm';
+        } else {
+          root.setAttribute('data-theme', 'dark');
+          themeBtn.textContent = 'Sáng';
+        }
+      });
+
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

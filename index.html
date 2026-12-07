@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Văn Khố — Tủ Truyện Chữ</title>
+  <meta name="description" content="Thư viện đọc truyện chữ và bản dịch tuyển chọn theo phong cách Bunkobon." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('vk_theme');
+        if (saved === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <nav class="top-controls" aria-label="Tùy chỉnh hiển thị">
+    <button type="button" id="themeToggle" class="ctrl-btn" title="Chuyển chế độ sáng/tối">
+      <span class="ctrl-icon" aria-hidden="true">☾</span>
+      <span class="ctrl-label">Đêm</span>
+    </button>
+  </nav>
+
+  <div class="archive-shell">
+    <header class="archive-header">
+      <div class="emblem" aria-hidden="true">
+        <svg width="54" height="24" viewBox="0 0 54 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12 H18 M36 12 H51" opacity="0.45" />
+          <path d="M27 4 L31 12 L27 20 L23 12 Z" opacity="0.85" />
+          <circle cx="27" cy="12" r="1.6" fill="currentColor" />
+        </svg>
+      </div>
+      <div class="site-jp" aria-hidden="true">文庫 · 翻訳書庫</div>
+      <h1 id="siteTitle" class="site-title">Văn Khố</h1>
+      <p id="siteSubtitle" class="site-subtitle">Tủ truyện chữ &amp; bản dịch tuyển chọn</p>
+      <div id="siteStats" class="site-stats" aria-live="polite"></div>
+    </header>
+
+    <section id="continueSection" class="continue-section" hidden aria-label="Đọc tiếp">
+      <div class="section-label">Đọc tiếp gần đây</div>
+      <div id="continueCard" class="continue-card"></div>
+    </section>
+
+    <section class="toolbar" aria-label="Tìm kiếm và lọc tác phẩm">
+      <div class="search-wrap">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20 L16.5 16.5" />
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Tìm theo tên truyện, tên gốc, tác giả hoặc trích đoạn..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="filter-row">
+        <div id="fandomPills" class="pill-group" role="tablist" aria-label="Lọc theo Fandom"></div>
+
+        <div class="select-group">
+          <label class="sr-only" for="authorFilter">Tác giả</label>
+          <select id="authorFilter" class="filter-select" aria-label="Lọc theo tác giả">
+            <option value="all">Mọi tác giả</option>
+          </select>
+
+          <label class="sr-only" for="statusFilter">Trạng thái</label>
+          <select id="statusFilter" class="filter-select" aria-label="Lọc theo trạng thái đọc">
+            <option value="all">Mọi trạng thái</option>
+            <option value="unread">Chưa đọc</option>
+            <option value="reading">Đang đọc</option>
+            <option value="finished">Đã đọc xong</option>
+          </select>
+
+          <label class="sr-only" for="sortSelect">Sắp xếp</label>
+          <select id="sortSelect" class="filter-select" aria-label="Sắp xếp tác phẩm">
+            <option value="default">Mặc định</option>
+            <option value="short">Ngắn → Dài</option>
+            <option value="long">Dài → Ngắn</option>
+            <option value="title">Tên A → Z</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <div id="resultsMeta" class="results-meta" aria-live="polite"></div>
+      <div id="storyGrid" class="story-grid"></div>
+      <div id="emptyState" class="empty-state" hidden>
+        <p class="empty-ornament" aria-hidden="true">· · ✦ · ·</p>
+        <p id="emptyMessage">Không tìm thấy tác phẩm phù hợp với bộ lọc hiện tại.</p>
+        <button type="button" id="resetFiltersBtn" class="ghost-btn">Đặt lại bộ lọc</button>
+      </div>
+    </main>
+
+    <footer class="archive-footer">
+      <div class="footer-ornament" aria-hidden="true">· · ✦ · ·</div>
+      <p>Trình đọc văn học tĩnh trên GitHub Pages · Giữ nguyên thiết kế &amp; bảng màu riêng của từng tác phẩm.</p>
+    </footer>
+  </div>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/library.js"></script>
+</body>
+</html>

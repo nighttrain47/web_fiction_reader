@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đang tải tác phẩm… — Văn Khố</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet" />
+  <style id="story-vibe-style"></style>
+  <link rel="stylesheet" href="assets/css/reader.css" />
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('vk_theme');
+        if (savedTheme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        var savedSize = parseInt(localStorage.getItem('vk_font_size') || '18', 10);
+        if (!isNaN(savedSize)) {
+          document.documentElement.style.setProperty('--font-size', Math.min(24, Math.max(14, savedSize)) + 'px');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <nav class="reader-back" aria-label="Quay lại thư viện">
+    <a href="index.html" class="reader-pill-link" title="Quay lại Văn Khố">
+      <span aria-hidden="true">←</span>
+      <span>Thư viện</span>
+    </a>
+  </nav>
+
+  <nav class="controls" aria-label="Tùy chỉnh hiển thị">
+    <button type="button" id="fontDec" title="Thu nhỏ chữ">A−</button>
+    <button type="button" id="fontInc" title="Phóng to chữ">A+</button>
+    <span class="sep"></span>
+    <button type="button" id="themeToggle" title="Chuyển chế độ sáng/tối">Đêm</button>
+  </nav>
+
+  <div id="readerLoading" class="reader-state">
+    <p class="state-ornament" aria-hidden="true">· · ✦ · ·</p>
+    <p>Đang mở trang sách…</p>
+  </div>
+
+  <div id="readerError" class="reader-state" hidden>
+    <p class="state-ornament" aria-hidden="true">· · ✦ · ·</p>
+    <p id="readerErrorMsg">Không thể nạp tác phẩm.</p>
+    <div class="state-actions">
+      <a href="index.html" class="reader-action-btn">← Về thư viện</a>
+      <a id="directFallbackLink" href="#" class="reader-action-btn" hidden>Mở file HTML gốc</a>
+    </div>
+  </div>
+
+  <div id="storyMount"></div>
+
+  <section id="readerFooter" class="reader-footer-panel" hidden aria-label="Điều hướng tác phẩm">
+    <div class="reader-footer-actions">
+      <button type="button" id="markFinishedBtn" class="reader-action-btn">Đánh dấu đã đọc xong</button>
+      <a id="originalDocLink" href="#" target="_blank" rel="noopener" class="reader-action-btn" hidden>Xem bản gốc (AO3)</a>
+      <button type="button" id="openGalleryBtn" class="reader-action-btn" hidden>Xem ảnh nguyên tác</button>
+      <a id="standaloneLink" href="#" target="_blank" rel="noopener" class="reader-action-btn">Mở bản độc lập</a>
+    </div>
+
+    <nav class="story-nav" aria-label="Truyện trước và tiếp theo">
+      <a id="prevStoryLink" href="#" class="story-nav-card is-prev" hidden>
+        <span class="nav-dir">← Truyện trước</span>
+        <span class="nav-title"></span>
+      </a>
+      <a id="nextStoryLink" href="#" class="story-nav-card is-next" hidden>
+        <span class="nav-dir">Truyện tiếp theo →</span>
+        <span class="nav-title"></span>
+      </a>
+    </nav>
+  </section>
+
+  <div id="resumeToast" class="resume-toast" hidden>
+    <span id="resumeText">Đọc tiếp từ vị trí cũ</span>
+    <button type="button" id="resumeJumpBtn" class="toast-btn">Đi tới ↓</button>
+    <button type="button" id="resumeDismissBtn" class="toast-close" aria-label="Đóng">×</button>
+  </div>
+
+  <button type="button" id="scrollTopBtn" class="scroll-top-btn" hidden title="Lên đầu trang" aria-label="Lên đầu trang">↑</button>
+
+  <div id="galleryModal" class="gallery-modal" hidden role="dialog" aria-modal="true" aria-label="Ảnh nguyên tác">
+    <div class="gallery-backdrop" id="galleryBackdrop"></div>
+    <div class="gallery-dialog">
+      <div class="gallery-bar">
+        <span id="galleryCounter" class="gallery-counter">1 / 7</span>
+        <button type="button" id="galleryCloseBtn" class="gallery-close" aria-label="Đóng">Đóng ×</button>
+      </div>
+      <div class="gallery-stage">
+        <button type="button" id="galleryPrevBtn" class="gallery-arrow" aria-label="Ảnh trước">‹</button>
+        <img id="galleryImg" src="" alt="Trang nguyên tác" />
+        <button type="button" id="galleryNextBtn" class="gallery-arrow" aria-label="Ảnh tiếp theo">›</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/reader.js"></script>
+</body>
+</html>

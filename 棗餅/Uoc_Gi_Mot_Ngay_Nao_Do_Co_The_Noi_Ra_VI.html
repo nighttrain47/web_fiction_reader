@@ -1,0 +1,2606 @@
+<!DOCTYPE html>
+<html lang="vi" data-vibe="spring-starlight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ước Gì Một Ngày Nào Đó Có Thể Nói Ra — 棗餅</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* Vibe tùy chỉnh: Nụ anh đào đầu xuân, sắc tử đằng dịu nhẹ và ánh sao đêm đông trên sân thượng */
+    :root,
+    [data-vibe="spring-starlight"] {
+      --bg-outer: #f3eff2;
+      --bg-glow: radial-gradient(ellipse 78% 48% at 82% 0%, rgba(244, 214, 226, 0.65) 0%, rgba(243, 239, 242, 0) 72%);
+      --bg-paper: #fdfbfc;
+      --paper-border: rgba(154, 114, 136, 0.17);
+      --paper-shadow: 0 24px 70px rgba(54, 32, 46, 0.08), 0 2px 10px rgba(54, 32, 46, 0.04);
+      --ink-primary: #292128;
+      --ink-secondary: #6e5b6b;
+      --ink-muted: #9e8a9a;
+      --accent: #a66c8a;
+      --accent-line: rgba(166, 108, 138, 0.28);
+      --dialogue-color: #1c151b;
+      --emphasis-bg: rgba(166, 108, 138, 0.07);
+      --control-bg: rgba(253, 251, 252, 0.88);
+      --font-size: 18px;
+    }
+
+    [data-theme="dark"] {
+      --bg-outer: #0f0d14;
+      --bg-glow: radial-gradient(ellipse 72% 45% at 85% 0%, rgba(168, 118, 152, 0.16) 0%, rgba(15, 13, 20, 0) 72%);
+      --bg-paper: #17141e;
+      --paper-border: rgba(196, 166, 192, 0.13);
+      --paper-shadow: 0 28px 80px rgba(0, 0, 0, 0.6);
+      --ink-primary: #ddd6e0;
+      --ink-secondary: #9c8ea3;
+      --ink-muted: #695c70;
+      --accent: #cc92b2;
+      --accent-line: rgba(204, 146, 178, 0.25);
+      --dialogue-color: #f4eef6;
+      --emphasis-bg: rgba(204, 146, 178, 0.09);
+      --control-bg: rgba(23, 20, 30, 0.88);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-outer);
+      background-image: var(--bg-glow);
+      background-attachment: fixed;
+      color: var(--ink-primary);
+      font-family: 'Noto Serif', 'Georgia', 'Times New Roman', serif;
+      font-size: var(--font-size);
+      line-height: 1.98;
+      letter-spacing: 0.01em;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 20px 80px;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, transparent, var(--accent));
+      z-index: 100;
+      transition: width 0.1s linear;
+    }
+
+    .controls {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--control-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--paper-border);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+      z-index: 90;
+    }
+
+    .controls button {
+      background: transparent;
+      border: none;
+      color: var(--ink-secondary);
+      font-family: 'Noto Serif', serif;
+      font-size: 13px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .controls button:hover {
+      background: var(--emphasis-bg);
+      color: var(--ink-primary);
+    }
+
+    .controls .sep {
+      width: 1px;
+      height: 14px;
+      background: var(--accent-line);
+    }
+
+    .book-sheet {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--bg-paper);
+      border: 1px solid var(--paper-border);
+      box-shadow: var(--paper-shadow);
+      padding: 80px 76px 72px;
+      position: relative;
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .book-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid var(--paper-border);
+      pointer-events: none;
+    }
+
+    header.book-header {
+      text-align: center;
+      padding-bottom: 40px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--accent-line);
+    }
+
+    .ornament-top {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      opacity: 0.82;
+      margin-bottom: 22px;
+    }
+
+    .jp-title {
+      font-family: 'Shippori Mincho', 'Noto Serif', serif;
+      font-size: 0.92rem;
+      letter-spacing: 0.24em;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+      font-weight: 400;
+    }
+
+    h1.vi-title {
+      font-family: 'Cormorant Garamond', 'Noto Serif', serif;
+      font-size: 2.28rem;
+      font-weight: 500;
+      line-height: 1.26;
+      letter-spacing: 0.015em;
+      color: var(--dialogue-color);
+      margin-bottom: 18px;
+    }
+
+    .meta-line {
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      letter-spacing: 0.05em;
+    }
+
+    .meta-line span.dot {
+      margin: 0 10px;
+      color: var(--ink-muted);
+    }
+
+    aside.author-note {
+      margin: 0 auto 44px;
+      padding: 14px 22px;
+      background: var(--emphasis-bg);
+      border-left: 2px solid var(--accent);
+      font-size: 0.86rem;
+      line-height: 1.78;
+      color: var(--ink-secondary);
+      font-style: italic;
+    }
+
+    aside.author-note strong {
+      font-style: normal;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    article.story p {
+      margin-bottom: 1.12em;
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+
+    article.story p.opening::first-letter {
+      font-family: 'Cormorant Garamond', 'Noto Serif', serif;
+      font-size: 2.6em;
+      float: left;
+      line-height: 0.88;
+      padding-right: 10px;
+      padding-top: 4px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    p.dialogue {
+      color: var(--dialogue-color);
+      margin: 1.25em 0;
+      padding-left: 1.05em;
+      border-left: 2px solid var(--accent-line);
+      letter-spacing: 0.01em;
+      text-align: left;
+    }
+
+    p.dialogue + p.dialogue {
+      margin-top: -0.68em;
+    }
+
+    p.thought-break {
+      margin: 1.65em 0;
+      padding: 14px 22px;
+      background: var(--emphasis-bg);
+      border-left: 2px solid var(--accent);
+      font-style: italic;
+      color: var(--dialogue-color);
+      letter-spacing: 0.02em;
+      text-align: left;
+    }
+
+    p.stark {
+      color: var(--dialogue-color);
+      letter-spacing: 0.02em;
+      margin-bottom: 0.78em;
+    }
+
+    .chapter-break {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 52px 0 42px;
+      color: var(--accent);
+      font-size: 0.78rem;
+      letter-spacing: 0.3em;
+      opacity: 0.75;
+      user-select: none;
+    }
+
+    .chapter-break::before,
+    .chapter-break::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent-line), transparent);
+    }
+
+    .scene-break {
+      text-align: center;
+      margin: 36px 0;
+      color: var(--accent);
+      opacity: 0.6;
+      letter-spacing: 0.6em;
+      font-size: 0.82rem;
+      user-select: none;
+    }
+
+    p.closing {
+      margin-top: 1.4em;
+      color: var(--accent);
+      font-style: italic;
+      letter-spacing: 0.02em;
+      text-align: left;
+    }
+
+    .end-ornament {
+      text-align: center;
+      margin: 56px 0 36px;
+      color: var(--accent);
+      opacity: 0.75;
+      letter-spacing: 0.5em;
+      font-size: 0.9rem;
+      user-select: none;
+    }
+
+    footer.colophon {
+      margin-top: 24px;
+      padding-top: 28px;
+      border-top: 1px solid var(--accent-line);
+      font-size: 0.8rem;
+      line-height: 1.8;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    footer.colophon a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--accent-line);
+    }
+
+    footer.colophon .note {
+      max-width: 540px;
+      margin: 10px auto 0;
+      font-style: italic;
+      color: var(--ink-secondary);
+      opacity: 0.85;
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 24px 12px 60px; }
+      .book-sheet { padding: 56px 26px 48px; }
+      .book-sheet::before { inset: 8px; }
+      h1.vi-title { font-size: 1.8rem; }
+      .controls { top: 12px; right: 12px; }
+    }
+
+    @media print {
+      body { background: #ffffff !important; color: #111111 !important; padding: 0; font-size: 11.5pt; line-height: 1.8; }
+      .controls, .progress-bar { display: none !important; }
+      .book-sheet { box-shadow: none; border: none; padding: 20mm 18mm; max-width: 100%; }
+      .book-sheet::before { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <nav class="controls" aria-label="Tùy chỉnh hiển thị">
+    <button type="button" id="fontDec" title="Thu nhỏ chữ">A−</button>
+    <button type="button" id="fontInc" title="Phóng to chữ">A+</button>
+    <span class="sep"></span>
+    <button type="button" id="themeToggle" title="Chuyển chế độ sáng/tối">Đêm</button>
+  </nav>
+
+  <main class="book-sheet">
+    <header class="book-header">
+      <div class="ornament-top" aria-hidden="true">
+        <!-- Minimalist winter-triangle star & spring blossom bud motif -->
+        <svg width="52" height="24" viewBox="0 0 52 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 12 H14 M38 12 H48" opacity="0.4" />
+          <path d="M26 4 L27.8 10.2 L34 12 L27.8 13.8 L26 20 L24.2 13.8 L18 12 L24.2 10.2 Z" />
+          <circle cx="19" cy="6.5" r="0.8" fill="currentColor" opacity="0.6" />
+          <circle cx="33" cy="17.5" r="0.8" fill="currentColor" opacity="0.6" />
+        </svg>
+      </div>
+      <div class="jp-title">いつの日か、言えますように</div>
+      <h1 class="vi-title">Ước Gì Một Ngày Nào Đó Có Thể Nói Ra</h1>
+      <div class="meta-line">
+        Nguyên tác: 棗餅<span class="dot">·</span>Gakuen Idolmaster<span class="dot">·</span>Misuzu × Temari
+      </div>
+    </header>
+
+    <aside class="author-note">
+      <strong>Lời tác giả:</strong> Câu chuyện về Misuzu có một bí mật giấu kín.
+    </aside>
+
+    <article class="story">
+      <p class="opening">Tôi có một điều muốn giữ kín làm bí mật. Với Mari-chan.</p>
+
+      <p>Nếu thử ngẫm xem mình đã ôm giữ bí mật này từ bao giờ, tôi có cảm giác mình sẽ chìm sâu, vùi lấp và lạc lối trong đáy sâu thăm thẳm của nó mất.</p>
+
+      <p>Và chỉ cần cô ấy ở ngay bên cạnh tôi, chỉ cần cô ấy mỉm cười với tôi, chỉ cần cô ấy khẽ thở ngay kề bên thôi, tôi lại suýt chút nữa để lộ bí mật ấy ra ngoài.</p>
+
+      <p>Để chuyện đó không xảy ra, tôi đã nuốt ngược thứ chực trào ra ấy xuống biết bao nhiêu lần, giữ trên môi một nụ cười điềm đạm dịu dàng.</p>
+
+      <p>Chắc hẳn từ nay về sau, tôi cũng sẽ chẳng bao giờ tiết lộ bí mật ấy đâu.</p>
+
+      <p>Mari-chan là người bạn thuở nhỏ duy nhất, là bạn thân nhất, là điều đặc biệt của riêng tôi. Chỉ bấy nhiêu đó thôi đã là quá đủ rồi mà.</p>
+
+      <div class="chapter-break" aria-hidden="true">✦</div>
+
+      <p>Vì đã lâu lắm rồi mới sang nhà nhau ngủ lại, tôi chợt nhận ra bản thân mình đang phấn khởi một cách chẳng giống ngày thường chút nào.</p>
+
+      <p>Mà thôi, cũng đành chịu chứ biết sao giờ. Bởi quả thực đã cách một quãng thời gian dài lắm rồi. Đúng rồi, phải cỡ trọn một mùa ấy chứ.</p>
+
+      <p>Kỳ nghỉ hè tôi có nhiều lớp học thêm, lại thêm có đợt hơi không khỏe nên chẳng tìm được ngày nào khớp lịch cả hai. Với lại, phần vì ngại trời nóng nên lười ra ngoài chơi cũng là một trong những nguyên nhân.</p>
+
+      <p>Giữa hai đứa tôi, người mở lời rủ đi chơi bao giờ cũng là Mari-chan. Rất hiếm khi tôi là người chủ động rủ.</p>
+
+      <p>Đó hoàn toàn không phải vì tôi vô tình, mà chỉ là chuyện đương nhiên, bình thường giữa hai đứa chúng tôi thôi.</p>
+
+      <p>Cứ phải nén lòng đầy cay đắng mà từ chối hết lời mời này đến lời mời khác của Mari-chan suốt mùa hè, rồi cuối cùng, sau khi học kỳ mùa thu bắt đầu được một chút, đã đến hôm nay.</p>
+
+      <p>Quả nhiên, làm sao mà không thấy háo hức cho được.</p>
+
+      <p>Khoác chiếc túi hơi nặng trên vai, tôi bước đi trong làn gió mang theo bầu không khí hanh khô dễ chịu đặc trưng của mùa thu.</p>
+
+      <p>Ngước mặt nhìn lên, bầu trời xanh trong tuyệt đẹp với những dải mây mỏng kéo dài, còn mặt trời trên cao được bao quanh bởi vài cụm mây hơi sẫm màu hơn đang tỏa nắng lấp lánh.</p>
+
+      <p>Dưới khung cảnh bầu trời đẹp như tranh vẽ ấy, mỗi bước chân đi tôi dường như quên bẵng sức nặng trên vai, đôi chân bước đi nhẹ bẫng đến mức tôi suýt bật cười.</p>
+
+      <p>Đi thêm một đoạn nữa, tôi liền trông thấy một cô bé có mái tóc xanh đậm vểnh lên tinh nghịch đang ngồi bó gối trên bậc thềm trước bức tường nhà.</p>
+
+      <p>Ngay lập tức, khoảng cách giữa mỗi bước chân tôi ngắn lại và nhanh hơn một chút.</p>
+
+      <p>Cô bé vừa nhận ra tôi liền nở nụ cười rạng rỡ, đứng bật dậy chạy ùa tới.</p>
+
+      <p class="dialogue">「Mari-chan.」</p>
+      <p class="dialogue">「Misuzu! Chào buổi sáng—— á!」</p>
+
+      <p>Ngay trước mắt tôi, Mari-chan suýt nữa thì vấp ngã.</p>
+
+      <p>Theo phản xạ, tôi bước vội lên trước một bước, hứng trọn cú va chạm cái <em>bịch</em> vào lồng ngực.</p>
+
+      <p>Một mùi hương thoang thoảng như mùi hoa bay lên từ đỉnh đầu Mari-chan khiến chóp mũi tôi hơi nhồn nhột.</p>
+
+      <p class="dialogue">「Nguy hiểm quá đấy nhé.」</p>
+      <p class="dialogue">「Ừm. Cảm ơn cậu nhé.」</p>
+
+      <p>Sau khi nở một nụ cười lấp lánh ngay trước ngực tôi, Mari-chan nhẹ nhàng lùi lại đứng ngay ngắn trước mặt tôi.</p>
+
+      <p class="dialogue">「Mau vào nhà đi. Tớ mong hôm nay mãi luôn đó nha.」</p>
+      <p class="dialogue">「Ừ. Tớ cũng vậy.」</p>
+      <p class="dialogue">「Thật á? Vui quá đi!」</p>
+
+      <p>Cậu ấy vừa mở cửa chính vừa cười tít mắt mềm mại.</p>
+
+      <p><em>Ôi, Mari-chan đáng yêu quá đi mất.</em></p>
+
+      <p>Tôi bất giác nắm chặt lấy vạt áo trước ngực. Nhịp tim đập thình thịch cùng cảm giác nghèn nghẹn như rỉ ra từ tận sâu trong bụng này, tôi chẳng hiểu nổi là gì nữa.</p>
+
+      <p>Chắc là vì hôm nay mình vui quá thôi.</p>
+
+      <p>Tạm thời cứ tự lý giải như thế vậy.</p>
+
+      <p class="dialogue">「Xin phép làm phiền ạ.」</p>
+
+      <p>Bước qua cửa, một mùi hương khác với nhà mình nhưng lại vô cùng quen thuộc khẽ chạm lên đầu mũi.</p>
+
+      <p>Và rồi một lần nữa, nhịp tim lại đập <em>thịch</em> một tiếng thật sâu trong lồng ngực.</p>
+
+      <div class="scene-break" aria-hidden="true">· · ·</div>
+
+      <p class="dialogue">「Mệt quá đi mất!」</p>
+
+      <p>Nói rồi, Mari-chan ngã ngửa cái <em>rầm</em> ra sàn.</p>
+
+      <p>Trên chiếc bàn học cậu ấy vừa ngồi bày la liệt mấy tờ phiếu bài tập, bút chì và cục tẩy bị ném lăn lóc bừa bãi.</p>
+
+      <p>Ngay trước mặt tôi ngồi bên cạnh cũng xếp những tờ bài tập và đồ dùng học tập tương tự.</p>
+
+      <p class="dialogue">「Mari-chan, chỉ còn đúng một tờ nữa thôi mà.」</p>
+      <p class="dialogue">「Học bài chẳng vui tí nào hết trơn!」</p>
+      <p class="dialogue">「Chẳng phải chính Mari-chan đòi để sau hẵng làm sao?」</p>
+      <p class="dialogue">「Tại tớ muốn chơi với Misuzu cơ mà.」</p>
+
+      <p>Ôi chao. Hai gò má tôi bỗng nóng bừng lên.</p>
+
+      <p>Tuy gọi là sang ngủ lại chơi, nhưng đây vẫn là dịp cuối tuần bình thường trong năm học nên đương nhiên vẫn có bài tập về nhà.</p>
+
+      <p>Lúc mới tới nhà Mari-chan, hai đứa bảo để bài tập lát nữa làm rồi cứ thế bày trò chơi, đến khi sực tỉnh thì chiều đã tàn, màn đêm đang buông xuống mất rồi.</p>
+
+      <p>Nghĩ bụng không làm xong trong hôm nay thì sang mai chắc chắn sẽ lười chẳng muốn đụng vào, nên mấy chục phút trước hai đứa mới bắt đầu ngồi làm. Cuối cùng cũng sắp xong hết đến nơi rồi.</p>
+
+      <p class="dialogue">「Vậy để tớ làm phụ cậu nhé.」</p>
+      <p class="dialogue">「Được hả?」</p>
+      <p class="dialogue">「Tất nhiên rồi. Trước khi cơm tối xong thì làm cho xong hết luôn nhé.」</p>
+      <p class="dialogue">「Hoan hô! Yêu Misuzu nhất luôn!」</p>
+
+      <p><em>Hả…</em></p>
+
+      <p>Một tiếng kêu ngớ ngẩn bật ra khỏi miệng tôi.</p>
+
+      <p>Trái tim đập thình thịch ồn ào quá. Mari-chan vẫn nằm dài nở nụ cười rạng rỡ nhìn tôi, rồi khẽ lấy đà ngồi bật dậy.</p>
+
+      <p>Lạ thật đấy. Mặt tôi nóng ran. Mình làm sao thế này nhỉ?</p>
+
+      <p class="dialogue">「Tớ, tớ cũng…… thích cậu lắm.」</p>
+
+      <p>Tôi khẽ lẩm bẩm.</p>
+
+      <p>Nhưng có vẻ lời ấy không lọt tới tai Mari-chan; cậu ấy vẫn tủm tỉm cười, thong thả xích lại gần tôi rồi dùng đôi bàn tay bầu bĩnh gom mấy tờ bài tập lại.</p>
+
+      <p>Chẳng hiểu sao tôi lại thấy hơi tiếc một chút, nhưng đồng thời cũng thấy may quá.</p>
+
+      <p>Trong đầu rối tung chẳng còn chút logic nào, các ngón tay cầm bút của tôi cũng đâm ra hơi cứng nhắc.</p>
+
+      <p>Tôi hít một hơi thật sâu để lấy lại bình tĩnh.</p>
+
+      <p class="dialogue">「Tờ cuối là môn Toán hả?」</p>
+      <p class="dialogue">「Đúng rồi. Làm cho xong nhanh nào.」</p>
+
+      <p>Mari-chan uể oải than mệt quá rồi cầm bút chì lên, đặt xuống tờ bài tập tôi đưa và bắt đầu viết thoăn thoắt.</p>
+
+      <p>Thật ra cậu ấy chẳng hề học kém chút nào. Chỉ là ghét việc phải ngồi học thôi, chứ sức học vốn thuộc hàng khá.</p>
+
+      <p>Nhưng nói gì thì nói, không chịu học thì cũng chẳng hiểu cách làm, nên mấy bài kiểm tra đợt cậu ấy cứ trốn học mãi kết quả thê thảm lắm.</p>
+
+      <p>Tôi vẫn nhớ lúc cậu ấy mếu máo chạy tới nhờ tôi <em>「Dạy tớ học với」</em>, tôi đã vui sướng biết bao nhiêu.</p>
+
+      <p class="dialogue">「Misuzu ơi, bài tỉ số này làm sao ấy nhỉ?」</p>
+
+      <p>Tiếng gọi của Mari-chan kéo tôi thoát khỏi dòng hồi tưởng.</p>
+
+      <p>À, là bài trên tờ này sao.</p>
+
+      <p>Tôi nhìn vào đề bài cậu ấy đưa. Đề hỏi tỉ số 3:6 và 15:30 có bằng nhau không. Hình như tiết học hôm kia thầy cô vừa dạy cách làm xong mà.</p>
+
+      <p class="dialogue">「Mari-chan không nhớ hôm kia cô giáo đã giảng gì sao?」</p>
+      <p class="dialogue">「Ưmm…… chắc lúc đó tớ ngủ gật mất rồi.」</p>
+      <p class="dialogue">「Ôi chao, hư quá nhé.」</p>
+      <p class="dialogue">「Không tới lượt Misuzu nói tớ đâu nha.」</p>
+
+      <p>Nhìn Mari-chan quay ngoắt mặt đi hờn dỗi, tôi bật cười khẽ xích lại gần, đặt bút chỉ lên tờ giấy.</p>
+
+      <p class="dialogue">「Để so sánh 15 và 30 với 3 và 6 cho dễ hơn thì cậu nghĩ mình nên làm gì nào?」</p>
+      <p class="dialogue">「Ưmm…… à, chia bớt đi hả?」</p>
+      <p class="dialogue">「Đúng rồi. Giỏi quá đi mất.」</p>
+      <p class="dialogue">「À thì, vậy nên……」</p>
+
+      <p>Ngòi bút chì hơi ngập ngừng dịch chuyển, lặng lẽ vạch từng nét chữ. Rồi một tiếng <em>「Á」</em> vang lên.</p>
+
+      <p class="dialogue">「Hai cái này bằng nhau nè!」</p>
+      <p class="dialogue">「Ừ. Vậy nên ở phần đáp án, mình viết là “Bằng nhau” nhé.」</p>
+
+      <p>Cậu ấy ngoan ngoãn viết đúng như lời tôi nói, rồi quay sang nhìn tôi cười thật tươi.</p>
+
+      <p>Tôi cũng mỉm cười đáp lại. Thế nhưng chẳng hiểu sao cứ như tôi bỗng quên mất cách nhếch khóe miệng vậy, nụ cười đâm ra ngượng nghịu.</p>
+
+      <p>Chuyện kỳ lạ thật đấy.</p>
+
+      <p>Tôi vừa gãi má vừa cất đồ dùng học tập vào hộp bút.</p>
+
+      <p class="dialogue">「Misuzu làm xong rồi à?」</p>
+      <p class="dialogue">「Ừ. Tớ xong hết rồi.」</p>
+      <p class="dialogue">「Vậy để tớ cũng làm cho xong mau lên.」</p>
+      <p class="dialogue">「Fufu, cứ từ từ thôi cũng được mà.」</p>
+
+      <p>Mari-chan phồng má quay lại bàn học.</p>
+
+      <p>Chẳng có việc gì làm nên tôi chống cằm, lặng lẽ ngắm nhìn gương mặt toát lên vẻ chăm chú của cậu ấy.</p>
+
+      <p>Đôi lông mày thanh tú sắc nét. Hàng mi dài cong vút dưới ánh đèn trần khẽ ánh lên bóng mượt thật đẹp mắt.</p>
+
+      <p>Bên dưới sống mũi thon gọn, đôi môi hơi chu lên đỏ mọng nổi bật đến chói mắt. Đường nét gương mặt hơi bầu bĩnh trông mềm mịn, hẳn chạm vào sẽ thích tay lắm.</p>
+
+      <p class="dialogue">「……Misuzu?」</p>
+
+      <p>Bỗng dưng, giọng nói đầy vẻ thắc mắc cùng ánh mắt của Mari-chan hướng thẳng về phía tôi.</p>
+
+      <p class="dialogue">「Cậu làm sao thế?」</p>
+      <p class="dialogue">「Làm sao là sao cơ?」</p>
+      <p class="dialogue">「Không, tại…」</p>
+
+      <p><em>「Tay kìa」</em> — Mari-chan vừa chỉ vừa khẽ nói.</p>
+
+      <p>Theo hướng ngón tay trắng tròn cậu ấy chỉ, có một lòng bàn tay đang áp lên gò má cậu ấy.</p>
+
+      <p>Và đó, chẳng nghi ngờ gì nữa.</p>
+
+      <p>Chính là bàn tay của tôi.</p>
+
+      <p class="dialogue">「Á! ……X-xin lỗi cậu……!」</p>
+
+      <p>Tôi cuống cuồng rụt cánh tay đã tự ý cử động ngoài tầm kiểm soát về, khiến Mari-chan bật cười thích thú.</p>
+
+      <p class="dialogue">「Hôm nay Misuzu cứ ngơ ngơ sao ấy nhỉ.」</p>
+      <p class="dialogue">「Đúng, đúng thế nhỉ…… lạ thật đấy.」</p>
+      <p class="dialogue">「Ngủ lại nhà tớ làm cậu vui đến thế cơ à?」</p>
+
+      <p>Mari-chan tủm tỉm trêu tôi.</p>
+
+      <p>Tôi liền đáp lại rằng, đương nhiên là—</p>
+
+      <p class="dialogue">「Vui lắm chứ. Rất vui là đằng khác.」</p>
+
+      <p>Nghe thế, Mari-chan càng cười tươi hơn nữa, vừa cười <em>「Ehehe」</em> vừa cúi xuống tiếp tục làm bài tập.</p>
+
+      <p>Còn tôi, cứ chớp mắt theo nhịp tim đập thình thịch, tiếp tục thẫn thờ ngắm nhìn Mari-chan thêm một lúc lâu nữa.</p>
+
+      <div class="scene-break" aria-hidden="true">· · ·</div>
+
+      <p>Sau khi ăn tối và lần lượt đi tắm xong, lúc quay lại phòng Mari-chan thì ở giữa phòng đã có sẵn một tấm nệm trải ngay ngắn.</p>
+
+      <p>Chắc là mẹ Mari-chan đã chuẩn bị sẵn cho tôi. Những lần sang ngủ lại trước đây cũng thế, lúc nào quay lại cũng thấy nệm đã được trải sẵn.</p>
+
+      <p class="dialogue">「Chăn nệm thơm quá đi.」</p>
+      <p class="dialogue">「Thật đấy. Thơm mùi nắng lắm.」</p>
+      <p class="dialogue">「À phải rồi, hôm qua mẹ tớ mang ra phơi đấy.」</p>
+      <p class="dialogue">「Ôi chao.」</p>
+
+      <p><em>Cảm ơn bác nhiều lắm ạ.</em> Tôi thầm cảm ơn trong lòng.</p>
+
+      <p>Cảm giác được chào đón lúc nào cũng khiến người ta vui sướng một cách rõ rệt. Ngày mai nhất định phải cảm ơn bác thật đàng hoàng mới được.</p>
+
+      <p>Vừa ngồi xuống nệm, tôi liền bật ra một cái ngáp dài.</p>
+
+      <p class="dialogue">「Cậu buồn ngủ rồi à?」</p>
+      <p class="dialogue">「Ừ. Tớ hơi buồn ngủ một chút rồi.」</p>
+      <p class="dialogue">「Thế à. Hơi tiếc một chút nhưng mà……」</p>
+      <p class="dialogue">「Mai chúng mình lại chơi thật nhiều nữa nhé.」</p>
+
+      <p>Nghe tôi nói vậy, Mari-chan đang phụng phịu lập tức sáng bừng cả khuôn mặt, gật đầu lia lịa.</p>
+
+      <p>Đúng là một cô bé dễ đoán quá đi mất.</p>
+
+      <p class="dialogue">「Vậy tớ tắt đèn nha.」</p>
+      <p class="dialogue">「Ừ, chúc ngủ ngon nhé, Mari-chan.」</p>
+      <p class="dialogue">「Ừm, ngủ ngon nhé, Misuzu.」</p>
+
+      <p><em>Tách.</em> Tiếng công tắc vang lên, đèn trong phòng vụt tắt chìm vào bóng tối.</p>
+
+      <p>Dù mắt chưa kịp quen bóng tối, tôi vẫn lần mò kéo chăn lên, chui vào nệm nằm xuống.</p>
+
+      <p>Cảm giác mềm xốp cùng mùi hương ấm áp như khẽ cọ vào má, khiến tôi thấy mình sắp ngủ thiếp đi ngay lập tức.</p>
+
+      <p>Các đầu ngón tay ngón chân dần lan tỏa hơi ấm mơ hồ, cảm giác trở nên lâng lâng mờ nhạt.</p>
+
+      <p>Ý thức như tan chảy, chìm dần xuống tận tâm trái đất.</p>
+
+      <p>Thính giác mờ đi như phủ một lớp màng, dần dần chẳng còn nghe thấy gì nữa——</p>
+
+      <p class="dialogue">「……?」</p>
+
+      <p>Tiếng sột soạt cọ xát của quần áo bỗng vang lên thật rõ bên tai.</p>
+
+      <p>Gì thế nhỉ? Là Mari-chan sao?</p>
+
+      <p>Tôi chậm rãi mở mắt ra, liền chạm ngay vào hai tròng mắt tròn xoe đang phản chiếu ánh trăng lấp lánh.</p>
+
+      <p class="dialogue">「……Mari-chan?」</p>
+
+      <p>Nghe tôi gọi, vai cậu ấy khẽ giật nảy lên, rồi bắt đầu ư ử trong họng.</p>
+
+      <p>Có chuyện gì thế nhỉ? À, hay là—</p>
+
+      <p class="dialogue">「Cậu bị đau bụng sao?」</p>
+      <p class="dialogue">「……Không, không phải thế.」</p>
+      <p class="dialogue">「Thế…… tại sao cậu lại mở mắt tròn xoe thế kia?」</p>
+      <p class="dialogue">「Chuyện đó…… à thì…」</p>
+
+      <p>Cậu ấy đảo mắt né tránh một lần, rồi hai lần, và trước khi kịp né lần thứ ba, Mari-chan khẽ thở hắt ra một hơi.</p>
+
+      <p>Rồi với vẻ mặt ngượng nghịu, cậu ấy khẽ nói:</p>
+
+      <p class="dialogue">「À thì, tớ muốn ngủ chung với cậu cơ…」</p>
+
+      <p><em>Thịch</em> — tim tôi bỗng hẫng một nhịp.</p>
+
+      <p>Ngủ chung với tôi. Là chính Mari-chan chủ động rủ tôi.</p>
+
+      <p>Từ trước đến giờ, người rủ đi chơi luôn là Mari-chan, nhưng lúc ngủ lại thì người đòi ngủ chung bao giờ cũng là tôi.</p>
+
+      <p>Đó vốn là chuyện bình thường, đương nhiên giữa hai đứa.</p>
+
+      <p>Thế mà hôm nay chính Mari-chan lại bảo muốn ngủ cùng tôi.</p>
+
+      <p>Vui quá, vui đến mức quanh mặt tôi nóng bừng cả lên.</p>
+
+      <p class="dialogue">「Cho tớ ngủ cùng với nhé!」</p>
+
+      <p>Giọng tôi bỗng cao vút hơn hẳn mọi khi, nhưng chẳng kịp bận tâm, tôi đứng dậy bước về phía giường của Mari-chan.</p>
+
+      <p>Đôi mắt đã quen dần với bóng tối thấy rõ Mari-chan đang nằm cười vừa vui vẻ lại vừa có chút xấu hổ, luồn cánh tay giữ mép chăn tạo sẵn một khoảng trống nhỏ chờ tôi.</p>
+
+      <p>Với tâm trạng như đang xin phép ghé thăm, tôi nhẹ nhàng trượt người chui vào trong.</p>
+
+      <p>……Ấm quá. Lại thơm nữa.</p>
+
+      <p>Mùi hương mà tôi thích hơn bất cứ thứ gì trên đời. Nghĩa là, mùi hương của Mari-chan.</p>
+
+      <p>Khẽ hít sâu một hơi, tôi chẳng nỡ thở ra luồng không khí đang lấp đầy lồng ngực, đến mức suýt nghẹn thở.</p>
+
+      <p class="dialogue">「À thì, vậy…… ngủ ngon nhé, Misuzu.」</p>
+      <p class="dialogue">「……Ừ. Chúc ngủ ngon.」</p>
+
+      <p>Trong lúc tôi vẫn đang đắm chìm trong hơi ấm truyền sang từ người bên cạnh, tiếng thở đều đều nhẹ nhàng đã sớm vang lên.</p>
+
+      <p>Mari-chan cứ hễ ngủ cùng tôi là bao giờ cũng thiếp đi rất nhanh. Vì cậu ấy toàn vào giấc mơ trước nên lúc nào tôi cũng thấy hơi như bị bỏ lại một mình.</p>
+
+      <p>Muốn xua đi cảm giác cô đơn ấy, tôi chầm chậm xoay người hướng về phía cậu ấy.</p>
+
+      <p>Nhích từng chút từng chút một trong chăn, khoảng cách giữa hai đứa dần thu hẹp lại.</p>
+
+      <p>À, chỉ còn chưa đầy vài centimet nữa thôi.</p>
+
+      <p>Tiếng tim đập thình thịch vang lên ngay sát bên.</p>
+
+      <p>Hơi thở tôi trở nên gấp gáp, rối loạn như vừa chạy một quãng dài.</p>
+
+      <p>Và rồi—— chạm vào rồi.</p>
+
+      <p>Hơi ấm từ cơ thể cậu ấy nóng đến mức như sắp làm tôi bỏng rát.</p>
+
+      <p>Sợ cậu ấy rời đi mất, tôi vòng tay ôm ghì lấy cậu ấy. Những chỗ tiếp xúc cứ như sắp cháy rụi, tan chảy và biến mất vậy.</p>
+
+      <p>Ngay sát bên là mùi hương của Mari-chan.</p>
+
+      <p>Muốn ngửi thêm nữa, tôi áp mặt vào hõm cổ cậu ấy rồi chậm rãi hít sâu.</p>
+
+      <p>Ngay lập tức, đầu óc tôi quay cuồng choáng váng.</p>
+
+      <p>Hương thơm ngọt ngào của riêng cậu ấy hòa lẫn với mùi hoa từ dầu gội như len vào tận sâu trong tâm trí tôi mà khẽ trêu ghẹo.</p>
+
+      <p>Hơi thở tôi càng trở nên nặng nề hơn.</p>
+
+      <p>Khi kịp nhận ra, tôi đã hé môi từ lúc nào—— khẽ <em>liếm</em> lên cần cổ cậu ấy.</p>
+
+      <p>Lẽ ra làm gì có vị gì đâu, thế mà nó lại ngọt ngào đến chẳng biết phải làm sao, khiến tôi tưởng như mình sắp phát điên mất.</p>
+
+      <p>Trong tầm mắt chao đảo, tôi rũ mắt nhìn xuống.</p>
+
+      <p>Hiện ra trước mắt là cánh tay trắng trẻo mềm mại của Mari-chan đang nằm gọn giữa cơ thể và vòng tay tôi.</p>
+
+      <p>Như bị thôi thúc, đôi môi tôi dịch chuyển đến đó, nhẹ nhàng ngậm lấy. Làn da mềm mại chạm vào môi, truyền đến cảm giác tê rần kỳ lạ nơi quai hàm.</p>
+
+      <p>Tôi bất giác khẽ mút nhẹ một cái. Sau một tiếng <em>chụt</em> ẩm ướt khe khẽ, đôi môi mới rời ra.</p>
+
+      <p>Tim tôi đập <em>thình thịch</em> dữ dội. Hơi thở rối loạn. Tầm mắt rung rinh và sức nóng nơi đầu ngón tay. Tất cả quyện lại thành một mớ hỗn độn làm tan chảy cả đầu óc tôi.</p>
+
+      <p><em>Mari-chan. Mari-chan. Tớ muốn chạm vào cậu nhiều hơn nữa.</em></p>
+
+      <p>Bàn tay tôi lại vươn ra——</p>
+
+      <p class="dialogue">「Ưm……」</p>
+
+      <p>Vai tôi giật bắn lên.</p>
+
+      <p>Hình như Mari-chan vừa khẽ cựa mình và bật ra một tiếng rên khe khẽ trong giấc ngủ.</p>
+
+      <p>Toàn bộ sức nóng đang bao trùm cơ thể tôi lập tức rút sạch, và ngay sau đó, một cơn ớn lạnh chạy dọc sống lưng.</p>
+
+      <p>Mình vừa làm cái gì thế này?</p>
+
+      <p>Sao mình lại làm mấy chuyện kỳ quái như thế với Mari-chan đang ngủ chứ?</p>
+
+      <p>Mặt tôi nóng bừng lên.</p>
+
+      <p>Dù nghĩ kiểu gì đi nữa, chuyện vừa rồi cũng thật kỳ quặc. Thật bất thường.</p>
+
+      <p>Tôi đặt tay lên trái tim vẫn còn đập thình thịch chưa chịu nguôi.</p>
+
+      <p>Ở trong đó, chắc chắn đang tồn tại một thứ cảm xúc kỳ lạ mà tôi vẫn chưa hề biết tên.</p>
+
+      <p class="dialogue">「Mari-chan……」</p>
+
+      <p>Thứ này rốt cuộc là gì vậy chứ?</p>
+
+      <div class="chapter-break" aria-hidden="true">✦</div>
+
+      <p>Đã sắp bước sang mùa đông đầu tiên kể từ khi chúng tôi vào Học viện Hatsuboshi.</p>
+
+      <p>Nhìn dãy phố đang dần nhạt bớt sắc màu, tôi phần nào cảm nhận được dòng chảy của thời gian.</p>
+
+      <p>Hơi thở phả ra tuy vẫn chưa hóa thành làn khói trắng, nhưng hẳn chẳng bao lâu nữa sẽ sớm đổi khác thôi.</p>
+
+      <p>Thời gian vốn là thứ như vậy.</p>
+
+      <p>Chưa kịp nhận ra thì nó đã trôi tuột đi mất. Không bao giờ chờ đợi ai, cứ thế tiến mãi về phía trước.</p>
+
+      <p>Bởi thế, tôi không thể lãng phí dù chỉ một chút nào.</p>
+
+      <p>Kể từ khoảnh khắc quyết định sẽ sống với tư cách một thần tượng, tôi không cho phép bản thân thỏa hiệp. Tôi chỉ có thể không ngừng chạy về phía mục tiêu mình đã chọn.</p>
+
+      <p>Bởi tôi luôn có cảm giác chỉ cần mình dừng lại một giây thôi, cái tôi của quá khứ sẽ lập tức níu tay kéo tôi quay trở lại.</p>
+
+      <p>Thế nhưng, điều khiến tôi không thể nào thôi bận tâm chính là Misuzu.</p>
+
+      <p>Thỉnh thoảng, tôi lại tự hỏi liệu cậu ấy có đang cố gồng mình chạy theo tôi không.</p>
+
+      <p>Trong những ngày tháng sống cùng tôi, đôi lúc Misuzu lại để lộ vẻ mặt hơi u ám, hoặc ngược lại là bồn chồn bất an.</p>
+
+      <p>Lúc ăn sáng hay trên đường cùng nhau đi học. Góc nghiêng lúc cậu ấy nhìn ra sân trường trong giờ học, hay bóng dáng phản chiếu trong gương lúc sấy tóc sau khi tắm — tôi đều bắt gặp vẻ mặt ấy.</p>
+
+      <p>Có phải tôi đang bắt cậu ấy quá sức rồi không? Có phải tôi đang kéo cậu ấy chạy theo lý tưởng của riêng mình không? Những ngày suy nghĩ ấy cứ quẩn quanh trong đầu tôi kéo dài mãi.</p>
+
+      <p>Tôi không có ý định dừng lại. Nhưng tôi cũng chẳng muốn nhìn thấy vẻ mặt đó của Misuzu.</p>
+
+      <p>Vậy nên, tôi quyết định nhượng bộ một chút, mượn lại chính câu nói quen thuộc của Misuzu.</p>
+
+      <p>Nếu là một <em>“quãng nghỉ ngơi”</em> không phải vì bản thân tôi, thì chắc tôi vẫn có thể chấp nhận được.</p>
+
+      <p class="dialogue">「Này, Misuzu. Ngày mai cậu có rảnh không?」</p>
+
+      <div class="scene-break" aria-hidden="true">· · ·</div>
+
+      <p>Tôi thầm nghĩ bầu trời hoàng hôn hôm nay đẹp thật đấy.</p>
+
+      <p>Một nửa nhuộm sắc tím biếc, pha lẫn chút đỏ, chút xanh. Trông hệt như mặt nước trong chiếc xô vừa rửa cọ vẽ màu nước phản chiếu lên nền trời vậy.</p>
+
+      <p>Người đi bên cạnh tôi có lẽ cũng đang nghĩ giống thế, cứ thẫn thờ ngước mắt nhìn lên bầu trời.</p>
+
+      <p class="dialogue">「Đẹp nhỉ.」</p>
+      <p class="dialogue">「À…… ừ. Rất…… đẹp.」</p>
+      <p class="dialogue">「Cậu có thật sự thấy đẹp không đấy?」</p>
+      <p class="dialogue">「Thấy chứ. Nhìn kìa, đằng kia ánh sáng xuyên qua kẽ mây đẹp lắm đấy.」</p>
+      <p class="dialogue">「Thật này.」</p>
+
+      <p>Misuzu giơ ngón tay trắng muốt chỉ lên trời, khẽ mỉm cười.</p>
+
+      <p>Trông vẫn như mọi khi — tôi tự nhủ thế, nhưng quả nhiên đó vẫn là một nụ cười có gì đó cấn cấn, như đang giấu giếm điều gì.</p>
+
+      <p>Giá mà hôm nay cậu ấy chịu cởi mở nói ra hết thì tốt biết mấy.</p>
+
+      <p class="dialogue">「……Mari-chan.」</p>
+      <p class="dialogue">「Gì thế?」</p>
+      <p class="dialogue">「Thật sự không sao chứ?」</p>
+      <p class="dialogue">「Chuyện gì cơ?」</p>
+      <p class="dialogue">「Việc hôm nay cậu dành thời gian cho tớ ấy.」</p>
+
+      <p>Nói rồi cậu ấy lộ vẻ mặt khó xử.</p>
+
+      <p>Chẳng giống cậu ấy chút nào.</p>
+
+      <p>Hồi tiểu học, hễ tôi rủ là cậu ấy đều cười tươi rói rồi nắm tay tôi ngay, vậy mà giờ lại thành ra thế này.</p>
+
+      <p class="dialogue">「……Có sao đâu, nghỉ một ngày thì ảnh hưởng gì. Với lại, cậu mà đổ bệnh rồi kéo chân tớ xuống thì phiền lắm.」</p>
+
+      <p><em>Ôi, lại nữa rồi.</em> Từ khi lên sơ trung và bắt đầu dốc sức cố gắng, cái miệng của tôi cứ chẳng chịu nói thật lòng mình. Rõ ràng trong bụng chỉ muốn bảo rằng vì tôi lo cho Misuzu thôi mà.</p>
+
+      <p>Thế nhưng Misuzu lúc nào cũng dịu dàng thấu hiểu và nâng niu tấm lòng thật của tôi. Chính vì thế mà tôi cứ đâm ra ỷ lại.</p>
+
+      <p class="dialogue">「……Tớ hiểu rồi. Cảm ơn cậu nhiều nhé, Mari-chan.」</p>
+      <p class="dialogue">「……Ừ.」</p>
+
+      <p>Hai đứa sóng bước đi giữa hàng cây ven đường mảnh khảnh.</p>
+
+      <p>Một cơn gió se lạnh lùa qua khe giữa hai người, tôi vừa rụt vai lại vừa bước xích sang một bước thu hẹp khoảng cách với Misuzu.</p>
+
+      <p>Liếc mắt nhìn sang, tôi thấy đôi mắt Misuzu mở tròn xoe, rồi cậu ấy mím chặt môi lại.</p>
+
+      <p>Ưmm…… chẳng hiểu gì cả.</p>
+
+      <div class="scene-break" aria-hidden="true">· · ·</div>
+
+      <p><em>Ồ</em> — tôi bất giác thốt lên.</p>
+
+      <p>Địa điểm tôi chọn để cùng Misuzu thư giãn là một khu suối nước nóng gần đó. Cơ sở trông khá mới, nhưng lượng khách lại ít hơn tôi tưởng — đúng hơn là khá vắng vẻ.</p>
+
+      <p>Lần trước tôi đến đây còn đông nghịt người, hóa ra thỉnh thoảng cũng có những hôm vắng thế này sao.</p>
+
+      <p>Nhưng thế này lại càng dễ yên tĩnh thư giãn cùng nhau. Vừa nghĩ, tôi vừa cất giày vào tủ. Lấy đồng một trăm yên trong ví nhét vào khe, đồng xu trượt vào trong và chiếc khóa xoay nhẹ.</p>
+
+      <p>Thật lòng tôi chẳng hiểu cơ chế nhét một trăm yên để khóa tủ giày này để làm gì.</p>
+
+      <p>Đằng nào lúc về cũng được hoàn lại, tôi chẳng thấy có lý do gì phải bỏ tiền vào một lần như thế cả.</p>
+
+      <p>Mà thôi, trên đời này vốn đầy rẫy những chuyện như vậy. Tưởng có ý nghĩa hóa ra lại vô nghĩa. Tưởng vô nghĩa hóa ra lại có ý nghĩa. Toàn là những chuyện thế cả.</p>
+
+      <p>Tạm thời cứ coi như thế đi.</p>
+
+      <p class="dialogue">「Này, Misuzu. Bên này.」</p>
+      <p class="dialogue">「À, ừm…… vâng.」</p>
+
+      <p>Lại nữa rồi. Misuzu lại cứ bồn chồn không yên.</p>
+
+      <p>Hôm qua, lúc tôi hỏi lịch rồi rủ đi suối nước nóng, Misuzu cũng thẫn thờ mất một lúc lâu.</p>
+
+      <p>Tôi thử nhớ lại xem cậu ấy có thích suối nước nóng đến thế không, nhưng ký ức bảo không hề.</p>
+
+      <p>Hay là do mệt mỏi quá độ nên mới thế chăng?</p>
+
+      <p>Nếu đúng vậy thì chọn chỗ này quá hợp lý còn gì.</p>
+
+      <p class="dialogue">「Cậu có mang bộ đồ tắm theo rồi đúng không?」</p>
+
+      <p>Bước trên tấm thảm sàn có cảm giác hơi dính chân, tôi hỏi thì cậu ấy khẽ gật đầu.</p>
+
+      <p>Vậy là ổn rồi.</p>
+
+      <p>Tôi bấm màn hình máy bán vé tự động, mua hai vé học sinh sơ trung. Nếu không mang khăn các thứ thì sẽ mất thêm năm trăm yên phụ phí, tốn ví quá nên tôi đã chuẩn bị sẵn đồ ở nhà mang đi cho tiết kiệm.</p>
+
+      <p>Sau tiếng máy móc <em>lạch cạch</em>, hai tấm vé trượt xuống khe nhận vé.</p>
+
+      <p class="dialogue">「Cái này của Misuzu nhé. À, chìa khóa tủ giày cũng phải gửi lại quầy nên lấy sẵn ra đi.」</p>
+      <p class="dialogue">「Cậu rành quá nhỉ. Cậu hay đến đây lắm à?」</p>
+      <p class="dialogue">「Cũng không hẳn. Mới là lần thứ hai thôi.」</p>
+
+      <p>Lần đầu tiên là mấy tháng trước tình cờ đi ngang qua nên tiện ghé vào. Lúc đó nghĩ bụng chắc Misuzu sẽ thích chỗ thế này lắm. Trải nghiệm khá ổn nên lần này tôi mới chọn lại nơi này làm chỗ nghỉ ngơi.</p>
+
+      <p>Bất chợt nhìn sang Misuzu, thấy cậu ấy hơi thẫn thờ một chút rồi như chợt nhớ ra điều gì, đôi môi khẽ run lên, xong lại im bặt.</p>
+
+      <p>Trông cậu ấy vẫn cứ là lạ sao ấy.</p>
+
+      <p>Làm thủ tục ở quầy lễ tân xong, tôi vén tấm rèm bước vào phòng thay đồ.</p>
+
+      <p>……Nhưng mà.</p>
+
+      <p class="dialogue">「Misuzu? Cậu không vào à?」</p>
+
+      <p>Misuzu đứng chôn chân ngay trước tấm rèm, gương mặt căng cứng.</p>
+
+      <p>Tôi quay lại đứng trước mặt cậu ấy.</p>
+
+      <p class="dialogue">「Mau vào đi chứ.」</p>
+
+      <p>Gọi thế mà cậu ấy vẫn cứ đứng im như tượng.</p>
+
+      <p>À không, riêng đôi mắt thì cứ đảo qua đảo lại lia lịa. Thấy cậu ấy làm được trò đó cũng tài thật, nhưng cứ đứng đây mãi thì chẳng đi tới đâu nên tôi nắm lấy tay Misuzu.</p>
+
+      <p class="dialogue">「Á.」</p>
+      <p class="dialogue">「Nào, đi thôi.」</p>
+
+      <p>Đứng chắn ngay lối đi thế này sẽ làm phiền người khác mất.</p>
+
+      <p>Tôi kéo tay cậu ấy đi xềnh xệch, được nửa đường thì không thấy kháng cự nữa. Có vẻ cậu ấy đã bắt đầu tự bước đi.</p>
+
+      <p>……Chẳng lẽ Misuzu mệt đến mức đi cũng không nổi nữa sao?</p>
+
+      <p>Vào tới phòng thay đồ, tôi bắt đầu cởi áo khoác trước dãy tủ trống ở góc phòng.</p>
+
+      <p>Misuzu trông cứ thu nhỏ người lại, mãi một lúc sau mới mở cánh tủ bên cạnh tôi.</p>
+
+      <p>Gương mặt Misuzu bị cánh cửa tủ che khuất chẳng nhìn rõ. Cậu ấy định cởi chiếc áo khoác dạ đang mặc, nhưng bàn tay nắm gấu áo cứ run bần bật một lúc rồi lại buông thõng xuống, lặp đi lặp lại mãi.</p>
+
+      <p>Thấy kỳ quặc quá rồi nên tôi đành lên tiếng.</p>
+
+      <p class="dialogue">「Misuzu? Hay là cậu không thích mấy chỗ thế này à?」</p>
+      <p class="dialogue">「……Không, không phải thế đâu……」</p>
+      <p class="dialogue">「Thế à? ……Vậy thì được rồi.」</p>
+
+      <p>Tạm thời tôi cứ thay đồ trước đã. Tôi cởi từng chiếc cúc áo sơ mi đen, tuột khỏi vai rồi ném vào tủ. À khoan, vứt thế này sẽ bị nhăn mất. Tôi lại lấy ra gấp gọn rồi mới cất vào.</p>
+
+      <p>Chiếc váy xếp ly màu xám tro cũng được tháo khóa tuột xuống. Một luồng gió hơi lạnh lùa qua đùi. Hơi rét một chút.</p>
+
+      <p>Tôi chỉ còn mỗi đồ lót nữa là xong, không biết Misuzu thế nào rồi.</p>
+
+      <p>……Cậu ấy mới cởi xong mỗi chiếc áo khoác.</p>
+
+      <p>Đứng chờ nữa thì lạnh quá, sao đây nhỉ?</p>
+
+      <p class="dialogue">「……Misuzu? Tớ vào trước nhé.」</p>
+      <p class="dialogue">「……Á, t-tớ vào ngay đây.」</p>
+
+      <p>Câu trả lời hơi nghẹn lại. Hay là Misuzu cũng đang thấy lạnh chăng?</p>
+
+      <p>Gạt suy nghĩ sang một bên, tôi cởi nốt đồ lót. ……Quả nhiên hơi lạnh thật.</p>
+
+      <p class="dialogue">「Tớ vào trước đấy.」</p>
+      <p class="dialogue">「Á…… ừ.」</p>
+
+      <p>Lúc đi ngang qua sau lưng Misuzu để dặn, hình như đã lâu lắm rồi hai đứa mới chạm mắt nhau. Đôi mắt cậu ấy hơi run rẩy trông thật lạ lùng.</p>
+
+      <p><em>Hóa ra lạnh quá cũng làm mắt run được cơ à</em> — tôi vừa nghĩ vậy vừa đặt tay lên cánh cửa kính.</p>
+
+      <div class="scene-break" aria-hidden="true">· · ·</div>
+
+      <p>Tôi nghĩ vòi sen ở nhà tắm công cộng nên được thiết kế dễ dùng hơn mới phải. Hoặc ít ra nên đổi nút ấn thành van vặn như vòi nước thường ấy.</p>
+
+      <p>Đang xả nước lên mặt mà được vài giây lại tự động tắt ngóm, bất tiện chết đi được. Rốt cuộc tại sao lại thiết kế kiểu này vẫn là một bí ẩn muôn thuở.</p>
+
+      <p>Mà nghĩ cũng chẳng giải quyết được gì, tôi đành chấp nhận sống chung với sự bất tiện ấy, tiếp tục ấn nút lấy nước nóng.</p>
+
+      <p>Tóc đã ướt đẫm rồi, đến lúc gội đầu. Vừa định với tay lấy đồ trong giỏ mình mang theo thì ánh mắt tôi chạm phải chai dầu gội đặt sẵn của quán.</p>
+
+      <p>Màu xanh dương. Kích cỡ vừa phải, trơn tuột không họa tiết. Miễn cưỡng mới đọc ra được dòng chữ “Dầu gội” đã mờ tịt.</p>
+
+      <p>Thỉnh thoảng đổi sang dùng loại khác xem sao cũng hay. Cứ đến mấy chỗ thế này là tự dưng lại muốn dùng thử đồ có sẵn, chắc chẳng phải mỗi mình tôi có tâm lý đó đâu.</p>
+
+      <p>Tôi với tay lấy chai màu xanh nhấn ra lòng bàn tay. Chất dầu màu trắng sữa đẹp mắt, hiếm khi lại có mùi cam quýt. Thường thì toàn mùi hoa hay thứ mùi thơm khó gọi tên nào đó cơ mà.</p>
+
+      <p>Tôi xoa đều ra hai tay rồi đưa lên tóc vò tạo bọt.</p>
+
+      <p class="dialogue">「……Xin lỗi để cậu đợi lâu.」</p>
+
+      <p>Đúng lúc đó, Misuzu bước tới ngồi xuống bên cạnh tôi.</p>
+
+      <p>Trông có vẻ lâu thật đấy. Mà vào được đến đây là tốt rồi.</p>
+
+      <p>Liếc nhìn Misuzu đang xả vòi sen bên cạnh, tôi chợt nhận ra thi thoảng ánh mắt Misuzu cứ hướng về phía mình. Có vẻ muốn giấu không cho tôi biết nên cậu ấy cứ cụp mắt xuống rồi lén liếc sang.</p>
+
+      <p>Người tôi có chỗ nào kỳ lạ sao? Tôi xoay người nhìn vào gương.</p>
+
+      <p>……Hình như hơi tròn ra một chút thì phải.</p>
+
+      <p>Chuyện giảm cân thì cứ cố gắng sau, nhưng đúng là Misuzu cực kỳ nhạy với thay đổi vóc dáng của tôi. Cậu ấy quản lý cả chế độ ăn uống cho tôi nên giúp ích rất nhiều. Quan trọng nhất là đồ cậu ấy nấu ngon cực kỳ.</p>
+
+      <p>Người ta bảo “nắm giữ dạ dày” chắc là chỉ cảm giác này đây. Đồ Misuzu nấu, dù là món gì cũng hợp khẩu vị tôi đến từng chút một.</p>
+
+      <p>……Á đau! Dầu gội rơi vào mắt rồi.</p>
+
+      <p>Tôi khẽ hắng giọng.</p>
+
+      <p>Dù sao đi nữa, Misuzu đã giúp đỡ tôi rất nhiều.</p>
+
+      <p>Hôm nay nhất định phải để cậu ấy được thư giãn thật thoải mái mới được.</p>
+
+      <p>Mang theo quyết tâm đó, tôi ấn nút vòi sen. Bọt dầu gội trôi dần xuống cống thoát nước. Rồi vừa xả được một nửa thì nước lại tắt phụt.</p>
+
+      <p>……Khởi đầu chẳng suôn sẻ chút nào.</p>
+
+      <div class="scene-break" aria-hidden="true">· · ·</div>
+
+      <p class="dialogue">「Aaaaaaaa~~~……」</p>
+
+      <p>Cứ ngâm mình vào suối nước nóng là tôi lại bất giác bật ra tiếng rên đầy mất hình tượng.</p>
+
+      <p>Sao bồn tắm ở nhà tắm công cộng lại có sức mạnh làm con người ta mềm nhũn ra thế này nhỉ? Biết đâu trong nước có pha chất gì kỳ lạ cũng nên.</p>
+
+      <p class="dialogue">「……Muối à?」</p>
+
+      <p>Hình như trong nước có lẫn muối thật. Quả nhiên có vị hơi mặn mặn. Với lại ban đầu nhìn màu nước đã hơi đen đen rồi.</p>
+
+      <p class="dialogue">「Misuzu cũng xuống ngâm đi. Ngồi trên đó lạnh lắm đấy.」</p>
+      <p class="dialogue">「……Vậy tớ xuống nhé.」</p>
+
+      <p>Misuzu ngồi xuống thành bể, chậm rãi thả từng chân vào nước. Từng cử chỉ đều toát lên vẻ thanh tao đẹp mắt, trông cứ như một bức tranh vậy.</p>
+
+      <p>Trạng thái của Misuzu vẫn kỳ lạ y như trước: lúc tắm vòi sen bị tôi phát hiện lén nhìn mà tôi chẳng nói gì nên cậu ấy vẫn cứ nhìn tiếp; mỗi lần tôi bắt chuyện đều khựng lại một nhịp mới trả lời; mới xuống ngâm được chút xíu mà mặt đã đỏ bừng như bị say nước nóng.</p>
+
+      <p>Xem ra cơ thể Misuzu đã tích tụ mệt mỏi nặng nề hơn tôi tưởng nhiều.</p>
+
+      <p>Tôi thoáng thấy áy náy. Dù là thần tượng nên cũng đành chịu, nhưng mà…</p>
+
+      <p class="dialogue">「Sao rồi? Có dễ chịu không?」</p>
+      <p class="dialogue">「Ừ. Thấy thư thái nhẹ nhõm hẳn ra.」</p>
+      <p class="dialogue">「Thế thì tốt quá.」</p>
+
+      <p>Nhìn Misuzu nhắm mắt tựa lưng vào thành bể, gương mặt dịu lại và thở ra một hơi thật sâu, khóe môi tôi cũng bất giác giãn ra.</p>
+
+      <p>Đúng rồi đấy. Misuzu phải mang vẻ mặt thế này mới đúng chứ.</p>
+
+      <p class="dialogue">「Tắm lộ thiên thích thật nhỉ.」</p>
+      <p class="dialogue">「Đúng thế. Bầu trời… nhìn thấy cả sao nữa, đẹp quá.」</p>
+      <p class="dialogue">「Thật này. Kia là Tam Giác Mùa Đông đúng không?」</p>
+      <p class="dialogue">「Ừ. Ngôi sao kia là Sirius, còn bên đó là Betelgeuse.」</p>
+
+      <p><em>「Còn ngôi sao này là…」</em> — Muốn nhìn theo đúng hướng ngón tay Misuzu chỉ lên trời, tôi nhích người lại sát bên cậu ấy. Đứng gần thì dễ nhìn hơn mà.</p>
+
+      <p class="dialogue">「Procyon.」</p>
+
+      <p>Theo đầu ngón tay Misuzu khẽ gọi tên là một ngôi sao ánh trắng đang nhấp nháy lấp lánh.</p>
+
+      <p>Tôi khẽ <em>「Ồ」</em> một tiếng, rồi ánh mắt liền chạm phải Misuzu.</p>
+
+      <p class="dialogue">「Sirius là ngôi sao sáng nhất đúng không?」</p>
+
+      <p>Nghe tôi hỏi, đôi mắt vừa chạm phải tôi khẽ rung lên rồi cụp xuống, ngay sau đó lại lập tức ngước lên bầu trời.</p>
+
+      <p class="dialogue">「……Người ta nói nó là ngôi sao sáng nhất trong các vì sao đấy.」</p>
+      <p class="dialogue">「Tức là Ngôi sao sáng nhất hả?」</p>
+
+      <p>Danh hiệu mà chúng tôi đang hướng tới.</p>
+
+      <p>Vẫn ngước mắt nhìn trời, Misuzu khẽ lắc đầu,</p>
+
+      <p class="dialogue">「“Ngôi sao đầu tiên” là chỉ ngôi sao xuất hiện sớm nhất trên bầu trời đêm, thường là sao Kim cơ.」</p>
+
+      <p>Cậu ấy chậm rãi giải thích.</p>
+
+      <p class="dialogue">「Còn Sirius không gọi là sao đầu tiên mà được gọi là sao cấp không đấy.」</p>
+      <p class="dialogue">「Ra là vậy. Cậu rành ghê ha.」</p>
+      <p class="dialogue">「Tại tớ thích ngắm bầu trời đêm mà.」</p>
+      <p class="dialogue">「Cậu cũng hay ngắm trăng nữa nhỉ.」</p>
+      <p class="dialogue">「Đúng rồi.」</p>
+
+      <p>Ngắm trăng rằm tháng tám cùng Misuzu là thông lệ hằng năm của hai đứa tôi. Hôm nay trên trời cũng đang treo một vầng trăng tròn vành vạnh.</p>
+
+      <p>Rời mắt khỏi bầu trời, tôi nhìn sang Misuzu. Cậu ấy đang thẫn thờ ngước nhìn lên trên.</p>
+
+      <p>Nhìn góc nghiêng đó, chẳng hiểu sao sống lưng tôi chợt thấy lành lạnh. Một cảm giác mong manh như thể cứ để yên thế này là cậu ấy sẽ tan biến đi đâu mất vậy.</p>
+
+      <p>Thỉnh thoảng tôi vẫn cảm thấy bầu không khí ấy tỏa ra từ Misuzu.</p>
+
+      <p>Từ hồi nhỏ đến giờ vẫn luôn như vậy.</p>
+
+      <p class="dialogue">「Hyaa!」</p>
+
+      <p>Tiếng kêu thất thanh kỳ quặc làm tôi giật mình tỉnh táo lại.</p>
+
+      <p>Nhìn sang mặt Misuzu, thấy đôi môi cậu ấy đang run lập cập, thái độ đột ngột trở nên kỳ quặc vô cùng. Mí mắt cũng giật liên hồi, còn cánh tay thì cứng đờ như hóa đá.</p>
+
+      <p class="dialogue">「C-c-cái……」</p>
+
+      <p>Misuzu phát ra âm thanh như cỗ máy bị hỏng.</p>
+
+      <p>Rốt cuộc là có chuyện gì vậy?</p>
+
+      <p class="dialogue">「Misuzu? Cậu làm sao thế?」</p>
+      <p class="dialogue">「Sao lại, cái đó…… ưư, á……」</p>
+
+      <p>Cậu ấy lắp bắp. Gương mặt đỏ bừng lên rõ mồn một. Từng giọt nước nhỏ tong tỏng từ mái tóc cúi gằm xuống, cảm giác như cả khả năng suy nghĩ của cậu ấy cũng đang rơi tõm xuống hồ nước nóng luôn rồi.</p>
+
+      <p>Sau mấy tiếng rên rỉ yếu ớt, cuối cùng Misuzu mới hé được đôi môi nhỏ nhắn.</p>
+
+      <p class="dialogue">「……Cánh tay…」</p>
+      <p class="dialogue">「Cánh tay?」</p>
+
+      <p>Cánh tay thì sao cơ? Tôi nhìn xuống cánh tay Misuzu, thấy có thứ gì đó màu da người đang vươn tới đó. Lần ngược lại, hóa ra nó xuất phát từ chính người tôi.</p>
+
+      <p>Tức là cánh tay và bàn tay của tôi.</p>
+
+      <p>……Hả?</p>
+
+      <p>Tay tôi đang nắm chặt lấy cánh tay của Misuzu.</p>
+
+      <p class="dialogue">「Á, cái này, tại vì…」</p>
+
+      <p>Tôi cuống cuồng định giải thích. Tự dưng bị nắm lấy tay thế kia ai mà chẳng giật mình.</p>
+
+      <p>Tôi vắt óc tìm lý do.</p>
+
+      <p><em>Chẳng hiểu sao tự dưng lại nắm lấy</em> — không được, nói thế chẳng giải quyết được gì. <em>Tại tay cậu gầy quá thấy lo nên nắm</em> — đúng là gầy thật nhưng nghe vô nghĩa quá.</p>
+
+      <p>À thì, à thì——</p>
+
+      <p class="dialogue">「T-tay! Chắc cậu mỏi lắm rồi nên để tớ bóp tay cho!」</p>
+
+      <p><em>Trời ơi, đồ ngốc nhà mình. Lý do kiểu gì thế không biết.</em></p>
+
+      <p class="dialogue">「Hả…」</p>
+
+      <p>Misuzu cũng ngẩn người ra.</p>
+
+      <p class="dialogue">「N-nào. Đưa tay đây đi.」</p>
+
+      <p>Nhưng lỡ nói ra rồi thì chẳng dễ gì rút lại được, đành phải đâm lao theo lao thôi. Tôi vốn chỉ biết sống theo kiểu này nên đành chịu.</p>
+
+      <p>Misuzu cử động cơ thể đang cứng đờ một cách gượng gạo như sắp kêu <em>rắc rắc</em>, rồi đặt bàn tay mình vào tay tôi.</p>
+
+      <p>Tôi trượt tay từ cánh tay cậu ấy xuống dần tới lòng bàn tay. Da mịn thật đấy — tôi vừa thầm nghĩ vừa ngắm làn da trong suốt như sắp tan vào dòng nước ấy.</p>
+
+      <p>Da của Misuzu lúc nào cũng đẹp. Trắng trẻo, mịn màng. Lại còn khi ánh sáng chiếu vào thì bóng mượt ẩm ướt hệt như sứ trắng, tỏa ra vẻ đẹp như một món đồ được chế tác tinh xảo.</p>
+
+      <p>Từ hồi bé đến giờ nhìn mãi mà vẫn chẳng hề thay đổi.</p>
+
+      <p>Cảm giác mong manh như chỉ cần chạm mạnh một chút là sẽ vỡ tan cũng vẫn y nguyên như thế.</p>
+
+      <p class="dialogue">「Vậy…… tớ làm đây nhé.」</p>
+
+      <p>Chạm được tới lòng bàn tay cậu ấy, tôi nhẹ nhàng ấn ngón tay xuống.</p>
+
+      <p><em>Á. Mềm thật đấy.</em></p>
+
+      <p>Tự chạm vào tay mình tôi chỉ thấy cảm giác thịt da bình thường, vậy mà hễ chạm vào tay Misuzu là lại nảy ra suy nghĩ ấy.</p>
+
+      <p>Từ giữa lòng bàn tay, tôi dịch ngón tay ra phần da giữa các ngón mà xoa nhẹ.</p>
+
+      <p>Mềm mềm êm êm. Chạm vào thích tay lắm.</p>
+
+      <p class="dialogue">「Ưm……」</p>
+      <p class="dialogue">「……Đau à?」</p>
+      <p class="dialogue">「Không……」</p>
+
+      <p>Nhìn sang Misuzu, thấy cậu ấy dùng tay kia vén lọn tóc mai ẩm ướt, đôi mắt phản chiếu mặt nước đang lấp lánh ánh trăng. Như soi trong gương, đôi mắt màu hoa tử đằng của Misuzu cũng long lanh ánh nước.</p>
+
+      <p>Đối lập với làn da trắng ngần là đôi gò má ửng hồng màu hoa anh đào tươi tắn.</p>
+
+      <p>Quả nhiên là đẹp thật đấy.</p>
+
+      <p class="dialogue">「Chỗ này có dễ chịu không?」</p>
+
+      <p>Vừa hỏi vừa chậm rãi ấn vào phần đệm thịt gốc ngón cái, Misuzu khẽ bật ra một hơi thở.</p>
+
+      <p class="dialogue">「……Á, có……」</p>
+
+      <p>Cậu ấy đưa tay che miệng, giọng nói run rẩy đáp lại.</p>
+
+      <p>Dễ chịu thì tốt rồi.</p>
+
+      <p>Tôi tiếp tục xoa bóp nhẹ quanh cổ tay rồi nắn phần thịt mềm bên dưới ngón út.</p>
+
+      <p class="dialogue">「Ưm…… phù, ư……」</p>
+
+      <p>Mỗi lần như vậy, Misuzu lại để lộ vẻ mặt mơ màng rồi khẽ phát ra tiếng rên nhỏ.</p>
+
+      <p>Bầu không khí ấy…… là gì thế nhỉ? Một cảm giác tôi chưa từng thấy ở cậu ấy bao giờ, khiến lòng tôi dâng lên xúc cảm thật kỳ lạ.</p>
+
+      <p>Tôi muốn làm cho cậu ấy nhiều hơn nữa. Muốn nhìn gương mặt cậu ấy rõ hơn nữa.</p>
+
+      <p>Với cái đầu đang lơ mơ, tôi dùng ngón giữa nhẹ nhàng miết qua giữa lòng bàn tay rồi vuốt dọc cổ tay cậu ấy.</p>
+
+      <p class="dialogue">「Á…… ư……」</p>
+
+      <p>Một tiếng kêu lớn hơn hẳn bất giác thoát ra, lọt vào tai tôi. Âm thanh vang nhẹ trong không gian, tiếng vọng trầm đục làm trái tim tôi run lên.</p>
+
+      <p>Suy nghĩ rằng Misuzu thật <em>đẹp</em> trong đầu tôi dần biến đổi thành một thứ khác hẳn.</p>
+
+      <p class="dialogue">「Đáng yêu quá……」</p>
+      <p class="dialogue">「Á, hả……」</p>
+
+      <p>Tôi xích sát lại gần, mặt nước chao đảo kêu lên tiếng <em>lõm bõm</em>. Giọt nước bắn vào thành đá sau lưng văng lên khóe môi tôi.</p>
+
+      <p>……Mặn quá.</p>
+
+      <p>Chẳng rõ đó là nước suối nóng hay là giọt mồ hôi lăn xuống nữa.</p>
+
+      <p>Nhưng chuyện đó lúc này chẳng còn quan trọng chút nào.</p>
+
+      <p>Trong đầu tôi lúc này chỉ còn tràn ngập duy nhất hình bóng của Misuzu.</p>
+
+      <p class="dialogue">「Misuzu…… để tớ bóp nốt tay bên kia cho.」</p>
+      <p class="dialogue">「Á, ưư……」</p>
+
+      <p>Cảm giác mặt đá dưới người hơi dịch chuyển. Đúng lúc ấy, vai tôi khẽ chạm vào vai Misuzu. ……Á, cậu ấy giật nảy mình.</p>
+
+      <p>Tôi thuận đà vươn tay định nắm lấy bàn tay đang che miệng của cậu ấy.</p>
+
+      <p class="dialogue">「Ma-Mari-chan!」</p>
+
+      <p>Ngay lập tức, Misuzu đứng bật dậy làm nước bắn tung tóe cái <em>ào</em>. Cả tầm mắt tôi ngập tràn sắc da và làn nước đen thẫm.</p>
+
+      <p class="dialogue">「T-tớ lên trước đây nhé!」</p>
+      <p class="dialogue">「Ơ, khoan—」</p>
+
+      <p>Chưa kịp nói hết câu, Misuzu đã vội vã bước ra khỏi bể đi mất.</p>
+
+      <p>Mặt nước dập dềnh lên xuống quanh ngực và cổ truyền hơi nóng vào người tôi, rồi chẳng mấy chốc lại lặng ngắt như tờ. Dấu vết sự hiện diện của Misuzu ở đó nhanh chóng tan biến.</p>
+
+      <p>Hồ tắm lộ thiên chỉ còn lại một mình bỗng có chút gió lạnh. Rõ ràng vừa nãy vẫn còn ấm áp thế cơ mà.</p>
+
+      <p class="dialogue">「……Ủa?」</p>
+
+      <p>Tôi chợt chạm mắt với hình ảnh chính mình phản chiếu trên mặt nước đen. So với nước thường, mặt nước sẫm màu dường như soi rõ màu sắc và hình dáng chẳng khác nào tấm gương.</p>
+
+      <p>Tôi ở trong đó, gương mặt cũng ửng màu hoa anh đào y hệt Misuzu vừa nãy, còn đôi mắt thì ướt át long lanh như vầng trăng tròn in đáy hồ.</p>
+
+      <p>Sao tôi cũng lại mang vẻ mặt thế này chứ?</p>
+
+      <p>Giữa hơi thở nóng rực vừa phả ra, tôi chợt nhận ra một âm thanh.</p>
+
+      <p>Tiếng <em>thình thịch, thình thịch</em> dội mạnh vào màng nhĩ.</p>
+
+      <p>Cái này thì nghĩ thế nào cũng chỉ có thể là…</p>
+
+      <p class="dialogue">「……Cái gì thế này?」</p>
+
+      <p>Trái tim tôi đang đập dồn dập hệt như vừa chạy nước rút xong.</p>
+
+      <p>Cảm giác này rốt cuộc là gì vậy chứ?</p>
+
+      <div class="chapter-break" aria-hidden="true">✦</div>
+
+      <p>Đã bước sang năm ba sơ trung được một quãng thời gian.</p>
+
+      <p>Mari-chan đã hoàn toàn dốc lòng quyết tâm trở thành thần tượng, ngày nào cũng nỗ lực hết mình.</p>
+
+      <p>Tôi luôn mong có thể làm điểm tựa cho Mari-chan nên ngày nào cũng cố làm đủ mọi thứ giúp cậu ấy, nhưng dạo gần đây Mari-chan có vẻ hơi căng thẳng nên ngày càng ít chịu lắng nghe tôi hơn.</p>
+
+      <p>Mỗi lần như thế, lòng tôi lại đau nhói.</p>
+
+      <p>Cứ đà này, chắc chắn một ngày nào đó cậu ấy sẽ kiệt sức mà vỡ vụn mất.</p>
+
+      <p>Giá mà cậu ấy chịu nghỉ ngơi dù chỉ một chút, chậm lại một chút, sống theo nhịp điệu của riêng mình như hồi tiểu học thì tốt biết mấy. Tôi luôn mong như vậy.</p>
+
+      <p>Dù tôi có khuyên nhủ bao nhiêu lần, cậu ấy vẫn nhất quyết không chịu dừng lại. Thế là đôi khi tôi cũng đâm ra nóng nảy, lỡ thốt ra những lời nặng nề làm tổn thương cậu ấy.</p>
+
+      <p>Mỗi lần vậy, Mari-chan lại bị tổn thương, mang vẻ mặt chực khóc rồi bỏ đi đâu mất.</p>
+
+      <p>Tại sao mọi chuyện lại thành ra thế này nhỉ?</p>
+
+      <p>Lần cuối cùng hai đứa nhìn thẳng vào mắt nhau, thong thả trò chuyện là từ bao giờ rồi?</p>
+
+      <p>Tôi phải làm sao bây giờ?</p>
+
+      <div class="scene-break" aria-hidden="true">· · ·</div>
+
+      <p>Tôi đã cãi nhau với Mari-chan. Với cả Rin-chan nữa.</p>
+
+      <p>SyngUp! cũng đang đi đến hồi tan rã.</p>
+
+      <p>Căn phòng cũng chỉ còn lại một mình tôi. Căn phòng vắng bóng Mari-chan bỗng trở nên rộng rãi đến kỳ lạ. Tôi cũng phải mau thu dọn đồ đạc để chuyển sang phòng đơn thôi.</p>
+
+      <p>Tôi lặng lẽ nhặt từng dấu vết cuộc sống vương vãi trong phòng bỏ từng món vào thùng các-tông.</p>
+
+      <p>Mỹ phẩm, đồ dùng học tập, dụng cụ dọn dẹp cho đến chăn gối. Nhìn từng món đồ từ lớn đến nhỏ lần lượt nằm gọn trong thùng, trong lòng tôi ngược lại có thứ cảm xúc cứ thế tràn đầy lên.</p>
+
+      <p>Nỗi buồn khi cãi nhau rồi phải xa cách Mari-chan, sự hối hận, nỗi bực dọc với chính bản thân mình. Thứ nằm sâu dưới đáy làm dấy lên tất cả những cảm xúc ấy rốt cuộc là gì?</p>
+
+      <p>Sau khi mọi chuyện đã thành ra thế này, tôi chẳng còn đủ tự tin để gọi mình là bạn thuở nhỏ, là bạn thân của cậu ấy nữa.</p>
+
+      <p>Bạn thuở nhỏ. Bạn thân. Bạn bè. Người quen. Người dưng. Mối quan hệ của chúng tôi bây giờ nên gọi bằng cái tên nào cho xứng đáng?</p>
+
+      <p>Còn tôi, tôi muốn mối quan hệ này được gọi bằng cái tên nào đây?</p>
+
+      <p class="dialogue">「……Á đau.」</p>
+
+      <p>Trong lúc sắp xếp sách vở, tôi bị mép giấy cứa đứt đầu ngón tay.</p>
+
+      <p>Từ vệt đỏ mảnh rỉ ra một giọt máu nhỏ xíu.</p>
+
+      <p>Băng cá nhân thì tôi đã cất gọn vào thùng mất rồi.</p>
+
+      <p>Vết thương cũng chẳng sâu lắm, cứ để vậy chắc cũng không sao.</p>
+
+      <p>Nếu Mari-chan còn ở đây, chắc cậu ấy sẽ bảo <em>「Cậu làm cái gì thế hả」</em> rồi cuống cuồng băng bó giúp tôi như thể chuyện nghiêm trọng lắm vậy.</p>
+
+      <p>……Bây giờ thôi đừng nghĩ về cậu ấy nữa.</p>
+
+      <p>Lúc này tôi chỉ biết dùng ngón tay miết nhẹ giọt máu đang rỉ ra, chờ nó tự cầm lại.</p>
+
+      <p>Tạm thời tôi tiếp tục dọn sách từ trên kệ xuống.</p>
+
+      <p>Sách nấu ăn, sách về giữ gìn vóc dáng. Vài cuốn tiểu thuyết tôi tiện tay sưu tầm. Từng cuốn sách kêu lên tiếng <em>bộp bộp</em> khi xếp chồng vào trong thùng giấy.</p>
+
+      <p>Đang làm một cách vô thức như thế thì lúc nhấc một cuốn sách lên, vết thương vừa nãy nhói lên một cái làm tôi đánh rơi cuốn sách xuống sàn.</p>
+
+      <p>Mình đang làm cái gì không biết nữa.</p>
+
+      <p>Tôi chậm chạp cúi xuống nhặt lên, vô tình nhìn vào trang bìa.</p>
+
+      <p>Đó là cuốn sách tôi tiện tay mua ở hiệu sách không vì lý do gì đặc biệt, chỉ vì thấy đó là tác phẩm mới của một nhà văn vừa đoạt giải cách đó không lâu.</p>
+
+      <p>Cứ thế, tôi nhìn chằm chằm vào trang bìa. Lạ lùng thay, ánh mắt tôi chẳng thể rời khỏi một chữ trong nhan đề.</p>
+
+      <p class="stark">Yêu.</p>
+
+      <p>Đúng rồi. Cuốn tiểu thuyết này là tuyển tập sáu truyện ngắn khắc họa nhiều dáng hình khác nhau của tình yêu.</p>
+
+      <p>Trong đó tôi ấn tượng nhất với câu chuyện thứ ba, miêu tả thật tỉ mỉ hành trình của nhân vật chính chưa từng yêu lần nào dần nhận ra bản chất thứ cảm xúc giấu kín trong lòng mình.</p>
+
+      <p>Tôi chậm rãi nhớ lại. Một phương pháp mà nhân vật chính được người khác chỉ cho để tự kiểm chứng xem mình có đang yêu hay không.</p>
+
+      <p class="thought-break">—— Đặt tay lên ngực, nhắm mắt lại và chậm rãi nghĩ về người ấy.<br />Phía sau mí mắt, tôi hiện lên hình bóng cô ấy quay lưng bước đi khỏi tôi.</p>
+
+      <p class="thought-break">—— Hít một hơi thật sâu, rồi khẽ gọi tên người ấy.<br />「————」</p>
+
+      <p class="thought-break">—— Và nếu như lồng ngực cậu thắt lại đau nhói, hay trái tim bắt đầu đập loạn nhịp không yên.<br />Như bị ai đó bóp nghẹt, như toàn bộ không khí trong phổi bị ép trào ra ngoài, đau đớn khôn nguôi. Dưới lòng bàn tay áp trên ngực, tôi cảm nhận rõ nhịp đập đang trào dâng.</p>
+
+      <p class="thought-break">—— Thì chắc chắn, cậu đã phải lòng người ấy rồi.</p>
+
+      <p>……À, không thể nào, sao lại thế được. Tôi…</p>
+
+      <p class="dialogue">「Tôi, với Mari-chan——」</p>
+
+      <p>Tôi đã nhận ra mất rồi.</p>
+
+      <p>Mối quan hệ đã đổ vỡ này, mối quan hệ mà tôi chẳng biết phải đặt tên là gì này.</p>
+
+      <p>Lý do sâu thẳm trong tim khiến tôi cảm thấy tiếc nuối đến nhường này.</p>
+
+      <p class="stark">Là bởi tôi đã đem lòng yêu Mari-chan — yêu Tsukimura Temari mất rồi.</p>
+
+      <p>…….</p>
+
+      <p>Một lát sau, tôi nhẹ nhàng đặt cuốn tiểu thuyết trên tay vào trong thùng các-tông, rồi dùng băng keo dán kín nắp lại. Dán hai lớp liền, để nó không bao giờ mở ra được nữa.</p>
+
+      <p>Sau đó, trong căn phòng trống trải tĩnh lặng chỉ còn lại một mình, chỉ còn vang lên âm thanh tôi tiếp tục thu dọn những món đồ còn sót lại.</p>
+
+      <div class="chapter-break" aria-hidden="true">✦</div>
+
+      <p>Nhìn qua cửa sổ lớp học thấy những nụ hoa đã bắt đầu nhú trên cành anh đào trồng gần đó, tôi chợt nghĩ <em>à, mùa xuân sắp đến rồi</em>.</p>
+
+      <p>Dù đã sang tháng Hai và đón tiết Lập Xuân theo lịch, nhưng vẫn còn kéo dài những ngày gió mang theo cái lạnh hanh khô của mùa đông thổi tung mái tóc.</p>
+
+      <p>Thế nhưng cứ đến tầm thời gian này, tôi lại cảm nhận được bầu không khí có phần xôn xao lan khắp học viện. Năm nay cảm giác ấy lại càng rõ rệt hơn bội phần.</p>
+
+      <p>Chính bản thân tôi cũng chẳng nằm ngoài bầu không khí ấy, cảm giác như đang bị làn gió đầu xuân đẩy nhẹ từ sau lưng vậy.</p>
+
+      <p>Năm ba cao trung. Khoảng thời gian ngay sát lễ tốt nghiệp. Dù muốn hay không, tôi vẫn chẳng thể nào thôi bận tâm về chặng đường phía trước.</p>
+
+      <p class="dialogue">「Temari này…」</p>
+
+      <p>Giờ ra chơi. Kotone ngồi ngược trên ghế, vừa cầm thanh bánh que phủ sô-cô-la vung vẩy chỉ về phía tôi vừa lên tiếng.</p>
+
+      <p class="dialogue">「Tốt nghiệp xong cậu tính sao?」</p>
+      <p class="dialogue">「Tính sao là sao cơ……」</p>
+
+      <p>Tốt nghiệp xong đương nhiên là gia nhập công ty quản lý, hoạt động với tư cách thần tượng chuyên nghiệp—— mà khoan đã.</p>
+
+      <p class="dialogue">「Cậu biết thừa tớ đậu vòng tuyển chọn rồi còn gì.」</p>
+
+      <p>Học sinh Học viện Hatsuboshi đều được tham gia kỳ tuyển chọn vào công ty 100 Pro. Tôi tất nhiên đã tham gia, thậm chí đã chính thức có suất gia nhập. Kotone cũng giống tôi nên làm gì có chuyện cậu ta không biết.</p>
+
+      <p class="dialogue">「À không, không phải chuyện đó.」</p>
+      <p class="dialogue">「……Ý cậu là sao?」</p>
+      <p class="dialogue">「Chỗ ở ấy. Đâu thể ở mãi ký túc xá được.」</p>
+
+      <p>Ra là chuyện đó.</p>
+
+      <p>Đúng thật, tốt nghiệp rồi thì không thể ở ký túc xá nữa, phải đi thuê phòng ở đâu đó mới được.</p>
+
+      <p class="dialogue">「Tớ quên khuấy mất luôn đấy.」</p>
+      <p class="dialogue">「Hả? Bình thường ai lại quên chuyện đó chứ.」</p>
+      <p class="dialogue">「Tại mấy chuyện đó hầu như toàn Misuzu lo giúp tớ không à.」</p>
+      <p class="dialogue">「À…… ừ thì, cũng tưởng tượng ra được thật……」</p>
+
+      <p>Kotone liếc mắt lên trần nhà, gượng cười một cái trông méo xệch. Bình thường cậu ta cười giỏi lắm cơ mà, hôm nay có vẻ phong độ hơi kém.</p>
+
+      <p>Mà quan trọng hơn là chuyện của Misuzu.</p>
+
+      <p class="dialogue">「Temari này, cậu có đang ỷ lại quá mức không đấy?」</p>
+      <p class="dialogue">「Chuyện đó…… không cần cậu nhắc tớ cũng tự biết rồi.」</p>
+
+      <p>Nghe Kotone nói, tôi mới thực sự tự ý thức lại.</p>
+
+      <p>Tôi đã quá ỷ lại vào Misuzu rồi.</p>
+
+      <p>Đến cả chuyện hệ trọng liên quan tới tương lai mà cũng giao phó hết cho Misuzu thì thật chẳng ổn chút nào.</p>
+
+      <p>Misuzu lúc nào cũng hiểu tôi chẳng cần tôi phải mở lời, nên tôi cứ thế coi điều đó là hiển nhiên.</p>
+
+      <p>Tôi cũng đã mười tám tuổi rồi. Nếu không tự lo được chuyện của mình thì tôi sẽ mãi mãi chỉ là một đứa trẻ con mất. Như vậy thì không được.</p>
+
+      <p>Thế nhưng những thứ thuộc về mặt nhận thức thế này chẳng phải chuyện thời gian có thể tự giải quyết. Trong dòng thời gian chẳng bao giờ ngừng lại, tôi chỉ có thể tự nỗ lực thay đổi mà thôi.</p>
+
+      <p>Mà từ trước đến giờ tôi cũng toàn sống theo kiểu ấy nên lần này chắc chắn sẽ làm được. Chắc thế. Không, nhất định phải làm được.</p>
+
+      <p class="dialogue">「Còn Kotone thì sao?」</p>
+      <p class="dialogue">「Tớ á? Tớ tính tạm thời về lại nhà bố mẹ. Cũng thuộc vùng Kanto nên chắc không ảnh hưởng gì tới công việc đâu.」</p>
+      <p class="dialogue">「Ra thế.」</p>
+
+      <p>Nhà Kotone hình như ở Saitama thì phải. Tôi từng thấy cậu ta cuối tuần hay về nhà, chắc từ đây đi cũng khá gần.</p>
+
+      <p>Còn tôi nếu về tận Kyoto thì chắc chắn sẽ bất tiện cho công việc trên này, nên kiểu gì cũng phải thuê phòng ở đâu đó.</p>
+
+      <p class="dialogue">「Mà này, cậu có tiết kiệm tiền không đấy?」</p>
+      <p class="dialogue">「Tiết kiệm á? Để làm gì?」</p>
+      <p class="dialogue">「Ra ở riêng tốn kém phết đấy nhé. Tớ nghĩ tranh thủ từ giờ để dành dần đi thì hơn.」</p>
+      <p class="dialogue">「Ra là vậy…… ừ, tớ cũng có tiết kiệm mà.」</p>
+
+      <p>May mắn là nhờ công việc thần tượng tôi cũng kiếm được kha khá. Tôi chia riêng phần tiêu vặt với phần tiết kiệm nên vẫn còn dư dả một khoản tương đối.</p>
+
+      <p>Thế nhưng có gì đó hơi cấn cấn. Một từ nào đó trong lời Kotone vừa nói cứ chặn ngang cổ họng khiến tôi chẳng thể nuốt trôi ngay được.</p>
+
+      <p><em>Ưmm</em> — tôi trầm ngâm suy nghĩ.</p>
+
+      <p>Kotone vừa nhai bánh que sô-cô-la rôm rốp vừa mở to đôi mắt tròn xoe thân thiện nhìn tôi đầy khó hiểu. Trong khi tôi đang vắt óc suy nghĩ thế này.</p>
+
+      <p class="dialogue">「Ăn không?」</p>
+
+      <p>Tưởng tôi nhìn chằm chằm vì thèm ăn hay sao mà cậu ta chìa bánh ra, tôi lắc đầu từ chối. Lắc đầu mạnh vậy mà đầu óc cũng chẳng thông suốt hơn chút nào, ngược lại lời Kotone cứ lăn lóc mãi trong tâm trí trống rỗng của tôi.</p>
+
+      <p>Rốt cuộc cái gì khiến tôi thấy cấn đến thế nhỉ? Đáp án chắc chắn rất đơn giản, vậy mà mãi chẳng nghĩ ra. Có phải giống như thứ gì ở gần quá thì ngược lại lại chẳng nhìn thấy không?</p>
+
+      <p class="dialogue">「……À phải rồi, cậu đã hỏi xem Misuzu-chan định tính sao chưa đấy?」</p>
+      <p class="dialogue">「Hỏi Misuzu á?」</p>
+      <p class="dialogue">「Đương nhiên rồi. Tốt nghiệp xong thì Misuzu-chan cũng phải chuyển khỏi ký túc xá mà.」</p>
+
+      <p>À.</p>
+
+      <p>Hóa ra là thế.</p>
+
+      <p>Nghe Kotone nói tôi mới vỡ lẽ ra.</p>
+
+      <p>Thứ khiến tôi thấy cấn cấn nãy giờ chính là hai chữ <em>“ở riêng”</em> mà Kotone nhắc đến.</p>
+
+      <p>Bởi từ trước đến nay lúc nào tôi cũng ở cùng Misuzu, nên tôi cứ mặc nhiên đinh ninh rằng sau này chắc chắn cũng sẽ y như vậy mà chưa từng mảy may nghi ngờ.</p>
+
+      <p>Quả thực nghĩ kỹ lại, đâu có gì đảm bảo sau khi tốt nghiệp Misuzu sẽ sống chung với tôi, cũng chẳng có căn cứ nào chứng minh Misuzu muốn như thế.</p>
+
+      <p>Còn bản thân tôi thì sao?</p>
+
+      <p>Ngay từ lúc nảy ra suy nghĩ thế này đã chứng tỏ tôi chẳng hề ngại chuyện sống chung — đúng hơn là tôi thật sự muốn như vậy.</p>
+
+      <p>Dù vừa mới hạ quyết tâm sẽ rèn luyện tính tự lập và tự giác trong sinh hoạt, nhưng tôi đã quá quen với cuộc sống có Misuzu ở ngay bên cạnh rồi.</p>
+
+      <p>Ngay cả hồi sơ trung lúc cãi nhau, trong căn phòng chỉ có một mình tôi vẫn chẳng ngừng tìm kiếm bóng dáng Misuzu đấy thôi.</p>
+
+      <p class="dialogue">「Này, Kotone.」</p>
+
+      <p>Tôi bắt chuyện đúng lúc Kotone đang ngậm que bánh cuối cùng, cậu ta đáp lại bằng tiếng <em>「Ưmm?」</em> ngớ ngẩn.</p>
+
+      <p class="dialogue">「Nếu tớ muốn tốt nghiệp xong vẫn ở chung phòng với cậu ấy thì… có kỳ lạ không?」</p>
+      <p class="dialogue">「Hả…… à không, ừ thì…… gọi là kỳ thì cũng……」</p>
+
+      <p>Cậu ta ấp úng với vẻ mặt hơi khó xử.</p>
+
+      <p>Muốn nói gì thì nói toẹt ra cho nhanh đi. Cứ ngập ngừng thế kia làm tôi sốt ruột chết được.</p>
+
+      <p class="dialogue">「……Cậu muốn ở chung với cậu ấy đến thế cơ à?」</p>
+
+      <p>Kotone hơi hạ mày xuống, hỏi với vẻ ngạc nhiên.</p>
+
+      <p class="dialogue">「Không hẳn là muốn ở chung, mà kiểu không ở chung thì cứ thấy sai sai sao ấy……」</p>
+      <p class="dialogue">「Úi chà, nặng tình dữ. Đúng là trời sinh một cặp thật đấy.」</p>
+      <p class="dialogue">「Kh-không phải vì cô đơn hay gì đâu nhé! Đừng có hiểu lầm!」</p>
+      <p class="dialogue">「Rồi rồiii. Tớ biết rồi màaa.」</p>
+
+      <p>Kotone bật cười thích thú. Cái tên này đúng là…</p>
+
+      <p>……Mà thật ra những gì cậu ta nghĩ cũng đúng thật.</p>
+
+      <p>Rõ ràng chỉ là bạn thuở nhỏ, vậy mà lại cứ muốn ở cạnh nhau mãi thế này thì đúng là hơi kỳ cục, hay gọi là nặng tình cũng chẳng sai.</p>
+
+      <p>Nhưng tôi chẳng thấy đó là chuyện đáng xấu hổ chút nào. Điều hiển nhiên của tôi là của riêng tôi. Có khác người khác thì cũng đành chịu, nó vốn là như thế rồi.</p>
+
+      <p class="dialogue">「Thôi, muốn vậy thì cứ làm vậy đi. Nhưng cậu vẫn chưa nói gì với cậu ấy đúng không?」</p>
+      <p class="dialogue">「Chuyện đó thì, ừ……」</p>
+      <p class="dialogue">「Thế thì mau nói sớm đi nhé. Không khéo Misuzu-chan bị ai đó nẫng mất đấy.」</p>
+
+      <p>Cậu ta cố tình để lộ chiếc răng khểnh, nói với giọng trêu chọc đầy tinh quái.</p>
+
+      <p>Misuzu bị ai đó nẫng mất? Nghĩa là có khả năng cậu ấy sẽ dọn ra ở chung với một ai khác không phải tôi sao?</p>
+
+      <p>……Không, không đâu.</p>
+
+      <p>Làm gì có chuyện đó.</p>
+
+      <p>Tôi chẳng hề biết Misuzu có bầu không khí thân thiết kiểu đó với ai cả. Mà giả sử có đi nữa, cũng đâu thể đùng một cái dọn về ở chung được.</p>
+
+      <p>Thế nhưng, nếu lỡ chuyện đó xảy ra thật thì tôi lại thấy hơi khó chịu. Cảm giác như một góc mềm yếu trong tim vừa bị ai đó véo nhẹ một cái vậy.</p>
+
+      <p>Thật kỳ lạ quá đi.</p>
+
+      <p class="dialogue">「Kotone không định nẫng mất Misuzu đâu đúng không?」</p>
+      <p class="dialogue">「Hả? Tớ á? Quên đi. Misuzu-chan mặt thì đẹp đấy nhưng tính cách hơi khó chiều quá đi mất~……」</p>
+      <p class="dialogue">「……Ừ thì, công nhận. Chạy theo nhịp của cậu ấy đúng là bất khả thi thật.」</p>
+
+      <p>Suốt ngày lười biếng, bất đồng quan điểm suốt, nhưng lại cứ hay chiều chuộng người khác. Ai mà ở chung với Misuzu chắc bị cậu ấy xoay như chong chóng mất.</p>
+
+      <p>Riêng tôi thì quen rồi nên chẳng sao cả.</p>
+
+      <p>Chớp mắt một cái nhìn thẳng ra trước, tôi bắt gặp Kotone đang cười tủm tỉm đầy gian tà khiến tôi bất giác kêu lên một tiếng.</p>
+
+      <p class="dialogue">「G-gì thế?」</p>
+      <p class="dialogue">「Hửm? À. Tớ chỉ lại thấy hai người đúng là trời sinh một cặp thật thôi.」</p>
+      <p class="dialogue">「Ở chỗ nào cơ chứ?」</p>
+      <p class="dialogue">「Ở chỗ nào thì đương nhiên là……」</p>
+
+      <p>Ngừng lại một nhịp, đôi môi nhỏ của Kotone khẽ mở.</p>
+
+      <p>Câu nói truyền qua không khí lọt vào tai tôi, khẽ mơn trớn như chọc vào chỗ ngứa. Đầu ngón tay tôi bất giác khẽ giật, dâng lên cảm giác ngưa ngứa khó tả.</p>
+
+      <p>Ừ thì…… tôi cũng chẳng phủ nhận đâu.</p>
+
+      <p>Trước nụ cười toe toét của Kotone, tôi chỉ đáp lại bằng một tiếng thở dài.</p>
+
+      <div class="scene-break" aria-hidden="true">· · ·</div>
+
+      <p>Vừa về tới phòng, giọng nói <em>「Mừng cậu về」</em> của Misuzu liền vang tới.</p>
+
+      <p class="dialogue">「Tớ về rồi đây.」</p>
+
+      <p>Tôi hơi nâng giọng đáp lại, liền nghe tiếng đáp nhẹ bẫng như tiếng cười vọng ra.</p>
+
+      <p>Bước qua cửa, hơi ấm lập tức bao trùm lấy cơ thể. Hình như máy sưởi đang bật, nhưng hơn cả thế, chính cảm giác được trở về nơi thuộc về mình đã khiến cả người tôi thả lỏng hẳn ra.</p>
+
+      <p>Tôi đặt túi sách bên cạnh bàn học, treo áo khoác lên giá cho nhẹ người.</p>
+
+      <p>Liếc mắt sang phía Misuzu, thấy cậu ấy đang tựa lưng vào giường ngồi bên bàn thấp, chăm chú nhìn vào màn hình điện thoại.</p>
+
+      <p>Thấy Misuzu nghịch điện thoại thế này cũng hiếm phết. Hay là chỉ tại tôi ít để ý chứ thật ra cậu ấy vẫn hay dùng nhỉ?</p>
+
+      <p class="dialogue">「Cậu đang xem gì thế?」</p>
+
+      <p>Tò mò hỏi, cậu ấy liền đáp:</p>
+
+      <p class="dialogue">「À không, tớ cũng chẳng xem gì đặc biệt đâu.」</p>
+      <p class="dialogue">「Ra thế.」</p>
+
+      <p>Tôi vừa tháo đồng hồ đeo tay vừa đáp nhẹ.</p>
+
+      <p>Misuzu cũng là kiểu người rảnh rỗi lướt xem video ngắn giết thời gian sao? Trông chẳng giống kiểu người đó chút nào.</p>
+
+      <p>Tháo hết phụ kiện xong xuôi, tôi ngồi xuống sàn gỗ đối diện Misuzu. Sàn hơi lạnh nên tôi kéo chiếc đệm ngồi bị lệch gần đó lót xuống dưới người.</p>
+
+      <p>Căn phòng thật tĩnh lặng. Chỉ nghe thấy tiếng hít thở của tôi và Misuzu.</p>
+
+      <p>Tôi tì người lên bàn thấp, chống khuỷu tay áp má lên rồi hướng ánh mắt về phía Misuzu.</p>
+
+      <p>Đôi mắt cậu ấy cụp xuống nhìn điện thoại để lộ hàng mi dài. Dài thanh mảnh, lại hơi óng ánh ẩm ướt thật đẹp mắt.</p>
+
+      <p>Đôi mắt lúc nào cũng có vẻ ngái ngủ ấy, hễ ngắm kỹ từng đường nét lại khiến người ta bất giác bật ra tiếng thở cảm thán. Nếp mí đôi không quá rộng cũng chẳng quá hẹp, hội tụ trọn vẹn cả nét đáng yêu lẫn xinh đẹp.</p>
+
+      <p>Gò má cũng ửng hồng mềm mại, hẳn chạm vào sẽ êm tay lắm. Dù tôi chẳng bao giờ tự tiện chạm vào đâu.</p>
+
+      <p><em>Á, chạm mắt rồi.</em></p>
+
+      <p>Misuzu nghiêng đầu như hỏi có chuyện gì thế, rồi lặng lẽ nở nụ cười rạng rỡ, khóe môi nhỏ nhắn khẽ cong lên dịu dàng.</p>
+
+      <p>Một nụ cười tôi đã nhìn quen mắt rồi. Vậy mà chẳng bao giờ thấy chán. Bất cứ lúc nào đón nhận nụ cười này, lòng tôi cũng trở nên nhẹ bẫng êm dịu như được làn gió mát khẽ lay.</p>
+
+      <p>Cứ mang tâm trạng lâng lâng ngắm nhìn Misuzu một hồi, tôi lại dần thấy hơi bồn chồn khó ở. Chẳng hiểu sao thấy cậu ấy cứ nhìn chằm chằm vào điện thoại mãi thật chán chết đi được.</p>
+
+      <p>Mất công tôi ngồi ngay trước mặt thế này, đừng có chỉ mải nói chuyện với cái điện thoại đó chứ.</p>
+
+      <p class="dialogue">「……Misuzu. Hôm nay cậu làm gì thế?」</p>
+      <p class="dialogue">「Hôm nay á?」</p>
+      <p class="dialogue">「Ừ. Hôm nay ấy.」</p>
+
+      <p>Nghe tôi hỏi, cậu ấy ngẩng mặt lên chạm mắt tôi, rồi làm điệu bộ suy nghĩ, khẽ <em>「Ưmm」</em> một tiếng.</p>
+
+      <p class="dialogue">「Nói chuyện với mọi người trong lớp, rồi ngủ trưa…… ừm, cũng như mọi khi thôi.」</p>
+      <p class="dialogue">「Dạo này lớp 2 có vẻ vui nhỉ. Nghe tiếng cười nói rôm rả lắm.」</p>
+
+      <p>Nhất là giọng của Ume. Mà độ ồn ào của cô bé đó thì tôi đã thấm nhuần từ hồi năm nhất rồi.</p>
+
+      <p class="dialogue">「Ume-san hôm qua lẫn hôm kia đều mang truyện tranh đến, nên mọi người bàn tán sôi nổi lắm.」</p>
+      <p class="dialogue">「Chẳng biết chán nhỉ. Có khi ngày nào cũng nói đi nói lại mấy chuyện y hệt nhau ấy chứ?」</p>
+      <p class="dialogue">「Thế mà ngoài sức tưởng tượng, vui lắm đấy.」</p>
+      <p class="dialogue">「Hừm. Thôi, tớ cũng hiểu được phần nào.」</p>
+
+      <p>Chính tôi cũng ngày nào chẳng lặp đi lặp lại với Misuzu những cuộc trò chuyện chẳng đếm xuể bao nhiêu lần rồi. Vậy mà chưa từng thấy chán; dù chẳng đến mức mới mẻ mỗi ngày, nhưng chắc chắn mỗi ngày đều mang một sắc thái khác nhau.</p>
+
+      <p>Chắc cũng giống thế thôi. Suy cho cùng, chuyện trò vốn có ý nghĩa và niềm vui nằm ở chính bản thân việc được nói chuyện cùng nhau hơn là nội dung câu chuyện.</p>
+
+      <p>Và cốt lõi lúc nào cũng nằm ở việc <em>nói chuyện với ai</em>.</p>
+
+      <p>Mỗi khi trò chuyện với Misuzu thế này, tôi lại thấy lòng mình êm ả như đang nghe một khúc hát ru, nhưng đồng thời lại có cảm giác muốn chạy ùa lên phía trước. Lúc nói chuyện với Saki hay Kotone cũng có cảm giác tương tự, nhưng với Misuzu thì vẫn có gì đó hơi khác biệt.</p>
+
+      <p>Nói sao nhỉ — Saki và Kotone nắm lấy bàn tay tôi, còn Misuzu lại dường như nắm lấy một nơi nào đó sâu thẳm hơn nhiều bên trong tôi.</p>
+
+      <p class="dialogue">「Mari-chan có chuyện gì sao?」</p>
+      <p class="dialogue">「Tớ á?」</p>
+      <p class="dialogue">「Tại thấy trông cậu có vẻ đang suy nghĩ gì đó.」</p>
+      <p class="dialogue">「Thế à?」</p>
+
+      <p><em>「Đúng thế mà」</em> — cậu ấy đáp nhẹ.</p>
+
+      <p>Hóa ra tôi bị cậu ấy nhìn thấu mất chuyện đang mải nghĩ ngợi rồi. Dù cũng chẳng phải suy tư gì sâu xa, nhưng tôi hiểu sao cậu ấy lại để ý.</p>
+
+      <p class="dialogue">「Tớ cũng chẳng có chuyện gì đặc biệt đâu. Chỉ bị Saki với Kotone trêu chọc chút thôi.」</p>
+      <p class="dialogue">「Hai người đó nói chuyện gì thế?」</p>
+      <p class="dialogue">「Cậu tò mò chuyện đó cơ à?」</p>
+      <p class="dialogue">「Tò mò chứ.」</p>
+
+      <p>Misuzu hơi rướn người về phía bàn nói vậy, rồi ngay lập tức mí mắt khẽ giật nhẹ một cái, lại ngồi thẳng về tư thế cũ.</p>
+
+      <p class="dialogue">「À thì…… nói chút chuyện sau khi tốt nghiệp ấy mà.」</p>
+      <p class="dialogue">「Chuyện sau khi tốt nghiệp sao?」</p>
+      <p class="dialogue">「Ừ. À phải rồi——」</p>
+
+      <p>Tôi nhớ lại cuộc trò chuyện với Kotone.</p>
+
+      <p>Rằng nếu tốt nghiệp xong vẫn muốn ở chung thì nên nói sớm đi. Lời ấy hoàn toàn có lý.</p>
+
+      <p>Muốn nói thì chẳng phải ngay lúc này là thích hợp nhất sao? So với tự dưng mở lời đột ngột, nhân đà câu chuyện này mà nói sẽ tự nhiên hơn, đỡ ngượng hơn nhiều.</p>
+
+      <p>Tôi nuốt nước bọt, hít một hơi thật sâu. Không khí vốn không có trọng lượng bỗng như nặng trĩu và đặc quánh lại, suýt làm tôi nghẹn nơi cổ họng.</p>
+
+      <p>Ngay cả lúc thở ra cũng cảm giác như vướng víu dính đặc chẳng thoát nổi. Suýt chút nữa thì chỉ vì hít thở thôi mà tôi tự làm mình ngạt thở mất.</p>
+
+      <p>Tôi đặt tay lên ngực trấn an trái tim đang đập loạn nhịp, rồi mở lời:</p>
+
+      <p class="dialogue">「Misuzu. À thì, tớ có chuyện quan trọng muốn nói.」</p>
+      <p class="dialogue">「……Chuyện gì thế?」</p>
+      <p class="dialogue">「Tớ với Misuzu đã ở bên nhau biết bao nhiêu năm rồi nhỉ.」</p>
+      <p class="dialogue">「Đúng thế.」</p>
+
+      <p>Từ hồi bắt đầu có ký ức, ngoảnh lại đã luôn thấy Misuzu ở ngay bên cạnh. Sang nhà nhau ngủ lại, rồi chung sống trong cùng một căn phòng. Tần suất ở cạnh nhau cứ càng lớn lại càng nhiều thêm.</p>
+
+      <p class="dialogue">「Thế nên lúc nghĩ về quãng đường sau này ấy, tớ chẳng tài nào tưởng tượng nổi cảnh không có Misuzu ở bên cạnh.」</p>
+
+      <p>Được nói với nhau câu <em>「Tớ về rồi」</em> và <em>「Mừng cậu về」</em>, tuy là chuyện hiển nhiên nhưng lại khiến tôi vui lắm. Nơi để trở về luôn có người mình muốn gặp đang chờ đợi, điều đó sưởi ấm cả lòng tôi.</p>
+
+      <p class="dialogue">「Vậy nên, nếu Misuzu không phiền thì… à thì……」</p>
+
+      <p>Lời tiếp theo bỗng mắc nghẹn lại. Quả nhiên tôi chẳng tài nào che giấu nổi sự ngượng ngùng, nó cứ cồn cào ngưa ngứa mãi nơi cuống họng.</p>
+
+      <p><em>Ưư, ghét nhất là bị vấp đúng ngay khúc này. Rõ ràng muốn nói nốt cho nhanh cơ mà.</em></p>
+
+      <p class="dialogue">「Mari-chan.」</p>
+
+      <p>Đúng lúc tầm mắt tôi sắp quay cuồng, tiếng Misuzu gọi tên khiến tôi giật mình tỉnh táo lại.</p>
+
+      <p>Vội ngẩng lên nhìn, tôi thấy Misuzu đang nở một nụ cười dịu dàng.</p>
+
+      <p>Thế nhưng ngay lập tức, tôi chợt khựng lại.</p>
+
+      <p>Vẫn là nụ cười dịu dàng như thường lệ. Vậy mà lòng tôi lại dâng lên một chút cảm giác gợn gợn bất an. Vẻ mặt này, tôi đã từng nhìn thấy vài lần rồi.</p>
+
+      <p class="dialogue">「Tớ cũng có chuyện nhất định phải nói với cậu.」</p>
+
+      <p>Giọng nói chạm vào tai khiến sống lưng tôi khẽ ớn lạnh.</p>
+
+      <p><em>Là lúc nào nhỉ, mình đã thấy vẻ mặt này của Misuzu vào lúc nào rồi?</em></p>
+
+      <p class="dialogue">「Mari-chan. Sau khi tốt nghiệp——」</p>
+
+      <p>Tiếng tim đập <em>thình thịch</em> vang lên ngay bên tai.</p>
+
+      <p>Ánh mắt tôi dán chặt vào đôi môi đang hé mở của cậu ấy.</p>
+
+      <p class="thought-break">「Xin cậu hãy giữ khoảng cách với tớ nhé.」</p>
+
+      <p>Một tiếng <em>「Hả」</em> bật ra khỏi miệng tôi.</p>
+
+      <p>Khoang miệng tôi khô khốc, cổ họng rát buốt.</p>
+
+      <p>Vô vàn suy nghĩ đan xen hỗn loạn làm đầu óc tôi rối tung cả lên.</p>
+
+      <p><em>Bị ghét rồi sao? Mình làm gì không tốt à? Tại sao, mình đã làm sai chuyện gì chứ? Hay là đúng như lời Kotone nói, cậu ấy có người khác rồi?</em></p>
+
+      <p class="dialogue">「……Xin lỗi vì đột ngột nói thế này.」</p>
+
+      <p>Tôi nhìn Misuzu bằng đôi mắt run rẩy.</p>
+
+      <p>Trước nụ cười đầy vẻ khó xử ấy, mảnh ký ức nằm ngay trên cùng trong tâm trí đang đảo lộn của tôi liền ùa về bám chặt lấy.</p>
+
+      <p>Cảm giác quen thuộc trước vẻ mặt này của Misuzu không hề là ảo giác.</p>
+
+      <p>Khoảng cuối tiểu học cho đến giữa năm sơ trung, suốt quãng thời gian Misuzu có biểu hiện kỳ lạ ấy — cậu ấy đã rất nhiều lần mang vẻ mặt y hệt như thế này.</p>
+
+      <p>Vẻ mặt rõ ràng đang khổ sở, rõ ràng sắp khóc đến nơi, nhưng vẫn cố gồng mình mỉm cười.</p>
+
+      <p class="dialogue">「Mari-chan không hề có lỗi gì đâu. Tất cả đều là vì lý do riêng của tớ thôi.」</p>
+
+      <p>Misuzu chậm rãi buông từng lời.</p>
+
+      <p>Còn tôi chỉ biết cúi gằm mặt nhìn xuống sàn, bật ra mấy âm thanh khàn đặc chẳng thành câu trả lời.</p>
+
+      <p class="dialogue">「Vậy nên, tớ xin lỗi nhé.」</p>
+
+      <p>Nói rồi Misuzu cúi đầu.</p>
+
+      <p>Đâu cần phải xin lỗi chỉ vì không thể ở chung chứ. Việc tiếp tục sống cùng nhau đâu phải điều bắt buộc, đó hoàn toàn là lựa chọn chính đáng của riêng Misuzu mà.</p>
+
+      <p>Ấy thế mà Misuzu lại mang vẻ mặt đầy áy náy. Còn lồng ngực tôi thì cứ âm ỉ nhói đau vì một thứ gì đó chẳng rõ tên.</p>
+
+      <p>Rốt cuộc tại sao lòng tôi lại chao đảo dữ dội đến thế này?</p>
+
+      <p class="dialogue">「……Mình ăn tối nhé?」</p>
+
+      <p><em>Hôm nay có món cá thu Nhật đấy</em> — cậu ấy trao tôi một nụ cười mệt mỏi rã rời.</p>
+
+      <p class="dialogue">「……Ừ.」</p>
+
+      <p>Vẻ mặt đã lâu lắm mới thấy lại kia trông đau đớn quá đỗi.</p>
+
+      <p>Tôi ghét cay ghét đắng việc phải nhìn Misuzu mang vẻ mặt ấy, chẳng thể nào chịu đựng nổi. Thứ xứng đáng với Misuzu tuyệt đối không phải nụ cười gượng gạo vụng về này, mà phải là nụ cười xinh đẹp, đáng yêu, chỉ cần nhìn thôi cũng thấy lòng dịu lại cơ mà.</p>
+
+      <p>Làm cách nào mới có thể khiến cậu ấy thôi không phải gồng mình mang vẻ mặt giả tạo đó nữa đây?</p>
+
+      <p>Suốt một hồi lâu sau đó, trong đầu tôi chỉ còn chật kín đúng một suy nghĩ ấy.</p>
+
+      <div class="chapter-break" aria-hidden="true">✦</div>
+
+      <p>Gục mặt xuống bàn học, tôi nhìn ra khoảng trời quang đãng dễ chịu bên ngoài khung cửa sổ.</p>
+
+      <p>Thời tiết hôm nay đẹp đẽ đến thế, vậy mà tâm trạng tôi lại trái ngược hoàn toàn, nặng trĩu chẳng vui nổi.</p>
+
+      <p>Lý do thì quá rõ ràng rồi.</p>
+
+      <p>Vì Misuzu bảo sau khi tốt nghiệp cậu ấy muốn sống riêng.</p>
+
+      <p>Nếu chỉ có thế thì thôi cũng đành chịu. Đã là lựa chọn của Misuzu thì tôi cũng muốn tôn trọng. Với lại tôi cũng vừa mới hạ quyết tâm sẽ tập tự lập làm hết mọi việc, coi như đây là cơ hội tốt.</p>
+
+      <p>Nhưng vấn đề không chỉ dừng lại ở đó.</p>
+
+      <p>Vẻ mặt gượng gạo đã lâu không thấy kia của Misuzu cứ ghim mãi trong lồng ngực tôi, như một vết xước măng rô âm ỉ nhức nhối.</p>
+
+      <p>Tại sao cậu ấy lại mang vẻ mặt như thế? Tại sao hồi xưa cậu ấy cũng từng hướng ánh mắt đó về phía tôi?</p>
+
+      <p>Trằn trọc suy nghĩ suốt cả đêm mà tôi vẫn chẳng tìm ra đáp án.</p>
+
+      <p class="dialogue">「Temari~ Chào buổi sáng~ ……Ủa, bị sao thế?」</p>
+
+      <p>Nghe giọng nói vô tư vang lên từ cửa lớp vốn chỉ có một mình tôi, ngoái lại thì thấy Kotone vừa ngáp xong liền tròn mắt nhìn tôi, tay đưa ra sau đóng cửa. Các đường nét trên mặt cậu ta biến đổi liên tục trông bận rộn ghê.</p>
+
+      <p class="dialogue">「Sao mặt mày ủ rũ thế kia…… chẳng lẽ bị từ chối rồi à?」</p>
+
+      <p>Nghe câu trêu chọc kèm nụ cười gian xảo kia, vai tôi bất giác giật thót lên.</p>
+
+      <p>Thấy vậy, Kotone nhướn mày kêu lên <em>「Á, đùa đấy à?」</em>.</p>
+
+      <p class="dialogue">「Cậu bị từ chối thật đấy à?」</p>
+      <p class="dialogue">「……Không hẳn là thế nhưng mà…」</p>
+
+      <p>À mà thôi, xét theo một nghĩa nào đó thì chắc cũng đúng thật.</p>
+
+      <p class="dialogue">「Misuzu bảo…… sau khi tốt nghiệp cậu ấy muốn sống riêng.」</p>
+      <p class="dialogue">「Ể, xạo hả? Misuzu-chan ấy á?」</p>
+      <p class="dialogue">「Chuyện đó thì cũng không sao…… nhưng có một điểm khiến tớ cứ thấy cấn cấn.」</p>
+      <p class="dialogue">「Điểm gì cơ?」</p>
+
+      <p>Kotone đặt cặp xuống bàn phía trước, ngồi xuống rồi quay người lại hỏi.</p>
+
+      <p class="dialogue">「Nói sao nhỉ, lúc đó vẻ mặt cậu ấy lạ lắm.」</p>
+      <p class="dialogue">「Lạ thế nào?」</p>
+      <p class="dialogue">「Rõ ràng đang cười, nhưng trông cứ khổ sở sao ấy……」</p>
+      <p class="dialogue">「Gì vậy trời……」</p>
+
+      <p>Lần này đến lượt Kotone lộ vẻ khó xử.</p>
+
+      <p>Chính tôi cũng chẳng hiểu nổi nữa. Gần đây Misuzu có bao giờ mang vẻ mặt ấy đâu. Hồi xưa cậu ấy từng có lúc như vậy, nhưng rồi ngoảnh đi ngoảnh lại cũng chẳng thấy nữa, mà hồi đó tôi cũng chưa đủ sâu sắc để bận tâm đến cảm giác kỳ lạ ấy.</p>
+
+      <p>Hơn nữa, vẫn còn một điều nữa khiến tôi để tâm.</p>
+
+      <p class="dialogue">「Với lại, cậu ấy còn xin lỗi tớ nữa.」</p>
+
+      <p>Rõ ràng chẳng có lý do gì phải xin lỗi cả.</p>
+
+      <p>Xin lỗi tức là trong lòng có điều gì áy náy hoặc chột dạ với tôi. Nhưng tôi chẳng nhớ ra chuyện gì đáng để cậu ấy phải thấy như thế cả. Tôi hoàn toàn không hiểu tại sao mình lại bị xin lỗi.</p>
+
+      <p class="dialogue">「Cậu ấy có làm gì có lỗi với tớ đâu chứ.」</p>
+
+      <p>Tôi chẳng hiểu nổi rốt cuộc cậu ấy đang nghĩ gì nữa.</p>
+
+      <p class="dialogue">「……Này nhé.」</p>
+
+      <p>Kotone chồm hẳn người về phía bàn tôi,</p>
+
+      <p class="dialogue">「Cậu đã hỏi thẳng cậu ấy tại sao chưa?」</p>
+      <p class="dialogue">「……Chưa hỏi.」</p>
+      <p class="dialogue">「Thế thì không hiểu là phải rồi còn gì nữa.」</p>
+
+      <p>Cậu ta thở dài một tiếng.</p>
+
+      <p class="dialogue">「Không hiểu thì phải chủ động hành động đi chứ. Cứ im thin thít thì làm sao mà hiểu nổi nhau được.」</p>
+      <p class="dialogue">「Biết là vậy nhưng mà……」</p>
+
+      <p>Nói thì dễ lắm.</p>
+
+      <p>Đặt câu hỏi đâu phải chuyện từ một phía. Dù tôi có hỏi, chưa chắc cậu ấy đã chịu nói thật, cũng chưa chắc cậu ấy muốn bị hỏi. Thậm chí lỡ nói thừa thãi còn khiến tình hình tệ thêm nữa là khác.</p>
+
+      <p>Nghĩ vậy, tôi lại thấy cứ giữ im lặng dường như mới là phương án an toàn nhất.</p>
+
+      <p class="dialogue">「Nếu dễ hỏi thế thì tớ đã hỏi rồi. Nhỡ đó là chuyện cậu ấy không muốn bị hỏi tới thì tớ đâu dám gặng hỏi bừa bãi.」</p>
+      <p class="dialogue">「Haizz…… thế ngược lại, Temari cứ nói ra những gì cậu đang nghĩ đi là được mà.」</p>
+      <p class="dialogue">「Tớ á?」</p>
+      <p class="dialogue">「Ừ. Ví dụ như tại sao cậu muốn ở chung với cậu ấy, hay khi thấy cậu ấy mang vẻ mặt đó cậu thấy thế nào, đại loại thế.」</p>
+
+      <p>Ra vậy. Cũng có lý đấy chứ.</p>
+
+      <p>Thay vì chỉ đòi hỏi câu trả lời từ đối phương, có lẽ mở lòng trước từ phía mình sẽ giúp đối phương dễ nói ra hơn.</p>
+
+      <p>Thế nhưng vẫn còn một vấn đề.</p>
+
+      <p>Bản thân tôi cũng chẳng rõ rốt cuộc mình mang tâm tình gì mà lại muốn ở chung phòng với Misuzu đến thế.</p>
+
+      <p>Chắc chắn là vì đã quen coi điều đó là hiển nhiên nên giờ mất đi mới thấy hẫng hụt. Nhưng tôi không nghĩ lý do chỉ đơn giản có vậy.</p>
+
+      <p>Hẳn phải có một thứ gì đó đi kèm đã khiến tôi mong muốn như thế.</p>
+
+      <p>Chỉ tiếc rằng hiện tại tôi vẫn chưa gọi tên được thứ đó là gì.</p>
+
+      <p class="dialogue">「Ưmm…… để tớ nghĩ thử xem.」</p>
+      <p class="dialogue">「Rồi rồi. Thôi thì tới đâu hay tới đó đi.」</p>
+      <p class="dialogue">「Mong là vậy.」</p>
+
+      <p>May mà vẫn còn thời gian.</p>
+
+      <p>Tuy không dư dả đến mức thong thả, nhưng cũng đủ để tôi suy nghĩ thật kỹ càng.</p>
+
+      <p>Tôi thở nhẹ một hơi rồi khép mắt lại.</p>
+
+      <p>Lớp học buổi sáng thật yên tĩnh. Rất thích hợp để suy nghĩ và sắp xếp lại đầu óc.</p>
+
+      <p>Theo giờ giấc thì khoảng lặng êm đềm như bờ biển về đêm này hẳn sẽ còn kéo dài thêm chút nữa. Tranh thủ lúc đó, tôi sẽ gom gọn lại những cảm xúc đang dập dềnh như sóng nước trong lòng mình.</p>
+
+      <p class="dialogue">「Kotone-chan ơiii!」</p>
+
+      <p><em>Rầm, xoạch. Huỳnh huỵch.</em></p>
+
+      <p class="dialogue">「Ồ, Ume à. Có chuyện gì thế?」</p>
+
+      <p>Xin rút lại lời vừa nói. Sóng dữ ập tới rồi.</p>
+
+      <p class="dialogue">「Ủa? Có cả Temari-chan nữa nè.」</p>
+
+      <p>Cô bé chào buổi sáng đầy năng lượng. Tôi vừa xoa bên tai hơi ù vừa chào lại.</p>
+
+      <p>Vẫn cứ rạng rỡ và tươi cười hết cỡ như mọi ngày. Cảm giác cứ như mặt trời đột ngột mọc lên giữa bầu trời đêm vậy.</p>
+
+      <p>Cũng không tệ.</p>
+
+      <p class="dialogue">「Sáng sớm mà năng lượng tràn trề thật đấy.」</p>
+      <p class="dialogue">「Temari-chan không được khỏe à?」</p>
+      <p class="dialogue">「Con bé này đang ỉu xìu đấy.」</p>
+      <p class="dialogue">「Ỉu xìu……? Ưmm, để tớ ôm một cái nhé?」</p>
+      <p class="dialogue">「Thôi, khỏi cần làm thế đâu……!」</p>
+
+      <p>Thấy Ume cụp lông mày xuống đưa ra đề nghị kỳ quặc, tôi vội vàng từ chối. Mấy đề nghị của cô bé này lần nào cũng lạ đời, mà đa phần toàn ở cự ly siêu gần.</p>
+
+      <p>Cứ tự nhiên làm mấy hành động gần gũi bình thường ai cũng thấy ngại ngùng như thế nên dễ làm người ta xao động lắm.</p>
+
+      <p>Mà thôi, thế này cũng không tệ.</p>
+
+      <p class="dialogue">「……À phải rồi Kotone-chan. Cái này là thứ hôm trước tớ hứa cho mượn nè.」</p>
+      <p class="dialogue">「Ồ, cảm ơn nhé.」</p>
+
+      <p>Vừa cười rạng rỡ đáp <em>「Không có chi」</em>, Ume vừa đưa cho Kotone một món đồ. Tôi hơi rướn người ngó sang, trông giống một cuốn sách.</p>
+
+      <p class="dialogue">「Cái gì thế?」</p>
+      <p class="dialogue">「Cái này á? Truyện tranh Ume giới thiệu cho tớ đấy.」</p>
+
+      <p>Truyện tranh sao? Hình như mới hôm qua tôi vừa nghe Misuzu nhắc tới chuyện này. Hóa ra lớp 2 đang rôm rả bàn về cuốn này đây.</p>
+
+      <p class="dialogue">「Temari-chan cũng muốn đọc không?」</p>
+      <p class="dialogue">「……Đọc.」</p>
+
+      <p>Sau một thoáng do dự, tôi gật đầu đồng ý. Tôi vốn luôn thấy lạ khi Misuzu lại đọc truyện tranh. Thật lòng tôi cũng tò mò không biết nội dung nó ra sao.</p>
+
+      <p>Ume bảo <em>「Vậy thì nè」</em> rồi lục lọi trong túi đeo chéo, lát sau liền rút ra một cuốn sách. Bìa sách sặc sỡ lắm, phối toàn tông màu ấm trông vô cùng bắt mắt.</p>
+
+      <p class="dialogue">「Truyện này về cái gì thế?」</p>
+      <p class="dialogue">「Hừ hừ hừ…… đây là truyện tranh tình cảm đấy!」</p>
+      <p class="dialogue">「Tình cảm á?」</p>
+
+      <p>Misuzu cũng đọc truyện tình cảm sao? Mà con gái thì đọc thể loại này cũng bình thường thôi.</p>
+
+      <p>Ume giơ cuốn truyện lên đầy tự hào rồi đưa cho tôi. Nhìn cô bé cười tủm tỉm, tôi thầm nghĩ đúng là hợp gu cô bé thật.</p>
+
+      <p>Tôi đón lấy cuốn sách, lướt mắt nhìn qua.</p>
+
+      <p>Nhan đề là <em>『Khởi Đầu Của Tình Yêu』</em>. Bìa sách lúc nãy không nhìn kỹ hóa ra vẽ một cây anh đào cùng hai nhân vật. Tác giả thì tôi không biết, thấy đề chi chít tên họa sĩ, thiết kế nhân vật rồi nguyên tác. Chắc là chuyển thể từ tác phẩm nào đó chăng?</p>
+
+      <p class="dialogue">「Temari-chan ít đọc truyện tranh lắm đúng không?」</p>
+      <p class="dialogue">「Ừ, cũng đúng.」</p>
+      <p class="dialogue">「Thế nên tớ chọn cuốn tuyển tập nhiều truyện ngắn cho dễ đọc đấy!」</p>
+
+      <p><em>Ồ</em> — tôi thầm ghi nhận sự chu đáo ấy rồi khẽ lật trang. Phần mục lục liệt kê tên sáu truyện ngắn độc lập chẳng liên quan tới nhau.</p>
+
+      <p>Thế này đúng là dễ đọc thật.</p>
+
+      <p class="dialogue">「Cảm ơn nhé. Cho tớ mượn.」</p>
+      <p class="dialogue">「Đọc xong nhất định phải kể cảm nghĩ cho tớ nghe nha!」</p>
+      <p class="dialogue">「……Để tớ xem đã.」</p>
+
+      <p>Sau khi liếc tôi mỉm cười một cái, Ume quay sang chỗ Kotone.</p>
+
+      <p>Tôi khẽ vuốt bề mặt bìa sách. Giấy mịn màng mượt tay, chạm vào thích lắm, như đang chạm vào một món đồ gốm tinh xảo vậy.</p>
+
+      <p>Tôi cầm sách lên lật giở. Ngước nhìn đồng hồ thấy vẫn còn khá nhiều thời gian nên quyết định đọc thử một chút.</p>
+
+      <p>Nhìn mục lục thấy hơi tò mò về câu chuyện thứ năm, tôi liền lật tới đúng trang đó. Nét vẽ mảnh mai tinh tế, lại rất thoáng mắt dễ đọc. Đã lâu rồi tôi mới đọc truyện tranh, nhưng thấy cuốn này dễ tiếp cận thế hẳn được trau chuốt kỹ lắm.</p>
+
+      <p>Ánh mắt tôi cứ thế lướt theo từng khung tranh.</p>
+
+      <p>Mở đầu là lời tự sự của nhân vật chính. Học sinh năm ba cao trung, đúng mùa tốt nghiệp. Bên ngoài lớp học hoa anh đào đang bắt đầu nở. Mà khoan, nhân vật chính là con gái. Tức là chuyện giữa hai cô gái với nhau sao? Hóa ra cũng có thể loại thế này nữa.</p>
+
+      <p>Ngay sau đó một cô gái khác xuất hiện và cả hai bắt đầu trò chuyện. Nhân vật chính trông hơi lúng túng.</p>
+
+      <p>……Nhân vật chính với người kia là bạn thuở nhỏ à. Giống tôi với Misuzu ghê — tôi lơ đãng nghĩ.</p>
+
+      <p>Có vẻ nhân vật chính trong truyện không phân biệt nổi giữa tình bạn và tình yêu, chẳng biết phải đối diện thế nào với cảm xúc đang xao động trong lòng nên mãi không thể đi đến bước tỏ tình.</p>
+
+      <p>Càng đọc tiếp, diễn biến đưa tới lúc nhân vật chính biết tin người bạn thuở nhỏ sắp đi xa. Hình như người kia sẽ lên Tokyo học đại học.</p>
+
+      <p>Thế là cô ấy bắt đầu hoảng loạn. Nỗi bất an tột độ ập đến khi sắp phải chia xa mà vẫn chưa kịp gọi tên thứ tình cảm trong lòng mình.</p>
+
+      <p>Và rồi, khi cô ấy tưởng tượng ra cuộc sống không còn người bạn thuở nhỏ ở bên——</p>
+
+      <p>Đọc đến đúng đoạn đó, lồng ngực tôi bỗng thắt lại nhói đau.</p>
+
+      <p>Lý do quá đỗi rõ ràng.</p>
+
+      <p>Bởi nó quá giống. Quá giống với tôi và Misuzu lúc này.</p>
+
+      <p>Ôm ấp một thứ cảm xúc kỳ lạ chẳng rõ tên với người bạn thuở nhỏ sắp rời xa. Và cảm thấy nôn nóng bất an vì sắp phải cách xa mà chưa kịp nói ra lời nào.</p>
+
+      <p>Giống hệt nhau. Không sai một ly.</p>
+
+      <p>Tôi thở nhẹ một hơi, tiếp tục lật sang trang sau.</p>
+
+      <p>Cuộc sống thiếu vắng người bạn thuở nhỏ trở nên nhạt nhòa phai sắc. Dù là hoa hay bầu trời đều như mất hết màu sắc, còn cổ họng lúc nào cũng khô khốc cơn khát cháy bỏng.</p>
+
+      <p>Tưởng tượng ra viễn cảnh ấy, cô ấy tự hỏi bản thân vì sao lại cảm thấy như vậy.</p>
+
+      <p>Không chỉ là bạn thuở nhỏ. Chỉ chừng ấy thôi không thể nào giải thích nổi.</p>
+
+      <p>Vậy thì đó là gì?</p>
+
+      <p>Câu trả lời đã quá rõ ràng.</p>
+
+      <p>Nhân vật chính đã đem lòng yêu người bạn thuở nhỏ của mình.</p>
+
+      <p>Và rồi câu chuyện tiến vào hồi kết. Cô ấy hẹn người bạn thuở nhỏ ra và nói hết mọi điều trong lòng.</p>
+
+      <p>Dù giữa chừng có lúng túng nói chẳng nên lời, nhưng người bạn thuở nhỏ vẫn mỉm cười dịu dàng đón nhận tất cả.</p>
+
+      <p>Sau một nhịp lấy hơi, lời tỏ tình được thốt lên. Hai người vừa cười vừa ôm chầm lấy nhau, khép lại câu chuyện.</p>
+
+      <p>Tôi gập cuốn truyện lại cái <em>bộp</em>.</p>
+
+      <p>Trái tim tôi đang đập thình thịch. Đầu ngón tay cũng khẽ run rẩy.</p>
+
+      <p>Hóa ra truyện tranh tình cảm lại có sức làm lay động lòng người đến nhường này sao. Tôi cũng phần nào hiểu được vì sao Ume lại mê mẩn đến thế.</p>
+
+      <p>Dư âm kéo dài mãi không dứt. Tôi vẫn còn cảm giác như mình chưa hoàn toàn quay trở về từ bên trong câu chuyện ấy.</p>
+
+      <p>Tôi thẫn thờ ngẩng mắt lên.</p>
+
+      <p>Liền bắt gặp Kotone và Ume đang quay sang mở to mắt nhìn tôi chằm chằm.</p>
+
+      <p>……Sao hai người lại nhìn tôi bằng ánh mắt đó chứ?</p>
+
+      <p>Chưa kịp hỏi <em>「Gì thế」</em> thì Kotone đã lên tiếng trước.</p>
+
+      <p class="dialogue">「Temari, sao cậu lại——」</p>
+
+      <p>Thính giác tôi như phủ một lớp màng, âm thanh nghe lùng bùng cứ như đang ở dưới nước.</p>
+
+      <p>Nhưng chắc chắn cậu ta vừa hỏi:</p>
+
+      <p class="thought-break">Sao cậu lại khóc thế?</p>
+
+      <p class="dialogue">「Hả?」</p>
+
+      <p>Tôi cử động cánh tay một cách gượng gạo như thể nó chẳng phải của mình, đưa ngón tay chạm lên khóe mắt.</p>
+
+      <p>Một thứ chất lỏng chẳng lạnh cũng chẳng ấm chạm vào đầu ngón tay. Nhìn xuống, nó không màu, trong suốt.</p>
+
+      <p>Đó chắc chắn là nước mắt.</p>
+
+      <p class="dialogue">「Đùa chứ, sao lại……」</p>
+      <p class="dialogue">「Temari-chan xúc động đến mức đó luôn hả?」</p>
+      <p class="dialogue">「Không, tớ không biết, nhưng mà……」</p>
+
+      <p>Nguyên nhân rõ rành rành là tại cuốn truyện này.</p>
+
+      <p class="dialogue">「Cậu cũng có nét dễ thương phết đấy chứ.」</p>
+      <p class="dialogue">「Đ-đừng có chọc tớ……!?」</p>
+      <p class="dialogue">「Rồi rồi, xin lỗi mà.」</p>
+
+      <p><em>Cậu có thấy có lỗi đâu.</em> Chưa kịp nói câu đó thì đầu tôi đã bị cậu ta vỗ nhẹ mấy cái.</p>
+
+      <p>Rốt cuộc sao lại thành ra thế này cơ chứ.</p>
+
+      <p>Tôi lấy khăn tay chấm khô khóe mắt, thở hắt ra một hơi nhẹ.</p>
+
+      <p>Tôi đã vô thức lồng ghép chính mình vào cuốn truyện đó. Bởi nhìn kiểu gì cũng thấy quá nhiều điểm giống chúng tôi. Quá nhiều điểm trùng khớp với tôi ngay lúc này.</p>
+
+      <p>Và khi đọc xong nó, tôi đã thầm nghĩ <em>thích thật đấy</em>, mà cảm thấy ghen tị.</p>
+
+      <p>Truyện suy cho cùng vẫn chỉ là truyện, mọi tình tiết đều được sắp đặt sẵn ngay từ đầu để phục vụ cho một cái kết đẹp. Những vui buồn trắc trở cũng chỉ để dẫn đến một kết cục viên mãn.</p>
+
+      <p>Nhưng đời thực đâu có dễ dàng như thế. Có thể lời tỏ tình sẽ bị từ chối, thậm chí có khi đối phương còn chẳng chịu ra gặp mình nữa là.</p>
+
+      <p>Tôi đã thấy ghen tị và ấm ức với nhân vật chính trong câu chuyện gì cũng suôn sẻ kia. Và cảm xúc đó đã hóa thành giọt nước mắt tràn ra khỏi khóe mi.</p>
+
+      <p>……Mà khoan đã, tôi đâu có nghĩ mình mang tình cảm yêu đương gì với Misuzu đâu.</p>
+
+      <p>Đúng vậy, trước giờ tôi chưa từng nghĩ thế.</p>
+
+      <p>Nhưng đến bây giờ, tôi không còn dám khẳng định chắc nịch như vậy nữa.</p>
+
+      <p>Ban đầu tôi chỉ thấy bất an trước vẻ mặt lạ lùng của Misuzu, không muốn cậu ấy phải mang vẻ mặt ấy. Tôi chỉ muốn cậu ấy cười thật thoải mái, không chút vướng bận như mọi khi.</p>
+
+      <p>Thế nhưng đến lúc này, tôi chợt nhận ra ngoài điều đó ra, tôi còn đang cảm thấy một điều khác nữa.</p>
+
+      <p>Tôi đã rất sốc khi bị Misuzu từ chối ở chung.</p>
+
+      <p>Vì tôi muốn được ở bên cạnh Misuzu.</p>
+
+      <p>Tôi cứ ngỡ đó chỉ là cú sốc khi thói quen hiển nhiên bấy lâu nay bị cắt đứt; nhưng vì đọc cuốn truyện này, tôi bắt đầu nghĩ biết đâu sự thật lại không phải vậy.</p>
+
+      <p>Nếu như thứ đó thực sự được dệt nên từ một loại cảm xúc mang tên <em>tình yêu</em> thì sao?</p>
+
+      <p>Nghĩ theo hướng đó, tự dưng biết bao khoảnh khắc trong đời tôi bỗng trở nên hợp lý lạ thường.</p>
+
+      <p>Lý do tôi muốn ở bên cạnh Misuzu mãi mãi dù chỉ là bạn thuở nhỏ.</p>
+
+      <p>Lý do lòng tôi luôn chao đảo trước ánh mắt u buồn hay nụ cười rạng rỡ cậu ấy chỉ dành riêng cho tôi.</p>
+
+      <p>Lý do ngay cả lúc bình thường tôi vẫn luôn dõi theo bóng dáng cậu ấy rồi thầm khen đẹp, khen đáng yêu.</p>
+
+      <p>Lý do dù đêm có mất ngủ đến đâu, chỉ cần nằm chung giường với cậu ấy là tôi lập tức chìm vào giấc mơ.</p>
+
+      <p>Và cả—— lý do hồi đầu năm sơ trung, tại khu suối nước nóng ấy, tim tôi lại đập loạn nhịp đến nhường đó.</p>
+
+      <p>Tất cả mọi thứ đều có thể lý giải được hết.</p>
+
+      <p>Nếu vậy, tôi muốn biết. Thứ cảm xúc đang cuộn xoáy trong lòng tôi này, rốt cuộc là tình yêu, hay là một thứ gì khác?</p>
+
+      <p class="dialogue">「……Này, Ume. Cậu đã từng yêu ai bao giờ chưa?」</p>
+      <p class="dialogue">「Hả, á…… có rồi……?」</p>
+
+      <p><em>Sao tự dưng Temari-chan lại hỏi thế</em> — Ume bắt đầu đỏ mặt, vừa lấy tay quạt quạt vừa đáp.</p>
+
+      <p>Vậy thì tốt rồi.</p>
+
+      <p class="dialogue">「Cảm giác đó… nó như thế nào thế?」</p>
+      <p class="dialogue">「À thì…… kiểu như lúc nào cũng nghĩ về người đó mãi ấy?」</p>
+      <p class="dialogue">「Còn gì nữa không?」</p>
+      <p class="dialogue">「Ể!? Ưmm~ nhìn thấy mấy cử chỉ nho nhỏ của người ta thôi cũng thấy vui…… rồi còn nghĩ là không muốn rời xa nữa……」</p>
+      <p class="dialogue">「……Ừ.」</p>
+      <p class="dialogue">「……Còn muốn người ta lúc nào cũng cười nữa…… ư~~ thôi mà! Ngại chết đi được, dừng ở đây thôi! Ưư……」</p>
+      <p class="dialogue">「Xin lỗi. ……Cảm ơn cậu nhé.」</p>
+
+      <p>Ume đỏ bừng cả mặt, đang được Kotone quạt hộ với vẻ mặt như vừa xem được cảnh tượng thú vị lắm.</p>
+
+      <p class="dialogue">「……Ra là vậy.」</p>
+
+      <p>Nhờ có Ume mà lòng tôi nhẹ nhõm sáng tỏ ra hẳn.</p>
+
+      <p class="stark">Hóa ra tôi… đúng là <em>như thế</em> thật rồi.</p>
+
+      <p class="dialogue">「Này, Kotone.」</p>
+
+      <p>Nghe tôi gọi, Kotone khẽ lắc bím tóc quay sang nhìn.</p>
+
+      <p class="dialogue">「Tớ sẽ nói chuyện đàng hoàng với cậu ấy.」</p>
+
+      <p>Đôi mắt cậu ta ban đầu tỏ vẻ <em>tự dưng nói chuyện gì thế?</em>, rồi như sực nhớ lại cuộc trò chuyện ban nãy, cậu ta mở to mắt mỉm cười thật dịu dàng:</p>
+
+      <p class="dialogue">「Ừ. Cố lên nhé.」</p>
+
+      <p>Giọng nói thật ấm áp.</p>
+
+      <p>……Cố lên nào.</p>
+
+      <p>Cả tình cảm này, cả ý nghĩa thật sự sau vẻ mặt của Misuzu, lẫn lý do cậu ấy xin lỗi tôi — tôi sẽ làm sáng tỏ tất cả.</p>
+
+      <p>Tiếng ồn ào vọng lại từ hành lang phía xa.</p>
+
+      <p>Bất giác ngước nhìn ra ngoài cửa sổ lớp học, những nụ hoa anh đào đã bắt đầu hé nở.</p>
+
+      <div class="chapter-break" aria-hidden="true">✦</div>
+
+      <p>Cánh cửa mở ra cùng tiếng <em>kẽo kẹt</em> chói tai. Chẳng biết do kim loại xuống cấp hay bị gỉ sét kẹt khớp mà cánh cửa ở đây lần nào cũng phát ra tiếng kêu như đang chịu khổ vậy.</p>
+
+      <p>Bước qua ngưỡng cửa, cơn gió se lạnh luồn qua ống tay áo bò dọc cánh tay khiến sống lưng tôi khẽ rùng mình.</p>
+
+      <p>Vào mùa này, tầm giờ này đúng là lạnh thật.</p>
+
+      <p>Ngước nhìn lên bầu trời, vầng trăng tròn đang từ từ nhô lên. Trời quang mây nên nhìn thấy rất nhiều sao. Ngôi sao sáng rực nổi bật phía trời nam kia chính là Sirius.</p>
+
+      <p>Vậy nên hai ngôi sao quanh đó là Betelgeuse và Procyon. Cả ba hợp lại thành chòm sao gọi là Tam Giác Mùa Đông. Thứ mà ngày xưa Misuzu từng chỉ cho tôi xem.</p>
+
+      <p>……Cứ nhìn thấy những vì sao đẹp là tôi lại bất giác nghĩ đến Misuzu. Tôi thử vươn tay lên trời, lòng bàn tay liền nhuộm ánh sáng xanh nhạt của trăng sao. Dù xa xôi chẳng thể nào chạm tới, nhưng bàn tay tôi vẫn vô thức vươn lên.</p>
+
+      <p>Vừa nãy tôi đã gọi điện cho Misuzu. Trước giọng nói ngơ ngác bắt máy của cậu ấy, tôi chỉ nhắn đúng một câu <em>「Bây giờ lên sân thượng tòa nhà học nhé」</em> rồi cúp máy. Hẳn là Misuzu đang nghiêng đầu thắc mắc lắm.</p>
+
+      <p>Có thể cậu ấy sẽ không đến. Nhưng tôi vẫn tin rằng cậu ấy sẽ đến. Dù đó chỉ là niềm tin chẳng có lý do hay căn cứ nào, tôi vẫn muốn tin vào điều ấy.</p>
+
+      <p>Đời thực làm gì có chuyện suôn sẻ như trong truyện. Nhưng điều đó chẳng phải lý do để không cố gắng. Cứ lao thẳng về phía trước hết mình mới là cách sống của tôi.</p>
+
+      <p>Tôi đã hoảng loạn một thoáng mà quên mất điều ấy. Phân vân, lo âu, buồn rầu ủ rũ đâu phải phong cách của tôi. Chuyện lo lắng cứ vừa hành động vừa nghĩ cũng được mà.</p>
+
+      <p>Nếu dừng lại giữa dòng thời gian không ngừng trôi, tôi sẽ bị ghim chặt tại chỗ chẳng thể nhúc nhích được nữa, rồi lại phải đối diện với những thứ mình chẳng muốn đối mặt.</p>
+
+      <p>Thế nên trước hết cứ bước đi đã, dù chỉ là đi bộ thôi cũng được. Rồi ngay sau đó tôi sẽ lại muốn chạy lên phía trước. Tôi xưa nay vẫn luôn là thế.</p>
+
+      <p>Tiếng cửa kẽo kẹt vang lên, tôi rời mắt khỏi bầu trời ngoái đầu nhìn lại. Ở đó là Misuzu đang nắm chặt vạt áo khoác trước ngực, gương mặt thoáng vẻ bất an.</p>
+
+      <p class="dialogue">「Mari-chan.」</p>
+      <p class="dialogue">「Misuzu.」</p>
+
+      <p>Tôi bước về phía Misuzu đang tắm mình trong ánh trăng.</p>
+
+      <p class="dialogue">「Á!」</p>
+
+      <p><em>Thôi xong rồi</em> — tôi thầm nghĩ giữa tầm mắt chao đảo. Mũi giày tôi vừa vấp cộc vào bậc thềm. Mất thăng bằng, cả người tôi chúi nhào về phía trước.</p>
+
+      <p>Khởi đầu gì mà xui xẻo quá vậy trời.</p>
+
+      <p>Tôi nhắm tịt mắt lại chuẩn bị đón cơn đau.</p>
+
+      <p><em>Bịch</em> một tiếng, một cú va chạm nhẹ áp vào mặt tôi. Thế nhưng chẳng hề thấy đau chút nào.</p>
+
+      <p>Hé mắt nhìn đầy rụt rè, trước mặt tôi không phải nền xi măng mà là một mảng vải mềm trải rộng.</p>
+
+      <p class="dialogue">「Nguy hiểm quá đấy nhé.」</p>
+      <p class="dialogue">「À thì, ừ. ……Cảm ơn cậu.」</p>
+
+      <p>Hóa ra Misuzu đã kịp đỡ lấy tôi.</p>
+
+      <p>Misuzu cười yếu ớt, vẫn mang đúng nụ cười kỳ lạ kia. Môi tôi bất giác mím chặt lại.</p>
+
+      <p><em>Nhất định ngay hôm nay, mình sẽ khiến cậu ấy thôi không phải cười kiểu đó nữa.</em></p>
+
+      <p>Hạ quyết tâm xong, tôi dẫn Misuzu đi về phía sâu bên trong sân thượng.</p>
+
+      <p class="dialogue">「Giờ này sao cậu lên được sân thượng thế? Bình thường phải khóa cửa rồi chứ.」</p>
+      <p class="dialogue">「Tớ mượn chìa khóa của China đấy. Cậu ấy hào phóng thật.」</p>
+      <p class="dialogue">「Ôi chao, hư quá nhé.」</p>
+      <p class="dialogue">「Không tới lượt Misuzu nói tớ đâu.」</p>
+
+      <p>Chính Misuzu chẳng phải cũng hay cậy danh nghĩa hội học sinh đi mượn chìa khóa đủ thứ phòng để trốn ngủ lười đấy sao. So với thế thì cách dùng của tôi hoàn toàn có thể châm chước được.</p>
+
+      <p>Đi qua bồn hoa thấy một chiếc ghế băng, tôi ngồi xuống. Misuzu ngồi xuống bên cạnh, chừa ra một khoảng cách nhỏ. Cơn gió <em>vi vu</em> lùa qua khe trống giữa hai đứa mang theo cái lạnh buốt.</p>
+
+      <p class="dialogue">「Vậy…… cậu gọi tớ lên có chuyện gì thế?」</p>
+      <p class="dialogue">「……Tớ muốn nói tiếp câu chuyện hôm trước.」</p>
+      <p class="dialogue">「Chuyện hôm trước sao?」</p>
+      <p class="dialogue">「Ừ. Chuyện sau khi tốt nghiệp ấy.」</p>
+
+      <p>Mí mắt Misuzu khẽ giật. Đôi mắt hơi đảo qua lại ánh lên một sắc mây u ám.</p>
+
+      <p class="dialogue">「Mình không thể sống chung với nhau được thật à?」</p>
+      <p class="dialogue">「……Ừ.」</p>
+      <p class="dialogue">「Cậu nói cho tớ biết lý do được không?」</p>
+      <p class="dialogue">「……Chỉ là lý do cá nhân của tớ thôi.」</p>
+      <p class="dialogue">「Tớ muốn biết chính lý do đó.」</p>
+      <p class="dialogue">「Chuyện đó……」</p>
+
+      <p>Dưới bầu trời sao lấp lánh, Misuzu rơi vào im lặng.</p>
+
+      <p>Đôi môi mím chặt như cố nuốt ngược lời nói xuống tận cổ họng. Có vẻ thực sự tồn tại một lý do cậu ấy chẳng thể nào mở lời.</p>
+
+      <p class="dialogue">「Cậu có chuyện gì muốn giấu tớ à?」</p>
+
+      <p>Misuzu khẽ gật đầu, rồi cất giọng khàn đặc:</p>
+
+      <p class="dialogue">「Có một chuyện mà riêng với Mari-chan, tớ tuyệt đối không thể nói ra được.」</p>
+      <p class="dialogue">「Tại sao lại thế?」</p>
+      <p class="dialogue">「……Bởi vì đó là chuyện không nên nói ra.」</p>
+      <p class="dialogue">「Sao cậu lại nghĩ như vậy?」</p>
+
+      <p>Nghe tôi hỏi, cậu ấy cắn chặt môi. Gương mặt cúi gằm của Misuzu căng cứng lại, bóng tối phủ xuống dưới hàng mày. Vẻ bình thản thường ngày biến thành nét mặt đầy đau khổ.</p>
+
+      <p class="thought-break">「Bởi vì điều đó sẽ làm tổn thương cậu.」</p>
+
+      <p>Không khí lạnh lẽo khẽ rung động.</p>
+
+      <p>Lời thì thầm nhẹ bẫng mất hết trọng lượng, bị gió cuốn bay đi đâu mất. Thế nhưng trong lồng ngực tôi, nó lại in hằn rõ rệt từng đường nét.</p>
+
+      <p><em>Làm tổn thương tôi.</em></p>
+
+      <p>Trước lời nói ấy của Misuzu, tôi nắm chặt vạt váy, rướn người đối diện thẳng với cậu ấy.</p>
+
+      <p class="dialogue">「Tớ đã bao giờ nói là tớ sẽ bị tổn thương chưa?」</p>
+
+      <p>Tôi chưa từng nói thế. Còn chưa nói ra thì làm sao Misuzu biết được tôi sẽ nghĩ gì chứ.</p>
+
+      <p>Misuzu rất hiểu suy nghĩ của tôi. Nhưng không có nghĩa cậu ấy hiểu hết mọi thứ. Muốn thế này, làm thế kia sẽ vui — dù cậu ấy có hiểu hay không, tôi thấy lòng ấm áp chỉ đơn giản vì cảm nhận được cậu ấy đang làm mọi thứ vì tôi mà thôi.</p>
+
+      <p>Tôi chưa từng nói với Misuzu rằng làm thế này thì tôi sẽ ghét.</p>
+
+      <p>Misuzu cứ hễ suy nghĩ nhiều là lại hay tự quyết một mình. Tự cho rằng mình hiểu tôi rồi tự ý kết luận. Nhưng biết rõ tính đó của cậu ấy mà lại không chịu lắng nghe cũng là lỗi của tôi.</p>
+
+      <p class="dialogue">「Tớ sẽ không bị tổn thương đâu. Kể cả nếu có bị tổn thương đi nữa, tớ cũng sẽ không bao giờ trách giận Misuzu.」</p>
+
+      <p><em>Vậy nên, hãy nói cho tớ biết cậu đang nghĩ gì đi.</em></p>
+
+      <p>Khi tôi khẽ nắm lấy tay cậu ấy, tôi giật mình vì bàn tay ấy lạnh cóng. Nó run rẩy và cứng đờ. Nhưng rồi dần dần, cùng với hơi ấm từ làn da mềm mại, những ngón tay ấy khẽ run run nắm ngược lại tay tôi.</p>
+
+      <p class="dialogue">「Thật chứ……?」</p>
+
+      <p>Cuối cùng Misuzu cũng ngẩng mặt lên, đôi mắt hoe đỏ đong đầy nước mắt hướng về phía tôi. Tôi gật đầu thật mạnh.</p>
+
+      <p class="dialogue">「Tớ chưa bao giờ nói dối Misuzu cả. Lúc nào tớ cũng thành thật, đối diện thẳng thắn với cậu mà.」</p>
+
+      <p>Tôi gói ghém tất cả sự dịu dàng mình có vào giọng nói để trấn an Misuzu.</p>
+
+      <p>Sau khi vầng trăng vượt qua dải mây mỏng, bàn tay đang nắm lấy tay tôi bỗng siết chặt hơn hẳn.</p>
+
+      <p class="dialogue">「……Tớ đã từng làm chuyện rất tệ với Mari-chan.」</p>
+
+      <p><em>Chuyện rất tệ?</em> Nghe tôi hỏi lại, đôi vai Misuzu run lên rồi tiếp tục:</p>
+
+      <p class="dialogue">「Ngày xưa, lúc sang nhà cậu ngủ lại ấy. Sau khi Mari-chan ngủ say, tớ đã để dục vọng cuốn đi mà…… tự ý chạm vào cậu.」</p>
+
+      <p>Tôi nhớ lại hồi sau kỳ nghỉ hè tiểu học, đột nhiên thái độ của Misuzu trở nên kỳ lạ.</p>
+
+      <p>Hóa ra những biểu hiện bất thường kéo dài đến tận hồi sơ trung là bắt nguồn từ chuyện đó sao?</p>
+
+      <p class="dialogue">「……Sau đó nữa, suốt những lúc ở bên cạnh cậu, mỗi lần nhìn thấy làn da cậu, tớ lại bị thứ ham muốn xấu xí, bất chính ấy thôi thúc. ……Tớ đã nhìn cậu bằng ánh mắt đen tối như thế.」</p>
+
+      <p>Lúc tôi rủ đi suối nước nóng, đúng là cậu ấy đã nhìn cơ thể tôi nhiều đến lạ.</p>
+
+      <p>Trong ánh mắt đó từng lóe lên một tia sáng kỳ lạ. Chắc hẳn đó chính là thứ dục vọng bất chính mà Misuzu vừa nhắc tới.</p>
+
+      <p class="dialogue">「Sau khi xa Mari-chan rồi mới khó khăn lắm làm lành lại được, tớ không muốn đánh mất mối quan hệ này thêm lần nào nữa, nên đã cố gắng hết sức kìm nén cảm xúc ấy xuống, nhưng mà……」</p>
+
+      <p>Cuối cùng, những giọt nước mắt cũng tràn khỏi khóe mi Misuzu. Từng giọt từng giọt rơi lã chã xuống mặt đất, tạo thành những vết loang lổ trên nền gạch.</p>
+
+      <p class="dialogue">「Cứ phải kìm nén mãi thế này, tớ đau khổ lắm. Rõ ràng được ở bên cạnh cậu phải là điều hạnh phúc, vậy mà lúc nào tớ cũng thấy dằn vặt. Thế nên, nếu còn tiếp tục ở bên nhau nữa, tớ sợ mình sẽ…… vỡ vụn mất thôi.」</p>
+
+      <p>Tiếng nức nở của Misuzu cứa vào tai tôi đau nhói. Giữa không gian tĩnh lặng không một tiếng động, chỉ có tiếng khóc thút thít của Misuzu vang lên.</p>
+
+      <p class="dialogue">「Nhưng khi tớ bảo không thể ở chung nữa, Mari-chan lại mang vẻ mặt tổn thương đến thế, điều đó khiến tớ ghét lắm, áy náy lắm, đến mức tự căm ghét chính bản thân mình……」</p>
+
+      <p>Misuzu sụt sịt mũi, đưa tay quệt nước mắt.</p>
+
+      <p class="dialogue">「Mari-chan cũng thấy ghê tởm lắm đúng không……? Phải sống chung một phòng với một đứa con gái cứ hướng dục vọng xác thịt về phía mình như thế……」</p>
+
+      <p>Nói xong, Misuzu định rút tay rời khỏi tôi.</p>
+
+      <p><em>Khoan đã nào.</em></p>
+
+      <p>Tôi siết chặt bàn tay đang nắm lấy, đưa tay kia áp lên gò má Misuzu. Gò má cậu ấy nóng rực như sắp tan chảy.</p>
+
+      <p class="dialogue">「Tớ đã nói rồi còn gì. Tớ không bị tổn thương. Cũng không hề thấy ghê tởm. Misuzu chịu kể bí mật của cậu cho tớ nghe, tớ vui lắm đấy.」</p>
+      <p class="dialogue">「Nhưng mà……!」</p>
+      <p class="dialogue">「Nếu cậu đã nghĩ như thế thì cũng đành chịu thôi chứ sao. Tuyệt đối đừng có kìm nén đến mức tự làm mình đau khổ nữa.」</p>
+
+      <p>Thú thật, tôi chưa từng nhận ra Misuzu nhìn mình bằng ánh mắt đó. Thi thoảng thấy cậu ấy nhìn mình, tôi cũng chẳng mấy để tâm.</p>
+
+      <p>Nhưng ngay lúc này, khi đã biết sự thật, tôi chẳng hề cảm thấy chán ghét chút nào. Ngược lại, tôi còn thấy vui.</p>
+
+      <p>Bởi tôi đã biết rằng Misuzu không phải vì ghét tôi mà từ chối sống chung.</p>
+
+      <p class="dialogue">「Này, rốt cuộc Misuzu muốn làm gì nào?」</p>
+      <p class="dialogue">「Muốn làm gì là sao cơ……」</p>
+      <p class="dialogue">「Cậu có muốn sống chung với tớ không?」</p>
+
+      <p><em>Tớ thì muốn ở bên nhau mãi mãi</em> — tôi nói tiếp.</p>
+
+      <p>Đôi mắt ướt át của Misuzu lóe lên một tia sáng, rồi cậu ấy hít một hơi thật sâu, cổ họng khẽ run lên.</p>
+
+      <p class="dialogue">「……Tớ muốn ở bên cậu.」</p>
+
+      <p>Cậu ấy ngẩng phắt mặt lên, nắm lấy bàn tay còn lại của tôi rồi xích hẳn lại gần.</p>
+
+      <p class="dialogue">「Buổi sáng cùng nhau thức dậy nói chào buổi sáng, trước khi đi làm tạm biệt nhau bằng câu đi cẩn thận và tớ đi đây…… tối về lại nói tớ về rồi, mừng cậu về…… lúc ăn cơm cũng muốn ngồi ngay bên cạnh, trước khi ngủ lại trò chuyện mấy chuyện vẩn vơ rồi chúc nhau ngủ ngon, để rồi lại cùng nhau đón ánh nắng sớm mai——」</p>
+
+      <p>Những giọt nước mắt to tròn lại trào ra từ khóe mắt Misuzu.</p>
+
+      <p>Cậu ấy đang khóc nức nở. Thế nhưng dù gương mặt có nhòe đi vì nước mắt, ánh mắt tôi vẫn hoàn toàn bị cuốn chặt không thể rời đi.</p>
+
+      <p>Đôi mắt sưng đỏ mềm mại của Misuzu, vệt nước mắt lăn trên đôi gò má ửng hồng, đôi môi nhỏ nhắn màu hoa anh đào đang run rẩy, và cả dái tai mềm mại kia nữa.</p>
+
+      <p>Trái tim tôi càng lúc càng bị hút sâu vào đó không thể cưỡng lại.</p>
+
+      <p>Rồi tôi cảm nhận hơi ấm nơi bàn tay đang nắm chặt, lặng lẽ chờ đợi lời tiếp theo sau nhịp hít sâu của Misuzu — hệt như đang chờ một ngôi sao băng xẹt qua bầu trời.</p>
+
+      <p>Chớp mắt thật sâu, Misuzu khẽ nói <em>「Tớ muốn…」</em>,</p>
+
+      <p class="thought-break">「Tớ muốn được nói với Mari-chan rằng… tớ yêu cậu nhiều lắm……!」</p>
+
+      <p>Bằng ánh mắt và tấm lòng thẳng thắn chưa từng có, cậu ấy đã thổ lộ như thế.</p>
+
+      <p class="dialogue">「……Ừ.」</p>
+
+      <p>Trái tim tôi đập dồn dập từng hồi.</p>
+
+      <p class="dialogue">「Cuối cùng cậu cũng nói ra được rồi nhé.」</p>
+
+      <p>Tôi khẽ xoa đầu Misuzu, rồi vòng tay ra sau gáy kéo cậu ấy ôm gọn vào lòng.</p>
+
+      <p>Thân hình đang run rẩy của Misuzu chẳng mấy chốc rung lên dữ dội, hai cánh tay cậu ấy vòng ra ôm siết chặt lấy lưng tôi.</p>
+
+      <p>Ngay cả qua lớp áo khoác, tôi vẫn cảm nhận rõ nhịp tim mạnh mẽ đang đập không ngừng nghỉ. Cảm nhận được cả hơi ấm và sự mềm mại từ cơ thể Misuzu. Cả mùi hương hoa dịu nhẹ. Cả mùi thơm ngọt ngào của riêng Misuzu.</p>
+
+      <p>Tình cảm cậu ấy đã chôn giấu suốt từ hồi tiểu học. Phải kìm nén nó trong lòng chắc hẳn đã đau khổ đến nhường nào.</p>
+
+      <p>Như muốn giải thoát cho tất cả những dồn nén ấy, tôi cứ chậm rãi vuốt ve mái tóc cậu ấy mãi.</p>
+
+      <p class="dialogue">「Này, Misuzu. Chắc là tớ cũng đã thích cậu từ rất lâu rồi đấy.」</p>
+
+      <p>Nhắm mắt lại, tôi chiếu lại những thước phim ký ức đã cùng nhau đi qua trong khoảng tối sau mí mắt. Ở đó hiện lên thật rõ ràng hình bóng hai đứa chúng tôi.</p>
+
+      <p class="dialogue">「Tớ cũng luôn dõi theo Misuzu mãi. Lúc nào cũng thầm khen cậu đẹp quá, đáng yêu quá. Chỉ là, mãi đến hôm nay tớ mới nhận ra hóa ra đó chính là <em>tình cảm ấy</em>.」</p>
+      <p class="dialogue">「……Ừ.」</p>
+      <p class="dialogue">「Thế nên, à thì…… với mấy ham muốn kiểu đó của Misuzu ấy…… thú thật tớ chưa chắc có thể đáp lại ngay lập tức được không. Bản thân tớ vẫn chưa hoàn toàn hiểu hết cảm xúc này nữa.」</p>
+
+      <p>Điều Misuzu muốn làm hẳn là những chuyện thân mật sâu sắc quấn quýt như những cặp đôi trưởng thành.</p>
+
+      <p>Nhưng tôi vẫn chưa đủ sẵn sàng để đón nhận điều đó ngay lúc này. Tôi cũng không thể đón nhận bừa bãi rồi lại hoảng sợ đẩy cậu ấy ra làm cậu ấy tổn thương được.</p>
+
+      <p class="dialogue">「Nhưng chắc chắn chẳng mấy chốc tớ sẽ sẵn sàng thôi. Bởi vì khi biết Misuzu nghĩ về tớ như thế…… tớ thấy vui lắm mà.」</p>
+      <p class="dialogue">「……Mari-chan.」</p>
+      <p class="dialogue">「Th-thế nên…… hôm nay coi như là phần thưởng nhé. Tại cậu đã phải nhịn suốt bao lâu nay rồi mà……」</p>
+
+      <p>Tôi tách nhẹ Misuzu ra khỏi vòng tay. Nghe thấy tiếng <em>「Á」</em> đầy lưu luyến, nhưng lát nữa kiểu gì hai đứa chẳng lại xích sát vào nhau nên mong cậu ấy bỏ qua cho.</p>
+
+      <p>Nghĩ tới câu mình sắp nói, tôi hít một hơi thật sâu.</p>
+
+      <p>Nói thôi nào.</p>
+
+      <p class="dialogue">「À, thì……」</p>
+
+      <p>Phải mau nói cho cậu ấy nghe đi chứ.</p>
+
+      <p class="dialogue">「Cái đó……」</p>
+
+      <p>Hơi thở lại mắc nghẹn nơi cổ họng. Đầu ngón tay tôi căng cứng, dâng lên cảm giác ngưa ngứa kỳ lạ.</p>
+
+      <p><em>Ôi trời ơi cái đồ nhát gan nhà mình!</em></p>
+
+      <p>Mấy chuyện thế này phải dựa vào đà thôi. Hít một hơi, chẳng kịp suy nghĩ thêm——</p>
+
+      <p class="dialogue">「Nếu là h-hôn lên má…… thì…… được đấy……」</p>
+
+      <p>Cuối cùng vẫn thành ra lí nhí nhỏ xíu.</p>
+
+      <p class="dialogue">「……Á!」</p>
+
+      <p>Rụt rè ngước nhìn lên, tôi thấy Misuzu mặt đỏ bừng, đôi mắt vẫn còn vương nước mắt sáng lấp lánh, vừa như sắp khóc lại vừa nở nụ cười mềm mại dịu dàng.</p>
+
+      <p><em>À, chính là gương mặt này.</em> Nụ cười của Misuzu mà tôi luôn muốn nhìn thấy chính là nụ cười giãn ra đầy hạnh phúc thế này đây.</p>
+
+      <p class="dialogue">「Mari-chan.」</p>
+
+      <p>Giật mình ngẩng lên theo tiếng gọi, gương mặt Misuzu đã ở ngay sát trước mặt tôi.</p>
+
+      <p>Khoảnh khắc ấy, tôi quên cả hít thở mà hoàn toàn bị mê hoặc.</p>
+
+      <p>Đôi mắt dịu dàng ướt át thật đẹp. Lấp lánh biết bao. Đôi gò má ửng hồng màu đào thật đáng yêu, đầy nét nữ tính tô điểm cho gương mặt cậu ấy.</p>
+
+      <p>Đôi môi đang tiến lại gần, nhìn ở cự ly này đỏ thắm như hoa mơ, ướt át căng mọng óng ánh dưới ánh trăng, quyến rũ đến lạ. Nói thẳng ra thì…… <em>gợi cảm quá</em>.</p>
+
+      <p>Không chịu nổi trước gương mặt Misuzu đang tiến sát từng chút một, tôi nhắm tịt mắt lại.</p>
+
+      <p>Ngay lập tức, có thứ gì đó nóng ấm chạm lên má tôi.</p>
+
+      <p>Nhưng xét theo kích cỡ thì đây là ngón tay và lòng bàn tay cậu ấy.</p>
+
+      <p>Nghĩ bụng chắc cậu ấy định hôn sang bên má kia, tôi càng nhắm chặt mắt lại hơn.</p>
+
+      <p class="dialogue">「……Ưm!?」</p>
+
+      <p>Ngay sau đó, một thứ gì đó mềm mại và ẩm ướt khẽ chạm vào.</p>
+
+      <p class="stark">Ngay trên môi tôi.</p>
+
+      <p class="dialogue">「C-c-cái, sao lại thế!?」</p>
+
+      <p>Tôi cuống cuồng mở mắt bật lùi lại, liền thấy Misuzu đang ngẩn ngơ đầy mộng mị, khẽ đưa ngón tay chạm lên môi mình.</p>
+
+      <p>Mái tóc mảnh mai phản chiếu ánh trăng sao lấp lánh trông mong manh như lớp băng mỏng chực tan, khiến tôi đứng hình chẳng thốt nên lời.</p>
+
+      <p>Đón cơn gió lạnh thổi lên đôi má đang nóng bừng, tôi đứng chờ xem Misuzu sẽ giải thích ra sao, ai ngờ cậu ấy bỗng rên lên <em>「Ưư…」</em> một tiếng.</p>
+
+      <p class="dialogue">「Tớ nhầm mất rồi……」</p>
+
+      <p>Cậu ấy ôm hai má bắt đầu quằn quại với vẻ mặt như muốn nói <em>đáng lẽ không phải thế này cơ mà</em>.</p>
+
+      <p>Tôi cạn lời hoàn toàn.</p>
+
+      <p>Hóa ra không phải vì cậu ấy không kìm được à.</p>
+
+      <p>Chắc hẳn do vui quá nên nghe chữ được chữ mất, chỉ lọt đúng mỗi chữ “hôn” vào tai rồi cơ thể tự động hành động luôn đây mà.</p>
+
+      <p>Thôi, cả hai đứa đều đang ngượng chín người cả, đành bỏ qua cho cậu ấy vậy.</p>
+
+      <p class="dialogue">「Thôi nào…… về phòng đi. Ở đây lạnh thật đấy.」</p>
+      <p class="dialogue">「À thì…… ừ.」</p>
+
+      <p>Tôi nắm tay Misuzu bước đi. Bàn tay ấy vẫn mềm mại và ấm nóng như mọi khi.</p>
+
+      <p>Trước khi rút chìa khóa từ túi áo ra, tôi chợt khựng lại.</p>
+
+      <p>Hình như tôi vẫn chưa nói lời tỏ tình đàng hoàng thì phải?</p>
+
+      <p class="dialogue">「……」</p>
+      <p class="dialogue">「Mari-chan?」</p>
+
+      <p>Tuy theo mạch chuyện tôi cũng đã nói thích này thích nọ, nhưng chưa hề đối diện trực tiếp nói một câu <em>“Tớ thích cậu”</em> tử tế lần nào.</p>
+
+      <p>Chắc chẳng sao đâu, nhưng đã bắt đầu hẹn hò thì kiểu gì cũng muốn làm — à không, nên làm cho đàng hoàng một lần chứ.</p>
+
+      <p>Chẳng biết có phải tại bị ảnh hưởng từ cuốn truyện tranh Ume cho mượn không mà đầu óc tôi đâm ra hơi lãng mạn hóa chút rồi.</p>
+
+      <p><em>Được rồi.</em></p>
+
+      <p>Tôi đứng khựng lại gọi tên cậu ấy. Misuzu có lẽ vì khóc nhiều hơi mệt nên đáp lại bằng giọng ngọng nghịu lơ mơ.</p>
+
+      <p>Vừa xoay mặt đối diện nhau, tim tôi lại đập thình thịch. Nhịp tim ồn ào cứ xúi giục tôi chạy biến về phòng cho xong.</p>
+
+      <p>Chỉ nói một câu ngắn ngủi thôi mà. Với lại từ trước đến nay tôi chẳng đã nói câu đó biết bao nhiêu lần rồi sao. Chỉ khác mỗi ý nghĩa gửi gắm bên trong, chứ câu chữ thì có gì mới đâu.</p>
+
+      <p class="dialogue">「……A, ưư……」</p>
+
+      <p>Quen quá đi mất. Vừa nãy cũng y hệt kịch bản này.</p>
+
+      <p class="dialogue">「……Kh-không có gì đâu!」</p>
+
+      <p>Chẳng muốn tự phơi bày bộ dạng mất mặt thêm lần nữa nên tôi quyết định rút lui.</p>
+
+      <p>Kiểu gì sau này chẳng còn khối cơ hội để nói.</p>
+
+      <p>Thôi thì cứ để dành đến lúc đó vậy.</p>
+
+      <p>Nhìn tôi như thế, Misuzu bật cười dịu dàng đầy thích thú.</p>
+
+      <p>Thấy nụ cười ấy, tôi thầm nghĩ <em>may quá rồi</em>.</p>
+
+      <p>Nếu đã có thể giữ được đặc quyền ngắm nhìn nụ cười này ngay bên cạnh từ nay về sau, thì mọi chuyện khác đều chỉ là chuyện nhỏ mà thôi.</p>
+
+      <p>Lúc đóng cửa sân thượng và khóa lại, tôi chợt nhớ về câu chuyện sáng nay. Câu nói nửa đùa nửa thật mà Kotone đã bảo tôi.</p>
+
+      <p><em>Ở chỗ nào thì đương nhiên là……</em></p>
+
+      <p class="thought-break">『Là ở chỗ hai người yêu nhau chết đi được ấy chứ còn gì nữa.』</p>
+
+      <p>……Ừ.</p>
+
+      <p>Hoàn toàn chính xác luôn rồi.</p>
+
+      <div class="chapter-break" aria-hidden="true">✦</div>
+
+      <p>Tôi từng có một điều muốn giữ kín làm bí mật. Với Mari-chan.</p>
+
+      <p>Tôi đã ngày ngày nhẫn nhịn, tự nhủ tuyệt đối không được để lộ thứ cảm xúc nảy sinh từ một khoảnh khắc ấy ra ngoài. Nhất là sau trận cãi vã hồi sơ trung, tôi lại càng thu mình giấu kín hơn nữa.</p>
+
+      <p>Thế nhưng rồi cũng đến giới hạn. Việc mỗi ngày phải sống chung một nơi với người mà mình hướng dục vọng về phía họ, xét theo một nghĩa nào đó chẳng khác gì một cực hình.</p>
+
+      <p>Vậy nên tôi đã định chấm dứt tất cả. Nhưng cậu ấy không chịu buông tôi ra. Không những thế, cậu ấy còn giúp tôi khép lại bí mật đầy khổ sở này.</p>
+
+      <p>Mari-chan đã dịu dàng mỉm cười, và đón nhận tôi.</p>
+
+      <p>Chỉ cần nghe cậu ấy bảo sẽ đón nhận thôi, đôi môi tôi đã dễ dàng hé mở mà trút hết bí mật ra ngoài.</p>
+
+      <p>Chuyện đó đúng hay sai chẳng còn quan trọng nữa. Mari-chan — người bảo rằng dù là điều gì cậu ấy cũng sẽ đón nhận — thật quá đỗi dịu dàng, quá đỗi đáng yêu.</p>
+
+      <p>Ngay khoảnh khắc đó, tôi đã thầm nghĩ mình sẽ chẳng đòi hỏi gì thêm nữa.</p>
+
+      <p>……Đáng lẽ là như thế, nhưng mà.</p>
+
+      <p class="dialogue">「À thì, Misuzu…… gì thế?」</p>
+
+      <p>Tôi nhìn xuống Mari-chan đang bị tôi dồn vào tận góc giường.</p>
+
+      <p>Bộ đồ ngủ hôm nay cậu ấy mặc là một chiếc áo thun dáng rộng có cổ khoét lớn đến tận vai. Dây áo hai dây bên trong thấp thoáng lộ ra, trông thật gợi cảm biết bao. Tôi chợt muốn đặt ngón tay lên làn da để lộ ấy, rồi truyền hơi ấm từ đôi môi mình sang đó.</p>
+
+      <p>……À không, giờ không phải lúc nghĩ chuyện đó.</p>
+
+      <p class="dialogue">「Tớ nghĩ cậu vẫn còn một điều chưa nói với tớ đấy.」</p>
+      <p class="dialogue">「Hả, chuyện gì cơ…… tớ không biết……」</p>
+      <p class="dialogue">「Hư quá rồi đấy nhé.」</p>
+
+      <p>Cậu ấy kêu lên <em>「Ể」</em> với vẻ mặt nhăn nhó như vừa cắn phải quả đắng.</p>
+
+      <p>Có làm mặt đó thì chuyện chưa nói vẫn là chưa nói, chẳng thay đổi được sự thật đâu nên mau chịu thua đi nhé.</p>
+
+      <p class="dialogue">「Cậu vẫn chưa tỏ tình với tớ đâu đấy.」</p>
+      <p class="dialogue">「Hả, á! À không, chuyện đó thì……」</p>
+      <p class="dialogue">「Quả nhiên cậu biết thừa còn gì.」</p>
+
+      <p>Mari-chan đảo mắt lia lịa, mấy ngón tay run run như đang vắt óc tìm cớ thoái thác.</p>
+
+      <p>Rồi có lẽ vì chịu thua, cậu ấy xụi lơ buông thõng vai, ngước mắt từ dưới nhìn lên tôi.</p>
+
+      <p><em>Đáng yêu quá đi mất</em> — tôi phải lắc đầu gạt phăng suy nghĩ đó đi. Bây giờ đang là giờ phạt mà.</p>
+
+      <p class="dialogue">「……Tớ nghĩ không cần nói ra thì cậu cũng hiểu rồi nên thôi mà.」</p>
+      <p class="dialogue">「Chẳng phải mình vừa mới hiểu ra rằng có những chuyện không nói thì sẽ không thể biết được sao?」</p>
+
+      <p>Tôi từng vì sợ bị ghét mà không dám nói ra lòng mình với Mari-chan. Nhưng chính Mari-chan đã bảo đừng tự ý kết luận khi chưa nói ra, và đón nhận tất cả.</p>
+
+      <p>Chẳng lẽ Mari-chan quên mất rằng hai chữ “không cần nói” giờ đã trở thành điều cấm kỵ giữa hai đứa rồi sao?</p>
+
+      <p class="dialogue">「Tại vì…… ngại chết đi được ấy.」</p>
+
+      <p>Chân mày tôi khẽ nhướng lên. Sao cậu ấy lại có thể thốt ra câu đáng yêu đến mức đó chứ. À không, không phải lúc này.</p>
+
+      <p class="dialogue">「Dù ngại thì hôm đó cậu cũng đâu có ngại nói mấy chuyện kia đâu.」</p>
+      <p class="dialogue">「……Thế thì Misuzu nói trước đi là được mà.」</p>
+
+      <p>Mari-chan dùng đủ mọi chiêu để lẩn tránh sự truy cứu của tôi. Tôi khẽ thở qua mũi, tiến sát lại như tóm lấy cái đuôi nhỏ của cậu ấy. Hương thơm dịu dàng của Mari-chan phảng phất khiến khóe môi tôi suýt bật cười.</p>
+
+      <p class="dialogue">「Tớ muốn nghe chính Mari-chan nói cơ.」</p>
+
+      <p><em>Tớ đã luôn nhẫn nhịn chờ đợi ngày này suốt bao lâu nay đấy</em> — tôi hơi cụp mày nói tiếp.</p>
+
+      <p>Chiêu này lúc nào cũng cực kỳ hiệu nghiệm với Mari-chan; sau một hồi quằn quại <em>「A, ưư」</em>, cuối cùng cậu ấy cũng như hạ quyết tâm, ánh mắt trở nên sắc nét nghiêm túc hẳn.</p>
+
+      <p>Vẻ mặt này thật ngầu làm sao. Tùy vào biểu cảm mà Mari-chan lúc thì đáng yêu, lúc thì xinh đẹp, lúc lại cực kỳ ngầu. Đó chính là sức hút của cậu ấy.</p>
+
+      <p>Thôi quay lại chuyện chính nào.</p>
+
+      <p>Cuối cùng, đôi môi Mari-chan cũng chịu hé mở.</p>
+
+      <p class="dialogue">「Misuzu…… tớ yêu cậu nhiều lắm.」</p>
+
+      <p><em>Hả…</em></p>
+
+      <p>Một tiếng kêu ngớ ngẩn bật ra khỏi miệng tôi.</p>
+
+      <p>Tôi chỉ đòi cậu ấy tỏ tình thôi chứ có đòi cậu ấy nói hẳn <em>“yêu nhiều lắm”</em> đâu. Chỉ cần nói thích bình thường là đủ rồi cơ mà.</p>
+
+      <p>Đặt tay lên trái tim bất ngờ đập loạn nhịp, tôi khẽ đáp:</p>
+
+      <p class="dialogue">「……Tớ cũng yêu cậu nhiều lắm.」</p>
+
+      <p>Nghe câu ấy lọt vào tai, Mari-chan ngượng ngùng quay mặt đi chỗ khác, nở một nụ cười vụng về đầy đáng yêu.</p>
+
+      <p>À, lời nói đã chạm tới rồi. Câu chữ mà tôi đã bao lần nhẩm đi nhẩm lại rồi lại nuốt ngược vào trong.</p>
+
+      <p>Cuối cùng nó cũng đã đến được bên Mari-chan, và lấp đầy trái tim tôi.</p>
+
+      <p>Trước Mari-chan đang ngày càng đỏ mặt, tôi càng xích lại gần hơn rồi ôm chầm lấy cậu ấy. Ấm áp quá. Đáng yêu quá. Thơm quá. Thích quá đi mất.</p>
+
+      <p>Lồng ngực tôi càng lúc càng rộn ràng. Tôi thở ra một hơi như muốn giải tỏa bớt sức nóng.</p>
+
+      <p>Ôi chao, cứ đà này tôi lại sắp có thêm một bí mật nữa mất rồi.</p>
+
+      <p>Nhưng nếu bị cậu ấy phát hiện ra đang giấu giếm, chắc tôi lại dễ dàng buột miệng nói hết ra thôi.</p>
+
+      <p>Mà nghĩ lại, thế cũng hay đấy chứ.</p>
+
+      <p>Bởi dẫu có nói ra đi nữa, chắc chắn cậu ấy cũng chỉ phản ứng thật đáng yêu mà thôi.</p>
+
+      <p class="closing">Nỗi niềm rằng… ước gì một ngày nào đó mình được kết hôn với Mari-chan ấy mà.</p>
+    </article>
+
+    <div class="end-ornament" aria-hidden="true">· · ✦ · ·</div>
+
+    <footer class="colophon">
+      <div><strong>いつの日か、言えますように (Ước Gì Một Ngày Nào Đó Có Thể Nói Ra)</strong> · 棗餅</div>
+      <div class="note">
+        Nguyên tác đăng tải trên <a href="https://www.pixiv.net/novel/show.php?id=29618398" target="_blank" rel="noopener noreferrer">Pixiv (#29618398)</a> · Fandom: Gakuen Idolmaster (Misuzu × Temari).
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      const fontDec = document.getElementById('fontDec');
+      const fontInc = document.getElementById('fontInc');
+      const progressBar = document.getElementById('progressBar');
+
+      let fontSize = 18;
+      function updateFont(delta) {
+        fontSize = Math.min(24, Math.max(14, fontSize + delta));
+        root.style.setProperty('--font-size', fontSize + 'px');
+      }
+
+      fontDec.addEventListener('click', () => updateFont(-1));
+      fontInc.addEventListener('click', () => updateFont(1));
+
+      themeBtn.addEventListener('click', () => {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          root.removeAttribute('data-theme');
+          themeBtn.textContent = 'Đêm';
+        } else {
+          root.setAttribute('data-theme', 'dark');
+          themeBtn.textContent = 'Sáng';
+        }
+      });
+
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

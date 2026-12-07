@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="vi" data-vibe="autumn-fever">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cho Đến Khi Cơn Sốt Hạ Xuống — たかば</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* Vibe tùy chỉnh: Hơi ấm bát cháo trứng mùa thu, má ửng nóng cơn sốt và bàn tay mát lạnh đặt trên trán */
+    :root,
+    [data-vibe="autumn-fever"] {
+      --bg-outer: #f2ece5;
+      --bg-glow: radial-gradient(ellipse 78% 48% at 82% 0%, rgba(246, 214, 184, 0.62) 0%, rgba(242, 236, 229, 0) 72%);
+      --bg-paper: #fdfaf6;
+      --paper-border: rgba(162, 118, 86, 0.17);
+      --paper-shadow: 0 24px 70px rgba(66, 42, 24, 0.08), 0 2px 10px rgba(66, 42, 24, 0.04);
+      --ink-primary: #2d241e;
+      --ink-secondary: #735e4f;
+      --ink-muted: #a38e7e;
+      --accent: #b8734d;
+      --accent-line: rgba(184, 115, 77, 0.28);
+      --dialogue-color: #1f1813;
+      --emphasis-bg: rgba(184, 115, 77, 0.07);
+      --control-bg: rgba(253, 250, 246, 0.88);
+      --font-size: 18px;
+    }
+
+    [data-theme="dark"] {
+      --bg-outer: #120e0b;
+      --bg-glow: radial-gradient(ellipse 72% 45% at 85% 0%, rgba(196, 128, 88, 0.15) 0%, rgba(18, 14, 11, 0) 72%);
+      --bg-paper: #1a1512;
+      --paper-border: rgba(208, 166, 136, 0.13);
+      --paper-shadow: 0 28px 80px rgba(0, 0, 0, 0.6);
+      --ink-primary: #e0d7cf;
+      --ink-secondary: #a39285;
+      --ink-muted: #6e5f54;
+      --accent: #d4946e;
+      --accent-line: rgba(212, 148, 110, 0.25);
+      --dialogue-color: #f5eee8;
+      --emphasis-bg: rgba(212, 148, 110, 0.09);
+      --control-bg: rgba(26, 21, 18, 0.88);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-outer);
+      background-image: var(--bg-glow);
+      background-attachment: fixed;
+      color: var(--ink-primary);
+      font-family: 'Noto Serif', 'Georgia', 'Times New Roman', serif;
+      font-size: var(--font-size);
+      line-height: 1.98;
+      letter-spacing: 0.01em;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 20px 80px;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, transparent, var(--accent));
+      z-index: 100;
+      transition: width 0.1s linear;
+    }
+
+    .controls {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--control-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--paper-border);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+      z-index: 90;
+    }
+
+    .controls button {
+      background: transparent;
+      border: none;
+      color: var(--ink-secondary);
+      font-family: 'Noto Serif', serif;
+      font-size: 13px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .controls button:hover {
+      background: var(--emphasis-bg);
+      color: var(--ink-primary);
+    }
+
+    .controls .sep {
+      width: 1px;
+      height: 14px;
+      background: var(--accent-line);
+    }
+
+    .book-sheet {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--bg-paper);
+      border: 1px solid var(--paper-border);
+      box-shadow: var(--paper-shadow);
+      padding: 80px 76px 72px;
+      position: relative;
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .book-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid var(--paper-border);
+      pointer-events: none;
+    }
+
+    header.book-header {
+      text-align: center;
+      padding-bottom: 40px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--accent-line);
+    }
+
+    .ornament-top {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      opacity: 0.82;
+      margin-bottom: 22px;
+    }
+
+    .jp-title {
+      font-family: 'Shippori Mincho', 'Noto Serif', serif;
+      font-size: 0.92rem;
+      letter-spacing: 0.28em;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+      font-weight: 400;
+    }
+
+    h1.vi-title {
+      font-family: 'Cormorant Garamond', 'Noto Serif', serif;
+      font-size: 2.3rem;
+      font-weight: 500;
+      line-height: 1.26;
+      letter-spacing: 0.015em;
+      color: var(--dialogue-color);
+      margin-bottom: 18px;
+    }
+
+    .meta-line {
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      letter-spacing: 0.05em;
+    }
+
+    .meta-line span.dot {
+      margin: 0 10px;
+      color: var(--ink-muted);
+    }
+
+    aside.author-note {
+      margin: 0 auto 44px;
+      padding: 14px 22px;
+      background: var(--emphasis-bg);
+      border-left: 2px solid var(--accent);
+      font-size: 0.86rem;
+      line-height: 1.78;
+      color: var(--ink-secondary);
+      font-style: italic;
+    }
+
+    aside.author-note strong {
+      font-style: normal;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    article.story p {
+      margin-bottom: 1.12em;
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+
+    article.story p.opening::first-letter {
+      font-family: 'Cormorant Garamond', 'Noto Serif', serif;
+      font-size: 2.6em;
+      float: left;
+      line-height: 0.88;
+      padding-right: 10px;
+      padding-top: 4px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    p.dialogue {
+      color: var(--dialogue-color);
+      margin: 1.3em 0;
+      padding-left: 1.05em;
+      border-left: 2px solid var(--accent-line);
+      letter-spacing: 0.01em;
+      text-align: left;
+    }
+
+    p.dialogue + p.dialogue {
+      margin-top: -0.68em;
+    }
+
+    p.thought-break {
+      margin: 1.65em 0;
+      padding: 14px 22px;
+      background: var(--emphasis-bg);
+      border-left: 2px solid var(--accent);
+      font-style: italic;
+      color: var(--dialogue-color);
+      letter-spacing: 0.02em;
+      text-align: left;
+    }
+
+    p.stark {
+      color: var(--dialogue-color);
+      letter-spacing: 0.02em;
+      margin-bottom: 0.72em;
+    }
+
+    p.closing {
+      margin-top: 1.35em;
+      color: var(--accent);
+      font-style: italic;
+      letter-spacing: 0.02em;
+      text-align: left;
+    }
+
+    .end-ornament {
+      text-align: center;
+      margin: 56px 0 36px;
+      color: var(--accent);
+      opacity: 0.75;
+      letter-spacing: 0.5em;
+      font-size: 0.9rem;
+      user-select: none;
+    }
+
+    footer.colophon {
+      margin-top: 24px;
+      padding-top: 28px;
+      border-top: 1px solid var(--accent-line);
+      font-size: 0.8rem;
+      line-height: 1.8;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    footer.colophon a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--accent-line);
+    }
+
+    footer.colophon .note {
+      max-width: 540px;
+      margin: 10px auto 0;
+      font-style: italic;
+      color: var(--ink-secondary);
+      opacity: 0.85;
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 24px 12px 60px; }
+      .book-sheet { padding: 56px 26px 48px; }
+      .book-sheet::before { inset: 8px; }
+      h1.vi-title { font-size: 1.8rem; }
+      .controls { top: 12px; right: 12px; }
+    }
+
+    @media print {
+      body { background: #ffffff !important; color: #111111 !important; padding: 0; font-size: 11.5pt; line-height: 1.8; }
+      .controls, .progress-bar { display: none !important; }
+      .book-sheet { box-shadow: none; border: none; padding: 20mm 18mm; max-width: 100%; }
+      .book-sheet::before { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <nav class="controls" aria-label="Tùy chỉnh hiển thị">
+    <button type="button" id="fontDec" title="Thu nhỏ chữ">A−</button>
+    <button type="button" id="fontInc" title="Phóng to chữ">A+</button>
+    <span class="sep"></span>
+    <button type="button" id="themeToggle" title="Chuyển chế độ sáng/tối">Đêm</button>
+  </nav>
+
+  <main class="book-sheet">
+    <header class="book-header">
+      <div class="ornament-top" aria-hidden="true">
+        <!-- Minimalist steaming porridge bowl motif -->
+        <svg width="52" height="24" viewBox="0 0 52 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 15 H13 M39 15 H48" opacity="0.4" />
+          <path d="M17 13 H35 C35 17.5 31.2 20 26 20 C20.8 20 17 17.5 17 13 Z" />
+          <path d="M22.5 20.5 H29.5" />
+          <path d="M22 9.5 C21.2 8 22.8 6.5 22 5" opacity="0.75" />
+          <path d="M26 9 C25.2 7.2 26.8 5.8 26 4" opacity="0.9" />
+          <path d="M30 9.5 C29.2 8 30.8 6.5 30 5" opacity="0.75" />
+        </svg>
+      </div>
+      <div class="jp-title">熱が冷めるまで</div>
+      <h1 class="vi-title">Cho Đến Khi Cơn Sốt Hạ Xuống</h1>
+      <div class="meta-line">
+        Nguyên tác: たかば<span class="dot">·</span>Gakuen Idolmaster<span class="dot">·</span>Temari × Misuzu
+      </div>
+    </header>
+
+    <aside class="author-note">
+      <strong>Lời tác giả:</strong> Câu chuyện Temari chăm sóc Misuzu đang bị cảm sốt yếu ớt. Những mô-típ kinh điển lúc nào cũng thật tuyệt. Rất vui vì Temari đã chịu khó chạy đi chạy lại thật nhiều!
+    </aside>
+
+    <article class="story">
+      <p class="opening">Tôi vừa trông thấy một vòng xoáy rực rỡ đủ mọi sắc màu, cứ như ai đó đã trộn sạch cả hộp màu vẽ lại với nhau vậy.</p>
+
+      <p>Khắp nơi không ngừng vặn xoắn và méo mó, vô định hình—— à, thì ra là thế. Thật là một giấc mơ kỳ lạ.</p>
+
+      <p>Muốn thoát khỏi cơn ác mộng ấy, tôi chầm chậm mở mắt ra.</p>
+
+      <p>Ánh sáng lọt qua kẽ mí mắt đâm thẳng vào tận đáy mắt, khiến tôi lập tức nhắm nghiền lại.</p>
+
+      <p>Khẽ rên lên trước thứ kích thích ngày thường chẳng thể nào xảy ra, tôi nằm im chịu đựng trên giường, rồi chợt nhận ra dù đã tỉnh giấc nhưng suy nghĩ của mình vẫn chậm chạp, phủ đầy sương mù.</p>
+
+      <p>Đầu tôi nặng trĩu, cơ thể nóng hầm hập chẳng còn chút sức lực nào. Mũi nghẹt cứng như bị ai bóp lại, khiến cả thế giới như lùi ra xa tít tắp.</p>
+
+      <p>Bây giờ là mấy giờ rồi nhỉ? Chiếc đồng hồ sinh học vốn là niềm tự hào có thể đoán chuẩn từng phút của tôi có vẻ cũng rối loạn mất rồi, hoàn toàn chẳng đoán nổi.</p>
+
+      <p>Chống dậy cơ thể rệu rã cứ như bị rút sạch xương, tôi vừa ôm đầu vừa thử lần lượt nhớ lại xem chuyện gì đang xảy ra với mình.</p>
+
+      <p>……Đúng rồi, đang là mùa thu.</p>
+
+      <p>Cái nắng gay gắt của giữa hè cuối cùng cũng dịu xuống; chẳng chỉ mùa ăn ngon mà cả thể thao lẫn đọc sách, mùa đẹp nhất để làm mọi thứ đã ghé tới.</p>
+
+      <p>Thế nhưng, tuyệt nhất tất nhiên vẫn là mùa thu để ngủ.</p>
+
+      <p><em>Ngủ trưa trên chiếc ghế băng giữa làn gió thu và lá đỏ bay cũng thật thi vị nhỉ</em>—— tôi đã ung dung nghĩ thế, ai ngờ.</p>
+
+      <p>Tôi đã sơ suất trước đợt gió lạnh ập đến quá nhanh và chẳng chút nương tay.</p>
+
+      <p class="stark">Là bị cảm rồi.</p>
+
+      <p>Sáng nay lúc mở mắt dậy, dù vẫn nằm trong chăn mà tôi vẫn ớn lạnh run cầm cập không dừng lại được. Định đứng dậy mà chân tay bủn rủn chẳng vững, Mari-chan gọi điện đi đâu đó, rồi đi khám bác sĩ, sau đó……</p>
+
+      <p>Ký ức miễn cưỡng hiện lên rời rạc từng mảnh, hơn nữa đoạn sau đó thì tôi chẳng nhớ nổi nữa. Giờ đang nằm trên giường trong phòng mình, nghĩa là tôi đã xoay xở về đến nơi rồi.</p>
+
+      <p>Tất cả là nhờ cô bạn thuở nhỏ cùng phòng lúc nào cũng tái mét mặt mày ở ngay bên cạnh tôi trong ký ức—— Mari-chan.</p>
+
+      <p>……Vậy còn Mari-chan đâu rồi nhỉ?</p>
+
+      <p>Tôi đưa mắt nhìn quanh.</p>
+
+      <p>Bên cạnh giường đặt một chiếc ghế đẩu gấp. Chiếc ghế vốn không nằm ở vị trí đó rõ ràng là do ai đó mang tới, nhưng hiện tại chẳng có ai ngồi cả.</p>
+
+      <p>Trên bàn thấp bày chai nước lọc, nước điện giải và túi thuốc. Bên cạnh xếp sẵn mấy chiếc khăn mặt. Giường và bàn học phía đối diện, chiếc áo khoác vừa cởi vắt hờ trên lưng ghế.</p>
+
+      <p>Mọi thứ đều cho thấy sự hiện diện của một người khác ngoài tôi, vậy mà bóng dáng đáng lẽ phải ở đây lại chẳng thấy đâu.</p>
+
+      <p>Căn phòng tĩnh lặng bỗng trông trống trải đến lạ, ngay cả ánh đèn cũng trở nên trắng bệch nhợt nhạt.</p>
+
+      <p>Một cảm giác bất an chao đảo.</p>
+
+      <p>——Đúng lúc tôi còn đang chần chừ có nên lập tức rời giường đi tìm không, thì từ phía cánh cửa vang lên tiếng động.</p>
+
+      <p class="dialogue">「……Misuzu. Cậu dậy rồi à?」</p>
+
+      <p>Mari-chan ở kia rồi.</p>
+
+      <p>Chẳng hiểu sao cậu ấy đang mặc chiếc tạp dề của tôi.</p>
+
+      <p>Có lẽ vì phải dùng khuỷu tay và vai cố đẩy cửa mở ra nên chiếc khay cậu ấy bưng trên hai tay hơi nghiêng đi một chút.</p>
+
+      <p>Tuy thoáng lo không biết đồ trên khay có bị đổ không, nhưng ngay khi nhìn thấy Mari-chan, tôi bất giác thở phào một hơi—— hóa ra nãy giờ tôi đã nín thở từ lúc nào chẳng hay.</p>
+
+      <p>Vừa thấy tôi đã tỉnh, gương mặt Mari-chan lập tức rạng rỡ hẳn lên, cậu ấy bước nhanh về phía tôi.</p>
+
+      <p>Nhẹ nhàng đặt khay xuống chiếc bàn bên cạnh, cậu ấy khép gối ngồi xuống chiếc ghế đẩu, hơi nghiêng đầu ghé sát nhìn sắc mặt tôi.</p>
+
+      <p class="dialogue">「Cậu ổn chưa? Sáng nay cậu sốt cao lắm đấy?」</p>
+
+      <p>Nhìn đôi mắt Mari-chan đang lay động đầy lo âu, làn sương mù phủ trong đầu tôi như tan dần đi, tiêu cự rõ nét lại và ý thức cũng trở nên tỉnh táo hơn hẳn.</p>
+
+      <p class="dialogue">「……Tớ vẫn hơi nóng một chút, nhưng chắc đã qua cơn đỉnh sốt rồi.」</p>
+
+      <p>Ít nhất thì trông tôi cũng không còn choáng váng hay đứt quãng trí nhớ nữa. Đặc biệt là hễ nghĩ đến việc <em>“mình đang khiến Mari-chan phải lo lắng”</em>, tôi liền có thể vắt ra sức lực từ tận đáy lòng.</p>
+
+      <p>Thấy tôi mỉm cười đáp lại, Mari-chan mới thở phào nhẹ nhõm.</p>
+
+      <p class="dialogue">「Thật tình. Đứng cũng loạng choạng như sắp ngã đến nơi. Ở bệnh viện cũng ngủ gà ngủ gật. Về đến phòng là lăn ra giường ngủ mê mệt mãi chẳng chịu dậy.」</p>
+      <p class="dialogue">「Chuyện đó…… đã làm cậu phải lo lắng rồi. ……Không chỉ lo lắng, cậu còn đưa tớ đi bệnh viện nữa chứ……」</p>
+      <p class="dialogue">「Có gì đâu. ……Tớ đâu có xấu tính đến mức bỏ mặc người bệnh đang sốt cao ngất ngưởng như thế.」</p>
+
+      <p>Cậu ấy ngồi ngay ngắn lại trên ghế đẩu rồi ngoảnh mặt đi chỗ khác. Ngay cả với cái đầu đang trì trệ vì cơn sốt, sự dễ đoán này cũng thật đáng quý làm sao.</p>
+
+      <p class="dialogue">「Th-thuốc phải uống sau khi ăn đấy. Từ sáng đến giờ cậu chưa ăn gì rồi, cậu có thấy đói không?」</p>
+
+      <p>Mari-chan nói thật nhanh như muốn đánh trống lảng, đồng thời cầm lấy thứ đặt trên khay.</p>
+
+      <p>Một chiếc thìa gỗ nhỏ và…… một chiếc bát cơm có úp chiếc đĩa phẳng to hơn một cỡ bên trên. Chắc là dùng thay nắp đậy đây mà.</p>
+
+      <p>Còn chưa kịp nghe câu trả lời của tôi mà sự chu đáo muốn tôi ăn chút gì đó đã đi trước một bước rồi, trông mới đáng yêu làm sao.</p>
+
+      <p class="dialogue">「Ừ. Tớ cũng vừa mới thấy đói bụng xong.」</p>
+      <p class="dialogue">「May quá. ……Cái này ấy…」</p>
+
+      <p>Khi Mari-chan nhấc chiếc đĩa ra, làn khói ấm lập tức bốc lên nghi ngút.</p>
+
+      <p>Bên trong chiếc bát, phần cơm đầy đặn được phủ một lớp màu vàng nhạt sánh mịn.</p>
+
+      <p>Làn hơi nóng vẫn nhẹ nhàng tỏa lên khẳng định độ ấm nóng vừa mới nấu xong.</p>
+
+      <p>Đây là…… cháo trứng sao?</p>
+
+      <p>Vẻ ngoài đúng chuẩn món ăn cho người ốm đẹp như tranh vẽ lập tức đánh thức cơn thèm ăn của tôi.</p>
+
+      <p class="dialogue">「À thì…… là tớ…… tự nấu đấy.」</p>
+
+      <p>Mari-chan lầm bầm trong miệng—— khoan đã, cậu ấy vừa nói gì cơ?</p>
+
+      <p class="stark">Tự nấu.</p>
+      <p class="stark">Chính Mari-chan.</p>
+
+      <p>Từ trước đến giờ tôi chưa từng một lần nào được ăn món ăn do một tay Mari-chan tự nấu cả.</p>
+
+      <p>……Thật sự là cậu ấy nấu món này sao?</p>
+
+      <p class="dialogue">「……Chắc vẫn còn hơi nóng đấy.」</p>
+
+      <p>Mari-chan dùng thìa khuấy nhẹ bát cháo vài vòng, múc một muỗng vừa ăn rồi khẽ thổi phù phù.</p>
+
+      <p class="dialogue">「Nào.」</p>
+
+      <p>Cậu ấy cứ thế đưa chiếc thìa tới trước mặt tôi, như muốn bảo tôi mau ăn đi.</p>
+
+      <p>……Đây chẳng phải là cái gọi là <em>“a nào”</em> trong truyền thuyết sao?</p>
+
+      <p>Trước hàng loạt tình huống vượt ngoài sức tưởng tượng, tôi đang ngẩn tò te ra thì—</p>
+
+      <p class="dialogue">「……Mau ăn đi chứ, chảy hết ra bây giờ.」</p>
+
+      <p>Ánh mắt sắc lẹm lườm tôi kia—— là đang cố giấu vẻ ngượng ngùng chăng?</p>
+
+      <p>Đúng thật, chiếc thìa đang run khe khẽ kia trông như sắp làm rớt cháo xuống bất cứ lúc nào.</p>
+
+      <p>Mặc cho làn hơi nóng mơn man làm hai gò má thêm ửng đỏ, tôi há miệng đón trọn muỗng cháo.</p>
+
+      <p>Hương thơm đậm đà của cá bào katsuobushi khẽ lướt qua sống mũi vẫn còn đang nghẹt.</p>
+
+      <p>Thìa cháo ấm nóng vừa vặn chạm lên đầu lưỡi.</p>
+
+      <p>Hạt cơm ninh nhừ mềm tan chẳng cần nhai, hòa quyện cùng những vân trứng mịn màng mềm mượt trôi nhẹ trên đầu lưỡi.</p>
+
+      <p>Vị mặn dịu nhẹ làm bật lên độ ngọt thanh của gạo, quyện trọn cùng vị ngọt sâu của nước dùng dashi lan tỏa đầy êm dịu.</p>
+
+      <p>Nuốt xuống một ngụm, hơi ấm như thấm dần từ tận sâu trong dạ dày.</p>
+
+      <p class="thought-break">—— Một hương vị tinh tế, mộc mạc và dịu dàng biết bao.</p>
+
+      <p class="dialogue">「……Ngon lắm cậu ạ.」</p>
+      <p class="dialogue">「Th-thật á? ……Tớ chỉ làm theo đúng công thức thôi mà. Còn dùng cả hạt nêm dashi nữa. Cơm cũng là cơm đông lạnh ăn thừa hôm trước thôi.」</p>
+
+      <p>Mari-chan đảo mắt liên hồi tỏ vẻ khiêm tốn, nhưng bát cháo này chắc chắn chẳng sai vào đâu được là một <em>“món ăn”</em> đích thực.</p>
+
+      <p>Suy nghĩ thực đơn, chọn lựa nguyên liệu, tinh chỉnh sao cho hợp với người ăn — một món ăn trọn vẹn vô cùng.</p>
+
+      <p>Thành quả cũng xuất sắc nữa, lời khen <em>「Ngon lắm」</em> của tôi hoàn toàn không phải xã giao hay thiên vị chút nào.</p>
+
+      <p>Mari-chan đã tự tay nấu cháo…… hơn nữa lại là nấu cho riêng tôi, điều đó khiến tôi vui lắm.</p>
+
+      <p>Đáng lẽ phải thấy vui lắm chứ.</p>
+
+      <p>Vậy mà lòng tôi lại đang dao động dữ dội.</p>
+
+      <p>Nói thật lòng thì tôi luôn nghĩ Mari-chan không biết nấu ăn.</p>
+
+      <p>Ít nhất là ngày xưa đúng như vậy.</p>
+
+      <p>Mỗi tiết thực hành nấu ăn ở trường hai đứa luôn chung nhóm, mấy công đoạn nguy hiểm như cầm dao hay dùng bếp lửa bao giờ cũng là tôi làm trước. Ngay cả khi đã ở chung phòng, có lần Mari-chan tự nhắn tin bảo <em>「Hôm nay để tớ nấu」</em>, nhưng lúc tôi vội vàng về đến nơi thì chỉ thấy cậu ấy đang đứng ngẩn ngơ bất lực trước đống nguyên liệu, thậm chí chẳng rõ định nấu món gì nữa.</p>
+
+      <p>Sống chung dưới một mái nhà, mỗi khi nhìn thấy Mari-chan mắt sáng long lanh lúc tôi bày từng đĩa thức ăn lên bàn thấp, chắp tay nói <em>「Xin phép dùng bữa」</em>, rồi ăn xong chẳng bao giờ quên nói <em>「Cảm ơn vì bữa ăn, cảm ơn cậu」</em>, tôi lại thầm cảm thán trong lòng:</p>
+
+      <p class="thought-break">—— À, quả nhiên. Mari-chan mà không có tôi thì không được.</p>
+
+      <p>Không chỉ nấu nướng, mà cả dọn dẹp, giặt giũ, chuẩn bị mọi thứ thường nhật.</p>
+
+      <p>Mỗi lần hoàn thành từng việc một mình có thể làm cho Mari-chan, lồng ngực tôi lại tràn ngập niềm hạnh phúc.</p>
+
+      <p>Mari-chan vốn là một người rất chăm chỉ nỗ lực.</p>
+
+      <p>Không chỉ chuyện làm thần tượng, mà dù là học hành hay bất cứ việc gì, một khi đã đặt ra mục tiêu, cậu ấy sẽ bất chấp thất bại vùng vẫy đau khổ mà liều mạng tích lũy từng chút một, rồi cuối cùng cũng nắm trọn nó trong tay.</p>
+
+      <p>Và…… đến giờ tôi mới muộn màng nhận ra, nấu ăn chắc cũng như vậy.</p>
+
+      <p>Tìm công thức, loay hoay chọn nhầm nguyên liệu, đứt tay rồi bỏng tay, cứ lặp đi lặp lại quá trình thất bại rồi làm lại như thế, sớm muộn gì tay nghề nấu nướng cũng sẽ tiến bộ.</p>
+
+      <p>Trong khoảng thời gian Mari-chan sống một mình, rốt cuộc cậu ấy đã tự nấu ăn bao nhiêu lần rồi nhỉ?</p>
+
+      <p>Ở một nơi không có tôi.</p>
+
+      <p>Bát cháo này, chắc chắn chính là thành quả từ những nỗ lực ấy.</p>
+
+      <p class="thought-break">—— Là điềm báo rằng một ngày nào đó, cậu ấy sẽ không còn cần đến tôi nữa.</p>
+
+      <p>Trước linh cảm chẳng lành vừa thoáng qua trong tâm trí, những suy diễn tăm tối cứ thế phình to ra, tự ý vẽ nên một bức tranh tương lai u ám.</p>
+
+      <p>Nếu chúng tôi cứ trôi theo dòng thời gian chẳng thể đảo ngược mà trưởng thành, còn Mari-chan thì lặng lẽ nỗ lực ở nơi tôi chẳng hay biết.</p>
+
+      <p>Nếu cậu ấy trở nên quen thuộc với mọi việc vặt trong đời sống thường ngày, xoay xở mọi thứ một cách dễ dàng.</p>
+
+      <p>Thì sẽ chẳng còn chỗ nào để tôi chăm sóc cậu ấy nữa.</p>
+
+      <p>Đến lúc ấy, tôi phải lấy tư cách gì để tiếp tục ở bên cạnh Mari-chan đây?</p>
+
+      <p>Mặt đất mà tôi vẫn luôn tin tưởng đứng vững bỗng như nứt toác và sụp đổ ngay dưới chân.</p>
+
+      <p>Chẳng còn biết những muỗng cháo ấm Mari-chan đưa tới đang trôi đi đâu, tôi chỉ nuốt xuống theo phản xạ.</p>
+
+      <p>Hương vị ban nãy còn ngon lành đến thế bỗng dần nhạt nhòa xa xăm, đến tận miếng cuối cùng tôi đã chẳng còn cảm nhận được vị gì nữa.</p>
+
+      <p class="dialogue">「Cảm ơn vì bữa ăn, Mari-chan. Cảm ơn cậu nhiều lắm. Ngon tuyệt luôn đấy.」</p>
+
+      <p>Bắt chước Mari-chan thường ngày, tôi cũng nói lời cảm ơn, nhưng câu chữ thoát ra khỏi miệng lại khô khốc.</p>
+
+      <p>Rõ ràng muốn đáp lại sự dịu dàng của cậu, vậy mà nỗi tuyệt vọng đen tối cứ ập tới, giằng xé cọ xát đến đau nhói bên trong lòng tôi.</p>
+
+      <p class="dialogue">「Cũng bình thường thôi mà. Tớ mà đã muốn làm thì làm được hết đấy.」</p>
+
+      <p>Nhìn Mari-chan hếch mũi lên đầy đắc ý.</p>
+
+      <p>Cán cân trong tôi liền vỡ tung.</p>
+
+      <p class="dialogue">「Đúng thế nhỉ. Kể cả không có tớ ở bên, Mari-chan chắc chắn vẫn sẽ ổn thôi.」</p>
+
+      <p>Đôi mắt của Mari-chan từ từ mở to ra.</p>
+
+      <p><em>—— Lỡ nói ra mất rồi</em>, tôi thầm nghĩ.</p>
+
+      <p>Chiếc áo ngủ thấm đẫm mồ hôi đã lạnh ngắt, dính bết vào lưng tôi.</p>
+
+      <p>Giá mà tôi có thể cười xòa cho qua chuyện, nhưng hai gò má tôi đã đông cứng lại chẳng thể nào mỉm cười nổi. Chẳng còn cách nào rút lại lời đã thốt ra; càng hoảng loạn, tôi lại càng có cảm giác mình đang rơi sâu xuống vực thẳm tăm tối không đáy.</p>
+
+      <p>Mari-chan mở tròn mắt nhìn chằm chằm vào mặt tôi, trầm ngâm một thoáng rồi khẽ thở dài——</p>
+
+      <p>Và hít vào một hơi ngắn.</p>
+
+      <p class="dialogue">「……Việc tớ muốn Misuzu ở bên cạnh mình, không phải vì chuyện đó. Tớ thừa nhận chuyện cơm nước hay đủ thứ khác tớ toàn dựa dẫm vào cậu, nhưng không phải chỉ vì thế mà tớ muốn ở bên cậu đâu. Tớ muốn cậu ở ngay bên cạnh, không có cậu thì không chịu được, vì tớ thích cậu mà! Nếu không thì tớ việc gì phải cất công tra công thức để nấu món này chứ!」</p>
+
+      <p>Cậu ấy tuôn ra một hơi chẳng kịp dừng.</p>
+
+      <p>Bờ vai nhấp nhô dữ dội theo nhịp thở gấp gáp…… rồi cậu ấy đột ngột đứng bật dậy.</p>
+
+      <p>Đặt chiếc bát không lên khay kêu cái <em>cạch</em>, rồi bưng cả chiếc khay lên.</p>
+
+      <p class="dialogue">「Á…… t-tớ! Tớ đi rửa bát đây!」</p>
+
+      <p>Tôi chỉ biết ngơ ngác nhìn theo bóng Mari-chan cuống cuồng chạy rầm rập vào bếp với khí thế suýt đá văng cả chiếc ghế đẩu.</p>
+
+      <p>Từ phía sau cánh cửa còn bỏ ngỏ vọng lại tiếng nước xả ào ào đập mạnh vào bồn rửa.</p>
+
+      <p>Ngồi thẫn thờ, tôi phát lại từng câu chữ Mari-chan vừa nói trong đầu thêm một lần nữa.</p>
+
+      <p>Vì lúc nãy cậu ấy nói nhanh hơn bình thường nên tôi tua chậm lại một chút.</p>
+
+      <p>Kèm theo trọn bộ gương mặt đang dần đỏ bừng lên kia nữa.</p>
+
+      <p class="thought-break">『Muốn Misuzu ở bên cạnh』 『Muốn ở bên cậu』 『Ở ngay bên cạnh』 『Không có cậu thì không chịu được』<br />『Vì tớ thích cậu mà!』</p>
+
+      <p>……Cái đầu trì trệ của tôi cuối cùng cũng tiêu hóa nổi ý nghĩa của những lời ấy, khiến tôi bất giác đổ vật lưng xuống giường.</p>
+
+      <p>Chuyện vừa ăn xong đã nằm ngay có tốt hay không, lúc này chẳng còn quan trọng gì nữa.</p>
+
+      <p>——Mari-chan thật là xấu tính.</p>
+
+      <p>Nói xong một tràng rồi bỏ chạy mất tiêu như thế.</p>
+
+      <p>Bị đối xử kiểu đó rồi, tôi còn biết nói gì nữa đây.</p>
+
+      <p>Tôi ghét cái tính đó của cậu.</p>
+
+      <p>Ghét cái điểm ấy của cậu lắm.</p>
+
+      <p>……Thật tình mà.</p>
+
+      <p class="stark">……Cơn sốt lại tăng lên mất rồi.</p>
+
+      <p>Rõ ràng đã ăn uống đàng hoàng rồi mà. Hay là tại bát cháo nóng quá chăng?</p>
+
+      <p>Việc chẳng thể thở nổi cho đàng hoàng, nhịp tim đập dồn dập liên hồi, và thứ gì đó dâng trào nơi khóe mắt như sắp tràn ra ngoài — chắc chắn tất cả đều là tại cơn sốt thôi.</p>
+
+      <p>Nhưng chẳng hiểu sao tôi lại chẳng hề thấy khó chịu chút nào.</p>
+
+      <p>Cảm giác lâng lâng bồng bềnh như đang trôi nổi, chân chẳng chạm đất có chút chênh vênh nhưng lại an tâm đến lạ…… một cảm xúc thật kỳ diệu.</p>
+
+      <p>Trong lúc tôi đang đưa tay che mắt chìm trong cơn sốt cao ấy, Mari-chan đã quay trở lại.</p>
+
+      <p>Cậu ấy cẩn thận mở rồi khép cửa lại, rón rén bước lại gần, chỉnh vị trí chiếc ghế đẩu vài lần rồi nhẹ nhàng ngồi xuống, bám mấy đầu ngón tay vào mép ghế và chậm rãi nghiêng người nhìn tôi.</p>
+
+      <p>Nhìn kỹ thì phần đuôi tóc mái của cậu ấy vẫn còn ẩm ướt.</p>
+
+      <p>Xem ra thứ cậu ấy vừa rửa không chỉ có mỗi bát đĩa.</p>
+
+      <p class="dialogue">「Tự dưng yếu đuối kỳ cục thế chẳng giống Misuzu chút nào. Mau khỏi bệnh đi đấy. Đến cả quản lý sức khỏe cũng không làm được thì trượt tiêu chuẩn thần tượng rồi.」</p>
+
+      <p>Mari-chan cố tình nhíu mày trách móc.</p>
+
+      <p>Thế nhưng trên đôi gò má ấy vẫn còn vương sắc đỏ chưa kịp rửa trôi hết.</p>
+
+      <p>——Quả nhiên, cậu xấu tính thật đấy.</p>
+
+      <p>Nhưng mà, đúng là rất giống Mari-chan — tôi bất giác mỉm cười.</p>
+
+      <p class="dialogue">「Ôi chao, thế thì gay rồi. Ngày mai tớ phải thi đậu lại ngay mới được.」</p>
+      <p class="dialogue">「Trông cậu có vẻ khá hơn chút rồi đấy. ……Cơn sốt sao rồi?」</p>
+
+      <p>Bàn tay cậu ấy khe khẽ vươn tới, vén lọn tóc dính mồ hôi của tôi sang một bên rồi không chút do dự áp lên trán tôi.</p>
+
+      <p>Tay Mari-chan vốn hay bị lạnh, hơn nữa có lẽ vừa mới chạm nước xong nên càng mát lạnh hơn mọi khi, lại càng làm nổi bật lên sức nóng trên người tôi.</p>
+
+      <p>……Nhưng mà.</p>
+
+      <p>Được cậu ấy chăm sóc như thế này cũng dễ chịu ngoài sức tưởng tượng.</p>
+
+      <p>Chuyện đền đáp lại thì để sau này tính vậy. Thỉnh thoảng như thế này cũng hay đấy chứ — tôi tự nhủ.</p>
+
+      <p>Dù sao hiện tại tôi đang là bệnh nhân, lại còn đang sốt rất…… rất cao nữa cơ mà.</p>
+
+      <p>Chắc là làm nũng một chút xíu thôi cũng được tha thứ nhỉ—— tôi thầm tự biện minh với chẳng ai cả.</p>
+
+      <p>Tôi đặt tay mình chồng lên bàn tay Mari-chan đang áp trên trán, kéo nó áp sát hơn nữa, rồi bất giác nheo mắt lại tận hưởng cảm giác mát lạnh dịu dàng ấy.</p>
+
+      <p class="dialogue">「……Misuzu?」</p>
+      <p class="dialogue">「Cậu để yên thế này thêm một lát được không? ……Tại tay Mari-chan mát lạnh dễ chịu lắm.」</p>
+
+      <p>Khi tôi thành thật với lồng ngực đang đập rộn ràng của mình, Mari-chan liền đáp:</p>
+
+      <p class="dialogue">「……Đành chịu thôi vậy.」</p>
+
+      <p>Cậu ấy trả lời rồi mỉm cười đầy ngượng ngùng.</p>
+
+      <p class="closing">—— Nếu như lúc này tôi lại ích kỷ đòi thêm rằng <em>“cho đến khi cơn sốt hạ xuống nhé”</em>……<br />Chắc là sẽ làm cậu ấy bối rối lắm đây.</p>
+    </article>
+
+    <div class="end-ornament" aria-hidden="true">· · ✦ · ·</div>
+
+    <footer class="colophon">
+      <div><strong>熱が冷めるまで (Cho Đến Khi Cơn Sốt Hạ Xuống)</strong> · たかば</div>
+      <div class="note">
+        Nguyên tác đăng tải trên <a href="https://www.pixiv.net/novel/show.php?id=26343098" target="_blank" rel="noopener noreferrer">Pixiv (#26343098)</a> · Fandom: Gakuen Idolmaster (Temari × Misuzu).
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      const fontDec = document.getElementById('fontDec');
+      const fontInc = document.getElementById('fontInc');
+      const progressBar = document.getElementById('progressBar');
+
+      let fontSize = 18;
+      function updateFont(delta) {
+        fontSize = Math.min(24, Math.max(14, fontSize + delta));
+        root.style.setProperty('--font-size', fontSize + 'px');
+      }
+
+      fontDec.addEventListener('click', () => updateFont(-1));
+      fontInc.addEventListener('click', () => updateFont(1));
+
+      themeBtn.addEventListener('click', () => {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          root.removeAttribute('data-theme');
+          themeBtn.textContent = 'Đêm';
+        } else {
+          root.setAttribute('data-theme', 'dark');
+          themeBtn.textContent = 'Sáng';
+        }
+      });
+
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

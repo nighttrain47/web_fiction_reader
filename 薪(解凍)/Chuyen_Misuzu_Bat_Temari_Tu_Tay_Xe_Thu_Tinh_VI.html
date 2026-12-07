@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="vi" data-vibe="suzuran-ribbon">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chuyện Misuzu Bắt Chính Tay Temari Xé Thư Tình Gửi Cho Mình — 薪(解凍)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* Vibe tùy chỉnh: Hương hoa linh lan (suzuran), phong thư hồng xé vụn và sự dịu dàng đầy chiếm hữu */
+    :root,
+    [data-vibe="suzuran-ribbon"] {
+      --bg-outer: #f1edf2;
+      --bg-glow: radial-gradient(ellipse 75% 48% at 84% 0%, rgba(235, 206, 222, 0.62) 0%, rgba(241, 237, 242, 0) 70%);
+      --bg-paper: #fcfafd;
+      --paper-border: rgba(138, 102, 128, 0.17);
+      --paper-shadow: 0 24px 70px rgba(46, 28, 44, 0.08), 0 2px 10px rgba(46, 28, 44, 0.04);
+      --ink-primary: #27202a;
+      --ink-secondary: #6c5b70;
+      --ink-muted: #9a8a9e;
+      --accent: #9a6482;
+      --accent-line: rgba(154, 100, 130, 0.28);
+      --dialogue-color: #1b151e;
+      --emphasis-bg: rgba(154, 100, 130, 0.07);
+      --control-bg: rgba(252, 250, 253, 0.88);
+      --font-size: 18px;
+    }
+
+    [data-theme="dark"] {
+      --bg-outer: #100d13;
+      --bg-glow: radial-gradient(ellipse 70% 45% at 85% 0%, rgba(164, 108, 140, 0.16) 0%, rgba(16, 13, 19, 0) 70%);
+      --bg-paper: #18141c;
+      --paper-border: rgba(196, 162, 186, 0.14);
+      --paper-shadow: 0 28px 80px rgba(0, 0, 0, 0.6);
+      --ink-primary: #ddd5e0;
+      --ink-secondary: #9c8ca2;
+      --ink-muted: #695b6e;
+      --accent: #c58ba9;
+      --accent-line: rgba(197, 139, 169, 0.25);
+      --dialogue-color: #f3ecf6;
+      --emphasis-bg: rgba(197, 139, 169, 0.09);
+      --control-bg: rgba(24, 20, 28, 0.88);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-outer);
+      background-image: var(--bg-glow);
+      background-attachment: fixed;
+      color: var(--ink-primary);
+      font-family: 'Noto Serif', 'Georgia', 'Times New Roman', serif;
+      font-size: var(--font-size);
+      line-height: 1.98;
+      letter-spacing: 0.01em;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 20px 80px;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, transparent, var(--accent));
+      z-index: 100;
+      transition: width 0.1s linear;
+    }
+
+    .controls {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--control-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--paper-border);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+      z-index: 90;
+    }
+
+    .controls button {
+      background: transparent;
+      border: none;
+      color: var(--ink-secondary);
+      font-family: 'Noto Serif', serif;
+      font-size: 13px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .controls button:hover {
+      background: var(--emphasis-bg);
+      color: var(--ink-primary);
+    }
+
+    .controls .sep {
+      width: 1px;
+      height: 14px;
+      background: var(--accent-line);
+    }
+
+    .book-sheet {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--bg-paper);
+      border: 1px solid var(--paper-border);
+      box-shadow: var(--paper-shadow);
+      padding: 80px 76px 72px;
+      position: relative;
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .book-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid var(--paper-border);
+      pointer-events: none;
+    }
+
+    header.book-header {
+      text-align: center;
+      padding-bottom: 40px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--accent-line);
+    }
+
+    .ornament-top {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      opacity: 0.82;
+      margin-bottom: 22px;
+    }
+
+    .jp-title {
+      font-family: 'Shippori Mincho', 'Noto Serif', serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.16em;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+      font-weight: 400;
+    }
+
+    h1.vi-title {
+      font-family: 'Cormorant Garamond', 'Noto Serif', serif;
+      font-size: 2.15rem;
+      font-weight: 500;
+      line-height: 1.28;
+      letter-spacing: 0.015em;
+      color: var(--dialogue-color);
+      margin-bottom: 18px;
+    }
+
+    .meta-line {
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      letter-spacing: 0.05em;
+    }
+
+    .meta-line span.dot {
+      margin: 0 10px;
+      color: var(--ink-muted);
+    }
+
+    aside.author-note {
+      margin: 0 auto 42px;
+      padding: 14px 22px;
+      background: var(--emphasis-bg);
+      border-left: 2px solid var(--accent);
+      font-size: 0.86rem;
+      line-height: 1.75;
+      color: var(--ink-secondary);
+      font-style: italic;
+    }
+
+    aside.author-note strong {
+      font-style: normal;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    article.story p {
+      margin-bottom: 1.15em;
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+
+    article.story p.opening::first-letter {
+      font-family: 'Cormorant Garamond', 'Noto Serif', serif;
+      font-size: 2.6em;
+      float: left;
+      line-height: 0.88;
+      padding-right: 10px;
+      padding-top: 4px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    p.dialogue {
+      color: var(--dialogue-color);
+      margin: 1.45em 0;
+      padding-left: 1.1em;
+      border-left: 2px solid var(--accent-line);
+      letter-spacing: 0.015em;
+      text-align: left;
+    }
+
+    p.dialogue + p.dialogue {
+      margin-top: -0.7em;
+    }
+
+    p.thought-break {
+      margin: 1.65em 0;
+      padding: 14px 22px;
+      background: var(--emphasis-bg);
+      border-left: 2px solid var(--accent);
+      font-style: italic;
+      color: var(--dialogue-color);
+      letter-spacing: 0.02em;
+      text-align: left;
+    }
+
+    p.stark {
+      color: var(--dialogue-color);
+      letter-spacing: 0.02em;
+      margin-bottom: 0.7em;
+    }
+
+    .scene-break {
+      text-align: center;
+      margin: 44px 0;
+      color: var(--accent);
+      opacity: 0.68;
+      letter-spacing: 0.55em;
+      font-size: 0.82rem;
+      user-select: none;
+    }
+
+    p.closing {
+      margin-top: 1.2em;
+      color: var(--accent);
+      font-style: italic;
+      letter-spacing: 0.06em;
+      text-align: left;
+    }
+
+    .end-ornament {
+      text-align: center;
+      margin: 56px 0 36px;
+      color: var(--accent);
+      opacity: 0.72;
+      letter-spacing: 0.5em;
+      font-size: 0.9rem;
+      user-select: none;
+    }
+
+    footer.colophon {
+      margin-top: 24px;
+      padding-top: 28px;
+      border-top: 1px solid var(--accent-line);
+      font-size: 0.8rem;
+      line-height: 1.8;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    footer.colophon a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--accent-line);
+    }
+
+    footer.colophon .note {
+      max-width: 540px;
+      margin: 10px auto 0;
+      font-style: italic;
+      color: var(--ink-secondary);
+      opacity: 0.85;
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 24px 12px 60px; }
+      .book-sheet { padding: 56px 26px 48px; }
+      .book-sheet::before { inset: 8px; }
+      h1.vi-title { font-size: 1.75rem; }
+      .controls { top: 12px; right: 12px; }
+    }
+
+    @media print {
+      body { background: #ffffff !important; color: #111111 !important; padding: 0; font-size: 11.5pt; line-height: 1.8; }
+      .controls, .progress-bar { display: none !important; }
+      .book-sheet { box-shadow: none; border: none; padding: 20mm 18mm; max-width: 100%; }
+      .book-sheet::before { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <nav class="controls" aria-label="Tùy chỉnh hiển thị">
+    <button type="button" id="fontDec" title="Thu nhỏ chữ">A−</button>
+    <button type="button" id="fontInc" title="Phóng to chữ">A+</button>
+    <span class="sep"></span>
+    <button type="button" id="themeToggle" title="Chuyển chế độ sáng/tối">Đêm</button>
+  </nav>
+
+  <main class="book-sheet">
+    <header class="book-header">
+      <div class="ornament-top" aria-hidden="true">
+        <!-- Minimalist torn love letter envelope motif -->
+        <svg width="48" height="24" viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 12 H12 M36 12 H44" opacity="0.45" />
+          <path d="M15 6 H23 L21.5 10 L24 13.5 L22 18 H15 Z" />
+          <path d="M26 6 H33 V18 H25 L27 13.5 L24.5 10 Z" />
+          <path d="M15 6 L22.2 11.2 M33 6 L26 11.2" opacity="0.7" />
+        </svg>
+      </div>
+      <div class="jp-title">手毬宛のラブレターを手毬本人に破かせる美鈴の話</div>
+      <h1 class="vi-title">Chuyện Misuzu Bắt Chính Tay Temari Xé Thư Tình Gửi Cho Mình</h1>
+      <div class="meta-line">
+        Nguyên tác: 薪(解凍)<span class="dot">·</span>Gakuen Idolmaster<span class="dot">·</span>Misuzu × Temari
+      </div>
+    </header>
+
+    <aside class="author-note">
+      <strong>Lời tác giả:</strong> Xoẹt xoẹt tự đốt tự dập. Là happy end đấy nhé.
+    </aside>
+
+    <article class="story">
+      <p class="opening">Xoẹt, xoẹt.</p>
+
+      <p>Âm thanh nhiều lớp giấy bị xé toạc vang vọng khắp phòng thay đồ.</p>
+
+      <p>Bên khóe mắt của Mari-chan vừa xé nát bức thư tình, làn nước long lanh đang chực trào rung rinh. Những giọt sáng trong suốt lăn dài xuống đôi má ửng hồng, đọng thành giọt lớn nơi chóp cằm, rồi cứ mỗi lần Mari-chan bật ra tiếng nức nở lại từng giọt từng giọt vỡ tan rơi xuống.</p>
+
+      <p>Ôi chao.</p>
+
+      <p>Góc nghiêng này mới đẹp làm sao chứ. Thật khiến người ta bất giác bật ra một tiếng thở dài mất thôi.</p>
+
+      <p>Tớ hiểu rõ rằng, khi người quan trọng nhất của mình đang khóc mà lại nảy sinh suy nghĩ thế này thật chẳng đứng đắn chút nào.</p>
+
+      <p>Nếu có thể, tớ không muốn cậu phải khóc. Không muốn cậu phải tổn thương. Đó cũng là tấm lòng thật của tớ.</p>
+
+      <p>Ấy vậy mà, sự dịu dàng ấy của cậu — đến mức thấy áy náy vì làm phụ tấm lòng của ai đó mà bật khóc — lại khiến tớ thấy thật đáng yêu, thật đẹp đẽ biết bao. Cậu đúng là kẻ tạo nghiệp đấy, Mari-chan ạ.</p>
+
+      <p class="dialogue">「Mari-chan không có lỗi đâu nhé.」</p>
+
+      <p>Khẽ hứng lấy giọt nước mắt nơi khóe mi đã sưng mọng, tớ dịu dàng lên tiếng.</p>
+
+      <p>Đôi mắt hoe đỏ nhìn thẳng vào tớ. Làn nước trong veo ấy vẫn còn lay động bởi nỗi hối hận.</p>
+
+      <p>Dù tớ đã bao lần bảo rằng cậu không hề sai như thế này, vậy mà mãi cậu vẫn chẳng thể quen nổi với việc này nhỉ.</p>
+
+      <p>Điều đó cũng thật là đáng yêu hết sức.</p>
+
+      <p>Tớ kéo Mari-chan vào lòng. Ôm chặt lấy cậu vùi vào ngực mình, như muốn bao bọc che phủ tất cả. Khi tớ nhẹ nhàng xoa đầu cậu, từ mái tóc hôm qua tớ vừa gội giúp cho, thoang thoảng tỏa ra hương hoa linh lan.</p>
+
+      <p class="dialogue">「Là tại tớ sai mà.」</p>
+
+      <p>Giọng nói của Mari-chan thấm dần vào trước ngực tớ.</p>
+
+      <p class="dialogue">「Không hề có chuyện đó đâu. Chỉ là thời điểm không may mắn thôi.」</p>
+
+      <p>Đây cũng lại là câu nói quen thuộc tớ đã lặp đi lặp lại không biết bao nhiêu lần.</p>
+
+      <p class="dialogue">「Chính vì Mari-chan và tớ đang hẹn hò với nhau, nên chỉ còn cách làm thế này thôi mà.」</p>
+
+      <div class="scene-break" aria-hidden="true">× × ×</div>
+
+      <p>Người ta vẫn có câu “bí mật công khai”, nhưng tớ lại chẳng hề mong muốn điều đó. Mối quan hệ đặc biệt giữa tớ và Mari-chan, tớ muốn nó không bị bất kỳ ai hay biết, chỉ là bí mật của riêng hai chúng mình thôi. Hơn là được người khác chúc phúc, tớ muốn giữ cho điều đặc biệt mãi trọn vẹn là điều đặc biệt. ……Dù có lẽ Ume-san hay Shinosawa-san cũng đã nhận ra mất rồi.</p>
+
+      <p>Trên bề mặt, chúng mình chỉ là bạn thuở nhỏ, là đối thủ, là bạn cùng phòng sống chung một mái nhà. Còn sự thật chỉ cất giữ sâu trong lòng hai đứa.</p>
+
+      <p>Chính vì vậy mới xảy ra chuyện như thế này.</p>
+
+      <p>Mọi chuyện bắt đầu từ khoảng hai tháng trước. Kể từ sau khi Mari-chan trở thành Ngôi sao sáng nhất.</p>
+
+      <p>Sau khi trở thành Ngôi sao sáng nhất, ánh mắt mọi người trong học viện nhìn Mari-chan đã hoàn toàn thay đổi. Vốn dĩ từ hồi sơ trung cậu đã rất nổi tiếng rồi, nhưng việc trở thành Ngôi sao sáng nhất ngay từ năm nhất thì đúng là chẳng còn gì để nói.</p>
+
+      <p>Ngưỡng mộ. Say mê. Cuồng nhiệt. Hoặc cũng có cả ghen tị. Giữa cơn bão cảm xúc ấy, tớ nhận ra một điều khác thường.</p>
+
+      <p>Nói ngắn gọn thì.</p>
+
+      <p>Mari-chan đã trở nên quá đỗi được yêu thích rồi.</p>
+
+      <p>Ngày hôm đó, cũng ngay tại phòng thay đồ này, tớ đã bắt gặp thứ ấy y hệt như vậy.</p>
+
+      <p class="dialogue">「Mari-chan? Cái gì trên tay cậu thế?」</p>
+
+      <p>Miệng thì hỏi vậy, nhưng tớ đã lập tức nhìn thấu thứ Mari-chan đang cầm là gì rồi.</p>
+
+      <p>Một chiếc phong bì màu hồng lộ liễu. Dòng chữ <em>Gửi tiền bối Tsukimura</em>. Kèm theo miếng dán hình trái tim.</p>
+
+      <p>Nếu đó không phải thư tình, thì rốt cuộc còn có thể là thứ gì nữa chứ?</p>
+
+      <p>Ánh mắt Mari-chan đảo qua đảo lại đầy lúng túng,</p>
+
+      <p class="dialogue">「Tớ, tớ được tặng đấy. Từ một em bên khối sơ trung.」</p>
+
+      <p>Ào ào, ầm ầm. Thứ gì đó đặc quánh, tối tăm trong lồng ngực tớ lập tức cuộn xoáy dữ dội.</p>
+
+      <p class="dialogue">「Hãy xé nó đi nhé.」</p>
+      <p class="dialogue">「Hả?」</p>
+      <p class="dialogue">「Hãy xé nó đi. ……Ngay bây giờ.」</p>
+
+      <p>Trước đôi mắt mở to tròn xoe của Mari-chan, tớ vẫn bình thản lên tiếng.</p>
+
+      <p>Thứ đặc quánh trong lòng đang gào thét.</p>
+
+      <p><em>Đừng hòng cản trở hai chúng ta.</em></p>
+
+      <p class="dialogue">「Nếu cậu đọc nó thì…… nhé?」</p>
+      <p class="dialogue">「Mi, Misuzu? Mắt cậu trông đáng sợ quá đấy……」</p>
+      <p class="dialogue">「Đọc nó là ngoại tình đấy.」</p>
+      <p class="dialogue">「Ngoại tình á……!?」</p>
+      <p class="dialogue">「Phải. Là ngoại tình đấy.」</p>
+
+      <p>Tớ hiểu đó chỉ là cách nói quá lời thôi. Đã có tớ ở đây rồi, tớ chẳng đời nào nghĩ Mari-chan sẽ ngoại tình. Làm gì có chuyện đến nước này rồi mà cậu lại sa vào lòng ai khác ngoài tớ được chứ.</p>
+
+      <p>Thế nhưng.</p>
+
+      <p>Dẫu chỉ là trong khoảnh khắc ngắn ngủi một sát na thôi, tớ cũng không muốn cậu tưởng tượng đến chuyện tình cảm với bất kỳ ai khác ngoài tớ.</p>
+
+      <p class="dialogue">「Xin cậu hãy chỉ nhìn mỗi mình tớ thôi.」</p>
+      <p class="dialogue">「……Tớ không ngoại tình đâu mà. Misuzu là người quan trọng nhất với tớ, nên tớ sẽ từ chối đàng hoàng.」</p>
+
+      <p>Đôi mắt ngay thẳng ấy đã trả lời một cách thật ngay thẳng.</p>
+
+      <p>Ôi chao. Quả nhiên người yêu của tớ chỉ nhìn mỗi mình tớ mà thôi.</p>
+
+      <p class="dialogue">「Nhưng mà…」</p>
+
+      <p>……?</p>
+
+      <p class="dialogue">「……Nhưng mà sao cơ?」</p>
+      <p class="dialogue">「Em ấy đã dũng cảm gửi gắm tấm lòng của mình như thế này rồi, nếu không đối diện mà cứ lờ đi không trả lời thì thật thiếu chân thành. Tớ phải đọc đàng hoàng rồi từ chối thẳng thắn chứ.」</p>
+
+      <p>Một lý lẽ chính trực không chút do dự, thậm chí còn toát lên vẻ kiên quyết.</p>
+
+      <p>Sự ngay thẳng đó, riêng lúc này thôi, lại khiến tớ thấy hờn giận đến không chịu nổi. Giá mà cậu chịu hiểu cho tâm tư của người yêu thêm một chút thì tốt biết mấy.</p>
+
+      <p class="dialogue">「Vậy thì cậu định từ chối bằng cách nào?」</p>
+      <p class="dialogue">「Ơ. ……À thì, bảo là tớ có người mình thích rồi, hay gì đó……?」</p>
+      <p class="dialogue">「Thần tượng bị cấm yêu đương mà?」</p>
+      <p class="dialogue">「Cái câu đó mà hai đứa mình bây giờ nói ra được à?」</p>
+      <p class="dialogue">「Fufu. Đúng thế nhỉ. Tớ chỉ đùa chút thôi.」</p>
+
+      <p>Phải rồi. Chỉ là đùa chút thôi.</p>
+
+      <p>Điều thật sự quan trọng nhất lại chẳng hề truyền tới được.</p>
+
+      <p>Tấm lòng thật sự của tớ, cậu chẳng hề hiểu được chút nào cả.</p>
+
+      <p class="dialogue">「Mari-chan.」</p>
+
+      <p>Cố giữ giọng nói dịu dàng hết mức có thể, tớ một lần nữa bảo với Mari-chan.</p>
+
+      <p class="dialogue">「Hãy xé nó đi. Ngay bây giờ nhé.」</p>
+
+      <p>Đôi môi Mari-chan bỗng mím chặt lại.</p>
+
+      <p class="dialogue">「Mari-chan vốn rất dở nói dối, nên cậu cũng chẳng thể dùng mấy lời mập mờ để lấp liếm được đâu đúng không? Bí mật của hai đứa mình sẽ bị lộ mất đấy.」</p>
+
+      <p>Nếu tớ đã nói đến mức này rồi, chắc chắn Mari-chan sẽ không thể nào từ chối được nữa. Bởi cậu là người duy nhất biết rõ tớ muốn giữ kín mối quan hệ này đến nhường nào mà.</p>
+
+      <p class="dialogue">「Ưư……」</p>
+
+      <p>Mari-chan rơm rớm nước mắt, ngoảnh mặt đi nơi khác. Đôi tay cậu run rẩy, làm bức thư tình trong lòng bàn tay dần hằn lên những vết nhăn nhàu.</p>
+
+      <p class="dialogue">「Yên tâm nhé. Mọi chuyện sau đó tớ sẽ lo liệu ổn thỏa hết. Mari-chan chỉ cần xé bức thư ấy đi thôi là được rồi.」</p>
+
+      <p>Có lẽ tớ đang bắt cậu làm chuyện xấu thật. Chắc chắn việc này sẽ gieo vào lòng Mari-chan nỗi day dứt tội lỗi. Những giọt long lanh sắp sửa vỡ òa kia đã nói lên tất cả sự thật ấy.</p>
+
+      <p class="thought-break">Vậy nên, tớ sẽ là người đón nhận tất cả.<br />Đón nhận lấy cậu, cùng với cả nỗi tội lỗi ấy.</p>
+
+      <div class="scene-break" aria-hidden="true">× × ×</div>
+
+      <p class="dialogue">「Chính vì Mari-chan và tớ đang hẹn hò với nhau, nên chỉ còn cách làm thế này thôi mà.」</p>
+
+      <p>Người ta có từ “tự đốt tự dập”, không biết tình cảnh lúc này có gọi là như thế không nhỉ.</p>
+
+      <p>Chính tớ châm lửa. Chính tớ dập tắt. Chính tớ làm tổn thương, rồi lại chính tớ xoa dịu. Vòng xoắn ốc cứ xoay tròn mãi này, chắc hẳn từ nay về sau vẫn sẽ còn tiếp diễn. Bởi sự thật rằng Mari-chan là một con người tuyệt vời và đẹp đẽ, dù có chuyện gì xảy ra đi nữa cũng sẽ chẳng bao giờ thay đổi.</p>
+
+      <p>Mari-chan chân thành và dịu dàng. Mari-chan khóc nức nở vì thấy mình phụ lòng người đã thương mến mình. Cậu — người đang run rẩy trong vòng tay tớ đây — tớ yêu cậu hơn bất kỳ ai trên đời.</p>
+
+      <p>Chính vì thế, tớ không muốn để bất kỳ ai nhìn thấy dáng vẻ này của cậu cả.</p>
+
+      <p class="stark">Nước mắt của cậu, hãy gửi vào ngực tớ.</p>
+      <p class="stark">Tiếng nức nở của cậu, hãy hòa vào nhịp tim tớ.</p>
+      <p class="stark">Nỗi hối hận của cậu, hãy cất vào trái tim tớ.</p>
+
+      <p>Giấu kín đi, hòa tan đi, vùi sâu đi, rồi từ nay về sau chúng mình hãy mãi mãi ở bên nhau nhé.</p>
+
+      <p class="dialogue">「Không sao đâu nhé. Tớ sẽ ở ngay bên cạnh cho đến khi Mari-chan bình tĩnh lại mà.」</p>
+
+      <p>Khi tớ khẽ vỗ về tấm lưng cậu, từng cơn run rẩy theo tiếng nấc nghẹn của cậu như thấm sâu vào cơ thể tớ.</p>
+
+      <p>Khi tớ vuốt ve mái tóc cậu, hương dầu gội đôi của hai đứa khẽ lan tỏa.</p>
+
+      <p>Hương hoa linh lan ngọt ngào thoang thoảng.</p>
+
+      <p>Mọi thứ thuộc về cậu đều thật ấm áp.</p>
+
+      <p>Tớ khẽ nhắm mắt lại, vẫn ôm chặt lấy cậu trong lòng, thả mình chìm vào cảm giác quen thuộc ấy.</p>
+
+      <p>Mỗi khi hòa làm một cùng cậu.</p>
+
+      <p class="stark">Lồng ngực tớ.</p>
+      <p class="stark">Nhịp tim tớ.</p>
+      <p class="stark">Trái tim tớ.</p>
+      <p class="stark">Đều tê rần lên cả.</p>
+
+      <p class="closing">Rẹt rẹt, tê dại.</p>
+    </article>
+
+    <div class="end-ornament" aria-hidden="true">· · ✦ · ·</div>
+
+    <footer class="colophon">
+      <div><strong>手毬宛のラブレターを手毬本人に破かせる美鈴の話</strong> · 薪(解凍)</div>
+      <div class="note">
+        * Ghi chú chơi chữ: Từ tượng thanh 「びりびり」 (biribiri) ở đầu và cuối truyện vừa chỉ tiếng giấy bị xé toạc (xoẹt xoẹt / rẹt rẹt), vừa chỉ cảm giác tê rần như điện giật nơi lồng ngực Misuzu.<br />
+        Nguyên tác đăng tải trên <a href="https://www.pixiv.net/novel/show.php?id=29819944" target="_blank" rel="noopener noreferrer">Pixiv (#29819944)</a> · Fandom: Gakuen Idolmaster (Misuzu × Temari).
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      const fontDec = document.getElementById('fontDec');
+      const fontInc = document.getElementById('fontInc');
+      const progressBar = document.getElementById('progressBar');
+
+      let fontSize = 18;
+      function updateFont(delta) {
+        fontSize = Math.min(24, Math.max(14, fontSize + delta));
+        root.style.setProperty('--font-size', fontSize + 'px');
+      }
+
+      fontDec.addEventListener('click', () => updateFont(-1));
+      fontInc.addEventListener('click', () => updateFont(1));
+
+      themeBtn.addEventListener('click', () => {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          root.removeAttribute('data-theme');
+          themeBtn.textContent = 'Đêm';
+        } else {
+          root.setAttribute('data-theme', 'dark');
+          themeBtn.textContent = 'Sáng';
+        }
+      });
+
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

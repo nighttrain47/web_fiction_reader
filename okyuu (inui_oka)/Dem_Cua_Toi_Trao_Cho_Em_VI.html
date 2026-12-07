@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="vi" data-vibe="warm-lamp">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đêm Của Tôi, Trao Cho Em — okyuu (inui_oka)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* Vibe tùy chỉnh: Ánh đèn ngủ vàng ấm, hơi nước phòng tắm và đêm muộn dịu dàng */
+    :root,
+    [data-vibe="warm-lamp"] {
+      --bg-outer: #f0eae0;
+      --bg-glow: radial-gradient(ellipse 75% 48% at 80% 0%, rgba(255, 232, 188, 0.7) 0%, rgba(240, 234, 224, 0) 70%);
+      --bg-paper: #fcf9f3;
+      --paper-border: rgba(146, 114, 78, 0.17);
+      --paper-shadow: 0 24px 70px rgba(64, 46, 24, 0.08), 0 2px 10px rgba(64, 46, 24, 0.04);
+      --ink-primary: #2d251e;
+      --ink-secondary: #705f4f;
+      --ink-muted: #9e8c7a;
+      --accent: #b07d4b;
+      --accent-line: rgba(176, 125, 75, 0.28);
+      --dialogue-color: #1e1812;
+      --emphasis-bg: rgba(176, 125, 75, 0.07);
+      --control-bg: rgba(252, 249, 243, 0.88);
+      --font-size: 18px;
+    }
+
+    [data-theme="dark"] {
+      --bg-outer: #110f0c;
+      --bg-glow: radial-gradient(ellipse 70% 45% at 85% 0%, rgba(196, 146, 92, 0.15) 0%, rgba(17, 15, 12, 0) 70%);
+      --bg-paper: #191612;
+      --paper-border: rgba(204, 172, 134, 0.13);
+      --paper-shadow: 0 28px 80px rgba(0, 0, 0, 0.6);
+      --ink-primary: #dfd7cc;
+      --ink-secondary: #a19484;
+      --ink-muted: #6e6254;
+      --accent: #cfa06e;
+      --accent-line: rgba(207, 160, 110, 0.24);
+      --dialogue-color: #f4eee4;
+      --emphasis-bg: rgba(207, 160, 110, 0.09);
+      --control-bg: rgba(25, 22, 18, 0.88);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-outer);
+      background-image: var(--bg-glow);
+      background-attachment: fixed;
+      color: var(--ink-primary);
+      font-family: 'Noto Serif', 'Georgia', 'Times New Roman', serif;
+      font-size: var(--font-size);
+      line-height: 1.98;
+      letter-spacing: 0.01em;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 20px 80px;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, transparent, var(--accent));
+      z-index: 100;
+      transition: width 0.1s linear;
+    }
+
+    .controls {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--control-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--paper-border);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+      z-index: 90;
+    }
+
+    .controls button {
+      background: transparent;
+      border: none;
+      color: var(--ink-secondary);
+      font-family: 'Noto Serif', serif;
+      font-size: 13px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .controls button:hover {
+      background: var(--emphasis-bg);
+      color: var(--ink-primary);
+    }
+
+    .controls .sep {
+      width: 1px;
+      height: 14px;
+      background: var(--accent-line);
+    }
+
+    .book-sheet {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--bg-paper);
+      border: 1px solid var(--paper-border);
+      box-shadow: var(--paper-shadow);
+      padding: 80px 76px 72px;
+      position: relative;
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .book-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid var(--paper-border);
+      pointer-events: none;
+    }
+
+    header.book-header {
+      text-align: center;
+      padding-bottom: 44px;
+      margin-bottom: 48px;
+      border-bottom: 1px solid var(--accent-line);
+    }
+
+    .ornament-top {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      opacity: 0.82;
+      margin-bottom: 22px;
+    }
+
+    .jp-title {
+      font-family: 'Shippori Mincho', 'Noto Serif', serif;
+      font-size: 0.92rem;
+      letter-spacing: 0.32em;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+      font-weight: 400;
+    }
+
+    h1.vi-title {
+      font-family: 'Cormorant Garamond', 'Noto Serif', serif;
+      font-size: 2.35rem;
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: 0.02em;
+      color: var(--dialogue-color);
+      margin-bottom: 18px;
+    }
+
+    .meta-line {
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      letter-spacing: 0.06em;
+    }
+
+    .meta-line span.dot {
+      margin: 0 10px;
+      color: var(--ink-muted);
+    }
+
+    article.story p {
+      margin-bottom: 1.2em;
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+
+    article.story p.opening::first-letter {
+      font-family: 'Cormorant Garamond', 'Noto Serif', serif;
+      font-size: 2.6em;
+      float: left;
+      line-height: 0.88;
+      padding-right: 10px;
+      padding-top: 4px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    p.dialogue {
+      color: var(--dialogue-color);
+      margin: 1.5em 0;
+      padding-left: 1.1em;
+      border-left: 2px solid var(--accent-line);
+      letter-spacing: 0.015em;
+      text-align: left;
+    }
+
+    p.dialogue + p.dialogue {
+      margin-top: -0.75em;
+    }
+
+    .scene-break {
+      text-align: center;
+      margin: 42px 0;
+      color: var(--accent);
+      opacity: 0.68;
+      letter-spacing: 0.6em;
+      font-size: 0.85rem;
+      user-select: none;
+    }
+
+    p.closing {
+      margin-top: 1.6em;
+      padding: 14px 22px;
+      background: var(--emphasis-bg);
+      border-left: 2px solid var(--accent);
+      font-style: italic;
+      color: var(--dialogue-color);
+      text-align: left;
+    }
+
+    .end-ornament {
+      text-align: center;
+      margin: 56px 0 36px;
+      color: var(--accent);
+      opacity: 0.72;
+      letter-spacing: 0.5em;
+      font-size: 0.9rem;
+      user-select: none;
+    }
+
+    footer.colophon {
+      margin-top: 24px;
+      padding-top: 28px;
+      border-top: 1px solid var(--accent-line);
+      font-size: 0.8rem;
+      line-height: 1.8;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    footer.colophon .note {
+      max-width: 520px;
+      margin: 10px auto 0;
+      font-style: italic;
+      color: var(--ink-secondary);
+      opacity: 0.85;
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 24px 12px 60px; }
+      .book-sheet { padding: 56px 26px 48px; }
+      .book-sheet::before { inset: 8px; }
+      h1.vi-title { font-size: 1.85rem; }
+      .controls { top: 12px; right: 12px; }
+    }
+
+    @media print {
+      body { background: #ffffff !important; color: #111111 !important; padding: 0; font-size: 11.5pt; line-height: 1.8; }
+      .controls, .progress-bar { display: none !important; }
+      .book-sheet { box-shadow: none; border: none; padding: 20mm 18mm; max-width: 100%; }
+      .book-sheet::before { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <nav class="controls" aria-label="Tùy chỉnh hiển thị">
+    <button type="button" id="fontDec" title="Thu nhỏ chữ">A−</button>
+    <button type="button" id="fontInc" title="Phóng to chữ">A+</button>
+    <span class="sep"></span>
+    <button type="button" id="themeToggle" title="Chuyển chế độ sáng/tối">Đêm</button>
+  </nav>
+
+  <main class="book-sheet">
+    <header class="book-header">
+      <div class="ornament-top" aria-hidden="true">
+        <!-- Minimalist crescent moon & night star motif -->
+        <svg width="46" height="24" viewBox="0 0 46 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12 H14 M32 12 H41" opacity="0.45" />
+          <path d="M25.5 5.5 A7 7 0 1 0 25.5 18.5 A5.4 5.4 0 1 1 25.5 5.5 Z" />
+          <circle cx="27.5" cy="8.5" r="0.9" fill="currentColor" />
+        </svg>
+      </div>
+      <div class="jp-title">私の夜あげるよ</div>
+      <h1 class="vi-title">Đêm Của Tôi, Trao Cho Em</h1>
+      <div class="meta-line">
+        Nguyên tác: okyuu (inui_oka)<span class="dot">·</span>Kamitsubaki Studio<span class="dot">·</span>Harusaruhi / Isekaijoucho
+      </div>
+    </header>
+
+    <article class="story">
+      <p class="opening">Tôi bắt đầu xả nước vào bồn tắm. Dù sao đi nữa, nhiệt độ nước vừa vặn lúc nào cũng giúp cả cơ thể lẫn tâm trí con người ta được thả lỏng. Đưa đầu ngón tay thử nhẹ nhiệt độ nước, có vẻ hơi nóng hơn mức tôi hay quen dùng ngày thường một chút. Nhưng thế cũng tốt — dù gì nước nóng luôn giúp xoa dịu những thớ cơ đang mỏi nhừ khắp người.</p>
+
+      <p>Thế nhưng khi con người ta cứ nhìn chằm chằm vào một thứ gì đó đơn điệu nhàm chán, khó tránh khỏi sẽ đâm ra thẫn thờ. Giống như lúc tôi đang tập trung xả nước vào bồn, ánh mắt cứ dán chặt vào dòng nước chảy mà vô tình bỏ quên mất đứa nhỏ đứng ngay sau lưng mình. Có lẽ vì nhận ra mình đang bị cho ra rìa, đứa nhỏ ấy tuy chẳng nói chẳng rằng nhưng vẫn lặng lẽ nhích người lại gần hơn một chút, rồi đặt cằm tựa lên vai tôi. Chắc tại tôi cứ đứng thẳng lưng mãi, nên để em ấy dễ làm động tác này hơn, tôi khẽ khom người xuống một chút cho em ấy tựa vào vai mình thoải mái hơn. Mấy lọn tóc hơi xoăn lướt qua vành tai khiến tôi thấy hơi nhột. Cảm giác giống hệt như khi đặt một chú mèo con lên vai rồi được nó dụi vào đầy thân mật vậy; thế nên chẳng những không hề thấy khó chịu, ngược lại tôi còn thấy lòng mình dịu lại đầy yên tâm. Và khi tôi giơ bàn tay còn lại lên, chỉ lơ lửng ngay trên đỉnh đầu em ấy chứ chưa thật sự chạm vào, đối phương liền chủ động ngẩng đầu cao hơn một chút, khẽ cụng nhẹ vào lòng bàn tay tôi rồi lại nhanh chóng cúi xuống. Chẳng lẽ vẫn còn đang giận dỗi tôi vì chuyện vừa nãy sao?</p>
+
+      <p class="dialogue">「Joucho-chan có muốn cô bật máy sưởi nóng thêm chút nữa không?」</p>
+      <p class="dialogue">「Thế này là được rồi ạ.」</p>
+
+      <p>Từ trên vai truyền tới tiếng đáp lại trầm thấp của đứa nhỏ ấy. Vì áp sát vào người tôi, xuyên qua lớp áo sơ mi mỏng, hơi thở đều đều ấy cứ thế thấm qua thớ vải truyền sang, ấm áp vô cùng. Điều đó làm tôi bất giác nhớ lại một ngày nào đó tháng trước ở quán cà phê mèo, lúc một chú mèo con áp chóp mũi vào lòng bàn tay tôi mà thở. Chóp mũi của mấy loài động vật nhỏ lúc nào cũng ươn ướt — trông ngoan ngoãn vô cùng. Đứa nhỏ này cũng thế. Tôi khẽ bật cười, không cố chấp xoa đầu em ấy nữa mà lại dồn ánh nhìn về phía dòng nước trong suốt đang chảy ra từ vòi, lặng lẽ ngắm mực nước dâng lên. Máy sưởi trong phòng tắm vẫn đang chạy nên có thể nghe thấy tiếng gió khe khẽ; hơi nước bắt đầu bốc lên nghi ngút, làm tầm nhìn của tôi có phần nhòe đi.</p>
+
+      <p>Đúng lúc đó, Joucho vòng tay ôm lấy eo tôi; trên người em ấy vẫn đang khoác chiếc áo sơ mi của tôi, tay áo hơi dài chẳng hề xắn lên mà cứ xộc xệch trùm kín quá nửa bàn tay, chỉ để lộ mấy đầu ngón tay. Phải công nhận rằng ở trong một không gian ấm áp ngập tràn hơi sương thế này thật sự rất dễ buồn ngủ; tôi nghe thấy em ấy khẽ ngáp một cái nhỏ xíu, rồi dứt khoát dồn hết trọng lượng cơ thể tựa hẳn lên người tôi, dựa vào tôi hoàn toàn. Nói đúng hơn, đứa nhỏ này hiếm khi chịu gần gũi với ai đến thế. Vậy nên việc thỉnh thoảng em ấy cứ quấn lấy tôi như vậy, liệu có được xem là một thứ đặc quyền dành riêng cho tôi không nhỉ? Tôi suýt chút nữa đã buột miệng nói ra câu trêu chọc có phần cố tình hỏi dù đã biết thừa đáp án ấy, nhưng cuối cùng vẫn thôi, chỉ khẽ ngả người ra sau thêm một chút. Có lẽ cảm nhận được động tác hưởng ứng của tôi, quả nhiên em ấy siết vòng tay chặt thêm đôi chút, trông có vẻ hài lòng lắm.</p>
+
+      <p class="dialogue">「Joucho-chan đang ngẩn người ra đó à?」</p>
+      <p class="dialogue">「Ưm…」</p>
+
+      <p>Tôi đoán trúng phóc. Mỗi lần tâm trí em ấy đang trôi dạt đi đâu đó, em ấy luôn dùng thứ âm mũi đơn thuần thế này để đáp lại tôi, nghe có vẻ hơi lơ đãng. Có lẽ vì ngày thường em ấy vốn là kiểu người khó nắm bắt như thế, nghĩ vậy thì mọi chuyện cũng dễ hiểu hẳn ra. Tôi đưa tay lên, đầu ngón tay dừng lại trên nút chỉnh nhiệt độ chần chừ một lát, rồi tăng nhẹ thêm một độ. Màn hình điện tử lúc này hiển thị 41℃. Vừa khéo, có lẽ hơi nóng một chút nhưng vẫn nằm trong mức nhiệt dễ chịu với hầu hết mọi người. Hơi nước bay lên tới cửa hút gió thì từ từ bị cuốn đi, còn lớp sương đọng lại ở tầm thấp vẫn chưa tan hết. Tôi đành giơ tay xua bớt làn sương đang che khuất tầm mắt; đúng lúc đó mực nước trong bồn cũng vừa chạm vạch nên tự động ngừng xả.</p>
+
+      <p class="dialogue">「Joucho-chan ngủ rồi sao?」</p>
+      <p class="dialogue">「Ngủ rồi đấy ạ…」</p>
+
+      <p>Lần này em ấy không ngăn động tác đưa tay xoa đầu của tôi nữa. Mái tóc hơi ẩm mồ hôi ngoan ngoãn nằm yên dưới những ngón tay tôi chải qua, hễ vuốt ngược chiều lại là có vài sợi tóc con vểnh lên, thế là tôi lại vuốt cho chúng nằm xuống ngay ngắn. Em ấy không hề lên tiếng phản đối, chỉ buông vòng tay đang ôm eo tôi ra. Tôi bèn xoay người lại. Joucho chẳng hề cài hết cúc áo sơ mi, chỉ để lớp vải mỏng manh hờ hững che phủ phía trên bầu ngực, vạt vải khẽ tạo thành một đường cong mềm mại theo nhịp phập phồng khe khẽ nơi lồng ngực. Thật là… đừng có chỉ khoác mỗi chiếc sơ mi thế này mà đi ra ngoài chứ. Tôi cố kìm nén cơn thôi thúc muốn cài kín cả hàng cúc áo kia lại, sau cùng chỉ bảo em ấy: dù sao nhân lúc nước đang ấm nhất, mau cởi đồ ra tắm đi thôi.</p>
+
+      <p>Có lẽ vì nhất thời vẫn chưa tỉnh hẳn khỏi cơn ngái ngủ, khi tôi khẽ lay vai Joucho bảo em ấy ngẩng đầu lên, trên gương mặt em ấy thoáng hiện vẻ ngơ ngác vô cùng; thế nhưng đôi mắt kia lại nhanh chóng sáng bừng lên. Em ấy nở với tôi một nụ cười. Mỗi khi em ấy cười, lúc nào cũng để lộ ra một chiếc răng khểnh nho nhỏ sắc nét. Nhìn mà tay cứ thấy ngứa ngáy, chỉ muốn đưa tay ra chạm thử một cái.</p>
+
+      <p class="dialogue">「Vậy sao cô giáo cũng chưa tự cởi ra đi ạ? Chẳng phải cô nên làm gương trước sao?」</p>
+      <p class="dialogue">「Khoan đã… em nói cái gì thế hả.」</p>
+
+      <p>Đứa nhỏ này lúc nào cũng thích nói mấy câu rất dễ gây hiểu lầm, rồi ngay lập tức bày ra vẻ mặt vô tội hết sức mà nhìn tôi. Nên nói là em ấy tận dụng gương mặt đáng yêu này đến mức triệt để rồi không nhỉ — nhìn gương mặt ấy thì làm sao mà giận cho nổi, cuối cùng tôi cũng chỉ biết cười trừ đầy lúng túng rồi lảng sang chuyện khác. Đã đến mức này rồi mà sao vẫn cứ gọi là cô giáo thế chứ. Đầu ngón tay tôi chọc nhẹ vào chính giữa sau gáy em ấy, trượt dọc theo đường sống lưng xuống khoảng giữa hai xương bả vai. Joucho ngoái đầu lại nhìn tôi. Khi tóc mái hơi rẽ ra, để lộ đôi mắt phải của em ấy. Lúc này nụ cười trên môi em ấy trông thật tinh quái.</p>
+
+      <p class="dialogue">「Chẳng phải Haru-san thích được gọi là cô giáo hơn sao ạ? Dù sao mỗi lần em gọi như thế, cô giáo đều trở nên phấn khích hơn mà, đúng không?」</p>
+
+      <p>Không được nói nữa đâu đấy! Rõ ràng là bị đánh trúng tim đen, vậy mà lạ lùng thay tôi chẳng thể nào nổi giận được, cứ như đấm một cú vào bông đầy bất lực, tôi chỉ đành bật cười xoay đầu em ấy quay trở lại. Không biết là tại nước hơi nóng, hay là vì sự hiện diện của “một người khác” là một biến số mới mẻ, mà vừa ngâm cả người vào làn nước nóng thôi, đầu óc tôi đã bắt đầu thấy lâng lâng. Bàn tay tôi chạm vào thành bồn tắm trơn ướt; phần cơ thể phía trên mặt nước tiếp xúc với không khí thậm chí còn hơi se lạnh. Thế là tôi rất tự nhiên đưa tay ra, ôm gọn Joucho vào lòng. So ra thì cơ thể em ấy nhỏ nhắn hơn tôi nhiều; khi tấm lưng ấy áp vào trước ngực mình, tôi dường như còn cảm nhận được từng đốt sống lưng hơi nhô lên chạm vào người mình. Thế là tôi cũng bắt chước điệu bộ vừa nãy của Joucho, đặt cằm tựa lên hõm cổ em ấy. Hai tay tôi đan chéo đặt trên bụng em ấy; chỉ cần hơi xoay ngửa lòng bàn tay lên một chút thôi là đã có thể dễ dàng ôm gọn bầu ngực ấy chỉ bằng một bàn tay.</p>
+
+      <p class="dialogue">「Haru-san ôm có hơi chặt quá không ạ?」</p>
+      <p class="dialogue">「Chặt quá sao?」</p>
+
+      <p>Tôi cố ý siết vòng tay chặt hơn thêm một chút. Vị trí bàn tay vừa khéo áp sát ngay đường chân ngực. Tôi khẽ nheo mắt nhìn nửa vành tai lộ ra của em ấy. Mấy sợi tóc bị hơi nước làm ẩm nhanh chóng trượt từ sau tai rơi xuống phía trước, rủ xuống một lọn hơi xoăn nhẹ. Tôi đưa ngón tay ra, vô thức quấn lọn tóc của em ấy quanh ngón trỏ rồi lại thả ra, nhìn nó đàn hồi về dáng cũ. Joucho bèn hướng ánh mắt về phía mặt tôi. Đôi mắt màu xanh xám… Phòng tắm bật đèn ánh sáng vàng ấm, thứ ánh sáng này lúc nào cũng khiến con người ta trở nên dịu dàng hơn hẳn. Tôi thấy thoáng qua trong mắt em ấy một tia bối rối; rồi em ấy nhanh chóng quay đầu lại, qua kẽ tóc vẫn lờ mờ thấy đầu tai đang ửng đỏ. Là do thấy nóng quá sao? Hay vì tôi áp sát quá mức rồi? Khi tôi cất giọng trêu chọc hỏi như vậy, quả nhiên em ấy chẳng thèm đáp. Nhưng khi tôi thử dịch bàn tay mình lên cao thêm chút nữa, bàn tay em ấy liền đặt phủ lên mu bàn tay tôi, mang theo chút ý ngăn cản mơ hồ nhưng lại chẳng có vẻ gì là thật sự chống cự. Giằng co trong tư thế ấy chừng vài giây, cuối cùng em ấy vẫn buông tay xuống, hình như còn khe khẽ lầm bầm một câu đại loại như <em>「Haru-san đúng là gian xảo thật đấy」</em>.</p>
+
+      <p class="dialogue">「Ể… người gian xảo hơn chẳng phải là Joucho-chan sao? Rõ ràng ban đầu chính Joucho-chan cũng ôm cô như thế mà.」</p>
+      <p class="dialogue">「…Cái đó khác chứ ạ.」</p>
+
+      <p>Về khoản này thì đứa nhỏ ấy lại rất dễ hiểu. Có lẽ vì đã có tôi làm điểm tựa phía sau nên em ấy dứt khoát thả lỏng toàn thân, thuận thế trượt người xuống sâu hơn một chút. Mái tóc em ấy dán vào trước ngực tôi, đôi chân co lại được tự tay ôm gọn trước người. Ban đầu nửa thân trên của tôi vẫn còn thấy hơi lành lạnh, nhưng khi cả hai cứ giữ nguyên tư thế này một lúc lâu, hơi ấm truyền qua nhau cũng đủ làm phần thân trên để trần ấm hẳn lên. Bờ vai và đầu gối nhô khỏi mặt nước có lẽ vì tiếp xúc lâu với hơi nóng nên hơi ửng hồng; dưới ánh đèn phản chiếu, có thể nhìn rõ từng giọt nước đọng trên làn da. Em ấy ngâm người sâu xuống nước; mái tóc không buộc cứ thế tự nhiên xõa tan trên mặt nước, phần đuôi tóc ướt đẫm. Dù việc phải giữ mãi tư thế có người tựa vào trước ngực có lẽ sẽ hơi mỏi, nhưng có lẽ vì Joucho vốn rất nhẹ cân nên dẫu em ấy có dồn trọn trọng tâm cơ thể lên người tôi, tôi cũng chẳng hề thấy nặng chút nào. Tôi cứ giữ nguyên tư thế đó, khẽ tựa cằm lên đỉnh đầu em ấy. Bàn tay tôi không đặt trước người em ấy nữa mà chuyển lên giữ lấy bờ vai. Xuyên qua làn da là hơi ấm nhè nhẹ, không khí ẩm ướt mang theo hơi nóng bắt đầu thấm dần từ đầu ngón tay tôi vào sâu bên trong. Cuối cùng tôi vẫn rút một tay ra, nhấn một chút sữa tắm từ chai đặt cạnh đó rồi xoa lên người em ấy. Khi tôi thoa bọt lên tóc em ấy, em ấy liền ngoan ngoãn đưa đầu vào dưới lòng bàn tay tôi, hệt như một chú thú cưng biết nghe lời phối hợp cho chủ tắm vậy. Bàn tay đầy bọt dừng lại trên đỉnh đầu em ấy vài giây, sau cùng tôi vẫn nén được ý định vò rối tung mái tóc đối phương lên.</p>
+
+      <p class="dialogue">「Haru-san thích xoa đầu em lắm sao ạ?」</p>
+      <p class="dialogue">「Ưm? Ừ… đương nhiên rồi.」</p>
+
+      <p>Phải thừa nhận một điều rằng, cảm giác luồn những ngón tay vào giữa mái tóc dài ướt đẫm, chải mượt từng lọn tóc phủ đầy bọt xà phòng qua các đốt ngón tay thật sự vô cùng kỳ diệu — ít nhất là tôi không tìm được từ ngữ nào thích hợp để diễn tả. Mềm mại, khiến người ta bất giác nghĩ đến bộ lông mượt mà của những loài cún nhỏ; thỉnh thoảng có vài chỗ hơi rối cũng có thể dễ dàng dùng tay gỡ ra. Trên mặt nước vẫn nổi lềnh bềnh rất nhiều bọt. Khi trên người cả hai cùng vương chung một mùi hương sữa tắm, ấy luôn là lúc thích hợp nhất để áp sát lấy nhau đầy thân mật. Tôi bèn cầm lấy vòi sen, bắt đầu xả sạch bọt trên người. Khi tôi hướng dòng nước về phía Joucho, em ấy sẽ nhắm mắt lại, nín thở trong chốc lát. Tôi ngắm dòng nước men theo những sợi tóc mái và đường nét gương mặt nhỏ giọt xuống bồn; mặt nước phủ đầy bọt chẳng còn trong suốt hoàn toàn nữa, khiến phần cơ thể chìm dưới nước trở nên ẩn hiện mờ ảo. Khi tôi vén mái tóc phủ phía sau lưng em ấy ra, đối phương chẳng chút phòng bị mà để lộ hẳn phần sau gáy cho tôi, dáng vẻ vô cùng an tâm tin tưởng. Cũng chỉ ở khoảng cách gần đến thế này mới có thể nhìn rõ phía sau gáy còn lưu lại một dấu vết khá rõ. Có lẽ là dấu tay, nhưng vì sắc da đã ửng hồng lên dưới làn nước ấm nên trông cũng có phần nhạt nhòa khó nhận ra. Vậy mà khi tôi đưa tay ấn nhẹ lên dấu vết ấy, Joucho vẫn khẽ rụt cổ lại một chút. Em ấy không nói gì về chuyện đó, rất nhanh đã trở lại trạng thái thả lỏng hoàn toàn, chẳng hề bận tâm đôi tay tôi đang làm gì trên cơ thể mình. Điểm này tôi lúc nào cũng rất thích, bởi vì em ấy là một đứa nhỏ vô cùng tin tưởng tôi. Nghĩ đến đó, tôi nhanh chóng xả sạch bọt trên người em ấy, rồi khi bước ra khỏi bồn tắm liền khoác chiếc áo choàng tắm treo sẵn bên cạnh lên người em ấy. Lúc hệ thống thoát nước tự động hoạt động, máy sưởi trong phòng tắm vẫn còn đang chạy, âm thanh không lớn nhưng nghe rất dễ chịu. Rõ ràng chiếc áo choàng không vừa cỡ này khi khoác lên người Joucho trông lại càng rộng thêm một cỡ, che kín hoàn toàn hai cánh tay em ấy, còn phía dưới cũng chỉ để lộ từ bắp chân trở xuống. Đuôi tóc em ấy vẫn đang nhỏ nước; khi đôi chân trần bước trên nền gạch men phòng tắm, những vệt nước cũng trượt dài theo đường bắp chân xuống dưới. Tôi bèn lấy thêm một chiếc khăn trên giá đặt cạnh đó, phủ lên đầu em ấy: <em>Trong phòng chưa bật điều hòa sưởi đâu đấy. Để người ướt nhẹp thế kia đi ra là bị cảm lạnh đấy nhé.</em></p>
+
+      <p class="dialogue">「Nói như vậy thì Haru-san sẽ sấy tóc giúp em chứ ạ? Dù sao vừa nãy cũng đã mạnh miệng hứa là sẽ chịu trách nhiệm rồi mà, đúng không, cô giáo thân yêu?」</p>
+
+      <div class="scene-break" aria-hidden="true">· · ·</div>
+
+      <p>Tôi bật cười, đồng thời gật đầu đồng ý. Căn phòng ngủ ban đầu chưa bật sưởi ngay khoảnh khắc bước vào rõ ràng lạnh hơn trong phòng tắm khá nhiều; dù người đã lau tương đối khô, khoác áo choàng bước ra vẫn chẳng tránh khỏi thoáng rùng mình. Trên tấm thảm trải sàn in lại một chuỗi giọt nước nhỏ. Tôi chỉ bật duy nhất một ngọn đèn đầu giường; ánh đèn không quá sáng, cũng chẳng đủ rọi khắp cả căn phòng, nhưng soi sáng được người trong phòng đã là công dụng lớn nhất của nó rồi. Ngay khi tôi vừa ngồi xuống mép giường, Joucho đã xoay mặt lại tựa vào lòng tôi, cứ như thể đã đoán trước được rằng tôi sẽ dang rộng vòng tay đón em ấy vậy. Hóa ra em ấy đã thuộc nằm lòng từng cử chỉ có thể xảy ra của tôi từ sớm rồi sao? Chuyện này cũng nằm trong dự liệu của tôi cả thôi. Khi tôi đưa tay nâng mặt em ấy lên, ánh mắt tự nhiên chạm thẳng vào đôi mắt kia; có lẽ vì vừa từ phòng tắm ra nên vẫn còn vương chút hơi ẩm mờ ảo, nhưng dưới ánh đèn dịu nhẹ vẫn lấp lánh sáng trong. Do chưa buộc kỹ dây thắt lưng nên cổ áo choàng mở ra khá rộng; ở góc nhìn này chỉ cần cúi mắt xuống thôi là đã thấy làn da ẩn hiện sau lớp cổ áo, trong khoảng tối vẫn còn vương một lớp hơi nước mỏng vừa mới bước ra từ phòng tắm. Tôi đưa tay tháo dây áo choàng ra rồi buộc lại giúp Joucho: <em>Joucho-chan bình thường không mặc áo choàng tắm à? Trông có vẻ không biết buộc dây lưng cho lắm nhỉ…</em> Ánh mắt em ấy hơi lảng đi một chút, rồi lại nhanh chóng quay lại nhìn thẳng vào tôi, khẽ gật đầu. Tôi khép nhẹ cổ áo em ấy lại để lớp vải cơ bản che kín vùng ngực. Suốt lúc sấy tóc, Joucho cứ ngoan ngoãn nằm áp vào trước ngực tôi; tay em ấy vẫn vòng qua eo tôi, chỉ khác trước ở chỗ lần này chỉ vòng hờ lỏng lẻo chứ không siết chặt nữa. Thỉnh thoảng em ấy lại đưa tay lên, khẽ chấm vào vị trí trước ngực tôi: <em>Vừa nãy Haru-san có để lại dấu ở đây đúng không? Còn chỗ này, chỗ này nữa…</em> Động tác của em ấy rất nhẹ, đầu ngón tay khẽ lướt qua cổ áo choàng đang hơi mở, men từ ngực lên xương quai xanh rồi dừng lại xoay tròn bên cổ tôi. <em>Nhiệt độ điều hòa đã ổn chưa? Có cần tăng thêm chút nữa không?</em> Tôi dùng tay còn lại với lấy chiếc điều khiển đặt cạnh giường; năm phút trước đã bật chế độ sưởi, mức gió vừa phải, nhiệt độ giữ ở mức 23℃ rất dễ chịu. Joucho hơi ngước mắt lên rồi lại vùi đầu trở lại vào ngực tôi. <em>Tăng thêm chút nữa đi ạ?</em> Em ấy vừa nói, ngón tay vừa ấn nhẹ hai cái ngay chỗ yết hầu tôi.</p>
+
+      <p class="dialogue">「Chỗ này hình như cũng để lại dấu rồi thì phải? May mà ngày mai là thứ Bảy. Chứ nếu mang từng này ký hiệu của Haru-san đến trường thì phiền lắm đấy ạ?」</p>
+      <p class="dialogue">「Joucho-chan cũng để lại không ít dấu trên người cô còn gì. Tính ra như thế cũng coi như huề nhau rồi, phải không?」</p>
+      <p class="dialogue">「Xét về khoản này thì Haru-san đúng là gian xảo thật đấy…」</p>
+
+      <p>Tôi cảm nhận được luồng gió ấm len qua kẽ ngón tay vô cùng dễ chịu, chẳng mấy chốc đã sấy khô được lọn tóc đang cầm trong tay. Khi Joucho áp đầu lên ngực tôi, tôi cũng cảm nhận được hơi thở của em ấy luồn vào trong cổ áo, đều đặn và ngoan hiền — khác hẳn với luồng gió nóng từ điều hòa phả sau gáy tôi, đó là thứ nhiệt độ chỉ riêng con người mới có, ấm áp và khiến người ta an tâm đến lạ. Tôi vốn không phải kiểu người khéo léo trong việc sấy tóc cho người khác; để gió máy sấy không quá nóng làm bỏng đối phương, tôi đành cứ để mãi ở mức trung bình, làm thật chậm, thật chậm, khiến công việc này kéo dài ra khá lâu. Nhưng may thay Joucho lại là một đứa nhỏ có kiên nhẫn, nhờ vậy em ấy chẳng hề trách móc khi thấy tôi làm một việc gì đó không được thạo. Dẫu vậy, trong lúc tôi đang tập trung vào động tác trên tay, thỉnh thoảng em ấy vẫn ngẩng đầu lên, nói một câu không chút oán trách: <em>Cô giáo làm chậm thật đấy. Em sắp ngủ mất rồi.</em> <em>Nhưng cứ thế này mà ngủ là bị cảm lạnh đấy nhé?</em> Sau khi tôi đáp lại câu đó, em ấy chẳng thèm trả lời nữa mà chỉ khẽ dụi vào trước ngực tôi. Qua vài giây sau, cuối cùng em ấy vẫn ngẩng đầu lên bảo rằng: <em>Nếu cô giáo đang ôm em mà vẫn để em bị cảm lạnh, thì đó là lỗi của cô giáo đấy.</em> Rõ ràng đứa nhỏ này hiểu quá rõ tôi không đỡ nổi kiểu nói chuyện nào, và lúc nào cũng khiến tôi hoàn toàn không có đường phản kháng.</p>
+
+      <p class="dialogue">「Hôm nay Joucho-chan đặc biệt thích gọi cô là cô giáo nhỉ… Rõ ràng hồi trước đã giao kèo là rời khỏi trường thì không gọi thế nữa rồi mà…」</p>
+      <p class="dialogue">「Thì ban nãy em đã nói rồi còn gì. Mỗi lần em gọi Haru-san như thế, thực ra chính Haru-san cũng đang thầm thích thú lắm mà, đúng không?」</p>
+      <p class="dialogue">「Thế thì rõ ràng về khoản này Joucho-chan mới là người quá đáng hơn chứ…!」</p>
+
+      <p>Khi em ấy bật cười, tôi cũng cười theo. Lần này tôi chẳng còn kiêng dè gì nữa mà đưa tay vò rối tung mái tóc vừa mới sấy xong. Joucho cũng không ngăn tôi lại. Những sợi tóc vẫn còn vương lại hơi ấm từ máy sấy, ấm áp và chạm vào thích tay vô cùng; cơ thể bọc trong lớp áo choàng tắm cũng không còn lớp hơi nước kia nữa, dần trở lại sắc da vốn có sau cơn ửng hồng. Nhưng có lẽ do vùi mặt vào ngực tôi lâu quá nên lúc Joucho ngước lên nhìn tôi, gương mặt em ấy vẫn còn đỏ ửng. Trông khiến người ta chỉ muốn đưa tay ra nựng một cái — và đúng như cảm giác tôi đã đoán, mềm mại và ấm nóng. Ngay cả khi bị véo nhẹ hai má em ấy cũng chẳng hề tỏ ra phản kháng; những lúc thế này, trông em ấy lại giống hệt một chú chuột hamster ngoan ngoãn. Nhưng nếu cứ trêu chọc lâu quá, em ấy vẫn sẽ nhẹ nhàng nắm lấy cổ tay tôi, cố gỡ tay tôi khỏi mặt mình. Mái tóc vừa sấy khô lại rủ xuống che đi mắt phải. Nhìn ánh mắt quá đỗi trong veo ấy hướng về phía mình, tôi có thể dễ dàng đọc ra ý em ấy muốn nói: <em>Haru-san vẫn chưa chơi chán sao?</em> Dù biết rằng có tiếp tục nữa thì Joucho cũng sẽ chẳng làm gì thật sự để ngăn cản, tôi vẫn buông tay ra. Em ấy vẫn chưa chịu đứng dậy khỏi người tôi; nhưng do tư thế hơi đổi một chút, khi chân em ấy đè lên đùi tôi, tôi vẫn cảm nhận được hơi ấm mơ hồ và chút ẩm ướt rất khẽ ở phía trong. Tay tôi khẽ vén chiếc áo choàng đang che quá nửa thân người em ấy lên, liền thấy vùng da nơi bắp đùi trong hơi ửng đỏ vì bị cọ xát. Có lẽ còn có cả dấu răng nữa, tất nhiên thân là thủ phạm thì tuyệt đối không thể tự giác nhận tội được rồi. Nhưng Joucho đúng là kiểu trẻ con như thế, chỉ cần ngày mai không phải ngày đi học thì em ấy sẽ chẳng bận tâm trên người mình bị để lại bao nhiêu dấu vết. <em>Điểm này trông giống trẻ hư lắm đấy, đúng không, Joucho-chan?</em> — Tôi thuận thế ghé sát bên tai em ấy, khẽ thì thầm như vậy. Dù bề ngoài trông rất điềm đạm, trước nhiều chuyện đều chẳng hề gợn sóng, nhưng cứ bị trêu chọc ở khoảng cách gần thế này là em ấy lại rất dễ đỏ mặt.</p>
+
+      <p class="dialogue">「Dù sao người quá đáng nhất chắc chắn phải là Haru-san, người đã làm em ra nông nỗi này mới đúng chứ ạ.」</p>
+
+      <div class="scene-break" aria-hidden="true">· · ·</div>
+
+      <p>Cuối cùng Joucho cũng đứng dậy khỏi người tôi, quay lưng lại tháo dây áo choàng tắm rồi bắt đầu thay đồ. Trông hoàn toàn không có ý định trốn tránh tôi, nhưng chắc vì không muốn để tôi nhìn thấy dáng vẻ ngượng ngùng nên mới chọn quay lưng đi chăng? Dù sao đi nữa, quả nhiên vẫn là một đứa nhỏ khó đoán. Khi dây thắt lưng được cởi ra, chiếc áo choàng rộng thùng thình liền trượt khỏi bờ vai, rơi thành một đống trên tấm thảm dưới chân; tôi vẫn không kìm được mà ngước mắt nhìn một cái, thấy đôi vai hơi gầy của em ấy bị mái tóc dài phía sau che khuất hoàn toàn, chỉ lờ mờ hiện ra đường nét mảnh mai hơn hẳn. Dù phòng ngủ vẫn còn khá tối, đôi mắt đã quen với bóng tối từ lâu vẫn có thể thích nghi với độ sáng này. Thế nên khi ánh đèn hắt lên cơ thể em ấy, vẫn có thể nhìn rõ những đường nét cơ thể phải nói là vô cùng hoàn hảo. Khi Joucho khoác một chiếc áo sơ mi quá cỡ lên vai, vạt áo rủ xuống vẫn chẳng thể che kín hết vài vết hằn ngón tay hơi ửng đỏ lưu lại nơi giao nhau giữa hông và đùi. Chúng dường như đã nhạt đi đôi chút sau khi ngâm nước nóng. Tôi khẽ mím môi, thầm nghĩ xem có nên chuẩn bị riêng ở nhà mình một bộ đồ ngủ đúng cỡ cho Joucho không nhỉ? Bởi khi nhìn em ấy mặc quần ngủ vào, ống quần quá dài thậm chí còn bị giẫm luôn dưới gót chân, đến mức chỉ nhìn thôi cũng thấy suýt vấp ngã. Trái lại Joucho chẳng hề bận tâm điều đó; em ấy cúi xuống ngửi thử lớp vải áo sơ mi rồi khẽ nói: <em>Là mùi của Haru-san.</em></p>
+
+      <p>Khi em ấy ghé lại gần, chóp mũi gần như sắp chạm vào chóp mũi tôi. Và những lúc như thế, hơi thở tự nhiên cứ thế hòa quyện vào nhau. Lúc em ấy hơi hé môi, tôi cũng rất ăn ý khẽ ngẩng đầu lên rồi hôn em ấy. Sau khi đã trải qua những giây phút quấn quýt mãnh liệt, nụ hôn thế này lúc nào cũng dịu dàng hơn thường ngày, phải không? Đầu lưỡi em ấy chạm lên vòm miệng tôi, cố tình đoạt lấy không khí trong miệng tôi. Nhưng sau cùng, rõ ràng vì chênh lệch thể lực nên em ấy vẫn đành chịu thua. Vải đồ ngủ cọ vào nhau phát ra tiếng sột soạt khe khẽ, rồi lại nhanh chóng bị tiếng gió điều hòa lấp đi.</p>
+
+      <p class="dialogue">「Vừa nãy rõ ràng chính Haru-san cứ nhắc mãi là không sấy khô tóc thì dễ bị cảm lạnh mà. Chẳng lẽ Haru-san cũng đang chờ em tới sấy giúp sao? Cô giáo đúng là tệ thật đấy…」</p>
+      <p class="dialogue">「Làm gì có. Làm gì có chuyện đó chứ.」</p>
+
+      <p>Joucho bật cười, bật máy sấy lên mức mạnh nhất, rồi vô cùng tinh quái tắt luôn chế độ gió nóng, thổi thẳng luồng gió lạnh vào cổ áo đang mở của tôi. Thế nên nếu tôi mà có bị cảm thật thì chỉ có thể trách Joucho-chan bày trò nghịch ngợm thế này thôi đấy! Tôi nắm lấy cổ tay em ấy, đẩy đầu máy sấy ra khỏi trước ngực mình. Nhưng cũng giống như mọi lần trước, bất kể thế nào, đứng trước gương mặt đáng yêu quá mức này tôi hoàn toàn chẳng thể giận nổi. Đành phải nhanh chóng đánh trống lảng sang chuyện khác.</p>
+
+      <p class="dialogue">「Joucho-chan có đói không? Muốn ăn bữa khuya không?」</p>
+      <p class="dialogue">「Đột nhiên hỏi thế làm gì ạ. Haru-san định trả thù em bằng cách làm mì Ý lò vi sóng cho em ăn sao?」</p>
+      <p class="dialogue">「Rốt cuộc là em suy diễn kiểu gì mà ra được như thế vậy hả…」</p>
+
+      <p>Cuối cùng tôi vẫn chọn giơ tay đầu hàng, để mặc Joucho sấy tóc cho mình. Lưng tựa vào thành giường, cảm nhận luồng gió ấm từ phía trên sau lưng phả xuống, quả thật chẳng có gì dễ chịu hơn thế nữa. Chỉ cần hơi khép mắt lại thôi dường như cũng có thể ngủ thiếp đi ngay lập tức. Tôi chẳng để tâm đã sấy hết bao lâu, mãi đến khi Joucho tắt máy sấy, cúi xuống áp mặt sát vào bên má tôi, tôi mới giật mình tỉnh khỏi trạng thái lơ mơ.</p>
+
+      <p class="dialogue">「Hơn cả chuyện đó… ngày mai cả một ngày em cũng có thể ở bên cạnh Haru-san mãi được không ạ?」</p>
+
+      <p>Ngón tay em ấy quấn một lọn tóc mai của tôi lên rồi lại thả ra. Đôi mắt lấp lánh sáng rực, khiến người ta dù thế nào cũng chẳng thể thốt ra lời từ chối.</p>
+
+      <p class="dialogue">「Chuyện đó chẳng phải quá hiển nhiên rồi sao.」</p>
+
+      <p>Khi tôi ngẩng lên nhìn đồng hồ điện tử ở đầu giường, kim đồng hồ mới chỉ vừa qua nửa đêm. <em>Thôi thì đừng nói gì ngày mai, đến cả đêm nay cô cũng dành trọn cho em hết đấy nhé, Joucho-chan?</em> Khi tôi nói như vậy, em ấy chỉ lặng thinh không đáp, mái đầu bông xù vẫn cứ dụi nhẹ vào bên má tôi.</p>
+
+      <p class="closing">—— Mái tóc thoang thoảng mùi hương dịu nhẹ, vẫn còn vương lại hương sữa tắm.</p>
+    </article>
+
+    <div class="end-ornament" aria-hidden="true">· · ✦ · ·</div>
+
+    <footer class="colophon">
+      <div><strong>私の夜あげるよ (Đêm Của Tôi, Trao Cho Em)</strong> · okyuu (inui_oka)</div>
+      <div class="note">
+        Nguyên tác đăng tải trên Archive of Our Own (2025-04-11) · Fandom: Kamitsubaki Studio (Harusaruhi / Isekaijoucho).
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      const fontDec = document.getElementById('fontDec');
+      const fontInc = document.getElementById('fontInc');
+      const progressBar = document.getElementById('progressBar');
+
+      let fontSize = 18;
+      function updateFont(delta) {
+        fontSize = Math.min(24, Math.max(14, fontSize + delta));
+        root.style.setProperty('--font-size', fontSize + 'px');
+      }
+
+      fontDec.addEventListener('click', () => updateFont(-1));
+      fontInc.addEventListener('click', () => updateFont(1));
+
+      themeBtn.addEventListener('click', () => {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          root.removeAttribute('data-theme');
+          themeBtn.textContent = 'Đêm';
+        } else {
+          root.setAttribute('data-theme', 'dark');
+          themeBtn.textContent = 'Sáng';
+        }
+      });
+
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

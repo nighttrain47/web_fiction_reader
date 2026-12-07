@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chiếc Chuông Vỡ và Cánh Bướm Xấu Xí — きゅうりの麦茶</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer: #eef1f5;
+      --bg-sunlight: radial-gradient(ellipse 75% 45% at 85% 0%, rgba(255, 244, 224, 0.72) 0%, rgba(238, 241, 245, 0) 70%);
+      --bg-paper: #fafbfc;
+      --paper-border: rgba(110, 126, 148, 0.16);
+      --paper-shadow: 0 24px 70px rgba(24, 34, 48, 0.08), 0 2px 10px rgba(24, 34, 48, 0.04);
+      --ink-primary: #212730;
+      --ink-secondary: #5c6878;
+      --ink-muted: #8a95a5;
+      --accent-bell: #7d93ad;
+      --accent-line: rgba(125, 147, 173, 0.28);
+      --dialogue-color: #161b22;
+      --emphasis-bg: rgba(125, 147, 173, 0.07);
+      --control-bg: rgba(250, 251, 252, 0.85);
+      --font-size: 18px;
+    }
+
+    [data-theme="dark"] {
+      --bg-outer: #0d1015;
+      --bg-sunlight: radial-gradient(ellipse 70% 45% at 85% 0%, rgba(125, 147, 173, 0.12) 0%, rgba(13, 16, 21, 0) 70%);
+      --bg-paper: #13171e;
+      --paper-border: rgba(160, 178, 204, 0.12);
+      --paper-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+      --ink-primary: #d4dae3;
+      --ink-secondary: #8c98a8;
+      --ink-muted: #5a6575;
+      --accent-bell: #8ea5c0;
+      --accent-line: rgba(142, 165, 192, 0.22);
+      --dialogue-color: #ebf0f7;
+      --emphasis-bg: rgba(142, 165, 192, 0.08);
+      --control-bg: rgba(19, 23, 30, 0.85);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-outer);
+      background-image: var(--bg-sunlight);
+      background-attachment: fixed;
+      color: var(--ink-primary);
+      font-family: 'Noto Serif', 'Georgia', 'Times New Roman', serif;
+      font-size: var(--font-size);
+      line-height: 1.98;
+      letter-spacing: 0.01em;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 20px 80px;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* Subtle reading progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, transparent, var(--accent-bell));
+      z-index: 100;
+      transition: width 0.1s linear;
+    }
+
+    /* Floating reader controls */
+    .controls {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--control-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--paper-border);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+      z-index: 90;
+    }
+
+    .controls button {
+      background: transparent;
+      border: none;
+      color: var(--ink-secondary);
+      font-family: 'Noto Serif', serif;
+      font-size: 13px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .controls button:hover {
+      background: var(--emphasis-bg);
+      color: var(--ink-primary);
+    }
+
+    .controls .sep {
+      width: 1px;
+      height: 14px;
+      background: var(--accent-line);
+    }
+
+    /* Main literary sheet */
+    .book-sheet {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--bg-paper);
+      border: 1px solid var(--paper-border);
+      box-shadow: var(--paper-shadow);
+      padding: 80px 76px 72px;
+      position: relative;
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    /* Fine inner frame line reminiscent of Japanese bunkobon */
+    .book-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid var(--paper-border);
+      pointer-events: none;
+    }
+
+    /* Title block */
+    header.book-header {
+      text-align: center;
+      padding-bottom: 44px;
+      margin-bottom: 48px;
+      border-bottom: 1px solid var(--accent-line);
+      position: relative;
+    }
+
+    .ornament-top {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-bell);
+      opacity: 0.75;
+      margin-bottom: 22px;
+    }
+
+    .jp-title {
+      font-family: 'Shippori Mincho', 'Noto Serif', serif;
+      font-size: 0.92rem;
+      letter-spacing: 0.32em;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+      font-weight: 400;
+    }
+
+    h1.vi-title {
+      font-family: 'Cormorant Garamond', 'Noto Serif', serif;
+      font-size: 2.35rem;
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: 0.02em;
+      color: var(--dialogue-color);
+      margin-bottom: 18px;
+    }
+
+    .meta-line {
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      letter-spacing: 0.06em;
+    }
+
+    .meta-line span.dot {
+      margin: 0 10px;
+      color: var(--ink-muted);
+    }
+
+    /* Story body */
+    article.story {
+      position: relative;
+    }
+
+    .page-marker {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 44px 0 36px;
+      color: var(--ink-muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      user-select: none;
+    }
+
+    .page-marker::before,
+    .page-marker::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent-line), transparent);
+    }
+
+    article.story p {
+      margin-bottom: 1.15em;
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+
+    /* Opening paragraph subtle drop-cap feel */
+    article.story p.opening::first-letter {
+      font-family: 'Cormorant Garamond', 'Noto Serif', serif;
+      font-size: 2.6em;
+      float: left;
+      line-height: 0.88;
+      padding-right: 10px;
+      padding-top: 4px;
+      color: var(--accent-bell);
+      font-weight: 500;
+    }
+
+    /* Dialogue lines */
+    p.dialogue {
+      color: var(--dialogue-color);
+      margin: 1.65em 0;
+      padding-left: 1.1em;
+      border-left: 2px solid var(--accent-line);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      text-align: left;
+    }
+
+    p.dialogue.whisper {
+      font-style: italic;
+      color: var(--ink-primary);
+      opacity: 0.92;
+    }
+
+    /* Piercing internal thought */
+    p.thought-break {
+      margin: 1.8em 0;
+      padding: 14px 22px;
+      background: var(--emphasis-bg);
+      border-left: 2px solid var(--accent-bell);
+      font-style: italic;
+      color: var(--dialogue-color);
+      letter-spacing: 0.02em;
+      text-align: left;
+    }
+
+    /* Short stark sentence emphasis */
+    p.stark {
+      color: var(--dialogue-color);
+      letter-spacing: 0.03em;
+    }
+
+    /* Ending paragraph */
+    p.closing {
+      margin-top: 1.4em;
+      color: var(--dialogue-color);
+    }
+
+    /* End mark & Colophon */
+    .end-ornament {
+      text-align: center;
+      margin: 56px 0 36px;
+      color: var(--accent-bell);
+      opacity: 0.7;
+      letter-spacing: 0.5em;
+      font-size: 0.9rem;
+    }
+
+    footer.colophon {
+      margin-top: 24px;
+      padding-top: 28px;
+      border-top: 1px solid var(--accent-line);
+      font-size: 0.8rem;
+      line-height: 1.8;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    footer.colophon .note {
+      max-width: 520px;
+      margin: 10px auto 0;
+      font-style: italic;
+      color: var(--ink-secondary);
+      opacity: 0.85;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 680px) {
+      body {
+        padding: 24px 12px 60px;
+      }
+      .book-sheet {
+        padding: 56px 26px 48px;
+      }
+      .book-sheet::before {
+        inset: 8px;
+      }
+      h1.vi-title {
+        font-size: 1.85rem;
+      }
+      .controls {
+        top: 12px;
+        right: 12px;
+      }
+    }
+
+    /* Clean print / Save as PDF styling */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111111 !important;
+        padding: 0;
+        font-size: 11.5pt;
+        line-height: 1.8;
+      }
+      .controls,
+      .progress-bar {
+        display: none !important;
+      }
+      .book-sheet {
+        box-shadow: none;
+        border: none;
+        padding: 20mm 18mm;
+        max-width: 100%;
+      }
+      .book-sheet::before {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <nav class="controls" aria-label="Tùy chỉnh hiển thị">
+    <button type="button" id="fontDec" title="Thu nhỏ chữ">A−</button>
+    <button type="button" id="fontInc" title="Phóng to chữ">A+</button>
+    <span class="sep"></span>
+    <button type="button" id="themeToggle" title="Chuyển chế độ sáng/tối">Đêm</button>
+  </nav>
+
+  <main class="book-sheet">
+    <header class="book-header">
+      <div class="ornament-top" aria-hidden="true">
+        <!-- Minimalist cracked bell & butterfly motif -->
+        <svg width="44" height="24" viewBox="0 0 44 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 4 C18 4, 15 7.5, 15 12 L13.5 16.5 L30.5 16.5 L29 12 C29 7.5, 26 4, 22 4 Z" />
+          <path d="M22 2 L22 4" />
+          <path d="M19.5 16.5 C19.5 18.2, 20.6 19.3, 22 19.3 C23.4 19.3, 24.5 18.2, 24.5 16.5" />
+          <path d="M24.2 7.2 L21.6 11.2 L23.5 12.6 L21.2 15.8" stroke-dasharray="1.5 1.5" opacity="0.85" />
+          <path d="M6 12 H10.5 M33.5 12 H38" opacity="0.45" />
+        </svg>
+      </div>
+      <div class="jp-title">壊れた鈴と醜い蝶</div>
+      <h1 class="vi-title">Chiếc Chuông Vỡ và Cánh Bướm Xấu Xí</h1>
+      <div class="meta-line">
+        Nguyên tác: きゅうりの麦茶 (@kiyuuri_aimas)<span class="dot">·</span>Bản dịch tiếng Việt
+      </div>
+    </header>
+
+    <article class="story">
+      <!-- Page 1 -->
+      <p class="opening">Căn phòng ngập tràn một thứ mùi xa lạ, không tài nào quen nổi.</p>
+
+      <p>Phòng bệnh đơn lúc nào cũng tĩnh lặng đến đáng sợ. Ánh nắng chiều trải dài ngoài khung cửa sổ ấm áp một cách tàn nhẫn. Vậy mà bên trong căn phòng này chẳng hề có lấy một chút hơi ấm, chỉ tràn ngập thứ khí lạnh đến tê tái.</p>
+
+      <p class="dialogue whisper">「Mari-chan.」</p>
+
+      <p>Một giọng nói mong manh hơn cả tiếng ga giường khẽ sột soạt, như chực tan biến vào không trung, khẽ rung lên bên màng nhĩ tôi.</p>
+
+      <p>Trên giường bệnh, Misuzu vẫn ngồi tựa lưng, ánh mắt chỉ hướng về khoảng không vô định. Chẳng còn chút nào dáng vẻ thường ngày của cô ấy — không còn sự ung dung mềm mại, cũng chẳng còn lấy một mảnh kiêu ngạo thấp thoáng sau nét dịu dàng.</p>
+
+      <p>Gương mặt thanh tú trắng bệch như một con búp bê sáp, và trong đôi mắt không thể hội tụ tiêu cự kia chẳng hề có lấy một tia sáng.</p>
+
+      <p class="dialogue whisper">「Mari-chan, Mari-chan.」</p>
+
+      <p>Có lẽ sâu trong cổ họng cô ấy đã rát khô và trầy xước cả rồi. Giọng hát thần tượng năm nào đã hoàn toàn biến mất.</p>
+
+      <!-- Page 2 -->
+      <div class="page-marker" aria-hidden="true">02</div>
+
+      <p>Thứ thanh âm ngọt ngào từng mê hoặc lòng người nay chỉ còn lại tiếng khàn đặc như tờ giấy bị mài mòn, chẳng khác gì một hơi thở hắt ra.</p>
+
+      <p>Thế mà Misuzu vẫn như chiếc chuông gió vỡ nát mặc cho gió cuốn, cứ mãi thốt ra duy nhất một âm thanh ấy.</p>
+
+      <p>Còn tôi, chẳng thể nào nhấc nổi người khỏi chiếc ghế sắt gấp. Chỉ có thể ngồi đó, lặng lẽ nhìn khung cảnh trước mắt.</p>
+
+      <p>Chuyện gì đã xảy ra, tôi không hề hay biết.</p>
+
+      <p>Vì sao chuyện như thế lại xảy ra? Vì sao Temari và Misuzu lại định khép lại thế giới chỉ có hai người họ? Trước khi đi đến bước đường ấy, họ đã trao nhau những lời lẽ gì, tuyệt vọng và chấp niệm đã bện chặt vào nhau ra sao…</p>
+
+      <p>Tôi hoàn toàn không có cách nào biết được, và có lẽ từ nay về sau cũng sẽ chẳng bao giờ biết được sự thật ấy.</p>
+
+      <p>Chỉ có điều, trước mắt kẻ đã tận mắt chứng kiến hiện trường như tôi, thứ bày ra chỉ còn lại kết cục.</p>
+
+      <p>Temari đã đi đến một nơi chẳng bao giờ có thể gặp lại, chỉ còn lại mình Misuzu bị bỏ rơi lại trên thế gian này.</p>
+
+      <p>Số phận chưa từng chỉ cho chúng tôi bất kỳ con đường nào ngoài sự tàn nhẫn.</p>
+
+      <p class="dialogue">「Misuzu.」</p>
+
+      <!-- Page 3 -->
+      <div class="page-marker" aria-hidden="true">03</div>
+
+      <p>Dù tôi có cất tiếng gọi, ánh mắt cô ấy vẫn bất động, đến một cái nhíu mày cũng không.</p>
+
+      <p>Đối với Misuzu lúc này, giọng nói của tôi chẳng khác nào tạp âm của thế giới. Một thứ âm thanh vô nghĩa, ngang hàng với tiếng tít đều đặn của máy đo điện tâm đồ hay tiếng ù trầm thấp từ điều hòa.</p>
+
+      <p>Trong thế giới của cô ấy giờ đây, chỉ còn tồn tại Temari, và chính bản thân cô ấy — kẻ đã đánh mất Temari.</p>
+
+      <p class="dialogue whisper">「Mari-chan.」</p>
+
+      <p>Một thứ gì đó đen đặc, vẩn đục trào lên trong lòng tôi.</p>
+
+      <p>Dẫu tôi cố gắng đè nén nó xuống tận đáy lồng ngực, thứ vẫn cuộn xoáy trào dâng lên kia chính là cơn giận dữ.</p>
+
+      <p>Tại sao lại không nói cho tôi biết? Một nỗi phẫn uất thật xấu xí và vô lý. Một mối hận không biết trút vào đâu, rằng rốt cuộc ai trong hai người đã chọn lấy kết cục này. Hay là cảm giác bị gạt ra bên lề, khi họ sẵn sàng bỏ mặc sự tồn tại của tôi để tự mình khép lại tất cả trong thế giới của riêng hai người.</p>
+
+      <p>Thế nhưng, thứ cảm xúc đang trào dâng ấy lập tức bị một cảm xúc khác phủ kín lên.</p>
+
+      <p class="thought-break">—— Sống sót được, thật tốt quá.</p>
+
+      <p>Ngay khoảnh khắc ý nghĩ ấy vụt qua, cảm giác tội lỗi và ghê tởm bản thân đến buồn nôn lập tức ập xuống người tôi.</p>
+
+      <!-- Page 4 -->
+      <div class="page-marker" aria-hidden="true">04</div>
+
+      <p>Ai mới là người muốn chết, tôi không biết. Ấy vậy mà một người đã chết, còn người kia vẫn sống.</p>
+
+      <p>Đối với kẻ bị bỏ lại, điều đó chẳng khác nào địa ngục trần gian.</p>
+
+      <p>Vậy mà tôi, khi nhìn chiếc chuông đã vỡ nát kia, lại thảm hại đến mức cảm thấy nhẹ nhõm.</p>
+
+      <p class="stark">Một nỗi niềm hèn hạ, xấu xí và méo mó.</p>
+
+      <p class="stark">Thật kinh tởm.</p>
+
+      <p>Nén lại cơn buồn nôn, tôi đưa những đầu ngón tay run rẩy cầm lấy chiếc cốc nhựa cắm ống hút đặt trên tủ đầu giường, khẽ đưa đến gần môi Misuzu.</p>
+
+      <p class="dialogue">「……Misuzu, một chút thôi cũng được, uống đi.」</p>
+
+      <p>Ngay cả khi đầu ống hút chạm vào môi, Misuzu cũng chẳng hề phản kháng. Cô ấy chỉ hé môi như một con búp bê, ngoan ngoãn nuốt xuống một ngụm nước ít ỏi. Rồi vừa thở hắt ra một hơi, đôi môi khô nứt ấy lại lập tức mấp máy.</p>
+
+      <p class="dialogue whisper">「Mari-chan.」</p>
+
+      <!-- Page 5 -->
+      <div class="page-marker" aria-hidden="true">05</div>
+
+      <p>Các đầu ngón tay bất giác siết chặt, tôi nghiến răng cố nén để không bóp nát chiếc cốc.</p>
+
+      <p>Tôi đặt chiếc cốc đã hơi móp trở lại mặt bàn, rồi ngồi xuống mép giường. Khi tôi khẽ đặt tay lên bờ vai gầy guộc của Misuzu, xuyên qua lớp áo bệnh nhân mỏng manh, thứ duy nhất truyền sang lòng bàn tay tôi chỉ là hơi lạnh như một thi thể.</p>
+
+      <p>Nhìn Misuzu lúc này, tôi thấy căm ghét chính bản thân mình.</p>
+
+      <p>Giá mà cô ấy cứ trách móc tôi — kẻ đã nhìn thấy hiện trường ấy — thì tốt biết mấy. Tôi thà cô ấy cứ mặc sức trút giận, gào lên hỏi tại sao chỉ có mình cô ấy được cứu, vừa khóc nấc đòi đi theo Temari vừa đấm đánh tôi đến ngã gục. Nếu thế thì vẫn còn dễ chịu hơn nhiều. Nếu điều đó có thể khiến lòng cô ấy dịu bớt đi.</p>
+
+      <p>Thế nhưng, Misuzu chẳng nói một lời nào. Không nhìn tôi, không nhìn thế giới. Cũng không… chạm vào tôi.</p>
+
+      <p>Chỉ lặng lẽ hướng về nơi chúng tôi không bao giờ chạm tới được, mãi chờ đợi một lời hồi đáp sẽ chẳng bao giờ đến nữa.</p>
+
+      <p class="dialogue">「……Thật tình.」</p>
+
+      <p>Tôi chỉ luôn cầu mong cô ấy tỉnh táo trở lại. Tôi khao khát đến phát điên nụ cười của Misuzu ngày trước — thung dung theo nhịp của riêng mình, có chút kiêu ngạo, nhưng chắc chắn là đang sống.</p>
+
+      <!-- Page 6 -->
+      <div class="page-marker" aria-hidden="true">06</div>
+
+      <p>Nhưng đồng thời, trong tôi cũng có nỗi sợ hãi rằng, nếu Misuzu bây giờ trở lại như trước, thì kẻ thực sự bị bỏ lại một mình trên thế gian này sẽ là tôi.</p>
+
+      <p>Nếu vậy, thà cứ vỡ nát thế này mãi, biết đâu lại là hạnh phúc cho cả hai chúng tôi.</p>
+
+      <p>Thật là một ả đàn bà tồi tệ hết thuốc chữa. Không có lấy một mảnh dịu dàng, cũng chẳng đủ can đảm để thương xót cho nỗi đau của người khác. Thứ cảm xúc rối bời đến mức chẳng rõ có phải là chấp niệm hay không này — tôi thậm chí chẳng thể gọi tên nó được.</p>
+
+      <p class="dialogue">「…Đồ ngốc.」</p>
+
+      <p>Một lời lẩm bẩm chẳng rõ hướng về ai khẽ rơi ra từ môi tôi. Là nói Temari chăng? Hay nói Misuzu? Hay là nói chính bản thân tôi — kẻ không thể ngăn cản điều gì, không thể thấu hiểu điều gì, chỉ biết ngồi trơ trọi ở đây?</p>
+
+      <p>Tôi chầm chậm đưa tay ra, ôm lấy thân thể lạnh ngắt, cứng đờ như búp bê của Misuzu vào lòng.</p>
+
+      <p>Mọi khi ít nhiều cô ấy cũng sẽ chống cự đôi chút, vậy mà riêng hôm nay lại chẳng có phản ứng nào. Chỉ có một sức nặng vô hồn nằm gọn trong vòng tay tôi.</p>
+
+      <p>Khi tôi vùi mặt vào hõm cổ cô ấy, giữa mùi thuốc sát trùng và dược phẩm nồng nặc xộc thẳng vào mũi, vẫn còn thoang thoảng chút hương thơm của riêng Misuzu.</p>
+
+      <!-- Page 7 -->
+      <div class="page-marker" aria-hidden="true">07</div>
+
+      <p>Ngay bên tai tôi, giọng nói khàn đặc ấy khẽ run lên.</p>
+
+      <p class="dialogue whisper">「Mari-chan.」</p>
+
+      <p>Tiếng gọi vốn chẳng thể nào chạm tới ai cứ thế xuyên thấu qua tôi. Nghe thấy nó, tôi không nói lấy một lời.</p>
+
+      <p>Dù là an ủi, phẫn nộ hay động viên — tôi nghĩ rằng nếu thốt ra ngay lúc này, ở chính nơi đây, tất cả sẽ hóa thành dối trá. Thế nên, tôi khâu chặt môi mình lại.</p>
+
+      <p>Tôi chẳng thể cứu rỗi được ai cả. Dù tôi có cố bắt chước Temari đi chăng nữa, Misuzu cũng sẽ chẳng được cứu, và tôi cũng sẽ không còn là Kaya Rinha nữa.</p>
+
+      <p>Ấy vậy mà, tôi vẫn không thể nào nới lỏng vòng tay mình ra.</p>
+
+      <p class="closing">Giữa thứ ánh nắng chiều nhợt nhạt giả tạo ấy, ôm chặt lấy Misuzu — người vẫn vỡ nát và không ngừng gọi tên ai kia — tôi chỉ có thể cùng thanh âm của chiếc chuông vỡ ấy, chìm dần vào khoảng thời gian không bao giờ kết thúc.</p>
+    </article>
+
+    <div class="end-ornament" aria-hidden="true">· · ✦ · ·</div>
+
+    <footer class="colophon">
+      <div><strong>壊れた鈴と醜い蝶</strong> · きゅうりの麦茶 (@kiyuuri_aimas)</div>
+      <div class="note">
+        * Ghi chú nhan đề: 「鈴」 (Suzu — chiếc chuông) ẩn dụ cho Hataya Misuzu; 「蝶」 (Chō — cánh bướm) ẩn dụ cho Kaya Rinha (Lân Vũ — đôi cánh bướm).
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      const fontDec = document.getElementById('fontDec');
+      const fontInc = document.getElementById('fontInc');
+      const progressBar = document.getElementById('progressBar');
+
+      let fontSize = 18;
+
+      function updateFont(delta) {
+        fontSize = Math.min(24, Math.max(14, fontSize + delta));
+        root.style.setProperty('--font-size', fontSize + 'px');
+      }
+
+      fontDec.addEventListener('click', () => updateFont(-1));
+      fontInc.addEventListener('click', () => updateFont(1));
+
+      themeBtn.addEventListener('click', () => {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          root.removeAttribute('data-theme');
+          themeBtn.textContent = 'Đêm';
+        } else {
+          root.setAttribute('data-theme', 'dark');
+          themeBtn.textContent = 'Sáng';
+        }
+      });
+
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="vi" data-vibe="morning-satie">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khúc Ca Buổi Sáng Của Agnes Tachyon — raindrop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* Vibe tùy chỉnh: Ánh nắng sớm xuyên qua rèm phòng ngủ, giai điệu piano mơ màng của Erik Satie và hơi ấm chăn gối */
+    :root,
+    [data-vibe="morning-satie"] {
+      --bg-outer: #eef2f5;
+      --bg-glow: radial-gradient(ellipse 78% 50% at 84% 0%, rgba(255, 240, 208, 0.78) 0%, rgba(238, 242, 245, 0) 72%);
+      --bg-paper: #fcfdfe;
+      --paper-border: rgba(96, 134, 144, 0.17);
+      --paper-shadow: 0 24px 70px rgba(26, 42, 48, 0.08), 0 2px 10px rgba(26, 42, 48, 0.04);
+      --ink-primary: #212a2e;
+      --ink-secondary: #586c73;
+      --ink-muted: #8a9ea5;
+      --accent: #4e828c;
+      --accent-line: rgba(78, 130, 140, 0.28);
+      --dialogue-color: #161d21;
+      --emphasis-bg: rgba(78, 130, 140, 0.07);
+      --control-bg: rgba(252, 253, 254, 0.88);
+      --font-size: 18px;
+    }
+
+    [data-theme="dark"] {
+      --bg-outer: #0c1012;
+      --bg-glow: radial-gradient(ellipse 72% 45% at 85% 0%, rgba(112, 168, 178, 0.15) 0%, rgba(12, 16, 18, 0) 72%);
+      --bg-paper: #13181b;
+      --paper-border: rgba(154, 188, 196, 0.13);
+      --paper-shadow: 0 28px 80px rgba(0, 0, 0, 0.6);
+      --ink-primary: #d6e0e3;
+      --ink-secondary: #8ea2a8;
+      --ink-muted: #5d7076;
+      --accent: #7cb6c2;
+      --accent-line: rgba(124, 182, 194, 0.25);
+      --dialogue-color: #edf4f6;
+      --emphasis-bg: rgba(124, 182, 194, 0.09);
+      --control-bg: rgba(19, 24, 27, 0.88);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-outer);
+      background-image: var(--bg-glow);
+      background-attachment: fixed;
+      color: var(--ink-primary);
+      font-family: 'Noto Serif', 'Georgia', 'Times New Roman', serif;
+      font-size: var(--font-size);
+      line-height: 1.98;
+      letter-spacing: 0.01em;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 20px 80px;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, transparent, var(--accent));
+      z-index: 100;
+      transition: width 0.1s linear;
+    }
+
+    .controls {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--control-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--paper-border);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+      z-index: 90;
+    }
+
+    .controls button {
+      background: transparent;
+      border: none;
+      color: var(--ink-secondary);
+      font-family: 'Noto Serif', serif;
+      font-size: 13px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .controls button:hover {
+      background: var(--emphasis-bg);
+      color: var(--ink-primary);
+    }
+
+    .controls .sep {
+      width: 1px;
+      height: 14px;
+      background: var(--accent-line);
+    }
+
+    .book-sheet {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--bg-paper);
+      border: 1px solid var(--paper-border);
+      box-shadow: var(--paper-shadow);
+      padding: 80px 76px 72px;
+      position: relative;
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .book-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid var(--paper-border);
+      pointer-events: none;
+    }
+
+    header.book-header {
+      text-align: center;
+      padding-bottom: 40px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--accent-line);
+    }
+
+    .ornament-top {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      opacity: 0.82;
+      margin-bottom: 22px;
+    }
+
+    .jp-title {
+      font-family: 'Shippori Mincho', 'Noto Serif', serif;
+      font-size: 0.92rem;
+      letter-spacing: 0.24em;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+      font-weight: 400;
+    }
+
+    h1.vi-title {
+      font-family: 'Cormorant Garamond', 'Noto Serif', serif;
+      font-size: 2.3rem;
+      font-weight: 500;
+      line-height: 1.26;
+      letter-spacing: 0.015em;
+      color: var(--dialogue-color);
+      margin-bottom: 18px;
+    }
+
+    .meta-line {
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      letter-spacing: 0.05em;
+    }
+
+    .meta-line span.dot {
+      margin: 0 10px;
+      color: var(--ink-muted);
+    }
+
+    aside.author-note {
+      margin: 0 auto 44px;
+      padding: 14px 22px;
+      background: var(--emphasis-bg);
+      border-left: 2px solid var(--accent);
+      font-size: 0.86rem;
+      line-height: 1.78;
+      color: var(--ink-secondary);
+      font-style: italic;
+    }
+
+    aside.author-note strong {
+      font-style: normal;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    article.story p {
+      margin-bottom: 1.15em;
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+
+    article.story p.opening::first-letter {
+      font-family: 'Cormorant Garamond', 'Noto Serif', serif;
+      font-size: 2.6em;
+      float: left;
+      line-height: 0.88;
+      padding-right: 10px;
+      padding-top: 4px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    p.dialogue {
+      color: var(--dialogue-color);
+      margin: 1.3em 0;
+      padding-left: 1.05em;
+      border-left: 2px solid var(--accent-line);
+      letter-spacing: 0.01em;
+      text-align: left;
+    }
+
+    p.dialogue + p.dialogue {
+      margin-top: -0.68em;
+    }
+
+    p.dialogue.whisper {
+      font-style: italic;
+      color: var(--ink-primary);
+      opacity: 0.92;
+    }
+
+    .scene-break {
+      text-align: center;
+      margin: 44px 0;
+      color: var(--accent);
+      opacity: 0.68;
+      letter-spacing: 0.6em;
+      font-size: 0.85rem;
+      user-select: none;
+    }
+
+    p.closing {
+      margin-top: 1.6em;
+      padding: 14px 22px;
+      background: var(--emphasis-bg);
+      border-left: 2px solid var(--accent);
+      font-style: italic;
+      color: var(--dialogue-color);
+      text-align: left;
+    }
+
+    .end-ornament {
+      text-align: center;
+      margin: 56px 0 36px;
+      color: var(--accent);
+      opacity: 0.75;
+      letter-spacing: 0.5em;
+      font-size: 0.9rem;
+      user-select: none;
+    }
+
+    footer.colophon {
+      margin-top: 24px;
+      padding-top: 28px;
+      border-top: 1px solid var(--accent-line);
+      font-size: 0.8rem;
+      line-height: 1.8;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    footer.colophon a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--accent-line);
+    }
+
+    footer.colophon .note {
+      max-width: 540px;
+      margin: 10px auto 0;
+      font-style: italic;
+      color: var(--ink-secondary);
+      opacity: 0.85;
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 24px 12px 60px; }
+      .book-sheet { padding: 56px 26px 48px; }
+      .book-sheet::before { inset: 8px; }
+      h1.vi-title { font-size: 1.8rem; }
+      .controls { top: 12px; right: 12px; }
+    }
+
+    @media print {
+      body { background: #ffffff !important; color: #111111 !important; padding: 0; font-size: 11.5pt; line-height: 1.8; }
+      .controls, .progress-bar { display: none !important; }
+      .book-sheet { box-shadow: none; border: none; padding: 20mm 18mm; max-width: 100%; }
+      .book-sheet::before { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <nav class="controls" aria-label="Tùy chỉnh hiển thị">
+    <button type="button" id="fontDec" title="Thu nhỏ chữ">A−</button>
+    <button type="button" id="fontInc" title="Phóng to chữ">A+</button>
+    <span class="sep"></span>
+    <button type="button" id="themeToggle" title="Chuyển chế độ sáng/tối">Đêm</button>
+  </nav>
+
+  <main class="book-sheet">
+    <header class="book-header">
+      <div class="ornament-top" aria-hidden="true">
+        <!-- Minimalist morning musical note motif -->
+        <svg width="52" height="24" viewBox="0 0 52 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12 H15 M37 12 H47" opacity="0.4" />
+          <path d="M23 16.5 V6.5 L31 4.5 V14.5" />
+          <circle cx="20.8" cy="16.5" r="2.2" />
+          <circle cx="28.8" cy="14.5" r="2.2" />
+        </svg>
+      </div>
+      <div class="jp-title">アグネスタキオンの朝の歌</div>
+      <h1 class="vi-title">Khúc Ca Buổi Sáng Của Agnes Tachyon</h1>
+      <div class="meta-line">
+        Nguyên tác: raindrop<span class="dot">·</span>Uma Musume Pretty Derby<span class="dot">·</span>Tachyon × Cafe
+      </div>
+    </header>
+
+    <aside class="author-note">
+      <strong>Lời tác giả:</strong> Câu chuyện Tachyon tỉnh giấc trước Cafe, rồi cứ nằm ngắm Cafe đang ngủ bên cạnh mà lăn tăn mãi không thôi.<br />
+      Chủ đề: <em>Le Poisson Rêveur</em> (Chú Cá Mơ Màng) của Erik Satie — bản chuyển soạn của Matsumoto Fuminori trong game <em>Subarashiki Hibi</em>.
+    </aside>
+
+    <article class="story">
+      <p class="opening">Ý thức dần tỉnh giấc, đôi mí mắt chậm rãi nâng lên. Ngay trước mắt tôi là gương mặt đang ngủ của Cafe. Có vẻ như cậu ấy vẫn chưa thức dậy.</p>
+
+      <p>Với biểu cảm thật yên bình, đôi mắt khép hờ, quay lưng về phía cửa sổ —— nghĩa là đang hướng mặt về phía tôi —— bờ vai cậu ấy khẽ nhấp nhô lên xuống theo từng nhịp thở êm ái. Một nhịp điệu đều đặn, chẳng hề chút gấp gáp, và vô phòng bị đến mức khó mà tưởng tượng nổi ở Cafe ngày thường.</p>
+
+      <p>Trông hệt như công chúa ngủ trong rừng vậy. <em>La Belle au bois dormant</em> — Người Đẹp Ngủ Trong Rừng…… khoan đã, ví như thế thì lát nữa sẽ có một chàng hoàng tử ất ơ chẳng rõ lai lịch nào đó xông vào mất. Tôi vốn đã ở sẵn trong tòa lâu đài và nằm ngủ ngay cạnh Cafe rồi, nên thôi bỏ phép ví von này đi. —— Tuy gọi là lâu đài thì hơi nhỏ quá, nhưng với việc sống chung hai người cùng Cafe thì chẳng thiếu thốn gì, một mái ấm vô cùng dễ chịu. Ừ thì, sự dễ chịu đó vốn cũng nhờ sự hiện diện của Cafe mà có đấy nhé.</p>
+
+      <p>Bất chợt, một ý nghĩ lướt qua cái đầu mới ngủ dậy của tôi. Nếu cứ thế này mà hôn cậu ấy một cái thì sẽ ra sao nhỉ? Liệu Cafe có tỉnh giấc không?</p>
+
+      <p>Tôi khẽ ghé mặt lại gần thêm một chút, rồi giật mình trước tiếng sột soạt từ ống tay áo ngủ của chính mình. ……Cafe vẫn chưa dậy.</p>
+
+      <p>Lấy lại bình tĩnh, tôi thử thêm lần nữa. Từ từ tiến mặt lại gần hơn, gần đến mức có thể cảm nhận được cả hơi thở của cậu ấy…… thôi chết, không được rồi. Nghĩ thế nào cũng thấy hơi ngượng quá đi mất.</p>
+
+      <p>Đến cả việc rụt mặt lại cũng gượng gạo, tôi lủi thủi quay về vị trí cũ. Xin đừng gọi đây là thất bại nhé. Cứ coi như một cuộc rút lui chiến thuật đi. Cafe đang du hành êm ái trong cõi mộng, làm sao tôi nỡ quấy rầy cậu ấy được. Đúng không nào?</p>
+
+      <p>Nhìn kỹ lại mới thấy, sao Cafe lại đáng yêu đến nhường này cơ chứ. Đôi tai cậu ấy thi thoảng lại khẽ giật <em>nhúc nhích</em> một cái. Chắc tai tôi lúc ngủ cũng thế nhỉ. Hôm nào thử đặt máy quay lại kiểm tra xem sao. À không, quan trọng hơn là gương mặt đang ngủ của Cafe kìa. Thật sự ngắm suốt cả ngày ở đây tôi cũng chẳng thấy chán. Thậm chí tôi còn nghĩ cả đời cứ thế này thôi cũng được. Được ngồi ở vị trí hạng nhất tuyệt vời thế này ngắm nhìn cho đến khi Cafe tỉnh dậy, tôi đúng là kẻ có phúc lớn mà.</p>
+
+      <p>Đôi gò má tuy thanh mảnh nhưng mềm mại, trông có phần phúng phính. Sống mũi thanh tú. Và rồi, đôi môi căng mọng đầy sức sống như muốn hút lấy ánh nhìn kia……</p>
+
+      <p class="dialogue whisper">「Ưm…… ư…」</p>
+
+      <p>Tiếng của Cafe khẽ rung bên tai. Thoáng giật mình tưởng cậu ấy dậy rồi, tôi mới nhận ra đó chỉ là tiếng nói mớ. Trong lòng thoáng thấy nhẹ nhõm một chút. Tại sao nhỉ? Tôi đâu có làm gì khuất tất đâu cơ chứ. Cậu ấy dậy thì sẽ có bữa sáng ngon tuyệt của Cafe đang chờ, lại còn được trò chuyện nữa. Nhưng muốn được tận hưởng thêm chút nữa dáng vẻ Cafe đang ngủ say thở đều thế này, đó cũng là tấm lòng thật không thể chối cãi.</p>
+
+      <p>Vì vừa lỡ nghe thấy giọng cậu ấy, tôi bỗng thấy thật uổng phí khi bản thân cứ lượn lờ quanh Cafe thế này mà cuối cùng chẳng chạm được vào chút nào. Rõ ràng ngay lúc này có thể nói tôi đang độc chiếm trọn vẹn Cafe cơ mà.</p>
+
+      <p>Mà khoan, nhỡ đâu thực chất cậu ấy đã tỉnh từ lâu và đang nằm thưởng thức bộ dạng lúng túng buồn cười của tôi thì nguy to. Nghĩ vậy, tôi rụt rè ghé lại, dùng chất giọng nhỏ xíu chỉ người đang tỉnh mới nghe thấy được mà thì thầm:</p>
+
+      <p class="dialogue whisper">「Cafe, cậu dậy rồi à……?」</p>
+
+      <p>Thế nhưng thứ đáp lại tôi vẫn chỉ là tiếng thở đều đặn y hệt ban nãy. À, quả nhiên vẫn đang ngủ thật. Thở phào yên tâm, tôi nghĩ hay là đi rửa mặt một lát.</p>
+
+      <p>Cơ mà nếu tôi bước xuống giường lúc này, liệu tiếng giường cót két hay chiếc chăn xê dịch một chút có làm Cafe tỉnh giấc không nhỉ?</p>
+
+      <p>Thế là tôi thận trọng đến mức tự thấy buồn cười, cố gắng không làm động đến chiếc chăn mà lén lút trườn ra khỏi giường đi vào nhà vệ sinh. Đặt chân xuống sàn rồi quay đầu nhìn lại phía Cafe, thấy cậu ấy vẫn chẳng có dấu hiệu gì là tỉnh giấc, vẫn ngủ say vô phòng bị như cũ.</p>
+
+      <p>Tôi khẽ thở phào một hơi.</p>
+
+      <div class="scene-break" aria-hidden="true">＊ ＊ ＊</div>
+
+      <p>Quay trở lại phòng ngủ, trông Cafe có vẻ vẫn chưa tỉnh. Thay vì để ngủ tiếp, đúng hơn là để lại được chui vào nằm gọn ngay bên cạnh Cafe đang ngủ, tôi lại trèo lên giường.</p>
+
+      <p>Không biết Cafe đang mơ giấc mơ gì nhỉ? Hoặc biết đâu cậu ấy đang trong giai đoạn ngủ sâu NREM nên chẳng mơ gì cả. Dù vậy, khoa học đã chứng minh về gần sáng giấc ngủ REM sẽ tăng lên còn NREM giảm đi, nên khả năng cao là cậu ấy đang mơ thấy điều gì đó. Tất nhiên ngay cả trong giấc ngủ NREM người ta vẫn mơ, nhưng những giấc mơ có cốt truyện thường xuất hiện nhiều hơn trong giai đoạn REM.</p>
+
+      <p>Nếu được ghé mắt nhìn vào thế giới trong mơ của Cafe hẳn sẽ thú vị lắm đây, cơ mà nếu toàn là những giấc mơ chẳng hề có bóng dáng tôi thì chắc tôi đau lòng đến mức không gượng dậy nổi mất. Thôi thì, chuyện giấc mơ của Cafe cứ lắng nghe những gì chính cậu ấy kể lại chắc là vừa đẹp nhất rồi.</p>
+
+      <p>Tôi thử đặt tay lên người Cafe qua lớp chăn dày. Tất nhiên cách một lớp chăn thế này thì Cafe hầu như chẳng cảm nhận được gì đâu. Ấy thế mà với tôi, chừng đó đã chẳng hề thiếu để cảm nhận sự hiện diện của cậu ấy. Cảm giác chân thực rằng <em>à, cậu ấy đang ngủ ngay bên cạnh mình</em> bỗng dâng trào mạnh mẽ ngoài sức tưởng tượng.</p>
+
+      <p>Tôi nhích người lại gần Cafe thêm chút nữa, rồi cũng ghé mặt lại gần hơn một chút. Gương mặt đáng yêu của Cafe ngay trước mắt tôi. Hệt như một tác phẩm nghệ thuật vậy. Không, chẳng có nét lạnh lẽo cứng nhắc nào của tượng điêu khắc cả.</p>
+
+      <p>Tôi khẽ duỗi ngón trỏ ra, nhưng ngay sát khoảnh khắc suýt chạm vào đôi môi Cafe thì lại vội rụt tay về. Nỗi khao khát muốn chạm vào và nỗi sợ lỡ đánh thức cậu ấy cứ giằng co qua lại, khiến tôi cuối cùng chẳng dám bước tới. Ôi, thật mất mặt quá đi.</p>
+
+      <p>Cứ cái đà này, lỡ Cafe tỉnh dậy thì sẽ thành ra thế nào đây chứ. Lúc nào tôi cũng bị Cafe nắm đằng chuôi cả rồi, ít ra lúc cậu ấy đang ngủ thế này tôi cũng nên mạnh dạn can đảm lên một chút chứ nhỉ.</p>
+
+      <p><em>Được rồi</em> — tôi lấy hết khí thế, đưa tay trái ra định chạm tới——</p>
+
+      <p>Ngay khoảnh khắc đó, Cafe thản nhiên mở mắt ra.</p>
+
+      <p class="dialogue">「Úi trời ơiii!?」</p>
+
+      <p>Tôi bất giác hét toáng lên, giật phắt tay lại.</p>
+
+      <p class="dialogue">「Sáng sớm ra mà ồn ào quá đấy…… có chuyện gì sao?」</p>
+      <p class="dialogue">「Kh-không, chẳng có gì đâu…… xin lỗi nhé. Chào buổi sáng, Cafe.」</p>
+      <p class="dialogue">「Chào buổi sáng. Phùaa…… à, đã giờ này rồi cơ à.」</p>
+
+      <p>Tim tôi đập <em>thình thịch</em> như sóng vỗ. Ôi giật cả mình. Cafe ơi, tỉnh rồi thì cũng phải báo một tiếng chứ.</p>
+
+      <p class="dialogue">「Ca, Cafe…… cậu tỉnh từ lúc nào thế?」</p>
+      <p class="dialogue">「Chắc tầm lúc cậu…… đứng dậy đi vệ sinh thì phải. Tôi tò mò xem cậu định làm gì nên cứ nằm im thế…… fufu, Tachyon-san đúng là chẳng thay đổi chút nào nhỉ.」</p>
+
+      <p>Cafe bật cười đầy trêu chọc. Chẳng biết có phải do tôi tưởng tượng không mà trông cậu ấy lúc này mềm mại dễ thương lạ thường.</p>
+
+      <p class="dialogue">「Gì chứ, đừng có trêu tôi thế mà~」</p>
+
+      <p>Đúng lúc đó, Cafe đưa cánh tay từ trong chăn ra, khẽ áp lên má tôi. Chỉ bấy nhiêu đó thôi đã đủ khiến tôi hoàn toàn đứng hình chẳng làm được gì nữa.</p>
+
+      <p>Cafe lặng lẽ hé môi:</p>
+
+      <p class="dialogue">「Thế, cậu không định làm sao?」</p>
+
+      <p>Tôi hoàn toàn chịu thua rồi. Chuyện tôi có thể làm chủ tình thế trước Cafe đúng là giấc mơ trong mơ. <em>Làm là làm gì cơ?</em> Dù có giả ngơ hỏi lại thế cũng chẳng đời nào thắng nổi Cafe đâu.</p>
+
+      <p class="dialogue">「Nếu cậu không làm, thì để tôi làm.」</p>
+
+      <p class="closing">……Và thế là dù mới vừa thức giấc buổi sáng, tôi lại thở hổn hển không ra hơi, nằm mãi một lúc lâu chẳng thể nào rời nổi khỏi chiếc giường.</p>
+    </article>
+
+    <div class="end-ornament" aria-hidden="true">· · ✦ · ·</div>
+
+    <footer class="colophon">
+      <div><strong>アグネスタキオンの朝の歌 (Khúc Ca Buổi Sáng Của Agnes Tachyon)</strong> · raindrop</div>
+      <div class="note">
+        Nguyên tác đăng tải trên <a href="https://www.pixiv.net/novel/show.php?id=29620381" target="_blank" rel="noopener noreferrer">Pixiv (#29620381)</a> · Fandom: Uma Musume Pretty Derby (Agnes Tachyon × Manhattan Cafe).
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      const fontDec = document.getElementById('fontDec');
+      const fontInc = document.getElementById('fontInc');
+      const progressBar = document.getElementById('progressBar');
+
+      let fontSize = 18;
+      function updateFont(delta) {
+        fontSize = Math.min(24, Math.max(14, fontSize + delta));
+        root.style.setProperty('--font-size', fontSize + 'px');
+      }
+
+      fontDec.addEventListener('click', () => updateFont(-1));
+      fontInc.addEventListener('click', () => updateFont(1));
+
+      themeBtn.addEventListener('click', () => {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          root.removeAttribute('data-theme');
+          themeBtn.textContent = 'Đêm';
+        } else {
+          root.setAttribute('data-theme', 'dark');
+          themeBtn.textContent = 'Sáng';
+        }
+      });
+
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

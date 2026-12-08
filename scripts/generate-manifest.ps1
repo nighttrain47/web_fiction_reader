@@ -8,6 +8,7 @@
 
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+$storiesRoot = Join-Path $root 'stories'
 $manifestPath = Join-Path $root 'data\stories.json'
 
 function ConvertTo-Slug([string]$text) {
@@ -40,9 +41,7 @@ if (Test-Path $manifestPath) {
 }
 
 $stories = @()
-$htmlFiles = Get-ChildItem -Path $root -Recurse -Filter '*.html' | Where-Object {
-  $_.DirectoryName -ne $root
-} | Sort-Object FullName
+$htmlFiles = Get-ChildItem -Path $storiesRoot -Recurse -Filter '*.html' | Sort-Object FullName
 
 foreach ($file in $htmlFiles) {
   $c = Get-Content $file.FullName -Raw -Encoding UTF8

@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="vi" data-vibe="beyond-light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gửi Cậu Ở Thế Giới Bóng Tối, Nơi Phía Bên Kia Ánh Sáng — かたまりにく4号</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* Vibe tùy chỉnh: Tia sáng siêu ánh sáng (Tachyon) xuyên vào không gian đêm tối không thời gian (Cafe) */
+    :root,
+    [data-vibe="beyond-light"] {
+      --bg-outer: #e9edf3;
+      --bg-glow: radial-gradient(ellipse 75% 48% at 85% 0%, rgba(246, 224, 174, 0.45) 0%, rgba(233, 237, 243, 0) 68%),
+                 radial-gradient(ellipse 75% 48% at 15% 0%, rgba(114, 168, 206, 0.22) 0%, rgba(233, 237, 243, 0) 68%);
+      --bg-paper: #fafbfd;
+      --paper-border: rgba(78, 108, 138, 0.17);
+      --paper-shadow: 0 24px 72px rgba(18, 26, 44, 0.09), 0 2px 10px rgba(18, 26, 44, 0.04);
+      --ink-primary: #1e2430;
+      --ink-secondary: #56647a;
+      --ink-muted: #8694aa;
+      --accent: #3b698a;
+      --accent-gold: #b8924a;
+      --accent-line: rgba(59, 105, 138, 0.26);
+      --dialogue-color: #131822;
+      --emphasis-bg: rgba(59, 105, 138, 0.065);
+      --control-bg: rgba(250, 251, 253, 0.9);
+      --font-size: 18px;
+    }
+
+    [data-theme="dark"] {
+      --bg-outer: #090b12;
+      --bg-glow: radial-gradient(ellipse 72% 45% at 85% 0%, rgba(226, 194, 126, 0.14) 0%, rgba(9, 11, 18, 0) 68%),
+                 radial-gradient(ellipse 72% 45% at 15% 0%, rgba(102, 168, 214, 0.16) 0%, rgba(9, 11, 18, 0) 68%);
+      --bg-paper: #10141f;
+      --paper-border: rgba(146, 176, 206, 0.14);
+      --paper-shadow: 0 28px 84px rgba(0, 0, 0, 0.68);
+      --ink-primary: #d7dfe9;
+      --ink-secondary: #8f9eb4;
+      --ink-muted: #5d6c82;
+      --accent: #7ab6d8;
+      --accent-gold: #dec07c;
+      --accent-line: rgba(122, 182, 216, 0.26);
+      --dialogue-color: #eef4fa;
+      --emphasis-bg: rgba(122, 182, 216, 0.09);
+      --control-bg: rgba(16, 20, 31, 0.9);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-outer);
+      background-image: var(--bg-glow);
+      background-attachment: fixed;
+      color: var(--ink-primary);
+      font-family: 'Noto Serif', 'Georgia', 'Times New Roman', serif;
+      font-size: var(--font-size);
+      line-height: 1.98;
+      letter-spacing: 0.01em;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 20px 80px;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-gold));
+      z-index: 120;
+      transition: width 0.1s linear;
+    }
+
+    .controls {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--control-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--paper-border);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+      z-index: 110;
+    }
+
+    .controls button {
+      background: transparent;
+      border: none;
+      color: var(--ink-secondary);
+      font-family: 'Noto Serif', serif;
+      font-size: 13px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .controls button:hover {
+      background: var(--emphasis-bg);
+      color: var(--ink-primary);
+    }
+
+    .controls .sep {
+      width: 1px;
+      height: 14px;
+      background: var(--accent-line);
+    }
+
+    /* Drawer Mục lục */
+    .toc-drawer {
+      position: fixed;
+      top: 70px;
+      right: 24px;
+      width: 270px;
+      background: var(--control-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--paper-border);
+      border-radius: 12px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.16);
+      padding: 14px 12px;
+      z-index: 105;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .toc-drawer.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .toc-drawer-title {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding: 0 8px 10px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--accent-line);
+    }
+
+    .toc-drawer a {
+      display: block;
+      padding: 6px 10px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .toc-drawer a:hover,
+    .toc-drawer a.active {
+      background: var(--emphasis-bg);
+      color: var(--accent);
+    }
+
+    .book-sheet {
+      max-width: 740px;
+      margin: 0 auto;
+      background: var(--bg-paper);
+      border: 1px solid var(--paper-border);
+      box-shadow: var(--paper-shadow);
+      padding: 84px 78px 74px;
+      position: relative;
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .book-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid var(--paper-border);
+      pointer-events: none;
+    }
+
+    header.book-header {
+      text-align: center;
+      padding-bottom: 42px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--accent-line);
+    }
+
+    .ornament-top {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .jp-title {
+      font-family: 'Shippori Mincho', 'Noto Serif', serif;
+      font-size: 0.94rem;
+      letter-spacing: 0.24em;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+      font-weight: 400;
+    }
+
+    h1.vi-title {
+      font-family: 'Cormorant Garamond', 'Noto Serif', serif;
+      font-size: 2.3rem;
+      font-weight: 500;
+      line-height: 1.26;
+      letter-spacing: 0.015em;
+      color: var(--dialogue-color);
+      margin-bottom: 18px;
+    }
+
+    .meta-line {
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      letter-spacing: 0.05em;
+    }
+
+    .meta-line span.dot {
+      margin: 0 10px;
+      color: var(--ink-muted);
+    }
+
+    aside.author-note {
+      margin: 0 auto 36px;
+      padding: 16px 24px;
+      background: var(--emphasis-bg);
+      border-left: 2px solid var(--accent);
+      font-size: 0.86rem;
+      line-height: 1.82;
+      color: var(--ink-secondary);
+      font-style: italic;
+    }
+
+    aside.author-note strong {
+      font-style: normal;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    nav.inline-toc {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 10px;
+      margin-bottom: 52px;
+      padding: 16px 14px;
+      border-top: 1px solid var(--paper-border);
+      border-bottom: 1px solid var(--paper-border);
+    }
+
+    nav.inline-toc a {
+      text-decoration: none;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-secondary);
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    nav.inline-toc a:hover {
+      color: var(--accent);
+      border-color: var(--accent-line);
+      background: var(--emphasis-bg);
+    }
+
+    section.chapter {
+      margin-bottom: 64px;
+      scroll-margin-top: 32px;
+    }
+
+    h2.chapter-title {
+      text-align: center;
+      margin: 12px 0 36px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--accent-line);
+    }
+
+    .chapter-num {
+      display: block;
+      font-size: 0.76rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .chapter-sub {
+      display: block;
+      font-family: 'Cormorant Garamond', 'Noto Serif', serif;
+      font-size: 1.62rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--dialogue-color);
+      line-height: 1.3;
+    }
+
+    article.story p {
+      margin-bottom: 1.12em;
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+
+    article.story p.opening::first-letter {
+      font-family: 'Cormorant Garamond', 'Noto Serif', serif;
+      font-size: 2.55em;
+      float: left;
+      line-height: 0.88;
+      padding-right: 10px;
+      padding-top: 4px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    p.dialogue {
+      color: var(--dialogue-color);
+      margin: 1.25em 0;
+      padding-left: 1.05em;
+      border-left: 2px solid var(--accent-line);
+      letter-spacing: 0.01em;
+      text-align: left;
+    }
+
+    p.dialogue + p.dialogue {
+      margin-top: -0.68em;
+    }
+
+    .scene-break {
+      text-align: center;
+      margin: 40px 0;
+      color: var(--accent-gold);
+      opacity: 0.75;
+      letter-spacing: 0.55em;
+      font-size: 0.85rem;
+      user-select: none;
+    }
+
+    .end-ornament {
+      text-align: center;
+      margin: 56px 0 36px;
+      color: var(--accent-gold);
+      opacity: 0.82;
+      letter-spacing: 0.5em;
+      font-size: 0.9rem;
+      user-select: none;
+    }
+
+    footer.colophon {
+      margin-top: 24px;
+      padding-top: 28px;
+      border-top: 1px solid var(--accent-line);
+      font-size: 0.8rem;
+      line-height: 1.8;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    footer.colophon a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--accent-line);
+    }
+
+    footer.colophon .note {
+      max-width: 540px;
+      margin: 10px auto 0;
+      font-style: italic;
+      color: var(--ink-secondary);
+      opacity: 0.85;
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 24px 12px 60px; }
+      .book-sheet { padding: 56px 24px 48px; }
+      .book-sheet::before { inset: 8px; }
+      h1.vi-title { font-size: 1.8rem; }
+      .controls { top: 12px; right: 12px; }
+      .toc-drawer { top: 60px; right: 12px; }
+    }
+
+    @media print {
+      body { background: #ffffff !important; color: #111111 !important; padding: 0; font-size: 11pt; line-height: 1.75; }
+      .controls, .progress-bar, .toc-drawer, nav.inline-toc { display: none !important; }
+      .book-sheet { box-shadow: none; border: none; padding: 18mm 16mm; max-width: 100%; }
+      .book-sheet::before { display: none; }
+      section.chapter { page-break-before: always; }
+      section.chapter:first-of-type { page-break-before: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <nav class="controls" aria-label="Tùy chỉnh hiển thị">
+    <button type="button" id="tocToggle" title="Mở mục lục">Mục lục</button>
+    <span class="sep"></span>
+    <button type="button" id="fontDec" title="Thu nhỏ chữ">A−</button>
+    <button type="button" id="fontInc" title="Phóng to chữ">A+</button>
+    <span class="sep"></span>
+    <button type="button" id="themeToggle" title="Chuyển chế độ sáng/tối">Đêm</button>
+  </nav>
+
+  <aside class="toc-drawer" id="tocDrawer" aria-label="Mục lục chương">
+    <div class="toc-drawer-title">Mục lục · 7 phần</div>
+    <a href="#ch-01">I. Cô gái Uma Musume tên Cafe…</a>
+    <a href="#ch-02">II. Một đường thế giới nào đó</a>
+    <a href="#ch-03">III. Nghiên cứu</a>
+    <a href="#ch-04">IV. Sức mạnh của cậu là…</a>
+    <a href="#ch-05">V. Cái giá phải trả</a>
+    <a href="#ch-06">VI. Gửi cậu ở thế giới bóng tối…</a>
+    <a href="#ch-07">Vĩ thanh · Epilogue</a>
+  </aside>
+
+  <main class="book-sheet">
+    <header class="book-header">
+      <div class="ornament-top" aria-hidden="true">
+        <!-- Minimalist light beam piercing dark void / three lights motif -->
+        <svg width="64" height="26" viewBox="0 0 64 26" fill="none" stroke-width="1.15" stroke-linecap="round">
+          <path d="M4 13 H22" stroke="var(--accent-gold)" opacity="0.85" />
+          <path d="M42 13 H60" stroke="var(--accent)" opacity="0.55" />
+          <circle cx="32" cy="13" r="8" stroke="var(--accent)" />
+          <path d="M32 3 V23" stroke="var(--accent-gold)" opacity="0.7" />
+          <circle cx="29" cy="11" r="1" fill="var(--accent-gold)" />
+          <circle cx="35" cy="11" r="1" fill="var(--accent-gold)" />
+          <circle cx="32" cy="16" r="1" fill="var(--accent-gold)" />
+        </svg>
+      </div>
+      <div class="jp-title">光の先、闇の世界の君へ</div>
+      <h1 class="vi-title">Gửi Cậu Ở Thế Giới Bóng Tối, Nơi Phía Bên Kia Ánh Sáng</h1>
+      <div class="meta-line">
+        Nguyên tác: かたまりにく4号<span class="dot">·</span>Uma Musume Pretty Derby<span class="dot">·</span>Tachyon × Cafe
+      </div>
+    </header>
+
+    <aside class="author-note">
+      <strong>Lời tác giả:</strong> Đó là một đường thế giới mà duy chỉ có Cafe không tồn tại. Tachyon nhặt được một cuốn sổ tay nghiên cứu xa lạ viết bằng chính nét chữ của mình. Cô gái Uma Musume tên Cafe được ghi lại trong đó được Tachyon gọi là 『Người Bạn』, và nàng thầm ước một ngày nào đó có thể gặp được em.<br />
+      <em>「Cafe. Uma Musume…… rốt cuộc được sinh ra vì điều gì nhỉ? Người ta bảo là để chạy, nhưng kẻ có thể chạy trên sân khấu lớn chỉ là một nhúm nhỏ thôi. Người ta cũng bảo là để nối tiếp ý chí. Thế nhưng, số Uma Musume có thể kế thừa kỹ thuật cho người khác lại càng ít ỏi hơn nữa. Ấy vậy mà, vẫn có biết bao nhiêu Uma Musume được sinh ra đời.」</em>
+    </aside>
+
+    <nav class="inline-toc" aria-label="Chuyển nhanh chương">
+      <a href="#ch-01">Chương I</a>
+      <a href="#ch-02">Chương II</a>
+      <a href="#ch-03">Chương III</a>
+      <a href="#ch-04">Chương IV</a>
+      <a href="#ch-05">Chương V</a>
+      <a href="#ch-06">Chương VI</a>
+      <a href="#ch-07">Vĩ thanh</a>
+    </nav>
+
+    <article class="story">
+<section class="chapter" id="ch-01">
+  <h2 class="chapter-title"><span class="chapter-num">Chương I</span><span class="chapter-sub">Cô gái Uma Musume tên Cafe, chẳng rõ có tồn tại hay không</span></h2>
+
+  <p class="opening">Tôi có một 『Người Bạn』 vô hình không thể thấy bằng mắt thường.</p>
+  <p>Tôi không biết gương mặt cậu ấy. Cũng chưa từng nhìn thấy bao giờ.</p>
+  <p>Tên cậu ấy là Manhattan Cafe.</p>
+  <p>Với cô gái mà tôi thậm chí chẳng rõ có thực sự tồn tại hay không ấy, một ngày nào đó, tôi muốn được gặp gỡ.</p>
+
+  <div class="scene-break" aria-hidden="true">◇</div>
+
+  <p class="dialogue">「……Tức là, vượt qua tốc độ ánh sáng cũng đồng nghĩa với việc vượt qua không-thời gian đấy.」</p>
+  <p>Sau buổi tập luyện thường lệ, hiếm khi thấy Huấn luyện viên lại đặt câu hỏi về nghiên cứu của tôi.</p>
+  <p>Huấn luyện viên là một người kỳ lạ. Bình thường cậu ấy rất hăng hái tự nguyện làm vật thí nghiệm — một chú chuột bạch — thế nhưng lại chẳng mấy khi hỏi đó là nghiên cứu gì hay thí nghiệm ra sao.</p>
+  <p>Bởi vậy, việc cậu ấy tỏ ra hứng thú khiến tôi vui lắm.</p>
+  <p class="dialogue">「Tachyon muốn vượt qua không-thời gian sao?」</p>
+  <p class="dialogue">「……Không, cũng không hẳn là vậy. Chỉ là, ở phía bên kia của “tốc độ vượt qua ánh sáng” mà tôi hướng tới, tồn tại một khái niệm như thế thôi. Cũng có rất nhiều tác phẩm hư cấu viết về việc dùng 『hạt Tachyon』 để du hành xuyên không-thời gian mà.」</p>
+  <p class="dialogue">「Nghe có vẻ lãng mạn đấy chứ.」</p>
+  <p>……Nói hay lắm chứ đùa. Nếu là Shakur thì thế nào cậu ấy cũng sẽ mỉa mai tôi bằng mấy câu đại loại như: “Tốc độ của Uma Musume giỏi lắm cũng chỉ tầm 70 cây số một giờ mà đòi vượt qua tốc độ ánh sáng hả? Đừng có nói nhảm nữa, đồ mộng mơ này.”</p>
+  <p>Nếu là Huấn luyện viên, biết đâu tôi có thể kể cho cậu ấy nghe cũng nên.</p>
+  <p>――Về 『Người Bạn』 vô hình không thể thấy bằng mắt thường kia――.</p>
+  <p class="dialogue">「……Có thể cậu sẽ không tin đâu, nhưng mà.」</p>
+  <p>Một làn gió lạnh thổi qua cơ thể vẫn còn lấm tấm mồ hôi sau buổi tập của tôi.</p>
+  <p class="dialogue">「Tôi có một 『Người Bạn』.」</p>
+  <p>Huấn luyện viên khẽ ừm ừm gật đầu với vẻ mặt dịu dàng.</p>
+  <p class="dialogue">「Không sao đâu. Tôi tin là Tachyon cũng có bạn bè mà. Tôi không nghi ngờ cậu đâu.」</p>
+  <p>……Bị hiểu lầm nặng nề rồi. Cỡ tôi thì cũng phải có bạn bè chứ. Có Pokke, Dantsu, rồi Fine nữa. Ngay cả Shakur — dù chắc chắn chính chủ sẽ phủ nhận — cũng là một người bạn thân thiết của tôi.</p>
+  <p class="dialogue">「……Không phải ý đó, mà là một 『Người Bạn』 vô hình không thể nhìn thấy bằng mắt thường cơ. Tên cậu ấy là Cafe.」</p>
+  <p>Huấn luyện viên lộ ra vẻ mặt đầy khó hiểu. Trông hệt như một chú chuột bạch đang có dấu chấm hỏi lơ lửng trên đỉnh đầu vậy.</p>
+  <p class="dialogue">「Chuyện xảy ra vào một ngày nọ, khi tôi định tự ý trưng dụng phòng chuẩn bị thí nghiệm cũ đã bỏ hoang. Như cậu biết đấy, Hội học sinh không chịu cho tôi mượn phòng nghiên cứu riêng. Vì tôi chẳng có chút uy tín nào cả. Thế nên tôi đành lẻn vào đại. Và rồi tôi đã tìm thấy một cuốn sổ ở đó.」</p>
+
+  <div class="scene-break" aria-hidden="true">◇</div>
+
+  <p>Nghiên cứu của tôi hoàn toàn xoay quanh tốc độ.</p>
+  <p>Tôi từng mang nỗi lo về đôi chân của mình, nhưng nhờ có Huấn luyện viên mà tôi đã vượt qua được. Giờ đây, vì Huấn luyện viên, vì người hâm mộ, và hơn hết là vì chính bản thân mình, tôi vẫn ngày đêm miệt mài nghiên cứu.</p>
+  <p>Thế nhưng, mọi chuyện lại đang rơi vào bế tắc.</p>
+  <p class="dialogue">「Giá mà ít nhất mình có một phòng nghiên cứu nhỉ……」</p>
+  <p>Ở ký túc xá, Fuji rất thông cảm cho tôi. Thỉnh thoảng cậu ấy cho tôi dùng ké phòng trống, hoặc thậm chí còn cùng tham gia thí nghiệm với tôi. Fuji nhìn thấy bóng dáng bản thân mình trong hoàn cảnh của tôi. Chính vì thế mà cậu ấy dịu dàng một cách đặc biệt.</p>
+  <p>Tuy nhiên — à không, cũng là lẽ đương nhiên thôi — ở đó chẳng có trang thiết bị hay dụng cụ gì cả. Việc mang vác một đống dụng cụ thí nghiệm vào cũng rất khó khăn. Hơn nữa, việc để một mình tôi chiếm dụng hẳn một căn phòng trong ký túc xá là điều vượt quá quyền hạn cho phép của Fuji.</p>
+  <p>Vốn dĩ trước đây tôi cũng đã từng nộp đơn lên Hội học sinh rằng: “Nếu phòng chuẩn bị thí nghiệm cũ đang bỏ trống thì xin hãy cho tôi dùng làm phòng lab đi mà”…… Ấy vậy mà thật đáng buồn, chỉ vì tôi là học sinh cá biệt nên đơn đã bị bác bỏ thẳng thừng.</p>
+  <p class="dialogue">「Cậu quá thiếu uy tín rồi. Chà, nếu có ai đó làm người giám sát thì lại là chuyện khác.」</p>
+  <p>Tôi nhớ lại ánh mắt lạnh lùng của Phó Hội trưởng.</p>
+  <p class="dialogue">「Huấn luyện viên của tôi thì không được sao?」</p>
+  <p class="dialogue">「Chính vì là cái người huấn luyện viên đó nên mới càng không được đấy.」</p>
+  <p>……Đầu đuôi là như thế, nên tôi mới lên kế hoạch tự ý mượn dùng phòng chuẩn bị thí nghiệm cũ.</p>
+
+  <div class="scene-break" aria-hidden="true">◇</div>
+
+  <p>Tiếng cánh cửa trượt mở vang lên lạch cạch.</p>
+  <p>Dù có chút rít nhẹ đặc trưng của cánh cửa ít người đụng tới, nhưng nó lại không hề khóa.</p>
+  <p>Ánh sáng hắt vào từ khung cửa phản chiếu lên lớp bụi, lấp lánh bay lượn trên nền tối đen của tấm rèm cản sáng. Tuy không thích cho lắm, nhưng trước tiên phải dọn dẹp cái đã nhỉ. Bụi rơi vào hóa chất thì không ổn chút nào.</p>
+  <p>Trông cậy vào cậu đấy, phòng lab của tôi.</p>
+  <p>Lạ thay, một cảm giác hoài niệm chợt dâng lên trong lòng tôi.</p>
+  <p>Cái cảm giác như thế này── người ta gọi là déjà vu nhỉ?</p>
+  <p>Tôi có cảm giác như từ rất lâu trước đây, mình đã từng ở nơi này rồi. Cả mùi bụi bặm lẫn cảm giác dưới mặt sàn, chẳng hiểu sao đều trở nên thân thuộc đến lạ trong lồng ngực.</p>
+
+  <div class="scene-break" aria-hidden="true">◇</div>
+
+  <p>May mắn thay, trong phòng cũng có sẵn dụng cụ vệ sinh. Xét từ việc cửa không khóa, có lẽ căn phòng này cũng không hẳn là hoàn toàn bị bỏ hoang. Nếu vậy thì…… tuy khó mà chiếm làm của riêng, nhưng chỉ cần được dùng không gian rộng rãi cùng đống dụng cụ này thôi cũng đã quá tuyệt vời rồi. Cốc đong, bình cầu, ống nghiệm. Bao nhiêu cũng không đủ. Tạm thời bật đèn lên trước đã. Còn rèm thì không mở. Mở ra là bị phát hiện ngay.</p>
+  <p>Thứ đó nằm kẹt sâu trong khe hở giữa bàn và sàn nhà, nơi tay không thể với tới.</p>
+  <p class="dialogue">「……Có cái gì ở đây nhỉ.」</p>
+  <p>Đang quét sàn bằng chổi thì tôi phát hiện ra cuốn sổ của ai đó.</p>
+  <p>Đáng lẽ cứ tặc lưỡi bỏ qua cũng được, nhưng chẳng hiểu sao tôi lại thấy tò mò đến lạ thường.</p>
+  <p>Tôi quay ngược cây chổi lại, luồn cán chổi vào khe hở rồi thử khều ra. Á…… đừng có trượt vào sâu hơn nữa chứ, khốn thật. Đổi góc độ nào…… được rồi.</p>
+  <p>――Lấy ra được rồi.</p>
+  <p>Đã nhận được 『Cuốn sổ phủ đầy bụi』!</p>
+  <p class="dialogue">「Xem nào xem nào, trong này viết cái gì đây ta?」</p>
+  <p>Là vở ghi chép bài giảng bình thường, hay là bí mật xấu hổ nào đó của ai kia? Bề ngoài trông chỉ như một cuốn sổ bình thường, nhưng cái cảm giác lén xem sổ của người khác luôn mang lại một sự phấn khích ngọt ngào.</p>
+  <p>Thế nhưng, nội dung bên trong lại vượt xa mọi sức tưởng tượng của tôi, đến mức tôi bất giác thốt lên thành tiếng.</p>
+  <p class="dialogue">「Cái này là……」</p>
+  <p>Đó là một cuốn sổ nghiên cứu hoàn toàn xa lạ, nhưng lại được viết bằng chính “nét chữ của tôi”.</p>
+
+  <div class="scene-break" aria-hidden="true">◇</div>
+
+  <p class="dialogue">「Không phải là cậu tình cờ tìm thấy lại cuốn sổ mà chính mình từng viết trước đây sao?」</p>
+  <p class="dialogue">「Phải, Huấn luyện viên cũng sẽ nghĩ như vậy nhỉ? Nhưng không phải đâu. Điều đáng kinh ngạc là những nghiên cứu ghi trong cuốn sổ đó còn tiến xa hơn cả hiện tại của tôi cơ đấy.」</p>
+  <p>――Hệt như thể nó đến từ tương lai vậy.</p>
+  <p>Trong cuốn sổ, từ ghi chép thí nghiệm cho đến dữ liệu của những vấn đề mà tôi đang bế tắc đều được ghi lại hết sức rõ ràng.</p>
+  <p>Có vẻ như một Uma Musume nào đó đã nhiều lần làm vật thí nghiệm, và nhờ có cậu ấy mà nghiên cứu mới tiến triển vượt bậc đến thế.</p>
+  <p>Tên của cậu ấy, hình như là Manhattan Cafe.</p>
+  <p>Từ trước đến nay, chưa từng có ai thực sự hiểu được khoa học của tôi.</p>
+  <p>Hoặc là nó đơn giản quá khó đối với người khác, hoặc người ta chỉ gọi tôi là kẻ mộng mơ — ngay cả những người luôn sẵn lòng hợp tác với tôi như Huấn luyện viên hay Fuji, bản thân nội dung nghiên cứu cũng nằm ngoài phạm vi quan tâm của họ.</p>
+  <p>Thế nhưng, cô gái ở trong cuốn sổ đó thì khác.</p>
+  <p>Cậu ấy là 『Người Bạn』 độc nhất vô nhị sẽ dẫn dắt tôi đến với miền đất lý tưởng.</p>
+</section>
+
+<section class="chapter" id="ch-02">
+  <h2 class="chapter-title"><span class="chapter-num">Chương II</span><span class="chapter-sub">Một đường thế giới nào đó</span></h2>
+
+  <p class="opening">Sau khi kết thúc công việc, tôi pha cà phê trong phòng riêng của mình.</p>
+  <p>Sau khi giải nghệ, tôi dùng tiền thưởng để mở một quán cà phê. Tầng hai của quán chính là không gian sinh hoạt của tôi.</p>
+  <p>Những người từng là fan của tôi, rồi cả các đàn em cũng thường xuyên ghé quán…… Đó là chốn nương thân vô cùng quý giá mà chính tay tôi đã gầy dựng nên.</p>
+  <p>Cô bé Uma Musume đang làm thêm ở quán tôi nghe nói sắp tới sẽ tham gia giải Yayoi Sho.</p>
+  <p>Chị Cafe cũng từng chạy giải đó đúng không ạ! Lúc đó thế nào hả chị? Nhìn cô bé hỏi mình với đôi mắt lấp lánh, tôi chợt…… nhớ về chuyện của những năm tháng xa xăm.</p>
+  <p>――Đó chẳng phải là một cuộc đua vui vẻ gì cho cam.</p>
+  <p>Mỗi lần đạp chân lên mặt đất nặng trĩu vì thấm đẫm cơn mưa kéo dài đến tận trưa, vô số “thứ xấu xa” lại quấn chặt lấy đôi chân tôi — một mặt đường đua tệ đến mức nếu không vùng vẫy giũ bỏ từng bước một thì chẳng thể nào chạy cho tử tế nổi. Sau giải Yayoi Sho hôm ấy, phong độ của tôi suốt một thời gian dài chẳng thể hồi phục lại được.</p>
+  <p>Và ngay cả Tachyon-san, người đã cùng chạy với tôi hôm đó, cũng không phải là ngoại lệ――</p>
+  <p>Cậu ấy hứng chịu hết tổn thương này đến tổn thương khác lên đôi chân qua Yayoi Sho, rồi Satsuki Sho…… để rồi cuối cùng phải rời khỏi thế giới đường đua.</p>
+  <p>Chắc hẳn vào ngày hôm ấy, Tachyon-san đã bị vận mệnh nguyền rủa mất rồi.</p>
+  <p>Tachyon-san, người bạn cùng khóa từng chia sẻ chung một căn phòng trống với tôi.</p>
+  <p>Tốc độ mà cậu ấy sở hữu nhanh hơn bất kỳ ai trong lứa đồng niên, được chú ý từ trước cả khi ra mắt.</p>
+  <p>Cả tôi lẫn Pokke-san. Tất cả bạn cùng khóa khi ấy đều lấy Tachyon-san làm mục tiêu để hướng tới.</p>
+  <p>Cùng lúc với việc giải nghệ, Tachyon-san cũng thôi học khỏi Học viện Tracen.</p>
+  <p>Lúc rời đi, cậu ấy đã nói với tôi.</p>
+  <p class="dialogue">「Cảm ơn cậu vì thời gian qua nhé, Cafe. Tôi sẽ gọi điện cho cậu.」</p>
+  <p class="dialogue">「……Bảo trọng nhé.」</p>
+  <p>Lần đầu tiên điện thoại đổ chuông là vào ngày hôm qua.</p>
+  <p>Kể từ ngày cậu ấy bảo “Tôi sẽ gọi điện”, thoáng chốc đã có tới tận 8 năm trời trôi qua.</p>
+  <p>Một ngày nọ, Tachyon-san đột ngột ngã quỵ vì làm việc quá sức――</p>
+  <p>Và rồi cậu ấy dường như nhận ra rằng mình chẳng còn sống được bao lâu nữa.</p>
+  <p>……Có thật là như vậy không?</p>
+  <p>Chuyện đó quá đỗi đột ngột, đến mức tôi vẫn chưa thể nào chấp nhận nổi.</p>
+
+  <div class="scene-break" aria-hidden="true">◇</div>
+
+  <p>Dù cơn mưa đã tạnh, những đám mây đen kịt dày đặc vẫn bao phủ kín bầu trời. Ngày diễn ra giải Yayoi Sho năm ấy, trời cũng âm u hệt như thế này.</p>
+  <p>Lần đầu tiên tôi được gặp gia đình của Tachyon-san.</p>
+  <p>Tôi vốn đã biết cậu ấy xuất thân từ danh gia vọng tộc, nhưng bên trong căn dinh thự bề thế ấy, tôi bắt gặp cả những gương mặt quen thuộc từng thấy trên các chương trình đua ngựa.</p>
+  <p>Tôi đã lo rằng một người bạn cùng khóa chia tay từ 8 năm trước bỗng dưng tìm đến thế này sẽ có hơi kỳ cục……</p>
+  <p>May quá. Họ vẫn chào đón tôi.</p>
+
+  <div class="scene-break" aria-hidden="true">◇</div>
+
+  <p>Gặp lại sau bao năm, trông sức khỏe của Tachyon-san quả thực rất kém. Cậu ấy ngồi trên chiếc sofa trong phòng riêng, vừa thấy tôi liền nở một nụ cười yếu ớt.</p>
+  <p>Chỉ cần thế thôi, tôi đã hiểu…… những lời cậu ấy nói qua điện thoại hoàn toàn không phải là lời nói dối hay trò đùa cợt.</p>
+  <p>Tachyon-san trong ký ức của tôi lúc nào cũng là một kẻ thích bày trò đầy mạnh mẽ.</p>
+  <p>Dáng vẻ lúc chạy của cậu ấy là niềm ngưỡng mộ của tất cả mọi người.</p>
+  <p>Cũng là kẻ lập dị giống như tôi — nhưng cậu ấy là một thiên tài cô độc.</p>
+  <p>Một sự tồn tại đáng sợ mà chẳng ai có thể đoán thấu được trong đầu cậu ấy đang nghĩ gì.</p>
+  <p>Vậy mà con người ấy, giờ đây lại đang yếu ớt đến thế này.</p>
+  <p>Có thứ gì đó nghẹn ứ dâng lên trong cổ họng. Tôi ngoảnh mặt đi, rồi ngồi xuống bên cạnh cậu ấy.</p>
+  <p>Nhìn ở khoảng cách gần, mái tóc vốn đã rối bù của cậu ấy nay lại càng thêm khô xơ.</p>
+  <p class="dialogue">「Tôi muốn gặp cậu lắm đấy, Cafe.」</p>
+  <p class="dialogue">「Cậu liên lạc muộn quá đấy nhé.」</p>
+  <p class="dialogue">「Tại Cafe không chịu liên lạc với tôi trước chứ bộ.」</p>
+  <p>……À, chính là cái nét này. Cái nét này của con người này.</p>
+  <p>Quả nhiên Tachyon-san vẫn là Tachyon-san. Đúng là con người mà tôi vẫn luôn biết.</p>
+  <p>Hệt như chưa từng có quãng thời gian trống nào vậy. Hệt như chúng tôi đột ngột du hành ngược thời gian trở về ngày hôm ấy.</p>
+  <p>Tôi rơi vào cảm giác rằng chúng tôi vốn dĩ là như thế, rằng thế này mới là điều tự nhiên.</p>
+  <p>Dù 8 năm không gặp, hay chỉ 1 ngày không gặp, chúng tôi vẫn chẳng hề thay đổi.</p>
+  <p>Chính vì vậy mà bấy lâu nay, cả hai đứa mới chẳng hề liên lạc với nhau.</p>
+  <p>――Ấy thế mà.</p>
+  <p class="dialogue">「Cafe. Tôi…… nhất định muốn được gặp cậu một lần.」</p>
+  <p>Quả nhiên cậu ấy lại nói những lời chẳng giống bản thân chút nào. Lồng ngực tôi đau nhói như bị bóp nghẹt.</p>
+  <p>Xin cậu đừng nói bằng cái giọng điệu đó.</p>
+  <p class="dialogue">「Có vẻ như tôi đã làm việc hơi quá sức một chút rồi.」</p>
+  <p class="dialogue">「Vậy sao…… Từ xưa đến nay, cậu vẫn luôn là người quên ăn quên ngủ để lao đầu vào nghiên cứu mà……」</p>
+  <p>Tachyon-san bật cười khàn khàn “Ha ha ha……”.</p>
+  <p>So với mọi khi, tiếng cười ấy yếu ớt đi nhiều lắm. Mà “mọi khi” ở đây, là chuyện của 8 năm về trước rồi.</p>
+  <p>À, tôi đã…… hiểu lầm mất rồi. Tôi đã quá xem nhẹ sức nặng của quãng thời gian 8 năm trời.</p>
+  <p>Giá mà trước khi cậu ấy trở nên thế này, tôi chịu khó liên lạc với cậu ấy nhiều hơn thì tốt biết mấy.</p>
+  <p>……Lúc nào cũng vậy.</p>
+  <p>Lúc nào cậu cũng tự mình cảm nhận được vận mệnh của bản thân――</p>
+  <p>Rồi nở nụ cười với vẻ mặt như thể “chuyện này cũng đành chịu thôi”.</p>
+  <p>――Gương mặt cuối cùng mà cậu cho tôi thấy năm đó, cũng y hệt như thế này.</p>
+  <p class="dialogue">「Tôi ghét cậu khi trưng ra vẻ mặt đó lắm…… Một cậu với vẻ mặt như thể đã chấp nhận số phận và bỏ cuộc rồi ấy.」</p>
+  <p class="dialogue">「Cái gì thế? Vốn dĩ Cafe vẫn luôn ghét tôi mà. Hay là cậu định nói thật ra cậu thích tôi đấy à?」</p>
+  <p>Tachyon-san vẫn cứ cười cợt nhả. Tự phơi bày dáng vẻ yếu ớt của mình ra, rồi trút hết mọi nỗi buồn đau lên vai tôi — kẻ bị bỏ lại phía sau.</p>
+  <p>Nước mắt cứ thế dâng trào, tôi không muốn cậu ấy nhìn thấy nên vội vàng quay mặt đi.</p>
+  <p class="dialogue">「Tôi…… chưa từng coi cậu là bạn bè bao giờ cả……」</p>
+  <p>――Cậu ấy khác xa hoàn toàn với hình mẫu bạn bè khuôn mẫu kiểu suốt ngày tíu tít trò chuyện vui vẻ bên nhau.</p>
+  <p>Tôi nghĩ bạn bè là mối quan hệ cùng đứng chung một chỗ và thấu hiểu lẫn nhau.</p>
+  <p>Thế nhưng, Tachyon-san lại hoàn toàn ngược lại. Dù lúc nào cũng ở cùng một nơi, nhưng thế giới mà chúng tôi sống lại khác nhau hoàn toàn.</p>
+  <p>Đó không phải là chuyện hơn kém hay cao thấp — mà thực sự là mọi thứ đều khác biệt. Cả giá trị quan, lẫn cách suy nghĩ.</p>
+  <p>Thế giới của chúng tôi, vốn dĩ khác nhau.</p>
+  <p>Nếu hỏi là thích hay ghét, tôi ghét cái tính ích kỷ và vô duyên của cậu ấy, nhưng…… cậu ấy lại rực rỡ đến chói lòa.</p>
+  <p class="dialogue">「Tôi cứ…… mãi không sao quên được.」</p>
+  <p>――Giải Yayoi Sho năm ấy.</p>
+  <p class="dialogue">「Hình bóng Tachyon-san hòa làm một với 『Người Bạn』 của tôi…… khung cảnh đó, suốt bấy lâu nay vẫn cứ……」</p>
+  <p>À, nhắc đến mới thấy — đúng vậy. Bị nói ra như thế, tôi mới chợt nhận ra.</p>
+  <p>Có lẽ tôi đã thích cậu ấy thật rồi. Tôi…… đã thích Tachyon-san.</p>
+  <p class="dialogue">「Cafe, tôi đâu có từ bỏ tất cả mọi thứ đâu.」</p>
+  <p>Giọng nói ấy thật điềm tĩnh.</p>
+  <p class="dialogue">「Chỉ là, tôi chợt nhận ra thôi — giá mà mình có thể chạy bằng chính đôi chân này nhiều hơn nữa. Giới hạn của tốc độ, khung cảnh ở phía bên kia…… Tôi vẫn luôn nghĩ rằng ai đạt tới cũng được cả. Suốt bấy lâu nay. Ấy vậy mà — thứ đó lẽ ra phải do chính tôi dùng đôi chân mình chạm tới, dùng chính đôi mắt này chiêm ngưỡng mới đúng. Sâu thẳm trong tiềm thức, tôi vẫn còn vương vấn nỗi nuối tiếc.」</p>
+  <p>Đừng nói những lời đó vào lúc này nữa.</p>
+  <p>Xin cậu đừng nói những lời đó với tôi.</p>
+  <p class="dialogue">「――Nhưng tôi nghĩ, biết đâu cậu lại biết được dù chỉ một mảnh nhỏ của thế giới đó thì sao. Tại sao ư? Người ta bảo rằng vượt qua tốc độ ánh sáng sẽ chạm tới một không-thời gian khác — mà cậu thì đã từng nhìn thấy rồi đúng không? Sự tồn tại của một “không-thời gian khác biệt” mà dù tôi có miệt mài nghiên cứu đến đâu cũng chẳng thể nào vươn tới được ấy.」</p>
+  <p>……Tôi chẳng hiểu rõ cậu ấy đang nói gì nữa.</p>
+  <p>Đó…… có phải là thế giới kỳ lạ mà thi thoảng tôi vẫn lạc bước vào không?</p>
+  <p>Chuyện đó thì có liên quan gì tới tốc độ cơ chứ?</p>
+  <p>Mặc kệ sự bối rối của tôi, Tachyon-san vẫn nói tiếp.</p>
+  <p class="dialogue">「Thế nên này, Cafe. Ít nhất thì — thế giới huyền bí mà cậu biết ấy. Trong quỹ thời gian ít ỏi còn lại này…… tôi muốn biết về nó, càng nhiều càng tốt.」</p>
+  <p>――Giọng nói ấy nghiêm túc đến lạ.</p>
+  <p>Tôi cúi gằm mặt, cắn chặt môi.</p>
+
+  <div class="scene-break" aria-hidden="true">◇</div>
+
+  <p>Kể từ đó, tôi bắt đầu thường xuyên lui tới nhà của Tachyon-san.</p>
+  <p>Tachyon-san thậm chí còn bảo hay là cậu dọn đến đây ở luôn cũng được.</p>
+  <p>Sao mà được chứ…… Tôi cũng có công việc, cũng có cuộc sống riêng của mình mà.</p>
+  <p>Hơn hết là ở trong căn dinh thự thế này, tôi chắc chắn sẽ mệt mỏi vì giữ ý đến kiệt sức mất.</p>
+  <p>Thế mà cuối cùng, Tachyon-san còn thốt ra câu: “Hay Cafe cũng nghỉ việc luôn đi? Chuyện tiền bạc thì tôi không để cậu phải túng thiếu đâu mà.”</p>
+  <p>――Thật là, hết thuốc chữa rồi. Quán cà phê rất quan trọng với tôi…… cả những mối quan hệ với mọi người, cả sự tin tưởng nữa, tất cả đều không phải ngoại lệ.</p>
+  <p>Cuộc đời của tôi đâu chỉ để chiều theo sự ích kỷ của Tachyon-san đâu cơ chứ. Tachyon-san…… cậu ấy đang cô đơn sao?</p>
+  <p>……Là cô đơn, đúng không nhỉ……</p>
+  <p>――Đầu dây bên kia của ngày hôm ấy.</p>
+  <p>Giọng nói yếu lòng của Tachyon-san bất chợt vọng về trong tâm trí tôi.</p>
+  <p class="dialogue">「Thật ra — tôi cảm thấy mình không còn nhiều thời gian nữa. Thế nên đây là sự vùng vẫy cuối cùng của tôi. Tôi muốn gặp cậu, gặp để hỏi cậu một chuyện. Bằng mọi giá. Nếu không làm vậy…… tôi có cảm giác mình sẽ chẳng thể nào chấp nhận nổi cuộc đời của chính mình mất.」</p>
+  <p>――Tại sao chứ.</p>
+  <p>Tại sao cậu ấy lại phải gánh chịu một số phận như thế này?</p>
+  <p>Tại sao cậu ấy có thể giữ được vẻ bình thản đến vậy?</p>
+  <p>――Còn tôi.</p>
+  <p>Tôi không muốn chấp nhận số phận ấy chút nào.</p>
+  <p>Tôi nắm chặt bàn tay, cố kìm nén những giọt nước mắt đang chực trào vì sự bất công này.</p>
+  <p>Mình phải vững vàng lên mới được…… Bởi vì Tachyon-san đã tìm đến nhờ cậy mình mà.</p>
+
+  <div class="scene-break" aria-hidden="true">◇</div>
+
+  <p>Từ đó trở đi, hễ ngày nào sắp xếp được, tôi đều cố gắng ghé qua và trò chuyện thật nhiều cùng Tachyon-san.</p>
+  <p>Tachyon-san ngồi ngay bên cạnh, ở cùng một chỗ, lặng lẽ lắng nghe mọi câu chuyện của tôi.</p>
+  <p>――Câu chuyện mà ngày nào đó, 『Người Bạn』 đã kể cho tôi nghe.</p>
+  <p>Tâm nguyện của vô vàn Uma Musume được truyền lại cho những Uma Musume khác, hòa quyện vào nhau, tách biệt ra, rồi lại tiếp tục chạy mãi không ngừng.</p>
+  <p>Cội nguồn linh hồn của chúng tôi là ba luồng ánh sáng…… Nhưng giờ đây đã hóa thành muôn vàn tia sáng――</p>
+  <p>Rằng một ngày nào đó, chúng tôi sẽ đi về thế giới nơi những ánh sáng ấy tụ hội.</p>
+  <p>Nghe xong chuyện đó, Tachyon-san ngước nhìn trần nhà một lúc lâu…… rồi dõi mắt về một khoảng không xa xăm nào đó.</p>
+  <p class="dialogue">「Cafe này. Uma Musume…… rốt cuộc được sinh ra trên đời để làm gì nhỉ? Người ta bảo là để chạy, nhưng kẻ có thể chạy trên sân khấu lớn cũng chỉ đếm trên đầu ngón tay. Người ta cũng bảo là để kết nối tâm nguyện. Nhưng số Uma Musume có thể truyền lại kỹ năng của mình cho người khác lại càng ít ỏi hơn nữa. Ấy vậy mà, Uma Musume vẫn cứ được sinh ra rất nhiều.」</p>
+  <p>……Đó là câu chuyện về số phận tàn khốc của các Uma Musume.</p>
+  <p class="dialogue">「Trong số đó, tôi vốn đã thuộc hàng cực kỳ may mắn rồi. Vậy mà, tôi vẫn cứ suy nghĩ.」</p>
+  <p class="dialogue">「……」</p>
+  <p>Tôi nhìn theo hướng ánh mắt của Tachyon-san.</p>
+  <p>Ở đó chẳng có gì cả.</p>
+  <p>Tachyon-san chẳng hề nhìn vào bất cứ thứ gì.</p>
+  <p>Trên bức tường trắng phía ấy có treo một bức tranh sơn dầu.</p>
+  <p>Có lẽ đó chẳng phải gu thẩm mỹ của Tachyon-san, mà chỉ tình cờ được trang trí sẵn ở đó thôi. Một bức tranh phong cảnh trang nghiêm, rất hợp với căn dinh thự này.</p>
+  <p>Trên nền trời đêm xanh thẫm lấp lánh ánh sao là những đám mây lớn. Bên dưới là thảo nguyên xanh mướt.</p>
+  <p>Đáng lẽ phải là một khung cảnh tự do vô tận, thế nhưng lại trở thành một thế giới chật hẹp bị giam cầm trong chiếc khung tranh.</p>
+  <p>Tachyon-san tiếp tục cất lời.</p>
+  <p class="dialogue">「Tôi rốt cuộc đã được sinh ra để làm gì đây? Tôi chỉ muốn được tự do, chạy mãi không ngừng để theo đuổi tốc độ mà thôi. Có lẽ cuộc đời mình sẽ chấm dứt ở đây chăng. Khi nghĩ đến điều đó — tôi mới lần đầu tiên nhận ra.」</p>
+  <p>Thảo nguyên trong bức tranh khiến tôi liên tưởng đến thảm cỏ của trường đua.</p>
+  <p class="dialogue">「Cafe có từng…… nghĩ đến chuyện như thế chưa? Chuyện về 『Người Bạn』 chẳng hạn.」</p>
+  <p>……Chính tôi cũng đã dính chấn thương chân ngay giữa giải Khải Hoàn Môn rồi phải giải nghệ. Cũng là chứng viêm gân chân trái giống hệt Tachyon-san.</p>
+  <p>Đó là chuyện thường tình đối với các Uma Musume.</p>
+  <p>Đúng vậy, số phận của Uma Musume thật sự rất tàn khốc.</p>
+  <p>Dù mang trong mình bản năng đua tranh mãnh liệt — nhưng những kẻ có thể tiếp tục ra sân thi đấu chỉ có những người đạt được thành tích.</p>
+  <p>Dù khao khát được chạy mãi không ngừng, chấn thương vẫn luôn rình rập đeo bám.</p>
+  <p>Ngay cả những Uma Musume có thể kết nối tâm nguyện cũng――.</p>
+  <p class="dialogue">「Tachyon-san……」</p>
+  <p>Tôi khẽ đặt tay lên vai cậu ấy.</p>
+  <p class="dialogue">「Xin cậu đừng phủ nhận cuộc đời của chính mình……」</p>
+  <p>――Đúng vậy.</p>
+  <p>Bởi vì ngay cả tôi…… giấc mơ đuổi kịp 『Người Bạn』 cũng đâu có thể thực hiện được đâu……</p>
+  <p>Tachyon-san…… đôi tai và chiếc đuôi khẽ run lên yếu ớt, hàng mi chớp liên hồi như đang cố kìm nén những giọt nước mắt.</p>
+  <p>Đây là lần đầu tiên…… tôi thấy một Tachyon-san bộc lộ cảm xúc rõ ràng đến nhường này.</p>
+  <p class="dialogue">「Chắc chắn bây giờ chỉ là do cơ thể cậu đang suy yếu, nên tinh thần cũng trở nên yếu đuối theo thôi…… Nếu nghỉ ngơi một chút, biết đâu cậu lại có thể…… tiếp tục nghiên cứu nhiều hơn nữa thì sao……」</p>
+  <p>Tachyon-san không nói gì, nhưng tôi có cảm giác bầu không khí căng cứng bao quanh cậu ấy đã dịu xuống đôi phần.</p>
+
+  <div class="scene-break" aria-hidden="true">◇</div>
+
+  <p>Bước xuống xe, tôi một mình tra chìa khóa mở cửa nhà.</p>
+  <p>Ban ngày làm việc ở quán cà phê, ban đêm lại đến chỗ Tachyon-san. Vì thế nên tôi đã rút ngắn giờ mở cửa đi một chút. Cũng đã được khoảng nửa tháng rồi.</p>
+  <p>Từ nhà Tachyon-san về đến nhà tôi đều có xe đưa đón. Không đến nỗi quá vất vả, nhưng hễ về đến nơi thì lúc nào cũng đã quá nửa đêm.</p>
+  <p>Tôi rất thích khoảng thời gian này.</p>
+  <p>Lúc nào tôi cũng nhấm nháp lại những chuyện đã trò chuyện cùng Tachyon-san hôm ấy, cả những chuyện đã nói cùng gia đình cậu ấy nữa. Niềm vui khi thấy mình có thể giúp ích cho người quan trọng khiến lòng tôi trở nên dịu dàng hơn — một khoảnh khắc như thế đấy.</p>
+  <p>Thế nhưng, riêng ngày hôm nay…… tôi lại bật khóc nức nở.</p>
+  <p>Những giọt nước mắt mà tôi đã cố nén lại trước mặt Tachyon-san cứ thế tuôn trào.</p>
+  <p class="dialogue">「Ý nghĩa của việc được sinh ra đời, vốn dĩ……」</p>
+  <p>――Đâu chỉ có mỗi việc chạy đâu.</p>
+  <p>Tôi nghĩ chẳng có điều gì là vô nghĩa cả, mà cũng chẳng có điều gì mang ý nghĩa tuyệt đối cả. Vậy nên, xin cậu đừng tự dồn ép bản thân đến bước đường cùng như thế.</p>
+  <p>Tầm nhìn hạn hẹp của Tachyon-san khiến tôi như thấy lại chính mình của ngày xưa — cái thuở tôi chỉ nhìn thấy mỗi 『Người Bạn』 — mà thấy sốt ruột khôn nguôi.</p>
+  <p>Sau giải Khải Hoàn Môn…… 『Người Bạn』 đã biến mất khỏi trước mắt tôi.</p>
+  <p>Một cách mơ hồ, tôi hiểu ra rằng vai trò của mình đã kết thúc rồi.</p>
+  <p>Tôi chẳng còn có thể chạy được nữa.</p>
+  <p>Thế nhưng đổi lại, tôi bắt đầu nhìn thấy những điều khác.</p>
+  <p>Đó là những người xung quanh đã luôn nâng đỡ tôi cho đến tận lúc giải nghệ, và cả những người hâm mộ nữa. Những con người đã dành cho tôi biết bao sự dịu dàng để tôi có thể đứng dậy khỏi nỗi buồn. Dù tôi đã không thể chạy được nữa — họ vẫn đón nhận một tôi như thế, và vẫn tiếp tục kể về tôi.</p>
+  <p>“Thắng thua trong cuộc đua chẳng có gì quan trọng. Tôi chỉ muốn đuổi kịp 『Người Bạn』 mà thôi――”</p>
+  <p>――Một tôi ích kỷ đến mức chỉ biết cắm cúi vào chuyện của riêng mình, thậm chí chẳng hề nhận ra mình đang được nâng đỡ. Ấy vậy mà tôi đã có thể nhìn thấy những người luôn cầu chúc cho chiến thắng của mình, luôn cổ vũ cho mình. Tôi đã được cứu rỗi rất nhiều, rất nhiều lần.</p>
+  <p>Vậy nên giờ đây, tôi đã có thể đón nhận — chính bản thân mình dù chưa thể chạm tới lý tưởng.</p>
+  <p>Được sinh ra là một Uma Musume, thật tốt biết bao――</p>
+  <p>Tôi thật lòng nghĩ như vậy.</p>
+  <p>Tachyon-san tuy thông minh…… nhưng lại có quá nhiều điều cậu ấy chưa hề biết.</p>
+  <p>Thế nên, tôi muốn cậu ấy sống tiếp. Tôi nghĩ cậu ấy phải sống lâu hơn nữa, để dù có đánh mất thứ gì, vẫn có thể tìm thấy một điều khác và trở nên hạnh phúc.</p>
+  <p>――Đúng vậy. Bảo rằng không còn nhiều thời gian nữa, chuyện đó là sai lầm rồi.</p>
+  <p>Tôi nghĩ Tachyon-san xứng đáng được sống lâu hơn nữa, để được hạnh phúc, thật sự hạnh phúc…… Cậu ấy cần phải biết rằng bản thân mình đã mang lại hy vọng cho biết bao nhiêu người, và được yêu thương đến nhường nào. Thế nhưng, điều đó cậu ấy phải tự mình nhận ra mới được. Dù tôi có lên giọng thuyết giáo đến mấy, cũng chẳng thể nào truyền đạt được tới cậu ấy của hiện tại — người đang cố chấp bám víu lấy “thế giới kỳ lạ” kia……</p>
+  <p>Nghĩ đến đó, lòng tôi lại trào dâng một nỗi bất lực nghẹn ngào.</p>
+
+  <div class="scene-break" aria-hidden="true">◇</div>
+
+  <p>――Đoạn kết của cậu, tuyệt đối không được là một cái kết như thế này.</p>
+  <p>Khoảnh khắc cảm xúc dâng trào dữ dội hơn bao giờ hết. Hiện tượng siêu nhiên quen thuộc lại xảy ra.</p>
+  <p>Nhiệt độ trong phòng đột ngột hạ xuống, không khí rung chuyển dữ dội.</p>
+  <p>Không-thời gian vặn xoắn, và tôi đã dịch chuyển tới một không gian kỳ lạ.</p>
+  <p>À…… thế này cũng được. Nếu cứ phải chịu đựng nỗi đau đớn thế này.</p>
+  <p>Tôi muốn trốn chạy vào một thế giới chẳng có thời gian lẫn không gian.</p>
+  <p>Một khoảng không tối đen như mực bao trùm lấy tôi. Bên trong lơ lửng vô số bức họa. Nào là bức vẽ bầu trời đầy sao, nào là bức họa Uma Musume, lại có cả những bức trừu tượng khó hiểu――.</p>
+  <p class="dialogue">「Nghe nói thế giới siêu ánh sáng tối đen như mực. Một thế giới không có sắc màu. Bởi vì ánh sáng chẳng thể nào chạm tới đó được mà.」</p>
+  <p>Tôi nhớ lại chuyện mình vừa nói với Tachyon-san gần đây.</p>
+  <p>――Nếu điều đó là thật, thì không gian nơi có thể nhìn thấy biết bao bức họa đủ mọi sắc màu này có lẽ không phải nơi ấy đâu, nhưng mà――.</p>
+  <p>Bằng cách nào đó, tôi lại có một niềm tin chắc chắn rằng nơi đây…… chính là thế giới mà Tachyon-san khao khát được biết. Tôi muốn cho cậu ấy thấy. Giá mà cậu ấy cũng có thể đến nơi này……</p>
+  <p class="dialogue">「Meo.」</p>
+  <p>Bất chợt, một chú mèo đen không có trọng lượng lướt ngang qua chân tôi.</p>
+  <p>Chú mèo ấy len lỏi qua giữa muôn vàn bức họa, rồi biến mất vào bên trong một bức tranh.</p>
+  <p>Đó chính là bức tranh từng treo trong phòng của Tachyon-san.</p>
+  <p>――Tôi hiểu ra mình đang được gọi từ phía bên kia không-thời gian.</p>
+  <p>Từ “phía bên kia” mà bàn tay con người ấy đã chẳng thể nào chạm tới.</p>
+  <p>Nếu bước tới phía trước, biết đâu tôi có thể trở thành sức mạnh giúp cậu ấy làm lại cuộc đời, làm lại những điều vốn dĩ đã chẳng còn cách nào thực hiện được nữa…… Dù tôi chẳng rõ — điều đó liệu có được phép hay không.</p>
+  <p>Tôi đã sợ hãi.</p>
+  <p>Một Tachyon-san mang đầy hối tiếc. Còn tôi — kẻ chẳng thể làm được gì — lại phải sống tiếp một mình trong thế giới đã mất đi cậu ấy. Tôi sợ hãi điều đó.</p>
+
+  <div class="scene-break" aria-hidden="true">◇</div>
+
+  <p>Có ai đó đang dõi theo tôi — ngay khoảnh khắc cảm nhận được điều đó, một giọng nói hoài niệm chợt vang lên trong tâm trí.</p>
+  <p class="dialogue">『NẾU NÓI RẰNG SẼ THAY ĐỔI VẬN MỆNH……』</p>
+  <p>――À, mình đã muốn gặp cậu lắm…… suốt bấy lâu nay.</p>
+  <p>Bấy lâu nay cậu đã ở đâu thế?</p>
+  <p>Mình có rất nhiều chuyện muốn kể cho cậu nghe.</p>
+  <p>Cả nỗi phiền muộn lúc này của mình nữa, mình cũng muốn cậu lắng nghe.</p>
+  <p>――Nhưng mà.</p>
+  <p>Tại sao đột nhiên…… 『Người Bạn』 lại một lần nữa……?</p>
+  <p>Tôi cất tiếng hỏi.</p>
+  <p class="dialogue">「Này…… nếu có thể thay đổi vận mệnh, mình muốn quay ngược về quá khứ xa hơn nữa — đúng vậy, để có thể ở bên nâng đỡ con người ấy thực hiện giấc mơ bằng chính đôi chân của mình…… Chắc chắn nếu làm được thế, Tachyon-san sẽ có thể nhìn thấy nhiều điều hơn ngoài bản thân mình, đúng không nhỉ……」</p>
+  <p class="dialogue">「Ô—　Ô—　Ô—　Ô—」</p>
+  <p>Không khí chấn động dữ dội.</p>
+  <p>『Người Bạn』 dường như đang muốn truyền đạt điều gì đó.</p>
+  <p>Đó không phải là ngôn từ. Linh hồn của “cô ấy” hòa quyện vào trong tôi, chảy tràn thành những hình ảnh hiện lên rõ mồn một.</p>
+  <p>――Vượt qua không-thời gian và thay đổi vận mệnh. Đó là một hành động đầy hiểm nguy, mang khả năng rất cao sẽ khiến toàn bộ đường thế giới nơi tôi đang đứng lúc này bị xóa sổ hoàn toàn.</p>
+  <p>――Hơn nữa, không-thời gian vốn dĩ bất ổn, chẳng thể biết trước chuyện gì sẽ xảy ra với chính bản thân tôi. Có thể tôi sẽ đánh mất ký ức. Cũng có thể sự tồn tại của tôi sẽ tan biến hoàn toàn.</p>
+  <p>“Dù vậy cũng không sao chứ?” — 『Người Bạn』 đang chất vấn tôi như thế.</p>
+  <p>Không một chút do dự, tôi bước thẳng vào nơi ấy.</p>
+</section>
+
+<section class="chapter" id="ch-03">
+<h2 class="chapter-title"><span class="chapter-num">Chương III</span><span class="chapter-sub">Nghiên cứu</span></h2>
+<p class="opening">Tôi tỉnh giấc bởi hương trà đen. Tôi vốn không hảo trà đen, nhưng bản thân mùi hương ấy thì lại chẳng hề ghét. Một cảm giác vừa hoài niệm vừa êm dịu đến lạ.</p>
+<p>Tôi đang nằm trên chiếc ghế sofa trong phòng chuẩn bị thí nghiệm cũ.</p>
+<p class="dialogue">「Tỉnh rồi à?」</p>
+<p>Tachyon-san cất tiếng hỏi mà chẳng hề ngoái lại nhìn tôi. Xem ra cậu ấy đã cảm nhận được sự hiện diện của tôi.</p>
+<p class="dialogue">「Tachyon-san……」</p>
+<p>Tôi bất giác tiến lại gần cậu ấy, cúi xuống nhìn thẳng vào gương mặt kia. Tôi không tài nào kìm lòng được.</p>
+<p>Đường nét trên gương mặt này có phần non nớt hơn so với Tachyon-san mà tôi vẫn thấy mỗi ngày dạo gần đây. Và cả bộ đồng phục nữa.</p>
+<p>Tachyon-san―― vẫn còn là học sinh.</p>
+<p class="dialogue">「……Cafe? Tự dưng ghé sát mặt nhìn tôi chằm chằm thế kia, nồng nhiệt quá đấy chứ. Định tỏ tình à?」</p>
+<p>Có lẽ vì tôi đột ngột dí sát mặt…… rồi cứ thế nhìn cậu ấy không chớp mắt, nên Tachyon-san mới buông lời trêu ghẹo khiêu khích.</p>
+<p>Vốn dĩ Tachyon-san vẫn hay nói những lời như thế để trêu tôi. Cậu ấy thích thú với phản ứng của tôi mà.</p>
+<p>Nhưng―― lúc này đây, chuyện đó chẳng còn quan trọng nữa.</p>
+<p>Tôi vẫn không rời mắt khỏi Tachyon-san, khẽ lên tiếng hỏi.</p>
+<p class="dialogue">「Bây giờ là tháng mấy năm nào rồi ạ?」</p>
+<div class="scene-break" aria-hidden="true">◇</div>
+<p>Hình như bây giờ đang là đầu tháng Năm. Nghe nói chẳng bao lâu nữa sẽ đến Nhật Bản Derby của thế hệ chúng tôi.</p>
+<p>Tachyon-san đã tạm ngừng thi đấu mất rồi.</p>
+<p>Tachyon-san không hề giải nghệ ngay sau Satsuki Sho. Thời điểm giải nghệ của Tachyon-san mà tôi biết là vào cuối tháng Chín.</p>
+<p>Suốt quãng thời gian đó, Tachyon-san làm đủ thứ thí nghiệm còn khó hiểu hơn cả bình thường, rồi cố ép đôi chân mình cử động để nghiên cứu về dáng chạy…… cứ thế loay hoay lạc lối không ngừng.</p>
+<p>Tôi nghĩ theo cách riêng của mình, cậu ấy cũng đã trăn trở và suy nghĩ rất nhiều.</p>
+<p>Nói cách khác―― đây là một tình huống chẳng rõ là tôi đã không kịp, hay là vẫn còn kịp nữa.</p>
+<p>Ký ức vẫn còn nguyên vẹn, còn cơ thể tôi thì đã quay trở lại thời học sinh.</p>
+<p>Nghĩ lại thì khoảng thời gian này tôi cũng đang có phong độ không tốt do ảnh hưởng từ Yayoi Sho nên tạm nghỉ một chút. Chính vì thế mà dù đang trong thời kỳ thi đấu đỉnh cao, cả hai chúng tôi mới cùng có mặt ở phòng chuẩn bị thí nghiệm cũ này.</p>
+<p>Phải rồi. Từng chi tiết của thuở ấy đang dần sống lại trong tâm trí tôi.</p>
+<p>――Điều mà tôi có thể làm cho Tachyon-san là…….</p>
+<p class="dialogue">「……À thì, việc nghiên cứu…… tôi giúp một tay cũng được ạ……」</p>
+<p>Tôi vẫn nhìn thẳng vào gương mặt cậu ấy mà nói.</p>
+<p>Tachyon-san cũng nhìn vào mắt tôi.</p>
+<p class="dialogue">「Tôi thích dáng chạy của Tachyon-san lắm…… Tôi muốn được nhìn thấy cậu tự mình chạm tới tốc độ tối đa bằng chính đôi chân ấy. Vì mục tiêu đó, cậu cứ dùng cơ thể tôi cũng không sao đâu ạ……」</p>
+<p class="dialogue">「……………………」</p>
+<p class="dialogue">「……Tachyon-san?」</p>
+<p class="dialogue">「……Không, tại vì…… ừm…… đúng là tỏ tình thật nên tôi hơi bất ngờ thôi.」</p>
+<p class="dialogue">「Hả? Không phải kiểu đó…… đâu ạ.」</p>
+<p>Xin cậu đừng có đùa cợt nữa. Cậu có biết vì cậu mà cảm xúc của tôi đã chao đảo đến nhường nào, tôi đã vứt bỏ bao nhiêu thứ để đến được đây không? Mà thôi, làm sao cậu biết được chứ.</p>
+<p>Bởi vì nhé, Tachyon-san nói tiếp.</p>
+<p class="dialogue">「Cùng một thế hệ với nhau, chẳng phải bớt đi một đối thủ phiền phức sẽ tốt hơn sao? Bản thân cậu cũng đang ở giai đoạn quan trọng đúng không? Còn 『Người Bạn』 thì sao rồi? Gạt bỏ chuyện của chính mình sang một bên, rồi nói thích dáng chạy của tôi, sẵn sàng hiến dâng cơ thể vì điều đó…… Nếu cố gắng lý giải thứ cảm xúc phi lý đến vậy, thì chỉ còn đúng một cách giải thích đó thôi―― tôi đã nghĩ như vậy đấy.」</p>
+<p>Thế nên tôi không hề có ý đùa cợt đâu, Tachyon-san khẽ lẩm bẩm. Sự nghiêm túc ấy truyền thẳng tới tôi, khiến tôi cảm nhận được rằng hiếm khi nào cậu ấy lại đối diện với mình một cách thẳng thắn theo kiểu của riêng cậu ấy đến thế.</p>
+<p class="dialogue">「Nhưng này―― tấm lòng ấy tôi rất vui, song tôi nghĩ chẳng nhất thiết phải là đôi chân của tôi đâu. Tôi coi cậu là một người bạn thân thiết, nhưng đối tượng thí nghiệm thì là ai cũng được cả. Khoa học coi trọng “tính tái lập”―― chứng minh rằng bất kỳ ai cũng có thể đạt tới cùng một kết quả mới là điều quan trọng. Thôi được rồi, tôi xin nhận tấm lòng mà chỉ mượn cơ thể cậu vậy nhé.」</p>
+<p>À…… ra là vậy. Phải bắt đầu từ ngay chỗ đó sao.</p>
+<p>……Xem ra chặng đường phía trước còn dài lắm đây…….</p>
+<div class="scene-break" aria-hidden="true">◇</div>
+<p>Huấn luyện viên của tôi đã thấu hiểu và đồng ý tiếp nhận Tachyon-san làm cố vấn. Vốn dĩ anh ấy là người có tư duy rất linh hoạt, chẳng hề nao núng trước cả những hiện tượng kỳ bí xung quanh tôi. Nhờ tính cách ấy mà trái lại, anh ấy còn tỏ ra rất vui mừng trước sự hợp tác của Tachyon-san.</p>
+<p>『Người Bạn』 cũng ở ngay bên cạnh tôi. Kể từ khoảnh khắc đó, tôi đã có thể nhìn thấy trở lại. 『Người Bạn』 tỏ ra vô cùng vui mừng khi lại được chạy cùng tôi. Tôi cũng thấy rất vui.</p>
+<p>Từ giờ trở đi, tôi sẽ một lần nữa sải bước trên quãng đường thi đấu thời đỉnh cao của mình.</p>
+<div class="scene-break" aria-hidden="true">◇</div>
+<p>Hôm đó, tôi cùng Tachyon-san đi xem Nhật Bản Derby.</p>
+<p>Sự xuất hiện của Tachyon-san tại trường đua khiến khán giả ít nhiều xôn xao. Cũng phải thôi.</p>
+<p>Chắc hẳn có không ít người ở đây đang nghĩ rằng: nơi cậu thuộc về không phải là hàng ghế khán giả này. Hãy ra kia mà giành lấy chiếc vương miện thứ hai đi chứ. Nhưng Tachyon-san cũng có nỗi khổ riêng. Nếu chạy được thì cậu ấy đã chạy rồi. Tất nhiên bản thân tôi cũng đâu phải là không muốn ra sân ở Derby đâu chứ…….</p>
+<p>Những khán giả cứ vô tư áp đặt mong muốn ích kỷ rằng muốn cậu ấy chạy lên một Tachyon-san hiện tại dù có vùng vẫy thế nào cũng không thể thi đấu. Điều đó có thể sẽ khiến Tachyon-san cảm thấy đau lòng. Dẫu vậy…… tôi vẫn hy vọng rằng tình cảm của những người hâm mộ mong mỏi dáng chạy của cậu ấy sẽ chạm tới cậu ấy theo một hướng tích cực nào đó.</p>
+<p>Tất nhiên tôi đến cũng là để cổ vũ cho Pokke-san và Dantsu-san, nhưng trong lòng tôi cũng ôm ấp ý đồ ấy.</p>
+<p class="dialogue">「Tachyon-san. Có biết bao nhiêu người…… vẫn đang mơ về chiếc vương miện thứ hai của Tachyon-san đấy ạ……」</p>
+<p class="dialogue">「……“Mơ về” cơ đấy――」</p>
+<p>Tachyon-san hoàn toàn phớt lờ, như thể chẳng hề nghe thấy tiếng xôn xao của khán giả chút nào.</p>
+<p class="dialogue">「Chuyện đó đâu nhất thiết phải là tôi, Cafe ạ. Chắc chắn từ giờ trở đi Pokke sẽ cho tất cả mọi người ở đây thấy giấc mơ ấy. Tất nhiên, sau này còn có cả Cafe nữa. Mọi người chỉ tình cờ nhìn thấy tôi có phong độ tốt từ trước đến nay nên mới đặt kỳ vọng vào tôi thôi. Về bản chất thì là ai cũng được cả. Hệt như khoa học vậy.」</p>
+<p>――Tiếng kèn hiệu vang lên.</p>
+<p>Khi cuộc đua khép lại, biết bao nhiêu khán giả vốn từng mong mỏi chiếc vương miện thứ hai của Tachyon-san nay lại đang say sưa bàn tán không ngớt về Pokke-san.</p>
+<p>Tachyon-san nheo mắt nhìn cảnh tượng đó,</p>
+<p class="dialogue">「Về thôi. Tôi muốn phân tích dữ liệu.」</p>
+<p>cậu ấy nói vậy.</p>
+<div class="scene-break" aria-hidden="true">◇</div>
+<p>Màn so kè ở giai đoạn nước rút giữa Pokke-san và Dantsu-san thật đẹp biết bao.</p>
+<p>Lối chạy đầy cảm xúc, trần trụi và hoang dại của Pokke-san. Cùng Dantsu-san kiên cường bám đuổi sát nút.</p>
+<p>――Cả hai thứ nhiệt huyết ấy, Tachyon-san đều không có.</p>
+<p>Ở dòng thời gian ban đầu cũng vậy. Tôi chưa từng thấy một Tachyon-san nào chạy theo cảm xúc cả. Không, còn sâu xa hơn thế nữa―― khoảnh khắc Tachyon-san để mặc cảm xúc tuôn trào mà giãi bày nỗi lòng, tôi chỉ biết duy nhất ngày hôm ấy, khi cậu ấy thốt lên câu hỏi “Tôi được sinh ra trên đời này để làm gì cơ chứ?”.</p>
+<p>Cậu ấy luôn dùng lý trí để suy đoán tương lai, và hành động dựa trên lý lẽ. Trông cậu ấy là như thế.</p>
+<div class="scene-break" aria-hidden="true">◇</div>
+<p class="dialogue">「Cậu biết phép vi tích phân chứ? Thứ đó có thể nhìn thấy tương lai đấy.」</p>
+<p>Vài ngày sau giải Derby, trong lúc đồng hành cùng buổi tập luyện của tôi, Tachyon-san nói như vậy.</p>
+<p>Gần đây tôi rất hay cùng Tachyon-san, Huấn luyện viên, và cả 『Người Bạn』 tập luyện cũng như bàn bạc chiến thuật. Cứ như một đội thực thụ vậy.</p>
+<p class="dialogue">「Tachyon-san…… đang dùng toán học để dự đoán tương lai sao ạ?」</p>
+<p class="dialogue">「Có lúc là vậy. Mà cũng có lúc không. Ta sẽ số hóa dữ liệu, rồi đối chiếu với dữ liệu trong quá khứ.」</p>
+<p>Nếu vậy thì thứ vi tích phân đó chẳng phải vô dụng sao……? Bởi vì Tachyon-san có biết gì về tương lai đâu.</p>
+<p>Chuyện cậu sẽ phải hối hận trong tương lai, toán học đâu có dự đoán được cho cậu đâu chứ.</p>
+<p class="dialogue">「――Nhân tiện, Cafe này.」</p>
+<p>Tachyon-san vừa ghi chép các thông số của tôi lên giấy vừa nói.</p>
+<p class="dialogue">「Cứ đà này thì cậu sẽ không giành được Kikuka Sho đâu đấy.」</p>
+<p class="dialogue">「Cái gì cơ!」</p>
+<p>……Huấn luyện viên còn lên tiếng trước cả tôi.</p>
+<p class="dialogue">「Cậu vốn phải có mục tiêu cao cả là bắt kịp rồi vượt qua 『Người Bạn』 cơ mà…… dạo gần đây đối tượng cậu bận tâm lại là tôi đúng không? Ý chí yếu đi so với trước kia đã thể hiện rõ trên các con số rồi. Cứ tiếp tục thế này thì――」</p>
+<p class="dialogue">「……Tôi hiểu rồi ạ.」</p>
+<p>Đúng như lời Tachyon-san nói, tôi không còn chấp niệm với 『Người Bạn』 như xưa nữa.</p>
+<p>Tôi của trước kia vì 『Người Bạn』 mà có thể thức trắng đêm tập luyện, hay ngay cả khi nứt móng giữa cuộc đua vẫn cố dấn bước…… Có phải vì đó là tồn tại mà tôi đã từng một lần không còn nhìn thấy nữa, từng một lần đành lòng buông bỏ hay không?</p>
+<p>Hay là bởi tôi đã trót tạo dựng cho mình một chốn dung thân trong thế giới không có 『Người Bạn』 mất rồi?</p>
+<p class="dialogue">「Với lại, Cafe. Cậu đang sợ chấn thương đúng không?」</p>
+<p class="dialogue">「……Hả?」</p>
+<p class="dialogue">「Cậu cứ chạy theo kiểu giữ gìn chân trái suốt. Dù nó chẳng bị làm sao cả. Thật ra để chắc chắn, tôi đã kiểm tra kỹ chân cậu rồi nhưng không hề có vấn đề gì.」</p>
+<p>……Tôi không hề nhận ra. Đó là…… chấn thương ở giải Khải Hoàn Môn.</p>
+<p>Cơ thể hiện tại vẫn còn ổn. Thế nhưng trong vô thức, tôi vẫn chưa thể thoát khỏi nỗi ám ảnh tâm lý ấy.</p>
+<p>Tất cả mọi thứ đều dẫn đến dáng chạy nửa vời hiện tại của tôi.</p>
+<p>Sao nhỉ. Nghĩ như vậy rồi thì…….</p>
+<p>――Phải rồi. Tôi của hiện tại không có nhiệt huyết. “Không phải tôi cũng được”.</p>
+<p>Bất chấp cả đau đớn lẫn sợ hãi, bằng mọi giá chính “bản thân tôi” phải bắt kịp 『Người Bạn』 cho bằng được.</p>
+<p>Tôi không có―― thứ cảm xúc ấy.</p>
+<p>Tôi cảm giác như mình đã hiểu được phần nào tâm trạng của Tachyon-san.</p>
+<p class="dialogue">「Theo tôi thấy thì Pokke hợp với đường đua rẽ trái. Còn Kikuka Sho lại là đường đua rẽ phải. ……Nhưng mà nhé. Cậu của hiện tại liệu có chạy mà không thua kém trước sự hoang dại kia được không? Ở Kikuka Sho còn có cả Dantsu nữa. Chẳng khác nào cuộc tái đấu đầy duyên nợ của giải Derby còn gì. Nhớ lại đi nào Cafe, khí thế áp đảo ngày hôm đó ấy.」</p>
+<p>――Tôi của hiện tại. Tôi cố gắng diễn đạt điều đó thành lời.</p>
+<p class="dialogue">「Tachyon-san…… Huấn luyện viên…… Thật ra tôi…… biết được tương lai mình sẽ bị chấn thương chân trái…… hay nói đúng hơn là tôi thường mơ thấy như vậy. Giữa chừng cuộc đua chân tôi bỗng đau nhói rồi không thể chạy được nữa. 『Người Bạn』 cũng biến mất khỏi một kẻ như tôi. Tôi biết rõ cảm giác ấy. Tôi…… sợ lắm. Cứ thế này tôi cũng chẳng thể tin vào ý nghĩa của việc đuổi theo 『Người Bạn』 nữa.」</p>
+<p>Một bầu không khí nặng nề bao trùm.</p>
+<p>Cả Tachyon-san lẫn Huấn luyện viên đều cúi đầu im lặng.</p>
+<p class="dialogue">「……Thế nên.」</p>
+<p>Tôi nhìn thẳng vào Tachyon-san.</p>
+<p class="dialogue">「Tachyon-san. Xin hãy dùng khoa học của cậu để bảo vệ đôi chân cho tôi…… Nếu tôi có thể tin tưởng vào cậu, chắc chắn tôi sẽ vượt qua được nỗi sợ hãi mà tiếp tục đuổi theo 『Người Bạn』. Có đúng không ạ……?」</p>
+<p class="dialogue">「Ừm…… chuyện như thế mà…… không…… cơ mà.」</p>
+<p>Chiếc đuôi của Tachyon-san lắc lư yếu ớt. Trông cậu ấy rõ ràng đang lúng túng trước yêu cầu oái oăm đột ngột này. Gương mặt như muốn nói nếu khoa học hiện tại làm được chuyện đó thì tôi đã chẳng phải khổ sở thế này rồi, nhưng lòng tự trọng lại ngăn không cho cậu ấy thốt ra―― đại khái là thế.</p>
+<p>Còn về phía Huấn luyện viên thì,</p>
+<p class="dialogue">「Trông cậy vào em đấy! Tachyon.」</p>
+<p>anh ấy cúi đầu nhờ vả.</p>
+<p>Tachyon-san khẽ thở dài.</p>
+<p class="dialogue">「……Các cậu ỷ lại vào người khác quá mức rồi đấy. Vả lại, Cafe. Cậu đã bảo sẽ hiến dâng cơ thể vì nghiên cứu của tôi, thế mà thành ra tôi lại đang làm việc vì cậu còn gì. Đảo ngược hoàn toàn rồi. Cảm giác cứ như bị xoay như chong chóng vậy.」</p>
+<p>――Kikuka Sho diễn ra vào tháng Mười.</p>
+<p>Nếu thông qua việc nghiên cứu về tôi, Tachyon-san có thể tìm ra lối thoát cho riêng mình ở đâu đó…….</p>
+<p>――Cậu ấy sẽ vượt qua được tháng Chín, thời điểm mà cậu ấy từng từ bỏ và giải nghệ.</p>
+<p>Tương lai sẽ thay đổi.</p>
+<div class="scene-break" aria-hidden="true">◇</div>
+<p>Kể từ đó trở đi, tôi đồng hành cùng nghiên cứu của Tachyon-san nhiều hơn bao giờ hết.</p>
+<p>Không chỉ vấn đề về nỗi lo ở chân, mà còn cả mức tiêu hao năng lượng khi chạy, dưỡng chất nào tác động ra sao, rồi để lấy dữ liệu tôi còn phải uống cả đống thứ thuốc chẳng rõ là gì. Liệu đây cũng là một phần của phép vi tích phân chăng?</p>
+<p class="dialogue">「Dữ liệu của Cafe ấy mà……」</p>
+<p class="dialogue">「……Vâng.」</p>
+<p class="dialogue">「……Hơi có nhiều phần mà khoa học hiện đại chưa thể chứng minh nổi.」</p>
+<p class="dialogue">「……Vâng ạ……」</p>
+<p class="dialogue">「Hừm……」</p>
+<p>Tachyon-san lẩm bẩm một mình mấy câu khó hiểu đại loại như số ảo thế này thế nọ…….</p>
+<p class="dialogue">「……Không, làm gì có chuyện đó, không nhưng mà…… nếu vậy thì ý nghĩa của nó……」</p>
+<p>Nói đoạn, ngày nào cậu ấy cũng pha trà đen với vẻ mặt vừa phức tạp lại vừa phảng phất nét thích thú.</p>
+<div class="scene-break" aria-hidden="true">◇</div>
+<p>Mùa hè bình lặng ấy trôi qua, đến khi tiết trời chuyển sang thu. Vấn đề đó lại được giải quyết một cách nhẹ nhàng đến không ngờ.</p>
+<p>Trong góc nghiên cứu của Tachyon-san, lẫn giữa những lọ thuốc mang màu sắc sặc sỡ đầy vẻ độc hại, lúc nào cũng có sẵn một ấm trà và chiếc tách trà đen. Vì không được rửa tử tế nên thành tách đóng đầy cặn trà.</p>
+<p>Vừa thả mấy viên đường vuông vào chiếc tách ấy, Tachyon-san vừa bắt chuyện với tôi.</p>
+<p class="dialogue">「Thỉnh thoảng cậu vẫn nhìn thấy những tồn tại kỳ bí, hoặc đặt mình vào một không-thời gian khác đúng không?」</p>
+<p>Tachyon-san giữ vẻ mặt nghiêm trọng, nhai rào rạo mấy viên đường vuông chưa kịp tan.</p>
+<p>Đặt mình vào một không-thời gian khác―― bản thân tôi của hiện tại chính là một tồn tại như thế.</p>
+<p>――Kẻ mang theo ký ức của tương lai mà dịch chuyển đến nơi này.</p>
+<p class="dialogue">「Tôi nghĩ đó chính là thế giới vượt qua các định luật vật lý, vượt qua cả tốc độ ánh sáng mà tôi đang hướng tới.」</p>
+<p>……Tachyon-san ở tương lai cũng từng nói điều tương tự như vậy.</p>
+<p>Tachyon-san đặt chiếc tách xuống bàn, lật giở từng trang sổ tay sột soạt.</p>
+<p>Cậu ấy tổng hợp nghiên cứu của mình trên máy tính, nhưng vẫn dùng thêm cả sổ giấy làm bản nháp trước khi số hóa vì tiện ghi chép.</p>
+<p class="dialogue">「……Thật ra, trước cậu―― có một người tên là Suzuka đấy, cậu biết chứ? Cô ấy đã chạm tới bên kia giới hạn của tốc độ. Và vào khoảnh khắc đó, cô ấy bước vào một không-thời gian kỳ lạ…… vượt qua cả không-thời gian, khiến tương lai thay đổi.」</p>
+<p>Silence Suzuka-san. Một Uma Musume thuộc thế hệ đàn chị, người được mệnh danh là tiến gần đến giới hạn tốc độ nhất. Tachyon-san có hứng thú với Suzuka-san. Cả Suzuka-san rồi Light O-san nữa. Quả thực hướng đi của họ có cảm giác rất gần với đích đến mà Tachyon-san đang theo đuổi.</p>
+<p class="dialogue">「……Tôi muốn biết về thế giới đó. Tôi muốn tạo ra tính tái lập cho nó, và chứng minh nó bằng khoa học.」</p>
+<p>Lòng tôi khẽ gợn lên chút bứt rứt. Rõ ràng vừa nói như thể tôi đặc biệt lắm, thế mà lại đi nhắc đến người khác. Quả nhiên với Tachyon-san, là ai cũng được thôi…….</p>
+<p class="dialogue">「Càng nghiên cứu thì cậu lại càng đặc thù…… phải rồi, chỉ vì là Cafe nên mới đặc biệt thôi…… khiến tôi cứ nghĩ liệu ở đó có tồn tại cái gọi là tính tái lập hay không. Nhìn cậu thản nhiên vượt qua các định luật vật lý ngay bên cạnh bao nỗ lực của tôi, tôi có cảm giác cứ như mình đang bị đem ra làm trò cười vậy…… thế nhưng nhé.」</p>
+<p class="dialogue">「……Thế nhưng sao ạ?」</p>
+<p class="dialogue">「Điều đó lại vô cùng kích thích đối với nghiên cứu của tôi. Một tồn tại mang tính lý thuyết vốn trước nay vẫn bị cho là không hề có thật, dường như lại thực sự “tồn tại” bên trong cậu. Tuy nhiên―― nếu hỏi dữ liệu đó có tính tái lập hay không thì…… thực tế là vẫn đang trong quá trình nghiên cứu…… Cơ mà, những chuyện vốn rất khó khăn với nền khoa học trước đây lại trôi chảy một cách kỳ lạ đấy.」</p>
+<p>Tachyon-san mỉm cười thật dịu dàng.</p>
+<p class="dialogue">「Chuyện cậu nhờ tôi ấy―― giờ thì ổn cả rồi. Đừng sợ hãi nữa, hãy cứ chạy đi.」</p>
+<p>Rồi cậu ấy nói thêm.</p>
+<p class="dialogue">「Không phải ai cũng được đâu. Tôi muốn chính cậu là người chạy.」</p>
+<p>Ngày 1 tháng 10.</p>
+<p>Tachyon-san vẫn chưa quyết định giải nghệ. Cậu ấy vẫn còn ở lại học viện.</p>
+<div class="scene-break" aria-hidden="true">◇</div>
+<p>Một phòng thí nghiệm tự do, dùng một mình.</p>
+<p>Phòng chuẩn bị thí nghiệm cũ mà tôi tự ý chiếm dụng là một không gian vô cùng thoải mái.</p>
+<p>Như thường lệ, tôi hòa đường vuông vào tách trà đen―― dù nó chẳng tan nổi―― rồi thả hồn theo dòng suy nghĩ.</p>
+<p>Một tồn tại mang tên “Manhattan Cafe” được viết lại trong cuốn sổ.</p>
+<p>Phương pháp chăm sóc khoa học dành cho nỗi lo chấn thương chân có khả năng xảy ra trong tương lai với “cô ta”. Dáng chạy giảm thiểu áp lực, chủng loại và liều lượng các dưỡng chất cần thiết. Vân vân và vân vân――.</p>
+<p>Tất cả những điều đó đều được ghi chép một cách tỉ mỉ, ngăn nắp.</p>
+<p>Tôi chỉ biết thán phục không thôi.</p>
+<p>Việc tôi từng vượt qua được nỗi lo chấn thương chân, nói thật ra chẳng khác nào một kỳ tích. Chỉ vì Huấn luyện viên kỳ vọng vào tôi nhiều quá khiến tôi cũng bị cuốn theo, cứ thế vùi đầu lặp đi lặp lại hết nghiên cứu đến thí nghiệm, kết quả là bằng một cách kỳ diệu nào đó lại thành công.</p>
+<p>Nếu bảo tôi tái lập lại chuyện đó…… tôi không tự tin đâu. Thực tế vẫn còn rất nhiều phần tôi chưa hiểu rõ.</p>
+<p>Nhưng tôi không có lỗi. Vốn dĩ khoa học là như thế mà. Tuy chưa rõ nguyên lý nhưng đại khái là nó hoạt động được nên cứ dùng thôi. Cả thế giới này đầy rẫy những thông lệ như vậy.</p>
+<p>Chính phần “chưa hiểu rõ” đó đã được tôi trong cuốn sổ và 『Người Bạn』 khéo léo giải mã rồi tổng hợp lại.</p>
+<p>――Cafe là một tồn tại kỳ bí.</p>
+<p>Những hiện tượng mà khoa học hiện đại không thể lý giải cứ liên tục xảy ra xung quanh cô ta.</p>
+<p>Và chính điều đó đã mang lại cho tôi trong cuốn sổ những phát hiện cùng giả thuyết mới, để rồi nghiên cứu ấy còn phát triển đến mức có thể ứng dụng cho cả những Uma Musume khác.</p>
+<p>――Hệt như số ảo vậy.</p>
+<p>Con số mang tên số ảo vốn chẳng hề tồn tại trong thực tế. Vậy mà nhờ khái niệm của nó, vô số định luật vật lý lại có thể được giải thích bằng công thức toán học, mang lại tính tái lập khoa học cho thế giới thực. Một tồn tại như thế đấy.</p>
+<p>Khái niệm khối lượng trở thành số ảo―― điều kiện không thể thiếu để bước vào thế giới siêu tốc độ ánh sáng.</p>
+<p>Tôi cứ bận tâm mãi về câu chữ mô tả rằng dáng chạy của cô ta không hề mang lại cảm giác về trọng lượng.</p>
+<p>Cafe…… liệu có phải là một Uma Musume có thật không nhỉ?</p>
+<p>Liệu những hiện tượng huyền bí đến khó tin như vậy có thể xảy ra với một Uma Musume bằng xương bằng thịt sao?</p>
+<p>Hơn nữa, tôi chưa bao giờ thấy một Uma Musume nào tên là Manhattan Cafe cả ở trong học viện lẫn bất cứ đâu khác. Cô ta thực sự từng chạy ở các giải G1 sao?</p>
+<p class="dialogue">「……Hay là thứ gì đó giống như linh hồn bảo hộ nhỉ?」</p>
+<p>Gần đây tôi hoàn toàn bị cuốn hút bởi cuốn sổ tay này.</p>
+<p>Đặc biệt là phần ghi chép liên quan đến tốc độ. Cuốn sổ đã tổng hợp một cách xuất sắc đúng ngay phần mà hiện tại tôi đang bế tắc. Không có gì hấp dẫn hơn thế nữa.</p>
+<p>Công thức, dáng chạy, giả thuyết và kiểm chứng―― ở cuối trang đó, có một đoạn văn như thế này.</p>
+<p>『Về “sức mạnh của ý niệm”――</p>
+<p>Uma Musume thường xuyên chịu ảnh hưởng bởi cảm xúc. Tiếng hò reo của người hâm mộ. Tâm tư của Huấn luyện viên. Tinh thần cạnh tranh giữa những đối thủ với nhau.</p>
+<p>Chính những điều đó sẽ dẫn lối cho họ vượt qua giới hạn.</p>
+<p>Khi một Uma Musume chạm tới điểm giới hạn của tốc độ.</p>
+<p>Nghe nói phía bên kia điểm ấy―― sẽ hiện ra một thế giới kỳ bí hay một không-thời gian khác.</p>
+<p>Vốn dĩ bản thân Uma Musume đã là những tồn tại vượt qua các định luật vật lý rồi. Dù ngoại hình lẫn cấu tạo cơ thể gần như không khác gì loài người, nhưng sức cơ, tốc độ và sức mạnh lại vượt trội hoàn toàn ở một đẳng cấp khác hẳn.</p>
+<p>Lẽ thường thì đó là sinh vật không đời nào chạy được với tốc độ như thế.</p>
+<p>Lãnh địa mà khoa học hiện đại chưa thể chứng minh. Tôi muốn giải mã nó―― đó chính là ước nguyện hiện tại của tôi.』</p>
+<p class="dialogue">「……Cái này…… là do tôi viết thật đấy à……」</p>
+<p>――Sao cứ có cảm giác như đang bị ném cả một bài thơ sến súa vào mặt khoa học thế này…….</p>
+<p>À. Hóa ra đây chính là lý do mà Shakur lúc nào cũng cáu kỉnh với tôi.</p>
+<p>……Ít nhất thì đừng có viết kiểu văn chương bay bổng lơ lửng thế này chứ, viết cho rõ ràng vào đi, tôi của trong cuốn sổ ơi.</p>
+<p class="dialogue">「……Cảm xúc. Cảm xúc cơ đấy. Trừu tượng quá đi mất. Mình đã có Huấn luyện viên hết lòng giúp đỡ rồi. Còn lại là sự cổ vũ của người hâm mộ với lại……」</p>
+<p>Đối thủ sao…… Hiện tại tôi vẫn chưa có một đối thủ nào khiến mình phải ôm ấp cảm xúc rằng tuyệt đối không muốn thua cả.</p>
+<p>Bất chợt, tôi ước giá như Cafe có thật trên đời này. Một Uma Musume vượt qua cả định luật vật lý mà đuổi theo phía sau…….</p>
+<p>Ghét thật đấy. Nghĩ đến cảnh phần kiến thức mà tôi phải dày công nghiên cứu hết lần này đến lần khác, muốn giải mã cũng đầy gian nan, vậy mà lại bị một kẻ chẳng cần kiến thức hay nghiên cứu gì, chỉ dựa vào thiên bẩm mà vượt qua rồi bỏ lại mình phía sau, nghĩ thôi đã thấy bực bội rồi.</p>
+<p>Nếu là tôi thì tuyệt đối không muốn thua.</p>
+<p>Tôi muốn chiến thắng―― bằng chính đôi chân và nỗ lực của mình.</p>
+<p>――Chính vì vậy, tôi quyết định sẽ đuổi theo 『Người Bạn』 vô hình không thể thấy bằng mắt thường kia.</p>
+</section>
+
+<section class="chapter" id="ch-04">
+  <h2 class="chapter-title"><span class="chapter-num">Chương IV</span><span class="chapter-sub">Sức mạnh của cậu là…</span></h2>
+
+  <p class="opening">Để đưa dáng chạy từng phải gồng mình che chở cho chân trái trở về lại như xưa… quả thật đã tốn của tôi không ít thời gian.</p>
+  <p>Dù trong lòng hiểu rõ, nhưng sâu trong vô thức, cơ thể vẫn cứ cứng đờ không chịu nghe lời.</p>
+  <p>Thế nhưng, nơi đây đã là… một dòng thế giới khác với trước kia rồi.</p>
+  <p>Chỉ cần có cậu ở bên, tôi cũng… nhất định có thể bước tới một tương lai khác.</p>
+  <p>——Chính vì thế, tôi đã kịp.</p>
+
+  <p>Tôi đã tìm lại được chính mình của ngày xưa.</p>
+  <p>Kikuka Sho.</p>
+  <p>Hôm nay, sau bao lâu, tôi lại có thể dốc hết sức mình chạy cùng 『Người Bạn』.</p>
+  <p>……Không biết Tachyon-san sẽ——cảm thấy thế nào nhỉ.</p>
+  <p>Trước dáng vẻ của tôi, người đã tin vào khoa học của cậu… đang so kè quyết liệt cùng Pokke-san và Dantsu-san.</p>
+  <p>Và ý nghĩa đằng sau việc tôi—kẻ mang cùng ký ức gục ngã như cậu—có thể đứng dậy và tiếp tục chạy.</p>
+
+  <p>Sự thật rằng Tachyon-san vẫn chưa giải nghệ. Tôi hiểu điều đó có nghĩa là Tachyon-san vẫn chưa hoàn toàn từ bỏ bản thân mình.</p>
+  <p>Nếu cậu đang dựa trên dữ liệu nghiên cứu của tôi để tìm kiếm một lối đi——thì tôi vui lắm.</p>
+
+  <p>——Bởi vì chính vì điều đó mà tôi mới đến thế giới này.</p>
+  <p>Trường đua Kyoto chật kín khán giả.</p>
+  <p>Trời lất phất mưa phùn, nhưng mặt đường đua cỏ vẫn đang ở trạng thái tốt.</p>
+
+  <div class="scene-break" aria-hidden="true">◇</div>
+
+  <p>Tôi ngồi trên khán đài cùng Huấn luyện viên của Cafe, chờ đợi cuộc đua bắt đầu.</p>
+  <p class="dialogue">「Cafe… về mặt tinh thần, cậu ấy thật sự rất mạnh mẽ nhỉ.」</p>
+  <p class="dialogue">「Tachyon nhìn vào cũng thấy vậy sao? Em ấy điềm tĩnh và chững chạc lắm nhỉ.」</p>
+
+  <p>Cafe mà tôi biết vốn là một Uma Musume vẫn còn những góc yếu mềm đúng với lứa tuổi hơn thế nhiều.</p>
+  <p>Trông bề ngoài có vẻ lạnh lùng nhưng thực ra lại rất dễ xúc động, nhìn kỹ sẽ thấy biểu cảm trên gương mặt thay đổi liên tục. Lúc nào cũng bận tâm đến khoảng cách mãi chẳng thể chạm tới giữa mình và 『Người Bạn』, trông đầy vẻ thiếu tự tin. Vậy mà lại còn bướng bỉnh và lòng tự trọng cao ngất.</p>
+
+  <p>……Từ bao giờ mà cậu ấy lại trưởng thành đến thế nhỉ.</p>
+  <p class="dialogue">「Khả năng tiên tri tương lai của Cafe, khá là thật đấy.」</p>
+  <p>Về năng lực đặc biệt của Cafe thì khỏi phải bàn cãi.</p>
+  <p>Cậu ấy mơ thấy những giấc mơ tiên tri chẳng lành rồi đi cảnh báo các Uma Musume khác. Cậu ấy cảm nhận được cả những hiện tượng mà ngay cả tôi hay Palkai của Shakur cũng chẳng thể nào dự đoán nổi.</p>
+
+  <p class="dialogue">「Thế nên… nếu biết trước bản thân sẽ đánh mất tất cả vì chấn thương…」</p>
+  <p>——Nếu là Cafe mà tôi biết.</p>
+
+  <p class="dialogue">「Chắc chắn cậu ấy sẽ tuyệt vọng, khép chặt lòng mình——rồi nghĩ rằng vì 『Người Bạn』 thì có sao đâu mà lao đầu vào làm liều. Vậy mà sau lưng lại có khi đang một mình khóc thầm vì bất an cũng nên.」</p>
+
+  <p>——Thế nhưng, Cafe thì lại khác.</p>
+  <p class="dialogue">「Cậu ấy đã bình tĩnh phán đoán, tìm đến tôi và Huấn luyện viên để bàn bạc, rồi vượt qua nỗi sợ hãi bằng việc tập luyện.」</p>
+  <p>——Lẽ ra tôi cũng nên làm như vậy sao?</p>
+  <p>Tôi bất giác nhớ đến vị Huấn luyện viên của riêng mình, người giờ đây đã không còn ở đây nữa.</p>
+  <p>——Thật có lỗi với họ quá.</p>
+  <p>Tôi vừa hay trốn tập, vừa một mình ôm đồm mọi thứ vào lòng.</p>
+
+  <p>Tôi không muốn khiến vị Huấn luyện viên vốn luôn đặt kỳ vọng vào mình phải cảm thấy bất an.</p>
+  <p>Thế nên tôi đã chẳng tâm sự điều gì. Lấy cớ bản thân bận rộn nghiên cứu, tôi tự nhốt mình trong phòng chuẩn bị thí nghiệm cũ—nơi mà tôi thậm chí còn chẳng cho họ biết vị trí—và liên tục có những hành động khiến người ta phải bỏ mặc mình.</p>
+  <p>So với Cafe bây giờ, tôi thật sự quá đỗi trẻ con.</p>
+  <p class="dialogue">「Nếu như, chỉ là giả sử thôi nhé——có một ngày tôi lại ra sân thi đấu…」</p>
+  <p class="dialogue">「……Ừ.」</p>
+  <p class="dialogue">「Trước đây có một Huấn luyện viên từng phụ trách tôi, nhờ cậu làm cầu nối giúp tôi được không?」</p>
+  <p class="dialogue">「Không vấn đề gì. Tên người đó là gì?」</p>
+  <p class="dialogue">「…………」</p>
+  <p>……Có lẽ nên bắt đầu từ việc nhớ lại cái tên trước đã nhỉ.</p>
+  <p>——Tiếng kèn khai mạc vang lên, đám đông khán giả vỡ òa phấn khích.</p>
+  <p>Cuộc đua bắt đầu, đoàn đua lao vút qua ngay trước mắt chúng tôi.</p>
+  <p>Cả Cafe, cả Pokke, cả Dantsu… đều lướt qua khu vực khán đài nơi tôi ngồi chỉ trong chớp mắt.</p>
+
+  <p class="dialogue">「Vương miện thứ ba rồi sao……」</p>
+  <p>Tôi chỉ lặng lẽ dõi theo cảnh tượng ấy.</p>
+
+  <div class="scene-break" aria-hidden="true">◇</div>
+
+  <p>Năm học mới sang, mùa xuân của năm Senior đã đến.</p>
+  <p>Kể từ khi bắt tay hợp tác với Cafe, thấm thoắt cũng đã gần tròn một năm.</p>
+
+  <p>Cafe đang ở phong độ đỉnh cao.</p>
+  <p>Giành chiến thắng ở cả Kikuka Sho lẫn Arima Kinen, sánh ngang rồi vượt qua cả Opera O lẫn Pokke——cậu ấy đang bước vào thời kỳ hoàng kim rực rỡ nhất của một Uma Musume.</p>
+
+  <p>Phản ánh từ thành công ấy, nghiên cứu của tôi cũng tiến triển vượt bậc.</p>
+  <p>Chẳng hạn như dáng chạy của Cafe. Đó là phương án mà Huấn luyện viên đã đề xuất để bù đắp cho phần móng chân yếu ớt của cậu ấy.</p>
+  <p>Áp lực dồn lên đôi chân giảm đi rất nhiều. Đôi giày gót thấp cũng là một phần trong đó. Tất cả tạo nên sải chạy mượt mà như một chiếc bóng không trọng lượng của Cafe. Khả năng bảo toàn thể lực đạt đến mức cực kỳ ưu việt.</p>
+
+  <p>Nếu chính bản thân tôi là người chạy, hẳn sẽ phải dùng một lối chạy khác đôi chút……</p>
+
+  <p>——Khoan đã…… “chính bản thân tôi” sao——.</p>
+  <p>Cafe từng nói rằng cậu ấy thích dáng chạy của tôi.</p>
+  <p>Cậu ấy muốn được nhìn thấy tôi dùng chính đôi chân của mình chạm tới tốc độ tối thượng.</p>
+  <p>Đó tuyệt nhiên không phải chỉ là lời nói suông; cậu ấy đã trao cho tôi rất nhiều—từ cơ thể, dữ liệu, cho đến cả môi trường nghiên cứu…</p>
+
+  <p>Cậu ấy đã tin tưởng một kẻ từng thốt ra câu “ai cũng được” như tôi.</p>
+  <p>Thực ra, nếu ứng dụng những thành quả nghiên cứu thu được từ Cafe, khả năng tôi có thể chạy lại lần nữa không phải là con số không.</p>
+
+  <p>——Thử đặt cược vào chính mình thêm một lần nữa cũng chẳng sao.</p>
+  <p>Không phải là tôi chưa từng nghĩ như thế. Chính vì vậy mà tôi vẫn chưa hề tuyên bố giải nghệ.</p>
+  <p>……Thế nhưng, xin lỗi nhé.</p>
+  <p>Dù cậu có mong mỏi được thấy tôi chạy đến nhường nào đi chăng nữa——</p>
+
+  <p>Nói cho cùng thì.</p>
+  <p>Ngay từ đầu, tôi đã——chẳng hề chấp niệm với việc tự mình chạy……</p>
+  <p>À thì, nếu có thể, tôi cũng từng nghĩ mình muốn tự thân chạm tới đỉnh cao đó——nhưng mà.</p>
+  <p>Cảm xúc ấy hoàn toàn không mãnh liệt đến vậy.</p>
+  <p>Ngay từ thời còn chạy được, vì mục đích nghiên cứu, thậm chí tôi còn từng hy sinh đôi chân mình để thu thập dữ liệu cho Uma Musume khác——cho Kế hoạch B.</p>
+  <p>Nó vốn là thứ chẳng mấy quan trọng đến mức ấy.</p>
+
+  <p>Chẳng có giải đấu trọng điểm nào nhất định phải đoạt lấy, cũng chẳng có đối thủ nào khao khát phải vượt qua… Một kẻ không mang ước mơ hay mục tiêu gì với bản thân các cuộc đua như tôi.</p>
+  <p>Việc vừa bám víu vào một khả năng gần như bằng không, vừa tiếp tục thu thập những dữ liệu tuyệt vọng của chính mình, rồi lại kiên trì phục hồi chức năng——</p>
+  <p>Thật sự quá đỗi tàn nhẫn.</p>
+
+  <div class="scene-break" aria-hidden="true">◇</div>
+
+  <p>Ngay sau khi Tenno Sho (Mùa Xuân) vừa khép lại. Trên chuyến tàu cao tốc Shinkansen trở về, tôi đã bày tỏ nguyện vọng của mình với Tachyon-san.</p>
+  <p class="dialogue">「Tôi muốn… thử sức ở giải Khải Hoàn Môn.」</p>
+  <p class="dialogue">「Về phía tôi thì… nói thật là không ổn chút nào.」</p>
+
+  <p>Tachyon-san nhăn mặt đầy khó xử.</p>
+  <p class="dialogue">「Trước hết, Cafe. Cậu nhìn lại xem, bây giờ cậu… chẳng phải đang tả tơi lắm rồi sao?」</p>
+  <p>Tenno Sho (Mùa Xuân). Cuộc đua G1 có cự ly dài nhất.</p>
+  <p>Quả thực tôi đang vô cùng mệt mỏi.</p>
+  <p>Cả phổi, cả đôi chân, cả móng chân——dù đã nghỉ ngơi một chút, hiện tại toàn thân tôi vẫn có cảm giác như đang rệu rã kêu cót két.</p>
+  <p>——Thế nhưng.</p>
+  <p>Đúng vậy——giải Khải Hoàn Môn, nơi tôi từng đánh mất cả sự nghiệp đua lẫn 『Người Bạn』 cùng một lúc.</p>
+  <p>Tôi muốn một lần nữa thách thức điều mà bản thân trong quá khứ đã không thể hoàn thành.</p>
+
+  <p>——May mắn thay, tôi của hiện tại đã có khoa học của Tachyon-san.</p>
+  <p>Tôi muốn nhìn thấy tương lai của chính mình, một tương lai mà tôi chưa từng biết đến.</p>
+  <p class="dialogue">「Bình thường trạng thái đã như vậy rồi. Cả việc viễn chinh lẫn bản thân giải Khải Hoàn Môn đều tạo gánh nặng khủng khiếp lên cơ thể lắm đấy……」</p>
+
+  <p>Sau Tenno Sho (Mùa Xuân) là giải Khải Hoàn Môn.</p>
+  <p>——Tình cảnh này giống hệt như khi đó.</p>
+  <p>Giống hệt Tachyon-san sau giải Yayoi Sho, đã tích tụ tổn thương ngay trên sân khấu Satsuki Sho——</p>
+  <p>Phải chăng cậu ấy đang nhìn thấy hình bóng của chính mình nơi tôi?</p>
+  <p class="dialogue">「…………Nhưng mà.」</p>
+
+  <p>Dẫu vậy, tôi vẫn không muốn bỏ cuộc. Nỗi uất ức đó——nỗi đau buồn đó.</p>
+  <p>Cơ hội để làm lại đang bày ra ngay trước mắt tôi rồi.</p>
+
+  <p>Nếu lúc này tôi chạy trốn khỏi thử thách, chẳng khác nào tôi cũng đang chạy trốn khỏi chính bản thân mình.</p>
+  <p>Từ nay về sau, tôi sẽ mãi mãi… phải hối hận.</p>
+
+  <p>——Tachyon-san, xin cậu hãy hiểu cho tôi.</p>
+  <p>Xin hãy hiểu cho khát khao được chạy này…</p>
+  <p>Riêng giải Khải Hoàn Môn lần này, bằng mọi giá… tôi nhất định phải chạy…</p>
+  <p>Tôi khẽ mở lời.</p>
+  <p class="dialogue">「Nếu có khoa học của Tachyon-san, tôi nghĩ mình sẽ ổn thôi… Trước đây, chẳng phải cậu cũng từng nói thế sao?」</p>
+  <p class="dialogue">「Dự đoán rủi ro cũng là một phần của khoa học đấy nhé? Quyết định của cậu là liều lĩnh.」</p>
+  <p>……Tachyon-san để lộ một biểu cảm mà tôi chưa từng thấy bao giờ.</p>
+  <p>Cậu ấy nhún vai như thể có chút bất lực, khẽ mỉm cười——</p>
+  <p>Nhưng chỉ riêng sâu trong đáy mắt ấy là đang dao động dữ dội.</p>
+  <p>——Tachyon-san đang lo nghĩ cho tôi.</p>
+  <p>Lúc nào cũng vậy, cậu ấy luôn giấu kín lòng mình sau một thái độ vụng về.</p>
+
+  <p>Cảm xúc của cậu ấy truyền đến tận tim tôi, nhưng tôi cũng không thể bẻ cong ý chí của bản thân… Tôi hít một hơi thật sâu.</p>
+  <p>『Người Bạn』 đứng từ trên cao nhìn xuống hai chúng tôi bằng ánh mắt lạnh lẽo vô cảm.</p>
+  <p>Huấn luyện viên thì đang ngủ say ở ghế sát cửa sổ.</p>
+
+  <p class="dialogue">「Để xem nào. Với tình trạng hiện tại của cậu thì… khá lắm cũng chỉ ngăn được chấn thương chí mạng thôi. Đáng tiếc là… tôi không thể bảo vệ cậu một cách hoàn hảo được. Chắc chắn cậu sẽ cần nghỉ dưỡng và phục hồi chức năng một thời gian dài. Tôi chỉ là… không muốn cơ thể cậu phải chịu thêm gánh nặng nào nữa mà thôi.」</p>
+  <p>Tấm lòng của Tachyon-san khiến tôi thật sự rất vui.</p>
+
+  <p class="dialogue">「……Không sao đâu ạ. Dù có không thắng được, dù chân có bị đau… tôi nghĩ mình vẫn có thể đứng dậy và thách thức thêm lần nữa……」</p>
+  <p class="dialogue">「Việc trở lại sau chấn thương cũng đủ đau đớn lắm rồi. Dù có cố gắng vượt qua đến mức ấy, một đôi chân đã từng vỡ vụn——sẽ cứ thế tái phát hết lần này đến lần khác. Cậu thật sự muốn ôm lấy nỗi bất an chẳng biết khi nào tai họa sẽ ập tới mà tiếp tục chạy trong bóng tối hay sao?」</p>
+  <p>——Chính vì sự dịu dàng ấy khiến tôi hạnh phúc đến thế.</p>
+  <p>Tôi muốn cậu được nhìn thấy một tôi không bao giờ bỏ cuộc.</p>
+
+  <p class="dialogue">「……Tôi đã hỗ trợ cậu suốt thời gian qua đâu phải vì những chuyện như thế này.」</p>
+  <p>Lời phản bác của Tachyon-san hoàn toàn có lý. Thế nhưng… không sao đâu.</p>
+
+  <p class="dialogue">「Nếu như, chỉ là vạn nhất thôi, có không thể chạy lại được nữa. Có đánh mất 『Người Bạn』 đi chăng nữa… tôi nhất định cũng sẽ vượt qua được.」</p>
+  <p>Tôi nhìn thẳng vào mắt Tachyon-san.</p>
+
+  <p class="dialogue">「Tại sao……」</p>
+  <p>Tachyon-san hơi lớn tiếng, nhưng rồi để ý đến những hành khách xung quanh nên lại hạ giọng xuống.</p>
+
+  <p class="dialogue">「Tại sao cậu lại có thể… mạnh mẽ đến nhường ấy chứ?」</p>
+  <p>Và rồi,</p>
+  <p class="dialogue">「……Để sau này, chỉ hai chúng ta thôi, hãy nói chuyện thật kỹ nhé.」</p>
+  <p>Nói xong câu đó, cậu ấy lặng lẽ khép mắt lại.</p>
+</section>
+
+<section class="chapter" id="ch-05">
+  <h2 class="chapter-title"><span class="chapter-num">Chương V</span><span class="chapter-sub">Cái giá phải trả</span></h2>
+
+  <p class="opening">Chuyện xảy ra vào ngày hôm sau khi chúng tôi từ Kyoto trở về Học viện sau giải Tenno Sho (Mùa Xuân).</p>
+  <p>Tôi và Tachyon-san cùng ngồi trên chiếc ghế sofa trong phòng chuẩn bị thí nghiệm cũ. Đúng như nguyện vọng của Tachyon-san, chỉ có hai chúng tôi trò chuyện riêng với nhau.</p>
+
+  <p>Thật trùng hợp làm sao, bố cục này lại giống hệt khung cảnh ngày nào——nếu xét theo dòng thời gian thì là một tương lai sau hiện tại——khi hai chúng tôi lúc trưởng thành từng ngồi cạnh nhau.</p>
+  <p>Nghĩ lại thì, hai đứa chúng tôi hiếm khi nào ngồi xuống trò chuyện nghiêm túc với nhau như thế này.</p>
+
+  <p>Tachyon-san ôm chặt chiếc gối tựa, hai tay cứ bóp bóp lớp bông bên trong lún xuống, dáng vẻ có phần bồn chồn bất an.</p>
+  <p>Cậu ấy tỏ ra đang đắn đo về những điều mình sắp nói ra.</p>
+  <p>Và rồi——như thể đã hạ quyết tâm điều gì đó, cậu ấy mở lời.</p>
+  <p>Đó là một chủ đề quá đỗi đột ngột.</p>
+
+  <p class="dialogue">「Đây chỉ là giả thuyết của tôi thôi nhưng——phải chăng cậu đến từ tương lai?」</p>
+  <p>Tim tôi đập thịch một nhịp.</p>
+  <p>Đúng vậy. Hay không phải đâu. Tôi đều không thể nào thốt ra được.</p>
+  <p class="dialogue">「Tại sao cậu lại nghĩ như thế?」</p>
+  <p class="dialogue">「Bởi vì cậu trưởng thành hơn Cafe mà tôi biết rất nhiều.」</p>
+  <p class="dialogue">「…………」</p>
+  <p>Bị nhìn thấu mất rồi.</p>
+
+  <p>Phải làm sao đây. Bị nói trúng tim đen, tôi cứng họng không biết đáp lại thế nào. Rõ ràng tôi đã biết rất rõ khả năng quan sát nhạy bén của Tachyon-san, vậy mà tôi vẫn chưa lường hết được sao.</p>
+
+  <p class="dialogue">「Có phải vì ở giải Khải Hoàn Môn mọi chuyện không suôn sẻ, nên cậu mới quay về để làm lại từ đầu không?」</p>
+  <p class="dialogue">「……Không phải đâu…………」</p>
+  <p>……Là vì cậu đấy.</p>
+  <p>Đúng vậy——là vì… Tachyon-san.</p>
+  <p>Chuyện giải Khải Hoàn Môn chẳng qua chỉ là do tôi nổi lòng tham mà thôi.</p>
+  <p>Tôi biết rõ mà… Sự ích kỷ của tôi đang khiến Tachyon-san phải khổ sở…</p>
+  <p class="dialogue">「Nếu cậu tỏ ra vẻ mặt như vậy… thì chuyện viễn chinh, tôi sẽ suy nghĩ lại thêm một chút nữa.」</p>
+  <p>Nghe thấy thế, Tachyon-san thở phào một hơi như trút được gánh nặng——nhưng có vẻ như vấn đề chính mà cậu ấy muốn nói lại là chuyện khác.</p>
+
+  <p class="dialogue">「Chuyện hủy bỏ viễn chinh thì tốt quá rồi. Nhưng thứ tôi muốn hỏi không phải là chuyện đó. Mà khoan, Cafe. Cậu thật sự đã vượt thời không để tới đây sao?」</p>
+  <p class="dialogue">「À thì… đúng là như vậy.」</p>
+  <p>Tachyon-san mở to mắt kinh ngạc.</p>
+  <p>Và rồi,</p>
+  <p class="dialogue">「Ra vậy… tôi vốn chỉ định nói đùa một nửa thôi, không ngờ… quả nhiên vẫn tồn tại một thế giới huyền bí…! Ra là vậy…」</p>
+  <p>Cậu ấy lẩm bẩm như thế, rồi sau một nhịp hít thở, Tachyon-san tiếp tục câu chuyện.</p>
+
+  <p class="dialogue">「Cafe, chuyện cậu biết trước tương lai mình sẽ dính chấn thương là thật sao?」</p>
+  <p class="dialogue">「……Vâng. Đó là chuyện tôi đã từng trải qua… Ngay tại giải Khải Hoàn Môn…」</p>
+  <p>Tachyon-san siết chặt chiếc gối trong tay. Cậu ấy quay mặt đi chỗ khác nên tôi không thể nhìn thấy biểu cảm của cậu ấy.</p>
+  <p>——À, hôm nay hiếm hoi lắm cậu ấy mới dễ đoán đến thế này.</p>
+  <p>Một lát sau, Tachyon-san khẽ nói tiếp: điều tôi muốn hỏi là thế này.</p>
+
+  <p class="dialogue">「Đã từng trải qua chuyện khủng khiếp đến mức đó, tại sao cậu vẫn có thể hướng về phía trước mà tiếp tục chạy? Tại sao cậu vẫn muốn thử thách thêm lần nữa?」</p>
+
+  <p>……Dù có bị hỏi như vậy, thật khó để diễn tả thành lời.</p>
+  <p class="dialogue">「Cảm xúc đó, niềm đam mê đó bắt nguồn từ đâu? Là từ 『Người Bạn』 sao? Dạo gần đây… hình như cậu chẳng mấy khi nhắc đến 『Người Bạn』 nữa.」</p>
+  <p>……Ra là thế. Quả nhiên trong lòng Tachyon-san lúc này vẫn chưa có niềm đam mê đó.</p>
+  <p class="dialogue">「Tôi không nghĩ câu trả lời của mình sẽ giúp ích được gì đâu nhưng…」</p>
+  <p>Khi vừa đặt chân đến dòng thời gian này, tôi vốn đã đánh mất “niềm đam mê” ấy.</p>
+  <p>Và động lực giúp tôi tìm lại được nó chính là——</p>
+
+  <p class="dialogue">「Là vì tôi muốn thay đổi tương lai của cậu.」</p>
+  <p>Tachyon-san nhìn sang tôi với vẻ đầy khó hiểu.</p>
+  <p>——Tôi không biết mình có nên nói ra những điều này hay không. Thế nhưng, những tâm tư bấy lâu nay tôi luôn muốn nói mà chẳng thể thốt thành lời cứ thế ập đến như những con sóng dữ.</p>
+  <p>Chẳng còn tâm trí đâu mà suy tính nữa… cảm xúc hóa thành lời nói, nối đuôi nhau tuôn trào. Chủ đề câu chuyện cũng trở nên rối tung cả lên rồi.</p>
+  <p class="dialogue">「Tachyon-san lúc nào cũng… tự mình ôm đồm lấy mọi thứ. Tự mình gánh chịu, rồi tự mình từ bỏ… Đúng là những vấn đề mà cậu đang phải đối mặt, cho dù có đem kể với người xung quanh… có khi cũng chẳng giải quyết được gì.」</p>
+  <p>Thế nên, tôi hoàn toàn không có ý trách móc cậu.</p>
+
+  <p class="dialogue">「Thế nhưng, chính những sự từ bỏ ấy lại chồng chất lên nhau ở tương lai… để rồi cậu…」</p>
+  <p>Bị nhấn chìm trong nỗi cô độc và hối hận.</p>
+  <p>Đánh mất cả ý nghĩa của cuộc sống.</p>
+  <p>Người mà tôi hằng ngưỡng mộ, khi nghĩ rằng mình có lẽ chẳng còn sống được bao lâu nữa, lại thốt lên rằng 「Rốt cuộc tôi được sinh ra trên đời này để làm gì cơ chứ」.</p>
+  <p>Dù được biết bao nhiêu người yêu quý, nhưng vì chẳng thể tự mình chấp nhận bản thân nên cậu ấy cũng chẳng thể nào đón nhận lấy tình cảm ấy.</p>
+  <p class="dialogue">「Này… Cafe. Cậu có sao không vậy?」</p>
+  <p>Không kìm nổi nước mắt, tôi thu mình lại nức nở; Tachyon-san liền vòng tay ôm lấy bờ vai tôi.</p>
+
+  <p class="dialogue">「Tôi của tương lai tuyệt vọng đến mức khiến cậu phải bật khóc cơ à? ……Nghe đáng sợ thật đấy.」</p>
+  <p>Rồi cậu ấy lại thốt ra một câu nghe có phần ngô nghê đến lạ.</p>
+  <p>Tachyon-san này vẫn chưa hề biết đến nỗi hối hận của tương lai. Một Tachyon-san đáng yêu vẫn còn vương nét ngây thơ. Khi so sánh với hình ảnh Tachyon-san trưởng thành đầy yếu ớt kia, sự tương phản đó khiến lòng tôi trào dâng một nỗi yêu thương khôn xiết.</p>
+
+  <p>Tachyon-san khẽ vuốt ve bờ vai đang run rẩy của tôi.</p>
+  <p class="dialogue">「………………」</p>
+  <p>Trước hơi ấm ấy, cảm xúc trong tôi bỗng chốc chao đảo.</p>
+
+  <p class="dialogue">「……Đừng chạm vào tôi nhiều quá mà……」</p>
+  <p class="dialogue">「Cái…! Nói thế có quá đáng lắm không hả?」</p>
+
+  <p>Miệng lầm bầm trách móc rằng người ta đã có lòng an ủi rồi mà sao lại lạnh lùng thế chứ…, Tachyon-san chẳng giấu nổi vẻ hụt hẫng. Trông đáng yêu vô cùng.</p>
+  <p>Bởi vì… nếu cứ cảm nhận rõ rệt hơi ấm cơ thể cậu đến thế này… thì khao khát muốn được chạm vào, muốn được ôm chặt lấy cậu——sẽ chẳng thể nào kìm nén được nữa mất.</p>
+
+  <p>Tôi thật sự yêu thích con người này những lúc như thế đến không chịu nổi.</p>
+
+  <p>Một thiên tài xa vời khó gần, ngày thường chẳng ai đoán nổi đang suy nghĩ điều gì.</p>
+  <p>Vậy mà thực ra cậu ấy cũng là một sinh vật đồng loại biết buồn biết vui như bao người khác——cảm giác ấy khiến tôi thấy cậu gần gũi biết bao.</p>
+  <p>Ngay khoảnh khắc đó, tôi chợt bừng tỉnh.</p>
+  <p>——Đúng rồi. Tachyon-san cũng giống như tôi, là một Uma Musume——</p>
+  <p>Từ trước đến nay vẫn luôn giống như tôi… Cũng biết lo âu, biết cười, biết lúng túng——biết hối hận mà bật khóc, và khi bất lực chẳng còn cách nào khác… thì sẽ từ bỏ.</p>
+  <p>Cậu ấy vốn chỉ là một Uma Musume bình thường như thế mà thôi.</p>
+
+  <p>——Rõ ràng tôi vẫn luôn dõi theo cậu bấy lâu nay.</p>
+  <p>Tại sao cho đến tận bây giờ tôi mới nhận ra điều đó chứ.</p>
+
+  <p>Tachyon-san.</p>
+  <p class="dialogue">「Trước khi từ bỏ bất cứ điều gì… cho dù là chuyện gì đi nữa, kể cả những nỗi phiền muộn chẳng có lời giải đáp——cậu có thể chia sẻ với tôi được không?」</p>
+  <p>……Rốt cuộc, có lẽ tôi của hiện tại không có đủ sức mạnh để giúp Tachyon-san quay lại đường đua.</p>
+  <p>Cũng có thể Tachyon-san này rồi sẽ lại nhận ra ở tương lai rằng 「lẽ ra mình phải tự mình chạy mới đúng」 để rồi hối hận.</p>
+  <p>Dẫu vậy, tôi vẫn nghĩ rằng việc một mình ôm lấy tất cả rồi từ bỏ mọi thứ là không đúng chút nào.</p>
+  <p class="dialogue">「Tôi sẽ luôn… chừng nào cậu còn chưa chán ghét tôi, tôi sẽ mãi ở bên cạnh cậu. Dù ở bất kỳ tương lai nào, bất kỳ thế giới nào, tôi nhất định sẽ trở thành sức mạnh của cậu.」</p>
+  <p>Rõ ràng tôi đã bảo đừng chạm vào rồi mà…</p>
+  <p>Tachyon-san vẫn cứ nhẹ nhàng vuốt ve bờ vai và tấm lưng tôi suốt một lúc lâu.</p>
+  <p>Rõ ràng tôi mới là người muốn an ủi cậu cơ mà. Đôi bàn tay dịu dàng ấy lại đang lo lắng cho tôi đang khóc.</p>
+  <p>……Xin cậu dừng lại đi…</p>
+
+  <p>Cũng tại cậu cứ làm như thế nên…</p>
+  <p>Từ hơi ấm truyền qua bàn tay mảnh khảnh mềm mại ấy, niềm yêu thương dành cho cậu, và cả——</p>
+  <p>Cơn xung động trong lòng tôi cứ thế trào dâng không sao ngăn lại nổi.</p>
+
+  <p>——Ôi, không xong rồi.</p>
+  <p>Suốt bao nhiêu năm trời.</p>
+  <p>Lý trí vốn luôn căng như dây đàn của tôi, rốt cuộc đã sụp đổ.</p>
+
+  <p>Tôi từng nghĩ cậu là vầng ánh sáng vàng kim mãi mãi chẳng thể chạm tới.</p>
+  <p>Tôi từng khao khát muốn… cướp lấy thứ ánh hào quang huyền bí ấy của cậu.</p>
+  <p>——Thế nhưng, cậu cũng chỉ là một Uma Musume bình thường mà thôi.</p>
+  <p>Tôi chỉ muốn xác nhận điều đó thôi…</p>
+
+  <p>Tôi có phần mạnh bạo nắm lấy cánh tay Tachyon-san… rồi ép cơ thể cậu ấy vào thành ghế sofa. Một tư thế như thể tôi đang đè phủ lên người cậu ấy.</p>
+  <p class="dialogue">「Khoan đã……」</p>
+  <p>Tôi cứ thế ôm chặt lấy cậu ấy——cảm nhận lấy hơi ấm và xúc giác từ cơ thể ấy. Đôi chân quấn lấy nhau, gò má và lồng ngực kề sát. Hơi thở sống động phả thẳng lên cổ tôi.</p>
+  <p>Từ tấm lưng mảnh mai, mái tóc mềm mượt, cho đến vòng eo thon gọn. Tôi nhận ra… cậu ấy là một tồn tại có thể dễ dàng nằm gọn trong vòng tay tôi. Trước dáng vẻ yếu ớt gần như chẳng hề kháng cự ấy, nỗi hối hận bỗng ập tới trong lòng tôi.</p>
+
+  <p>——Ôi, thế này thì… chắc chắn bị cậu ấy ghét mất rồi.</p>
+  <p>Nước mắt lại tuôn rơi. Chỉ vì một phút bốc đồng theo cảm xúc mà tôi lại làm ra chuyện ích kỷ thế này… Sau này tôi biết phải đối mặt với cậu ấy thế nào đây…</p>
+
+  <p>Thế nhưng, Tachyon-san——lại nhẹ nhàng vòng tay ôm lấy tấm lưng đang cuộn tròn của tôi, rồi khẽ vuốt lên gò má tôi như muốn lau đi những giọt nước mắt. Ánh mắt hai chúng tôi giao nhau. Cậu ấy đang khẽ mỉm cười. Chẳng hề có chút tức giận hay cự tuyệt nào.</p>
+
+  <p>Tôi bất giác đỏ bừng mặt vì xấu hổ. Không phải cậu ấy không kháng cự, mà chỉ là cậu ấy đang bao dung đón nhận tôi mà thôi…</p>
+
+  <p>Tachyon-san cứ thế vừa vuốt ve mái tóc tôi… vừa vụng về, nhưng lại vô cùng dịu dàng, đặt một nụ hôn lên vệt nước mắt trên má tôi. Và rồi, cậu ấy——quấn lấy chiếc đuôi của tôi…</p>
+  <p>Dành cho một kẻ vừa hành xử thô bạo và quá đáng như tôi——</p>
+
+  <p>So với những lời lẽ rắc rối đầy lý thuyết, đôi môi ấy lại giỏi truyền đạt tâm ý hơn gấp vạn lần. Xúc cảm mềm mại cùng nhịp thở đầy nâng niu, quan tâm.</p>
+  <p>——À. Chỉ bấy nhiêu thôi cũng đủ để tôi hiểu trọn vẹn rằng bấy lâu nay con người này vẫn luôn nghĩ gì về mình.</p>
+
+  <p>Tại sao hai chúng tôi lại không chịu thành thật với nhau sớm hơn một chút chứ.</p>
+  <p>Cảm nhận được niềm đam mê nồng nhiệt của cậu lan tỏa đến tận đầu chiếc đuôi đang quấn chặt lấy nhau… cảm xúc trong tôi cũng trào dâng không cách nào ngăn lại nổi.</p>
+  <p>Và rồi, với gương mặt hơi ngượng ngùng… chúng tôi nhìn vào mắt nhau, cùng mỉm cười.</p>
+
+  <div class="scene-break" aria-hidden="true">◇</div>
+
+  <p>Tôi không biết ở tương lai đã xảy ra chuyện gì, nhưng lẽ nào lại có biến cố đau buồn đến nhường ấy sao. Một điều gì đó còn sâu sắc hơn cả việc Cafe không thể chạy được nữa và đánh mất 『Người Bạn』——đã xảy ra với tôi.</p>
+  <p>Thật chẳng muốn nghĩ tới chút nào…</p>
+  <p>——Bỗng nhiên.</p>
+  <p>Cafe nắm lấy cánh tay tôi, ép mạnh tôi vào lưng ghế sofa.</p>
+  <p>Giống như kiểu kabe-don vậy. Dù sau lưng tôi chẳng phải là tường.</p>
+
+  <p class="dialogue">「Khoan đã……」</p>
+  <p>Tôi cứ thế bị Cafe ôm chặt vào lòng. Cậu ấy luồn tay qua mái tóc tôi, rồi vòng tay ôm lấy eo và lưng tôi.</p>
+  <p>Niềm đam mê mãnh liệt truyền qua hơi ấm cơ thể ấy——rõ ràng chẳng phải là cử chỉ thân mật giữa những người bạn bình thường.</p>
+  <p>Chẳng lẽ chúng tôi ở tương lai lại có mối quan hệ như thế này sao——?</p>
+  <p>Nhưng mà… đúng thế. Chẳng có gì lạ cả.</p>
+  <p>Ánh mắt mà Cafe hướng về phía tôi, lúc nào cũng mang theo sức nóng nồng nhiệt.</p>
+  <p>Và điều đó——với tôi cũng hoàn toàn giống hệt như vậy.</p>
+  <p>Cô ấy, người mang một thế giới quan hoàn toàn khác biệt.</p>
+  <p>Ngay từ cái nhìn đầu tiên, tôi đã nảy sinh một sự hứng thú không tài nào cưỡng lại được.</p>
+  <p>Cuộc gặp gỡ của chúng tôi không phải ở Học viện——</p>
+  <p>Mà là từ rất lâu trước đó. Chuyện từ thuở còn thơ bé.</p>
+  <p>Cô ấy lại học cùng lớp với tôi. Tôi từng vui mừng nghĩ rằng đó là cuộc tái ngộ định mệnh… thế nhưng lại cứ liên tục bị cậu ấy đối xử lạnh nhạt, kéo dài cho đến tận bây giờ.</p>
+  <p>Tôi vốn luôn cố tách bạch giữa sự hứng thú dành cho một đối tượng nghiên cứu và tình cảm cá nhân.</p>
+  <p>Nhưng rốt cuộc, đối với Cafe, hai thứ ấy đã sớm hòa lẫn vào nhau chẳng thể nào lừa dối bản thân được nữa.</p>
+  <p>Cafe vẫn ôm chặt lấy tôi trong vòng tay, và rồi lại bật khóc.</p>
+
+  <p>——Tại sao cậu ấy lại khóc nhỉ?</p>
+  <p>Tôi không sao hiểu hết được nỗi buồn của cậu ấy.</p>
+  <p>——Cậu ấy đã sống nhiều hơn tôi biết bao nhiêu năm.</p>
+  <p>Chắc hẳn cậu ấy đã phải nếm trải vô vàn nỗi đau buồn rồi.</p>
+  <p>Tôi cứ ngỡ Cafe đã trưởng thành và trở nên mạnh mẽ hơn——hóa ra chỉ là tôi hiểu lầm.</p>
+  <p>Chắc chắn chỉ là cậu ấy đã trở thành người lớn mà thôi.</p>
+  <p>Và kẻ khiến Cafe phải khóc thương tâm đến thế này——lại chính là tôi của tương lai.</p>
+  <p>Nghĩ đến đó, tôi bỗng thấy bực bội trong lòng.</p>
+  <p>Tôi vòng tay ra sau lưng Cafe, khẽ ôm lấy cậu ấy.</p>
+  <p>Cafe à. Đừng vì một kẻ vô dụng như thế mà khóc nữa.</p>
+  <p>Tôi khẽ vuốt lên gò má ướt đẫm nước mắt. Mặt mũi trông tèm lem cả rồi.</p>
+  <p>——Thay vì kẻ đó, hãy nhìn tôi của hiện tại đi.</p>
+
+  <p>Tôi vuốt ve mái tóc Cafe. Cảm giác mềm mại hệt như đang vuốt ve một chú mèo đen vậy.</p>
+  <p>Tôi đặt một nụ hôn lên gò má còn ướt lệ ấy. Tôi không còn cố tình che giấu hay dối gạt cảm xúc của mình nữa. Tôi quấn chiếc đuôi của mình vào đuôi cậu ấy. Liệu Cafe có từng làm những chuyện như thế này với tôi của tương lai không nhỉ? Nếu đúng là vậy, tôi ghét lắm——</p>
+  <p>Phải là Cafe của riêng tôi thì mới được, nếu không tôi chẳng chịu đâu…</p>
+  <p>Chẳng mấy chốc, chiếc đuôi của cậu ấy khẽ vuốt ve đáp lại. Cử chỉ ngây ngô e ấp ấy khiến lòng tôi có chút nhồn nhột——</p>
+
+  <p>——Nếu tôi của tương lai sẽ làm cậu phải khóc, thì cái tương lai đó… không đến nữa cũng được nhỉ.</p>
+  <p>Tôi đã thầm nghĩ như thế.</p>
+
+  <div class="scene-break" aria-hidden="true">◇</div>
+
+  <p>Tôi nhận ra điều bất thường ngay lúc định mở cánh cửa phòng chuẩn bị thí nghiệm cũ để trở về ký túc xá.</p>
+  <p class="dialogue">「Tachyon-san, cánh cửa này… không mở được…」</p>
+  <p>Tôi dồn sức kéo thử, nhưng vô ích.</p>
+  <p>Không phải kiểu cửa bị kẹt hay do ai đó vô tình khóa trái từ bên ngoài.</p>
+  <p>Cánh cửa vốn dĩ như bị dán chặt vào bức tường, chẳng hề nhúc nhích lấy một phân. Hệt như một phông nền sân khấu chỉ vẽ hình cánh cửa lên tường vậy.</p>
+  <p>Tôi lập tức hiểu ra. Đây là một hiện tượng siêu nhiên thường thấy.</p>
+  <p class="dialogue">「Cuối cùng thì tôi cũng sắp được gặp ma rồi sao!」</p>
+  <p>……Phía sau lưng tôi, Tachyon-san reo lên bằng giọng the thé đầy phấn khích.</p>
+  <p>Bầu không khí lãng mạn ban nãy tan tành hết cả rồi.</p>
+
+  <p class="dialogue">「Haizz. Không phải chuyện gì cũng là do ma làm đâu ạ…」</p>
+  <p class="dialogue">「Xì, đối với tôi thì thứ nào cũng như nhau cả thôi!」</p>
+  <p>Hồi mới gặp nhau, rõ ràng cậu ấy còn nói nào là chẳng hứng thú gì với 『Người Bạn』, nào là não tôi bị lỗi rồi nên muốn giải phẫu ra xem. Vậy mà đến bây giờ trông chẳng khác nào một kẻ mê mẩn chuyện tâm linh cả.</p>
+  <p>Tôi vén tấm rèm cửa lên. Bên ngoài “chẳng có gì cả”.</p>
+  <p>Chỉ có một màn bóng tối——trải dài vô tận.</p>
+
+  <p>Nỗi sợ hãi bản năng lập tức xâm chiếm lấy tôi. Nơi này khác hẳn với dị không gian mọi khi. Cả căn phòng này đang dần tan chảy vào khe nứt thời không lạnh lẽo và đáng sợ kia…</p>
+  <p>Tôi chợt nhớ lại lời cảnh báo của 『Người Bạn』 khi tôi vừa đặt chân đến đây.</p>
+
+  <p>——Việc vượt qua thời không để thay đổi định mệnh. Đó là một hành vi cực kỳ nguy hiểm, có khả năng cao sẽ khiến toàn bộ dòng thế giới mà tôi đang hiện diện bị xóa sổ hoàn toàn.</p>
+
+  <p>——Hơn nữa, thời không vốn bất ổn, ngay cả bản thân tôi cũng chẳng biết chuyện gì sẽ xảy ra. Có thể tôi sẽ mất đi ký ức. Cũng có thể sự tồn tại của tôi sẽ tan biến.</p>
+  <p>Ra là vậy… đây chắc chắn là cái giá phải trả cho việc tôi tự ý muốn thay đổi thế giới.</p>
+  <p>——Là vì tôi đã lỡ kể ra chuyện của tương lai sao?</p>
+  <p>——Hay vốn dĩ ngay từ đầu đã có một giới hạn thời gian rồi?</p>
+  <p>Nơi khóe mắt, đường nét đôi bàn tay tôi cũng trở nên mờ nhòa——bắt đầu tan chảy ra.</p>
+  <p>Xin lỗi cậu, rõ ràng tôi vừa mới hứa sẽ ở bên cạnh cậu… vậy mà có lẽ tôi không thể giữ lời được nữa rồi. Ít nhất thì——</p>
+
+  <p class="dialogue">「Xin đừng kéo Tachyon-san vào chuyện này……」</p>
+  <p>Ngay cả câu nói ấy, tôi cũng không biết liệu nó có kịp thành hình cho đến âm tiết cuối cùng hay không.</p>
+  <p>Phòng chuẩn bị thí nghiệm cũ thân thuộc méo mó tan chảy ra, Tachyon-san đang gào gọi điều gì đó về phía tôi. Nếu cậu được bình an vô sự——thì nhất định phải biết dựa dẫm vào mọi người đấy nhé. Xung quanh cậu có biết bao nhiêu người yêu quý cậu. Không phải tôi cũng được. Thế nhưng, nếu vai trò ấy… thuộc về tôi thì tốt biết mấy. Dù dưới bất kỳ hình thức nào, tôi vẫn luôn muốn được ở bên cạnh cậu.</p>
+  <p>Thời không, sụp đổ.</p>
+</section>
+
+<section class="chapter" id="ch-06">
+  <h2 class="chapter-title"><span class="chapter-num">Chương VI</span><span class="chapter-sub">Gửi cậu ở thế giới bóng tối, nơi phía bên kia ánh sáng</span></h2>
+  <p class="dialogue">「Thứ tôi còn thiếu chính là một đối thủ. Nỗi chấp niệm muốn chiến thắng một ai đó cụ thể bằng chính đôi chân của mình. Vì thế, tôi sẽ lấy một 『Người Bạn』 hư cấu tên là Manhattan Cafe làm đối thủ, và cùng “cô ấy” hướng tới tận cùng của tốc độ!」</p>
+  <p class="opening">Trên đường đi ra ngoài trở về, khi tôi tuyên bố như vậy với Huấn luyện viên,</p>
+  <p class="dialogue">「Hả? Ừm……. Cố lên nhé……. Tôi sẽ cổ vũ cho cậu mà」</p>
+  <p>Huấn luyện viên vừa nói vậy với nụ cười gượng gạo, vừa vì không chú ý phía trước mà đập thẳng đầu vào cột điện.</p>
+  <p>Sao nhỉ. Việc bị một Huấn luyện viên vốn rõ ràng là kẻ điên rồ e dè né tránh thế này――cũng thấm đòn ra phết đấy.</p>
+  <p>Chưa dừng lại ở đó――</p>
+  <p class="dialogue">「Tachyon, ý cậu là không thèm để tôi vào mắt chứ gì? Hay là mới đập đầu vào đâu rồi? Hả?」</p>
+  <p>Tôi còn bị Pokke dồn ép hỏi tội. Thông tin này rò rỉ từ đâu ra thế không biết. Chắc là từ cái người Huấn luyện viên vừa đập đầu kia rồi.</p>
+  <div class="scene-break" aria-hidden="true">◇</div>
+  <p>Nhờ có cuốn sổ tay và Cafe, nghiên cứu về tốc độ của tôi cũng tiến triển vô cùng thuận lợi. Trong sổ có ghi lại một dáng chạy tôi chưa từng biết, giúp giảm thiểu gánh nặng lên đôi chân, và tôi đã điều chỉnh nó sao cho phù hợp với bản thân mình. Nếu chạy thế này thì ngay cả cự ly đường dài cũng chẳng còn là trở ngại nữa.</p>
+  <p>Có quá nhiều điều tôi chưa biết, quá nhiều nghiên cứu khiến lòng rạo rực đến mức không thể dừng lại được.</p>
+  <p>――À, nếu Cafe thực sự tồn tại, hẳn tôi sẽ thấy vui sướng lắm và cứ thế vừa chạy vừa tiếp tục nghiên cứu tốc độ mãi thôi!</p>
+  <p>Tôi đã nghĩ như vậy.</p>
+  <p>――Nếu vượt qua tận cùng của không-thời gian, liệu tôi có thể gặp được cậu không?</p>
+  <div class="scene-break" aria-hidden="true">◇</div>
+  <p>Kế hoạch thi đấu của tôi là thứ được Huấn luyện viên lập ra từ năm đầu tiên. Mà lại còn lên lịch cho tận ba năm.</p>
+  <p>Hầu hết trong số đó đều là các giải G1. Một Huấn luyện viên tân binh lại đi xếp lịch trình thế này cho một kẻ chưa có chút thành tích nào như tôi. Đúng là nực cười thật đấy.</p>
+  <p>Hạng Senior, giải Takarazuka Kinen.</p>
+  <p>Tôi định sẽ cùng Cafe chạy trên đường đua này.</p>
+  <div class="scene-break" aria-hidden="true">◇</div>
+  <p class="dialogue">「Tachyon-chan! Đối đầu với Tachyon-chan tuy đáng sợ lắm, nhưng mà được chạy cùng cậu tớ vui lắm đấy!」</p>
+  <p>Dantsu cũng góp mặt tại Takarazuka Kinen. Cô ấy bắt chuyện với tôi ở khu vực paddock.</p>
+  <p>Thể trạng của cô ấy――người đã chạy cùng tôi biết bao lần kể từ giải Satsuki Sho…… hôm nay khác hẳn mọi khi. Toàn thân cô ấy như đang gào lên rõ mồn một rằng: hôm nay tôi sẽ bung hết sức!</p>
+  <p class="dialogue">「Dantsu…… hôm nay có khi lại là một đối thủ đáng gờm đấy nhỉ」</p>
+  <p class="dialogue">「Tachyon-chaaan……!」</p>
+  <p>Nghe vậy, Dantsu đỏ bừng mặt, nở nụ cười như sắp khóc đến nơi.</p>
+  <p>Trông cô ấy có vẻ chẳng chút căng thẳng nào thế thôi, nhưng một khi đã bắt đầu chạy, khí thế ấy thực sự đáng sợ vô cùng.</p>
+  <p>Hễ tôi dùng chiến thuật bám tốp đầu để vượt lên trước, thì từ phía sau, khí thế ấy lại hòa cùng nhịp thở dồn dập mà áp sát――dẫu có muốn bỏ chạy cũng chẳng tài nào cắt đuôi nổi, cứ bám riết lấy không rời. Nói thế này thì hơi thất lễ, nhưng cảm giác hệt như mấy thực thể quái dị xuất hiện trong truyền thuyết đô thị vậy.</p>
+  <p>Có Dantsu, lại có cả Cafe. Xét về những đối thủ để cùng nhau sải bước thì chẳng còn gì để chê nữa. Đúng như ý nguyện của tôi rồi.</p>
+  <p>Và cả những người hâm mộ nữa. Trong lễ hội học viện, đã có biết bao nhiêu người tìm đến chỗ tôi.</p>
+  <p>Tôi vốn cứ nghĩ chỉ cần mình tự nghiên cứu một mình, hướng tới tận cùng tốc độ là đủ rồi thế nhưng…….</p>
+  <p>Một kẻ lập dị, một học sinh cá biệt――một người như tôi, vốn chẳng được ai thấu hiểu và suốt ngày chỉ toàn bị mắng mỏ, vậy mà lại có nhiều người cổ vũ cho bản thân tôi và cho cả nghiên cứu của tôi đến nhường này.</p>
+  <p>Hóa ra, bấy lâu nay tôi chưa bao giờ cô độc cả.</p>
+  <p>Nhận ra điều đó, trong lòng tôi dâng lên một cảm giác vừa có chút ngượng ngùng, lại vừa nhột nhạt khó tả…….</p>
+  <p>Tôi cũng muốn đáp lại sự kỳ vọng của người hâm mộ nữa.</p>
+  <p>Vậy nên, hôm nay――tôi sẽ làm được. Tôi có một niềm tin chắc chắn như thế.</p>
+  <div class="scene-break" aria-hidden="true">◇</div>
+  <p>Hiệu lệnh xuất phát vang lên.</p>
+  <p>Ngay khi quãng đường giữ nhịp kết thúc, 『Người Bạn』 từ làn trong vượt lên qua mặt tôi.</p>
+  <p>Một dáng chạy không có khối lượng, tựa như chiếc bóng vậy.</p>
+  <p>Tôi cũng lập tức tăng tốc bứt phá để vượt ngược lại “cô ấy”.</p>
+  <p>Từ phía sau――là tiếng thở của Dantsu. Gần lắm. Đang áp sát lại gần.</p>
+  <p>Phải đuổi kịp hơn nữa――</p>
+  <p>Phải bứt xa hơn nữa――</p>
+  <p>Vì cả người Huấn luyện viên đã tin tưởng tôi mà lập ra cái lịch trình thi đấu ngu ngốc đến phát cười kia nữa.</p>
+  <p>Vì cả biết bao người hâm mộ đã dành cho tôi những tiếng hò reo vang trời và luôn mỉm cười đến gặp tôi nữa.</p>
+  <p>Mạnh mẽ lên, đạp xuống mặt đất mạnh mẽ hơn nữa――</p>
+  <p>――Chợt, mọi âm thanh xung quanh tan biến hết.</p>
+  <p>Tôi đang chạy giữa một không gian tối đen như mực.</p>
+  <p>――Tôi đã vượt qua tốc độ âm thanh, vượt qua cả tốc độ ánh sáng rồi.</p>
+  <div class="scene-break" aria-hidden="true">◇</div>
+  <p>Khoảnh khắc tiếp theo, nơi đó đã hóa thành một thảo nguyên trải dài bất tận.</p>
+  <p>Bầu trời đêm xanh thẫm lấp lánh ánh sao điểm xuyết những đám mây lớn. Bên dưới là thảo nguyên xanh mướt.</p>
+  <p>Tôi biết khung cảnh này.</p>
+  <p>Nó giống hệt bức tranh tôi từng vẽ cho bài tập môn mỹ thuật trước đây, hiện vẫn đang treo trong phòng ở nhà bố mẹ tôi.</p>
+  <p>――Ngày xưa, tôi từng mơ một giấc mơ.</p>
+  <p>Giấc mơ thấy mình cứ thế tự do chạy giữa một thảo nguyên trống trải chẳng có gì cả như thế này.</p>
+  <p>Hóa ra…… chính là nơi này.</p>
+  <p>Và rồi――</p>
+  <p>Ở phía trước, có một bóng người đen thẫm.</p>
+  <div class="scene-break" aria-hidden="true">◇</div>
+  <p>Cafe lặng lẽ chạy song song bên cạnh tôi.</p>
+  <p>Bóng người ấy không hề xưng tên, nhưng tôi lập tức nhận ra đó chính là “cô ấy” mà tôi hằng mong được gặp. Bởi lẽ dáng chạy kia giống hệt như những gì đã được ghi chép trong cuốn sổ tay.</p>
+  <p class="dialogue">「Tôi đã luôn muốn được gặp cậu!」</p>
+  <p>Tôi cất lời gọi cô ấy.</p>
+  <p>Đây là một thế giới không hề có âm thanh――nhưng có lẽ vì đã siêu việt khỏi các định luật vật lý, nên tôi có cảm giác lời nói ấy vẫn truyền đi được dưới dạng ý niệm.</p>
+  <p class="dialogue">「……Tachyon-san. Tôi cũng đã luôn, luôn muốn được gặp cậu……」</p>
+  <p>Có vẻ như Cafe biết tôi là ai.</p>
+  <p>Quả nhiên, chủ nhân của cuốn sổ tay kia chính là tôi.</p>
+  <p>Cafe! Tôi cất tiếng gọi vang.</p>
+  <p class="dialogue">「Hãy cùng nhau chạy nữa đi, chạy nhiều hơn nữa! Rồi cả nghiên cứu nữa! Tôi và cậu sẽ cùng nhau làm nghiên cứu! Mãi mãi, hãy cùng nhau đi tìm kiếm những thế giới chưa ai biết đến! Hơn nữa――」</p>
+  <p>Hơn nữa――</p>
+  <p>Tôi đã bắt kịp, chạy ngang hàng với Cafe.</p>
+  <p>――Liệu có vượt qua được không đây.</p>
+  <p>Lẽ ra thể lực đã tiêu hao đi rất nhiều rồi, thế nhưng tôi chẳng hề cảm thấy đau đớn hay mệt mỏi chút nào.</p>
+  <p>Ở đó chỉ còn lại duy nhất niềm hưng phấn tột độ――</p>
+  <p>Ngay khoảnh khắc tôi thoáng nghĩ: mình vượt qua rồi sao?</p>
+  <p>――Vô số, vô vàn những hạt ánh sáng nhỏ bé không tài nào đếm xuể chồng chất lên nhau, nuốt chửng lấy cả tôi lẫn Cafe trong ánh sáng. Từng tia sáng một ấy trông hệt như những tâm tư, những nỗi niềm vậy.</p>
+  <p>――Ra là thế.</p>
+  <p>Chính bản thân những “tâm tư” này mới là ý nghĩa cho sự ra đời của chúng ta.</p>
+  <p>Và rồi――lần này, thứ ánh sáng ấy bắt đầu tản mát ra xung quanh. Sau khi ánh sáng rút đi, chỉ còn lại bóng tối. Giữa màn đêm đó, rất nhiều bức tranh đang xếp hàng nối tiếp nhau.</p>
+  <p>Nổi bật nhất trong số đó là một bức tranh lớn vẽ căn phòng chuẩn bị thí nghiệm cũ.</p>
+  <p>Tôi cùng với Cafe đã lao thẳng vào bên trong bức tranh ấy.</p>
+</section>
+
+<section class="chapter" id="ch-07">
+  <h2 class="chapter-title"><span class="chapter-num">Vĩ thanh</span><span class="chapter-sub">Epilogue</span></h2>
+  <p class="opening">Căn phòng chuẩn bị thí nghiệm cũ sắp có thêm một cư dân mới dọn đến.</p>
+  <p>Chính là Agnes Tachyon, kẻ nổi tiếng là học sinh cá biệt kia.</p>
+  <p>Tệ thật đấy……. Tuần trước Tachyon-san cũng vừa mới gây ra vụ nổ ầm ĩ trong lớp học xong. Chắc chắn căn phòng này cũng sẽ chẳng yên ổn nổi đâu.</p>
+  <p>Tachyon-san rất thích tôi, cứ hở ra là lại bám riết lấy tôi không tha. Đó cũng là một trong những chuyện khiến tôi thấy khó chịu vô cùng. Cậu ấy hết tò mò muốn xông vào “thế giới kỳ bí” mà tôi yêu thích, rồi lại quay sang phủ nhận nó……. Đó lại chính là giới hạn tối kỵ của tôi. Thế nhưng dù tôi có đối xử lạnh nhạt đến đâu đi nữa, cậu ấy vẫn cứ thản nhiên chạy nhảy tung tăng ngay giữa bãi mìn của tôi. Đúng là tệ hết sức…….</p>
+  <p>Và điều tệ hại nhất trên đời. Chính là――trong lúc bị bám theo như thế, chẳng biết từ bao giờ cả mọi người xung quanh lẫn Hội Học Sinh đều mặc định rằng tôi và Tachyon-san là đôi bạn thân thiết với nhau…….</p>
+  <p>Chính vì lẽ đó…… lá đơn xin「muốn có phòng thí nghiệm riêng」của Tachyon-san đã được phê duyệt với lý do:「……Căn phòng trống mà Manhattan Cafe đang sử dụng vừa khéo lại là phòng chuẩn bị thí nghiệm cũ nhỉ. Vậy hai em cứ dùng chung đi. Hai em vốn là đôi bạn rất “hiểu lý” nhau cơ mà? Đúng nghĩa phòng “lý hóa” luôn đấy」……. Còn tôi thì bị giao nhiệm vụ giám sát để Tachyon-san không làm ra chuyện gì quá nguy hiểm. Tôi có nghĩa vụ gì mà phải làm cái việc đó cơ chứ.</p>
+  <div class="scene-break" aria-hidden="true">◇</div>
+  <p class="dialogue">「Đồ đạc chẳng dọn dẹp gọn gàng chút nào cả!」</p>
+  <p>Vừa đặt chân vào phòng, Tachyon-san đã la toáng lên như vậy.</p>
+  <p class="dialogue">「Làm gì còn chỗ cho tôi nữa!」</p>
+  <p class="dialogue">「……Vì đây là phòng của tôi mà……」</p>
+  <p>Đó là chút phản kháng yếu ớt cuối cùng của tôi. Thế nhưng――</p>
+  <p class="dialogue">「Thôi kệ vậy」</p>
+  <p>Tachyon-san bắt đầu bày bừa đồ đạc cá nhân của mình lên ngay trên bàn của tôi. Nào là những dụng cụ thí nghiệm chẳng rõ công dụng, mấy lọ thuốc đáng ngờ, máy tính, rồi cả sổ tay nữa.</p>
+  <p class="dialogue">「…………Này…………」</p>
+  <p class="dialogue">「Có chuyện gì thế?」</p>
+  <p class="dialogue">「Hãy chia không gian phòng ra đi ạ」</p>
+  <p>Cứ như thế, một nửa căn phòng đã rơi vào cảnh bị chiếm đóng.</p>
+  <p>Quá đỗi ích kỷ, Tachyon-san chẳng thèm xin phép mà cứ tự ý dẹp bộ sưu tập của tôi sang một bên rồi ung dung bắt đầu sắp xếp lại. Thật không thể tin nổi. Không hề có chút quan tâm nào đến cảm nhận của đối phương, đúng là kiểu người tôi ghét nhất trên đời. Với một người như thế này, chắc chắn dù có ở bất kỳ dòng thời gian nào đi chăng nữa, cả đời tôi cũng chẳng thể nào thân thiết nổi đâu.</p>
+  <p>Cứ để mặc thế này thì khéo không gian của tôi cũng bốc hơi mất, nên tôi đành miễn cưỡng phụ dọn dẹp cùng.</p>
+  <p>Và rồi, ngay khi không gian trong phòng được phân chia vừa tròn một nửa――</p>
+  <p class="dialogue">「……Tôi có cảm giác như mình đã từng thấy cách bố trí này ở đâu rồi thì phải……」</p>
+  <p class="dialogue">「……Trùng hợp thật đấy, tôi cũng vậy」</p>
+  <p>――Một cảm giác quen thuộc kỳ lạ thoáng hiện lên.</p>
+  <p>Thế nhưng đó cũng chỉ là chuyện xảy ra trong khoảnh khắc, ngay giây tiếp theo…… tôi lại tự nhủ thôi kệ đi, chuyện đó thế nào cũng được.</p>
+  <p>Bởi vì, khoảng thời gian của hai chúng tôi…… có nghĩ thế nào đi nữa, thì quãng đường ở phía trước vẫn còn dài hơn rất nhiều mà.</p>
+  <p>Và rồi, Tachyon-san――</p>
+  <p class="dialogue">「Từ nay về sau mong được cậu giúp đỡ nhé, Cafe」</p>
+  <p>Cậu ấy mỉm cười nói như vậy.</p>
+</section>
+    </article>
+
+    <div class="end-ornament" aria-hidden="true">· · ✦ · ·</div>
+
+    <footer class="colophon">
+      <div><strong>光の先、闇の世界の君へ (Gửi Cậu Ở Thế Giới Bóng Tối, Nơi Phía Bên Kia Ánh Sáng)</strong> · かたまりにく4号</div>
+      <div class="note">
+        Bản dịch tiếng Việt trọn bộ 6 chương + Vĩ thanh (~30.299 ký tự nguyên tác) · Nguyên tác đăng tải trên <a href="https://www.pixiv.net/novel/show.php?id=24563569" target="_blank" rel="noopener noreferrer">Pixiv (#24563569)</a> · Fandom: Uma Musume Pretty Derby (Agnes Tachyon × Manhattan Cafe).
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      const fontDec = document.getElementById('fontDec');
+      const fontInc = document.getElementById('fontInc');
+      const progressBar = document.getElementById('progressBar');
+      const tocToggle = document.getElementById('tocToggle');
+      const tocDrawer = document.getElementById('tocDrawer');
+      const tocLinks = Array.from(tocDrawer.querySelectorAll('a'));
+      const sections = Array.from(document.querySelectorAll('section.chapter'));
+
+      let fontSize = 18;
+      function updateFont(delta) {
+        fontSize = Math.min(24, Math.max(14, fontSize + delta));
+        root.style.setProperty('--font-size', fontSize + 'px');
+      }
+
+      fontDec.addEventListener('click', () => updateFont(-1));
+      fontInc.addEventListener('click', () => updateFont(1));
+
+      themeBtn.addEventListener('click', () => {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          root.removeAttribute('data-theme');
+          themeBtn.textContent = 'Đêm';
+        } else {
+          root.setAttribute('data-theme', 'dark');
+          themeBtn.textContent = 'Sáng';
+        }
+      });
+
+      tocToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        tocDrawer.classList.toggle('open');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!tocDrawer.contains(e.target) && e.target !== tocToggle) {
+          tocDrawer.classList.remove('open');
+        }
+      });
+
+      tocLinks.forEach((a) => {
+        a.addEventListener('click', () => tocDrawer.classList.remove('open'));
+      });
+
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+
+        let currentId = sections.length ? sections[0].id : '';
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= 140) currentId = sec.id;
+        }
+        tocLinks.forEach((a) => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
+        });
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="vi" data-vibe="wine-marble">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chuyện Cerydra Bị Hysilens Đè Xuống — Juju</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer: #f3ede6;
+      --bg-paper: #fdfbf7;
+      --ink: #231c1e;
+      --ink-soft: #43373b;
+      --muted: #786a6e;
+      --accent: #7d2948;
+      --accent-sea: #2b547a;
+      --accent-soft: rgba(125, 41, 72, 0.075);
+      --border: #e5ddd4;
+      --shadow: 0 18px 50px rgba(42, 24, 30, 0.08);
+      --font-size: 17px;
+    }
+
+    html[data-theme="dark"] {
+      --bg-outer: #100c11;
+      --bg-paper: #19141b;
+      --ink: #ebe3e1;
+      --ink-soft: #c7bbbe;
+      --muted: #938489;
+      --accent: #d47b98;
+      --accent-sea: #72a5cf;
+      --accent-soft: rgba(212, 123, 152, 0.11);
+      --border: #2d232d;
+      --shadow: 0 22px 60px rgba(0, 0, 0, 0.58);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 48px 16px 88px;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(125, 41, 72, 0.06), transparent 44%),
+        radial-gradient(circle at 80% 90%, rgba(43, 84, 122, 0.06), transparent 46%),
+        var(--bg-outer);
+      color: var(--ink);
+      font-family: "Noto Serif", "Shippori Mincho", Georgia, serif;
+      font-size: var(--font-size);
+      line-height: 1.92;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-sea));
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    .controls {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(24, 14, 18, 0.12);
+      z-index: 90;
+      font-family: "Cormorant Garamond", "Noto Serif", serif;
+    }
+
+    .controls button {
+      background: transparent;
+      border: none;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .controls button:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .controls .sep {
+      width: 1px;
+      height: 14px;
+      background: var(--border);
+    }
+
+    .book-sheet {
+      position: relative;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 64px 58px 56px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      box-shadow: var(--shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .book-sheet::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--accent-sea), transparent);
+      border-radius: 4px 4px 0 0;
+    }
+
+    header.book-header {
+      text-align: center;
+      padding-bottom: 32px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ornament-top {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+      color: var(--accent);
+      opacity: 0.85;
+    }
+
+    .jp-title {
+      font-family: "Shippori Mincho", "Cormorant Garamond", serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    h1.vi-title {
+      font-family: "Cormorant Garamond", "Noto Serif", serif;
+      font-size: 2.08rem;
+      font-weight: 600;
+      line-height: 1.28;
+      margin: 0 0 14px;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+
+    .meta-line {
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .meta-line .dot {
+      margin: 0 9px;
+      color: var(--accent-sea);
+    }
+
+    aside.author-note {
+      margin: 0 0 36px;
+      padding: 18px 24px;
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 4px 4px 0;
+      font-size: 0.91em;
+      line-height: 1.78;
+      color: var(--ink-soft);
+    }
+
+    aside.author-note strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    article.story p {
+      margin: 0 0 1.08em;
+      text-indent: 1.8em;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    article.story p.opening {
+      text-indent: 0;
+    }
+
+    article.story p.opening::first-letter {
+      float: left;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 3.3em;
+      line-height: 0.86;
+      padding: 4px 10px 0 0;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    article.story p.dialogue {
+      text-indent: 0;
+      padding-left: 0.2em;
+    }
+
+    article.story p.thought-break {
+      text-indent: 0;
+      margin: 1.45em 0;
+      padding: 0 1.4em;
+      text-align: center;
+      font-style: italic;
+      color: var(--accent-sea);
+    }
+
+    .scene-break {
+      margin: 2.3em auto;
+      text-align: center;
+      color: var(--accent-sea);
+      letter-spacing: 0.55em;
+      font-size: 0.95rem;
+      opacity: 0.78;
+      user-select: none;
+    }
+
+    .end-ornament {
+      margin: 44px auto 12px;
+      text-align: center;
+      color: var(--accent);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.35em;
+    }
+
+    footer.colophon {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    footer.colophon a {
+      color: var(--accent-sea);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    footer.colophon a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 20px 10px 64px; }
+      .book-sheet { padding: 42px 22px 36px; }
+      h1.vi-title { font-size: 1.65rem; }
+      .controls { top: 10px; right: 10px; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; color: #000; }
+      .controls, .progress-bar { display: none !important; }
+      .book-sheet { box-shadow: none; border: none; max-width: none; padding: 20mm; }
+      .book-sheet::before { display: none; }
+      aside.author-note { background: #f6f6f6; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <nav class="controls" aria-label="Tùy chỉnh hiển thị">
+    <button type="button" id="fontDec" title="Thu nhỏ chữ">A−</button>
+    <button type="button" id="fontInc" title="Phóng to chữ">A+</button>
+    <span class="sep"></span>
+    <button type="button" id="themeToggle" title="Chuyển chế độ sáng/tối">Đêm</button>
+  </nav>
+
+  <main class="book-sheet">
+    <header class="book-header">
+      <div class="ornament-top" aria-hidden="true">
+        <svg width="88" height="30" viewBox="0 0 88 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 15 H78" stroke="var(--accent-sea)" stroke-width="0.9" opacity="0.5"/>
+          <path d="M44 5 L52 15 L44 25 L36 15 Z" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M24 7 L64 23 M64 7 L24 23" stroke="var(--accent-sea)" stroke-width="1.05" stroke-linecap="round"/>
+          <circle cx="44" cy="15" r="2.2" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="jp-title">ケリュドラがセイレンスに押し倒される話</div>
+      <h1 class="vi-title">Chuyện Cerydra Bị Hysilens Đè Xuống</h1>
+      <div class="meta-line">
+        Nguyên tác: Juju<span class="dot">·</span>Honkai: Star Rail<span class="dot">·</span>Cerydra × Hysilens
+      </div>
+    </header>
+
+    <aside class="author-note">
+      <strong>Lời tác giả:</strong> Mối quan hệ giữa hai người này tuyệt vời quá thể đi mất…… thành ra tôi bất giác đặt bút viết luôn.
+    </aside>
+
+    <article class="story">
+      <p class="opening">Hôm nay Kiếm Kỳ của ta vẫn đẹp nhường ấy.</p>
+      <p>Đôi mắt xanh thẫm tựa như gợi nhớ cả vùng biển sâu, mái tóc đen dài óng ả mượt mà. Thoạt nhìn trông cao quý chẳng khác nào một ca nữ đứng trên sân khấu, thế nhưng hai tay nàng mang theo lại là cặp song kiếm mang dáng dấp chẳng kém gì cây đàn vĩ cầm.</p>
+      <p>Nàng ấy chính là Tước Kiếm Kỳ của ta — Hysilens.</p>
+      <p>Những ngày đầu chưa quen với đời sống trên cạn, từ ăn mặc tới ở lại, nàng thực sự khiến người ta tốn không ít công sức chăm lo.</p>
+      <p>Ấy vậy mà giờ đây, trên bàn yến tiệc thì uống rượu ăn thịt hào sảng, đôi khi vung kiếm múa chiêu đến mức ngay cả đám kỵ sĩ cũng phải tắc lưỡi thán phục — dáng vẻ ấy hoàn toàn xứng đáng với danh xưng “Kiếm Kỳ” uy nghiêm lẫm liệt.</p>
+      <p>Một người như thế, bỗng vào một ngày nọ lại đột ngột mở miệng hỏi ta:</p>
+      <p class="dialogue">“Này, Kaiser. Cho phép tôi hỏi một câu được chứ?”</p>
+      <p class="dialogue">“Tước Kiếm Kỳ, có chuyện gì?”</p>
+      <p class="dialogue">“……Loài người làm thế nào để thực hiện cái gọi là ‘tạo ra em bé’ thế?”</p>
+      <p class="dialogue">“…………Hả?”</p>
+      <p>Trước câu nói bất thình lình ấy, ta tưởng mình nghe nhầm. Không, ta muốn nghi ngờ tất thảy mọi thứ trên đời luôn ấy chứ.</p>
+      <p class="dialogue">“Ý tôi là, chuyện làm ra con cái ấy, người ta làm thế nào mới được vậy?”</p>
+      <p class="dialogue">“Khụ—!?!? Giữa ban ngày ban mặt mà khanh thốt ra câu gì đường đột ngang nhiên thế hả!!”</p>
+      <p>Giọng ta bất giác lạc đi chới với. Vậy mà nàng vẫn giữ nguyên vẻ mặt ngơ ngác tiếp lời:</p>
+      <p class="dialogue">“Trong buổi yến tiệc tối qua, tôi thoáng nghe thấy mấy câu chuyện râm ran. Họ bảo rằng ‘Ngài A hay ngài B rời tiệc sớm tối nay, giờ này chắc hẳn đang bận rộn cùng bạn đời sinh con đẻ cái rồi……’ đấy.”</p>
+      <p class="dialogue">“Hà…………”</p>
+      <p>Ta bất giác đưa tay ôm trán. Vị Tước Kiếm Kỳ này rốt cuộc là chẳng biết gì thật, hay là biết thừa mà cố tình trêu ngươi đây…… thật không tài nào đoán nổi.</p>
+      <p class="dialogue">“……Nếu vậy, khanh cứ tới dãy kệ ‘3 · Khoa học Xã hội’ ở phía Đông thư viện xem thử. Ừm…… ví dụ như bắt đầu đọc từ cuốn <em>Đời Sống Nhân Dân Và Sự Phồn Vinh</em> chẳng hạn. Khu vực ấy hẳn có trưng bày cả những sách vở viết cặn kẽ về văn hóa, sinh hoạt…… lẫn chuyện sinh sản của loài người đấy.”</p>
+      <p class="dialogue">“……Cảm ơn, Kaiser. Vậy trước mắt bây giờ tôi đi đọc luôn đây.”</p>
+      <p class="dialogue">“……Tùy khanh thôi.”</p>
+      <p>Đợi cho nàng đứng dậy rời đi, ta mới thở phào nhẹ nhõm được một hơi. Thế nhưng──</p>
+      <p class="dialogue">“Mà này Kaiser, người đã đọc quyển sách đó bao giờ chưa?”</p>
+      <p class="dialogue">“Cái gì!?!? ……Khụ hừm. Đó là tri thức tất yếu cho sự phồn thịnh của thành bang. Đương nhiên ta chẳng đời nào lại không biết rồi, đúng chứ?”</p>
+      <p class="dialogue">“Ra vậy, Kaiser quả thật bác học đa tài. Biết tới cả những lĩnh vực tôi chưa từng hay biết thế kia.”</p>
+      <p>Nói đoạn nàng bật cười sảng khoái; dõi theo bóng lưng Hysilens khuất dần đi xa, ta khẽ lẩm bẩm một mình:</p>
+      <p class="dialogue">“……Đảo lộn hết cả nhịp điệu rồi……”</p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p>Tiếng ồn ào của buổi yến tiệc lắng xuống từ xa, thứ còn đọng lại chỉ là sự tĩnh mịch của màn đêm cùng dư vị men rượu.</p>
+      <p>Nơi góc phòng, trên chiếc bàn bày ngay ngắn một bàn cờ vua đen trắng. Hysilens ngồi đối diện vừa nghiêng ly rượu, đôi mắt xanh khẽ nheo lại, gò má thoáng ửng hồng.</p>
+      <p class="dialogue">“Này, Kaiser.”</p>
+      <p>Vừa nhón ngón tay nhấc lấy một quân cờ, nàng cất tiếng hỏi ta.</p>
+      <p class="dialogue">“Sao vậy, Tước Kiếm Kỳ?”</p>
+      <p class="dialogue">“……Bình yên thật đấy nhỉ.”</p>
+      <p>Một câu nói buông rơi khe khẽ.</p>
+      <p>Trong không gian ấy, tiếng quân cờ lướt trên bàn hòa lẫn luân phiên cùng tiếng chạm cốc trong trẻo.</p>
+      <p class="dialogue">“Phải rồi. Tất thảy mọi điều này cũng đều nhờ công lao của mọi người cả.”</p>
+      <p class="dialogue">“Ừ, đúng thật.”</p>
+      <p>Nàng đáp ngắn gọn, rồi cứ mỗi lần đi một nước cờ lại nhấp thêm một ngụm rượu.</p>
+      <p>Đôi môi ươn ướt ánh rượu ấy trong mắt ta bỗng nhuốm một nét quyến rũ lạ thường.</p>
+      <p>Ta vội ngoảnh ánh nhìn đi chỗ khác, cũng nhấp vào miệng một ngụm rượu tương tự rồi đẩy quân cờ tiến lên.</p>
+      <p class="dialogue">“……Tất nhiên rồi, Tước Kiếm Kỳ. Đại nghiệp này cũng có một phần công sức của khanh đấy.”</p>
+      <p class="dialogue">“Phụt, đây là nền thái bình mà thiếu vắng Kaiser thì chẳng tài nào dựng nên nổi đâu.”</p>
+      <p>Nụ cười ấy đánh thẳng vào sâu thẳm lồng ngực khiến tim ta nhói nhẹ một nhịp.</p>
+      <p>Như để che giấu nỗi ngượng ngùng, ta cố tình cất giọng nghiêm nghị hẳn lên. Thế nhưng dường như lại phản tác dụng — nàng càng nhìn chăm chú thẳng vào mặt ta hơn nữa.</p>
+      <p class="dialogue">“…………Ta thật lòng cảm thấy thật may mắn vì có khanh làm Kiếm Kỳ của ta.”</p>
+      <p class="dialogue">“Tôi cũng vậy. Thật may mắn vì được trở thành Kiếm Kỳ của người.”</p>
+      <p>Một khoảng lặng trôi qua.</p>
+      <p>Chỉ còn lại tiếng đặt ly thủy tinh và tiếng đặt quân cờ nối tiếp nhau tan vào hơi đêm se lạnh.</p>
+      <p class="dialogue">“Bàn tay cầm quân cờ đang run lên kia kìa, Kaiser.”</p>
+      <p class="dialogue">“……Thất sách rồi. Đêm nay xem chừng ta lỡ uống hơi quá chén thật.”</p>
+      <p class="dialogue">“Hì, chuyện hiếm thấy đấy nhé.”</p>
+      <p>Trước tiếng cười khẽ khúc khích của nàng, ta khẽ nhún vai.</p>
+      <p>Nhân kẽ hở ấy, quân cờ của nàng lướt êm ái tiến thẳng về phía trước.</p>
+      <p class="dialogue">“……Tài đánh cờ lại tiến bộ nữa rồi đấy, Tước Kiếm Kỳ.”</p>
+      <p class="dialogue">“Vậy sao? À thì, vì có vị sư phụ dạy cờ ngay sát bên cạnh nên lẽ đương nhiên rồi.”</p>
+      <p class="dialogue">“……Hừm, điều đó hẳn nhiên thôi. Dẫu sao cũng là do chính ta chỉ dạy mà.”</p>
+      <p>Ngay khoảnh khắc ta vừa đáp lại một câu nửa đùa nửa thật, sắc mặt Hysilens chợt trở nên nghiêm túc hẳn.</p>
+      <p class="dialogue">“──Này, Kaiser. Nếu ván này tôi thắng, người có thể đồng ý nghe tôi một điều ước không?”</p>
+      <p class="dialogue">“À, chẳng vấn đề gì. Hay lần tới ta sai người chuẩn bị hẳn một bể tắm Pyelos cỡ đại dành riêng cho khanh nhé?”</p>
+      <p class="dialogue">“Phụt, nghe cũng thích đấy. Nhưng mà……”</p>
+      <p>Vừa dứt câu, quân cờ của nàng sắc bén xông thẳng tới.</p>
+      <p>Ta chẳng chịu thua mà cũng điều quân lướt theo, ấy vậy mà nàng cứ như thể đã tiên tri trước mọi nước đi của ta, ung dung hóa giải hết thảy──</p>
+      <p>──Rồi sau cùng, một câu nói vang lên trầm tĩnh trên mặt bàn cờ.</p>
+      <p class="dialogue">“──Thế này là chiếu hết rồi nhé.”</p>
+      <p class="dialogue">“……Ra vậy, thật chẳng giống phong độ của ta chút nào. Xem ra vì đắm chìm vào men rượu nên tính sai nước rồi.”</p>
+      <p class="dialogue">“Này Kaiser, người uống ngang tốc độ với tôi thì lẽ nào chẳng đoán trước được kết cục sẽ thế này sao?”</p>
+      <p class="dialogue">“……Hôm nay tâm trạng ta tốt. Chỉ đơn giản vậy thôi.”</p>
+      <p class="dialogue">“……Ra là vậy.”</p>
+      <p class="dialogue">“──Trình độ lên tay hẳn rồi đấy.”</p>
+      <p class="dialogue">“Hì, tất cả đều nhờ người cả mà, Kaiser.”</p>
+      <p>Chất giọng ấy tràn đầy tự hào, thế nhưng lại dịu dàng đến lạ.</p>
+      <p>Cảm nhận luồng hơi nóng bất chợt dâng lên sâu trong lồng ngực, ta bèn cất tiếng hỏi:</p>
+      <p class="dialogue">“──Nào. Khanh ước điều gì đây, Tước Kiếm Kỳ?”</p>
+      <p class="dialogue">“Để xem nào…… vậy thì đêm nay, xin hãy chiều theo một mong muốn của tôi nhé.”</p>
+      <p class="dialogue">“……Ừ, ta hiểu rồi. Cứ tùy khanh thôi.”</p>
+      <p>Ngay lập tức, bàn tay nàng vươn tới. Những ngón tay trắng muốt bao bọc lấy bàn tay ta, rồi đôi môi khẽ đặt lên mu bàn tay một cái chạm dịu nhẹ.</p>
+      <p class="dialogue">“C-cái gì!?”</p>
+      <p class="dialogue">“Hì, giật mình à? Tôi đọc trong sách thấy người ta bảo hôn không chỉ dùng để bày tỏ tình yêu, mà còn được dùng khi thề nguyện lòng trung thành thế này nữa đấy.”</p>
+      <p class="thought-break">(……Chuyện hồi trưa, là cái đó sao?)</p>
+      <p>Ta nhớ ngay lại cuộc trò chuyện ban trưa ấy, không tài nào ngăn nổi hai gò má đang nóng rực lên từng hồi.</p>
+      <p>Là do say rượu, hay là do đã say chính con người nàng đây.</p>
+      <p>Ngay cả ranh giới mong manh ấy cũng dần dần trở nên nhạt nhòa.</p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p>Giữa bầu không khí đặc quánh hơi nóng, Hysilens hồi lâu vẫn chẳng chịu buông tay ta ra.</p>
+      <p>Nhiệt độ truyền lại từ nơi mu bàn tay vừa được môi nàng chạm qua còn khiến cả thân thể rạo rực nóng bừng hơn cả men rượu.</p>
+      <p class="dialogue">“……Quả nhiên, chỉ có Kaiser mới là ánh sáng của tôi.”</p>
+      <p>Nàng mỉm cười đầy quyến rũ. Nâng ly lên, nàng ngửa cổ uống cạn chỗ rượu còn sót lại chỉ trong một hơi. Đường nét gương mặt nghiêng ấy dịu dàng tới mức thật khó tin đó chính là kẻ ngoài chiến trường từng mang danh “Quỷ Thần”.</p>
+      <p class="dialogue">“Này, Kaiser.”</p>
+      <p class="dialogue">“……Chuyện gì, Tước Kiếm Kỳ.”</p>
+      <p class="dialogue">“Được bình yên đánh cờ rồi cùng người nâng chén rượu nồng thế này…… tôi rất thích những buổi yến tiệc, cũng chẳng ghét việc vung kiếm chiến đấu, thế nhưng tôi chẳng biết còn niềm hạnh phúc nào lớn lao hơn thế này nữa.”</p>
+      <p>Bị nàng bất ngờ thốt ra những lời ấy bằng giọng điệu nghiêm túc khôn cùng, ta nhất thời nghẹn lời chẳng nói nên câu.</p>
+      <p>Bởi lẽ nghe cứ như đó không phải lời tâm sự của một Tước Kiếm Kỳ, mà là tiếng lòng bộc bạch của một người phụ nữ thực thụ vậy.</p>
+      <p>Chẳng kịp chờ ta tìm ra câu trả lời, nàng lại chậm rãi đứng bật dậy khỏi chỗ ngồi. Từng bước tiến tới của nàng mang đầy vẻ chắc chắn tự tin, hệt như một con hải thú đang từng bước áp sát con mồi.</p>
+      <p class="dialogue">“……Tước Kiếm Kỳ?”</p>
+      <p>──Tới lúc sực nhận ra thì ta đã bị đè ngửa xuống mất rồi.</p>
+      <p>Khi ta còn chưa kịp hiểu nổi ý nghĩa của việc bị đè xuống ấy là gì, nàng đã ghé sát bên tai ta thì thầm:</p>
+      <p class="dialogue">“Đêm nay đúng như đã hẹn, cứ để tôi làm theo ý thích của mình nhé, Kaiser.”</p>
+      <p class="dialogue">“!?”</p>
+      <p>Hai cổ tay bị sức lực cường tráng ghì chặt xuống nệm; mặc kệ ta luống cuống bàng hoàng, nàng vẫn thản nhiên tiếp lời:</p>
+      <p class="dialogue">“Hì, người bảo ‘cứ tùy khanh thôi’ chính là người chứ còn ai nữa.”</p>
+      <p class="dialogue">“Khoan đã!? Này, Tước Kiếm Kỳ!! Khanh định làm cái gì──ức!”</p>
+      <p>Không chỉ đơn thuần là do men say.</p>
+      <p>Trong đôi mắt nàng lúc này đong đầy sự chắc chắn đã tóm gọn hoàn toàn con mồi, cùng ngọn lửa nóng bỏng rực cháy đầy mê hoặc.</p>
+      <p class="dialogue">“……Ban trưa trong sách tôi đã đọc hết rồi. Nào là ‘hai người yêu nhau say đắm’, ‘cùng với người mình yêu quý nhất’── người ta viết rõ ràng như thế. Vậy thì tôi muốn thử nghiệm cùng với người chẳng phải lẽ tự nhiên hay sao?”</p>
+      <p class="dialogue">“──!?!? Th-thứ chuyện như thế này!! Là chuyện giữa nam với nữ mới làm chứ!!”</p>
+      <p>Ta vừa hết sức cẩn thận để không vô tình phủ định bản thân nàng, vừa cố gắng giải thích chỗ hiểu lầm trong nhận thức kia.</p>
+      <p>Thế nhưng──</p>
+      <p class="dialogue">“Ủa? Trong sách đâu hề đề cập lấy một chữ về giới tính đâu nhỉ? Chỉ viết đơn thuần là ‘hai người có lòng hướng về nhau’ thôi mà.”</p>
+      <p class="dialogue">“Chuyện đó thì…… ưm!”</p>
+      <p class="dialogue">“Hay là── người chẳng hề nghĩ gì đặc biệt tới tôi cả sao?”</p>
+      <p>Chỉ trong khoảnh khắc ngắn ngủi, ánh mắt nàng chợt phủ lên một tầng sắc màu u buồn. Biểu cảm ấy khiến lồng ngực ta đau nhói tựa như bị ai đó bóp chặt lấy trái tim.</p>
+      <p class="thought-break">(Trời ơi, làm ra vẻ mặt như thế thì còn tâm trí nào mà kháng cự nữa cơ chứ.)</p>
+      <p class="dialogue">“……Ngươi thật là gian xảo quá đấy.”</p>
+      <p>Một tiếng nói khàn đặc khẽ bật khỏi bờ môi ta.</p>
+      <p>Ngay giây tiếp theo, nụ cười diễm lệ của nàng ghé sát lại gần trong gang tấc.</p>
+      <p>Càng cố vùng vẫy chống cự bao nhiêu, trái tim lại càng bị hơi nóng và vẻ đẹp của nàng bắn gục liên hồi bấy nhiêu.</p>
+      <p>Một mặt lý trí gào thét bảo “cự tuyệt đi”, mặt khác cảm xúc lại không ngừng thì thầm ngọt ngào “hãy phó mặc cho nàng ấy đi”.</p>
+      <p>Sau cùng, chút sức lực phản kháng mỏng manh cũng tan biến thành mây khói, thân thể ta ngoan ngoãn lắng dịu lại như thể cam tâm bị trói chặt trong vòng tay nàng.</p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p>Chẳng còn sót lại chút sức lực nào để chống cự nữa rồi.</p>
+      <p>Mái tóc dài của Hysilens khẽ lướt qua gò má, hương thơm ngọt ngào ngập tràn khứu giác. Đôi mắt tựa biển sâu nhìn thẳng xoáy sâu vào ta, dường như chẳng định chừa lại lấy một đường lui nào nữa.</p>
+      <p class="dialogue">“Phụt…… Kaiser à. Người cũng có thể lộ ra vẻ mặt thế này cơ đấy.”</p>
+      <p class="dialogue">“Khự…… im đi, Tước Kiếm Kỳ…… ưm.”</p>
+      <p class="dialogue">“Cái vẻ gồng mình cứng rắn ấy, riêng đêm nay không còn tác dụng đâu.”</p>
+      <p>Đầu ngón tay nàng khẽ lướt dọc theo gò má, trêu chọc nơi khóe môi ta. Hòa cùng cơn nóng của men say, nhịp tim đập thình thịch vang dội bên tai tưởng chừng sắp nổ tung ra ngoài.</p>
+      <p class="dialogue">“……Dừng lại đi, chuyện…… thế này…… là sai trái……”</p>
+      <p class="dialogue">“……Người thật sự muốn tôi dừng lại sao?”</p>
+      <p>Chất giọng thì thầm ngọt lịm ấy kề sát quá mức. Ngỡ như chỉ cần thêm một chút nữa thôi là ta sẽ bị nuốt chửng, tan chảy hoàn toàn vào trong đó vậy.</p>
+      <p>Dẫu ngoài miệng vẫn cố cất lời phản kháng, thế nhưng trái tim ta giờ đây──</p>
+      <p class="dialogue">“……Ưm…… đừng dừng lại……”</p>
+      <p>Ngay khoảnh khắc lời thú nhận yếu ớt ấy vừa thốt ra khỏi miệng, nàng bật cười đầy ma mị rồi càng ép sát bờ môi xuống sâu hơn nữa.</p>
+      <p>Nụ hôn không hề dừng lại ở những cái chạm hời hợt ban đầu, mà chẳng biết tự bao giờ đã hóa thành sự quấn quýt triền miên đầy khao khát.</p>
+      <p>Hơi thở của cả hai hòa quyện vào nhau, những âm thanh chẳng thành lời hết lần này tới lần khác lại khẽ tràn ra ngoài.</p>
+      <p>Men rượu, cơn bốc đồng, cùng hơi nóng nồng nàn đã thiêu rụi hoàn toàn thành trì cuối cùng của lý trí; kết quả là tự bao giờ chẳng hay, thân thể ta đã khát khao nàng đến tận sâu thẳm cõi lòng.</p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p>Lúc tỉnh giấc, một vòng tay rộng lớn ấm áp đang ôm trọn lấy thân mình ta.</p>
+      <p>Mùi hương quen thuộc thoang thoảng dịu nhẹ. Chạm vào bên má là một cảm giác mềm mại khác hẳn với bắp tay săn chắc.</p>
+      <p>──Trên cõi đời này, người mà ta có thể yên tâm phó thác hoàn toàn thân thể mình chỉ có duy nhất một mà thôi.</p>
+      <p class="dialogue">“……Ta chẳng còn nhớ chút ký ức nào về chuyện tối qua cả, khanh có nhớ gì không vậy, Tước Kiếm Kỳ?”</p>
+      <p>Đầu óc đau nhức như búa bổ. Chắc chắn là dư chấn say rượu rồi. Khắp các khớp xương toàn thân nặng trĩu đến kỳ lạ.</p>
+      <p>Khi ta cất giọng rên khẽ như hỏi nhỏ, từ phía sau lưng liền có tiếng đáp lại:</p>
+      <p class="dialogue">“Xin lỗi, tôi cũng mơ hồ chẳng rõ đầu đuôi ra sao nữa……”</p>
+      <p>Xem ra ngay cả Hysilens cũng chỉ còn ký ức loáng thoáng.</p>
+      <p>Ấy vậy mà cánh tay đang ôm chặt lấy ta vẫn cứ giữ nguyên như thế, chẳng mảy may có dấu hiệu buông lỏng ra.</p>
+      <p class="dialogue">“Chỉ có điều……”</p>
+      <p class="dialogue">“Chỉ có điều sao?”</p>
+      <p class="dialogue">“Cơ thể của tôi vẫn còn nhớ rõ hơi ấm dịu dàng yên bình của người. Duy điều đó là chắc chắn tuyệt đối.”</p>
+      <p class="dialogue">“Cái gì……!?”</p>
+      <p>Nàng vừa dịu dàng xoa đầu ta vừa ghé bên tai thì thầm.</p>
+      <p>──Nhớ ra rồi. Theo đà men rượu ngà ngà đêm qua, hai bọn ta đã……</p>
+      <p class="dialogue">“Tước Kiếm Kỳ…… không, Hysilens.”</p>
+      <p>Ta xoay lật người lại, ngẩng mặt nhìn thẳng vào mắt nàng. Rồi dùng tất thảy sự bình tĩnh cố hữu nhất có thể để cất lời:</p>
+      <p class="dialogue">“……Trước hết, khanh thôi ôm chặt lấy ta đi, tạm thời buông tay ra một chút được không?”</p>
+      <p class="dialogue">“Hừm…… người nói thế chứ, Kaiser…… cơ thể tôi nó cứ tự động ôm ghì người như thế này mất rồi……”</p>
+      <p>Dẫu gò má cũng ửng đỏ thẹn thùng, nàng tuyệt nhiên chẳng có ý định nới lỏng vòng tay lấy một phân.</p>
+
+      <p>──Rốt cuộc sau đó, hai chúng tôi chẳng còn cách nào khác ngoài việc ôm nhau ngủ nướng thêm gần một tiếng đồng hồ nữa.</p>
+    </article>
+
+    <div class="end-ornament" aria-hidden="true">❖ ❖ ❖</div>
+
+    <footer class="colophon">
+      <div>Nguyên tác: <a href="https://www.pixiv.net/novel/show.php?id=25886586" target="_blank" rel="noopener noreferrer">ケリュドラがセイレンスに押し倒される話</a> — Tác giả: <a href="https://www.pixiv.net/en/users/95904042" target="_blank" rel="noopener noreferrer">Juju</a></div>
+      <div>Bản dịch tiếng Việt hoàn chỉnh, không cắt lược.</div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const body = document.body;
+      const bar = document.getElementById("progressBar");
+      const themeBtn = document.getElementById("themeToggle");
+      const fontInc = document.getElementById("fontInc");
+      const fontDec = document.getElementById("fontDec");
+
+      let fontSize = parseInt(localStorage.getItem("bunko_font_size") || "17", 10);
+      fontSize = Math.min(24, Math.max(14, fontSize));
+      root.style.setProperty("--font-size", fontSize + "px");
+      body.style.fontSize = fontSize + "px";
+
+      const savedTheme = localStorage.getItem("bunko_theme") || "light";
+      if (savedTheme === "dark") {
+        root.setAttribute("data-theme", "dark");
+        themeBtn.textContent = "Sáng";
+      }
+
+      fontInc.addEventListener("click", function () {
+        if (fontSize < 24) {
+          fontSize += 1;
+          root.style.setProperty("--font-size", fontSize + "px");
+          body.style.fontSize = fontSize + "px";
+          localStorage.setItem("bunko_font_size", String(fontSize));
+        }
+      });
+
+      fontDec.addEventListener("click", function () {
+        if (fontSize > 14) {
+          fontSize -= 1;
+          root.style.setProperty("--font-size", fontSize + "px");
+          body.style.fontSize = fontSize + "px";
+          localStorage.setItem("bunko_font_size", String(fontSize));
+        }
+      });
+
+      themeBtn.addEventListener("click", function () {
+        const isDark = root.getAttribute("data-theme") === "dark";
+        if (isDark) {
+          root.removeAttribute("data-theme");
+          themeBtn.textContent = "Đêm";
+          localStorage.setItem("bunko_theme", "light");
+        } else {
+          root.setAttribute("data-theme", "dark");
+          themeBtn.textContent = "Sáng";
+          localStorage.setItem("bunko_theme", "dark");
+        }
+      });
+
+      function updateProgress() {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - doc.clientHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        bar.style.width = pct.toFixed(2) + "%";
+      }
+
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      window.addEventListener("resize", updateProgress);
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>

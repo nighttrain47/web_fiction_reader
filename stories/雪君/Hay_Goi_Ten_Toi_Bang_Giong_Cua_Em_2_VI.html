@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="vi" data-vibe="siren-snow">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hãy Gọi Tên Tôi Bằng Giọng Của Em (2) — 雪君</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer: #eef2f8;
+      --bg-paper: #fcfdff;
+      --ink: #1a2130;
+      --ink-soft: #3a4459;
+      --muted: #647087;
+      --accent: #6b4d91;
+      --accent-ice: #386c94;
+      --accent-soft: rgba(107, 77, 145, 0.08);
+      --border: #dde3ee;
+      --shadow: 0 18px 50px rgba(24, 34, 58, 0.08);
+      --font-size: 17px;
+    }
+
+    html[data-theme="dark"] {
+      --bg-outer: #0b0e16;
+      --bg-paper: #121722;
+      --ink: #dde3f0;
+      --ink-soft: #b8c2d8;
+      --muted: #8490aa;
+      --accent: #a98cd6;
+      --accent-ice: #6ba4cf;
+      --accent-soft: rgba(169, 140, 214, 0.11);
+      --border: #232c40;
+      --shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 48px 16px 88px;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(107, 77, 145, 0.06), transparent 42%),
+        radial-gradient(circle at 82% 88%, rgba(56, 108, 148, 0.07), transparent 46%),
+        var(--bg-outer);
+      color: var(--ink);
+      font-family: "Noto Serif", "Shippori Mincho", Georgia, serif;
+      font-size: var(--font-size);
+      line-height: 1.92;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-ice));
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    .controls {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(15, 22, 38, 0.12);
+      z-index: 90;
+      font-family: "Cormorant Garamond", "Noto Serif", serif;
+    }
+
+    .controls button {
+      background: transparent;
+      border: none;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .controls button:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .controls .sep {
+      width: 1px;
+      height: 14px;
+      background: var(--border);
+    }
+
+    .book-sheet {
+      position: relative;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 64px 58px 56px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      box-shadow: var(--shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .book-sheet::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--accent-ice), transparent);
+      border-radius: 4px 4px 0 0;
+    }
+
+    header.book-header {
+      text-align: center;
+      padding-bottom: 32px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ornament-top {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+      color: var(--accent);
+      opacity: 0.85;
+    }
+
+    .jp-title {
+      font-family: "Shippori Mincho", "Cormorant Garamond", serif;
+      font-size: 0.86rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    h1.vi-title {
+      font-family: "Cormorant Garamond", "Noto Serif", serif;
+      font-size: 2.08rem;
+      font-weight: 600;
+      line-height: 1.28;
+      margin: 0 0 14px;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+
+    .meta-line {
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .meta-line .dot {
+      margin: 0 9px;
+      color: var(--accent-ice);
+    }
+
+    aside.author-note {
+      margin: 0 0 36px;
+      padding: 20px 24px;
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 4px 4px 0;
+      font-size: 0.91em;
+      line-height: 1.78;
+      color: var(--ink-soft);
+    }
+
+    aside.author-note p {
+      margin: 0 0 0.7em;
+      text-indent: 0;
+    }
+
+    aside.author-note p:last-child {
+      margin-bottom: 0;
+    }
+
+    aside.author-note strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    article.story p {
+      margin: 0 0 1.08em;
+      text-indent: 1.8em;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    article.story p.opening {
+      text-indent: 0;
+    }
+
+    article.story p.opening::first-letter {
+      float: left;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 3.3em;
+      line-height: 0.86;
+      padding: 4px 10px 0 0;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    article.story p.dialogue {
+      text-indent: 0;
+      padding-left: 0.2em;
+    }
+
+    article.story p.thought-break {
+      text-indent: 0;
+      margin: 1.55em 0;
+      padding: 0 1.4em;
+      text-align: center;
+      font-style: italic;
+      color: var(--accent-ice);
+    }
+
+    article.story p.aside-meta {
+      text-indent: 0;
+      margin: 1.25em 0;
+      padding: 11px 16px;
+      font-size: 0.91em;
+      color: var(--muted);
+      background: rgba(56, 108, 148, 0.06);
+      border-radius: 4px;
+    }
+
+    article.story p.manuscript-quote {
+      text-indent: 0;
+      margin: 1.4em 0.6em;
+      padding: 16px 20px;
+      border-left: 2px solid var(--accent-ice);
+      background: rgba(56, 108, 148, 0.05);
+      font-style: italic;
+      color: var(--ink-soft);
+    }
+
+    .scene-break {
+      margin: 2.3em auto;
+      text-align: center;
+      color: var(--accent-ice);
+      letter-spacing: 0.55em;
+      font-size: 0.95rem;
+      opacity: 0.78;
+      user-select: none;
+    }
+
+    .end-ornament {
+      margin: 44px auto 12px;
+      text-align: center;
+      color: var(--accent);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.35em;
+    }
+
+    footer.colophon {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    footer.colophon a {
+      color: var(--accent-ice);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    footer.colophon a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .trilogy-nav {
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 0.88rem;
+    }
+
+    .trilogy-nav .current {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 20px 10px 64px; }
+      .book-sheet { padding: 42px 22px 36px; }
+      h1.vi-title { font-size: 1.65rem; }
+      .controls { top: 10px; right: 10px; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; color: #000; }
+      .controls, .progress-bar { display: none !important; }
+      .book-sheet { box-shadow: none; border: none; max-width: none; padding: 20mm; }
+      .book-sheet::before { display: none; }
+      aside.author-note { background: #f6f6f6; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <nav class="controls" aria-label="Tùy chỉnh hiển thị">
+    <button type="button" id="fontDec" title="Thu nhỏ chữ">A−</button>
+    <button type="button" id="fontInc" title="Phóng to chữ">A+</button>
+    <span class="sep"></span>
+    <button type="button" id="themeToggle" title="Chuyển chế độ sáng/tối">Đêm</button>
+  </nav>
+
+  <main class="book-sheet">
+    <header class="book-header">
+      <div class="ornament-top" aria-hidden="true">
+        <svg width="88" height="30" viewBox="0 0 88 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 24 H76" stroke="var(--accent-ice)" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+          <path d="M31 20 L34 9 L40 15 L44 5 L48 15 L54 9 L57 20 Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+          <circle cx="44" cy="20" r="1.8" fill="var(--accent-ice)"/>
+        </svg>
+      </div>
+      <div class="jp-title">［海刻］キミの声で、ワタシの名前を呼んでくれ（2）── 請以妳的聲音呼喚我名</div>
+      <h1 class="vi-title">Hãy Gọi Tên Tôi Bằng Giọng Của Em (2)</h1>
+      <div class="meta-line">
+        Nguyên tác: 雪君<span class="dot">·</span>Honkai: Star Rail<span class="dot">·</span>Hysilens × Cerydra
+      </div>
+    </header>
+
+    <aside class="author-note">
+      <p><strong>Lời tác giả:</strong></p>
+      <p>Vốn định viết tầm hai vạn chữ là kết thúc, ai dè lỡ tay viết thành hơn ba vạn chữ mất rồi. Để mọi người chờ lâu quá, đây coi như chút quà cảm tạ của tại hạ, cảm ơn mọi người đã yêu thích truyện của tôi, lại còn nhiệt tình động viên và tương tác với tôi dưới phần bình luận nữa.</p>
+      <p>Một nhân vật không thể nào vắng mặt trong truyện Hải Khắc chính là: Aglaea. Khụ, trong phần lớn fic Hải Khắc thì Thái Tử Nhã đều là kẻ đáng thương bị ép làm việc quá tải, nhưng ở chỗ tôi thì kinh nghiệm và địa vị của nàng ấy hẳn là khá khẩm hơn một chút xíu. (Có lẽ vậy?) Đối đãi tử tế với "Cháo Yến Mạch" (Aglaea) là trách nhiệm của mọi người. A Nhã cũng là nhân vật tôi cực kỳ yêu thích ở Amphoreus, bạn đọc nào từng xem truyện Điệp Nhã (Castorice × Aglaea) của tôi chắc hẳn đều biết điều đó.</p>
+      <p>Lúc đăng tập 1 của bộ Hải Khắc dài kỳ này vừa hay sát tuần thi giữa kỳ ở trường tôi, nên mới phải tạm ngưng mãi tới tận bây giờ. Khi một tuần có tận bốn môn thi viết tiểu luận, đã có lúc tôi thoáng nghĩ tới việc quỳ xin Điệp thái (Castorice) hay Liên thái (Cyrene) viết hộ, nhưng sau cân nhắc thấy truyện mình viết đúng là ngoại sử hoang đường quá mức, thôi vẫn cứ giữ phong cách riêng mà trồng cây chuối phóng bạt mạng trên đường cao tốc không quay đầu lại vậy (×</p>
+      <p>Cuối cùng, nói một chút về phân đoạn tôi thích nhất ở tập này — thực ra chính là phần đối chiếu xưa và nay. Kể từ đây về sau, về cơ bản tôi sẽ gọi Cerydra của kiếp trước là "Kaiser", còn Cerydra của kiếp này là "Cerydra". Ngoài ra, nếu cho A Nhã và tiểu Hysilens một tiểu kịch trường thì chắc sẽ như thế này——</p>
+      <p><em>Aglaea: Hysilens, cô đúng là thấy sắc quên bạn.<br/>
+      Hysilens: Tôi làm sao?<br/>
+      Aglaea: Cô! Thấy sắc quên bạn!<br/>
+      Hysilens: Tôi thấy sắc quên bạn? Tôi á?<br/>
+      Aglaea: Cô chỉ lo mỗi Cerydra, vậy mà còn từng cân nhắc chuyện không tới cứu tôi cơ đấy!<br/>
+      Cerydra: Cô cân nhắc thật luôn à.<br/>
+      Hysilens: ……Ờm.</em></p>
+      <p>Hết rồi ạ. Cảm ơn mọi người đã yêu thích, chúc đọc truyện vui vẻ.</p>
+    </aside>
+
+    <article class="story">
+      <p class="opening">Chẳng hay từ bao giờ, Cerydra đã đều đặn “làm việc” tại quán rượu suốt gần ba tháng trời, tiền tiết kiệm cũng theo đó mà tăng vùn vụt.</p>
+      <p>Tất cả đều là nhờ công tuyên truyền của ông chủ quán rượu. Lúc đầu có lẽ chỉ muốn xem em bẽ mặt, hoặc thử xem bản lĩnh đứa trẻ này lớn tới đâu, mấy vị khách chưa từng hỏi ý kiến Cerydra đã tự tiện đồn thổi chiến tích của vị “kỳ thủ thiên tài” này đi khắp hang cùng ngõ hẻm trong vương thành.</p>
+      <p>Khi người tìm đến khiêu chiến ngày một đông, ông chủ đánh hơi thấy cơ hội làm ăn trong đó, bèn đề xuất lấy mánh lới “kỳ thủ thiên tài” để câu khách và bán vé vào cửa, đương nhiên cũng phải mở cả sới cược.</p>
+      <p>Cerydra vốn dĩ cũng định dựa vào việc đánh cờ để kiếm một món hời lớn, chẳng chút chần chừ gật đầu đồng ý ngay, thậm chí trong lúc mặc cả còn giành được thỏa thuận chia lợi nhuận năm mươi–năm mươi viết rõ ràng trên giấy trắng mực đen.</p>
+      <p class="dialogue">“Cô bé à, quán rượu nhà chúng ta có phát tài được hay không đều trông cậy cả vào cháu đấy, đừng có thua nhé!”</p>
+      <p>Ông chủ nhìn hàng người nối đuôi nhau dài dằng dặc tới khiêu chiến, tay nắm chặt bản khế ước, gương mặt tươi cười rạng rỡ như hoa nở. Đã có chiêu trò hút khách, lại có cả sới bạc, còn sợ rượu với đồ ăn không bán chạy nữa sao? Cơ hội phát tài không mất một xu vốn liếng nhường này nhất định phải bám chặt lấy thôi.</p>
+      <p>So với ông ta, Hysilens lại tỏ ra lo lắng hơn nhiều.</p>
+      <p>Thứ nhất, nàng e rằng trong đám người tham dự không thiếu kẻ muốn gây sự đập phá quán; dĩ nhiên Cerydra tuyệt đối không đời nào thua mấy hạng tầm thường ấy, nhưng chẳng gì bảo đảm được mấy tên lưu manh đầu đường xó chợ thua không cam tâm có nổi điên lên rồi làm Cerydra bị thương hay không.</p>
+      <p>Thứ hai, nàng cũng lo người khác sẽ coi Cerydra là “cây hái ra tiền”. Nếu chỉ tranh giành lôi kéo về phe mình thì còn đỡ, chỉ sợ không dụ dỗ được rồi quay sang ôm hận mà ra tay hãm hại Cerydra.</p>
+      <p>Suy cho cùng, nàng vẫn lo cho sự an nguy của Cerydra. Dẫu sao thì chuyện gì giải quyết được bằng tiền đều chẳng phải chuyện lớn, nàng chỉ không muốn vị vua nhỏ tuổi của mình phải vẩn đục tầm mắt vì mấy thứ bẩn thỉu đó thôi.</p>
+      <p>Trước nỗi lo ấy, Cerydra chỉ thản nhiên đáp gọn lỏn một câu:</p>
+      <p class="dialogue">“Không phải vẫn còn có chị bảo vệ em sao, chị Hysilens.”</p>
+      <p>Thần thái ấy, dáng vẻ ấy, thật giống hệt Kaiser năm xưa chẳng sai một ly.</p>
+      <p>Trước khi đăng cơ, Kaiser từng trò chuyện với nàng về kế hoạch về sau. Thanh trừng Nguyên Lão Viện, xuất binh đánh Georios, hạ bệ vị đại thần nọ…… Những lời khiến người nghe rùng mình kinh sợ ấy lại được thiếu nữ thong thả kể ra bằng giọng điệu bình thản đến cực điểm.</p>
+      <p class="dialogue">“Người không sợ chuốc lấy quá nhiều kẻ thù, rồi bị người ta ám sát sao?”</p>
+      <p>Nàng Hải Yêu thuở ấy chưa từng học qua nghệ thuật ăn nói, có suy nghĩ gì đều nói thẳng tuột ra; Điện Hạ của nàng cũng chẳng hề lấy làm phật ý.</p>
+      <p class="dialogue">“Không phải vẫn còn có ngươi sao, Helektra.”</p>
+      <p>Kaiser tựa lưng vào thành ghế, hai chân vắt chéo, thân người hơi nghiêng sang phải, một tay chống đầu tì lên tay vịn, hệt như một chú mèo lười biếng.</p>
+      <p>Thế nhưng đôi đồng tử hình thoi kia lại nóng rực khác thường, đong đầy thứ mà trong mắt Hysilens là dã tâm vô tận cùng niềm tin tuyệt đối vào chính bản thân nàng. Lòng tin cậy mà nàng dành cho Hysilens rốt cuộc được xây dựng trên điều gì, mới có thể phó thác cả sinh mệnh như thế?</p>
+      <p>“Kim Chức” Aglaea chỉ đáp lại nàng vỏn vẹn một câu:</p>
+      <p class="dialogue">“Đáp án nằm ở mặt ngược lại của câu hỏi ấy.”</p>
+      <p>Thấy Hysilens sắp sửa chổng ngược đầu trồng cây chuối thật sự đến nơi, Aglaea đành đưa tay day trán nói thêm:</p>
+      <p class="dialogue">“Ý tôi là, sao cô không tự hỏi chính mình câu hỏi tương tự đi?”</p>
+      <p>Câu hỏi tương tự…… Vì sao lại tin tưởng Kaiser tới mức sẵn sàng đánh đổi cả tính mạng đi theo?</p>
+      <p>Bởi vì nàng là vua của ta, là ánh sáng của ta, là luật pháp của ta; khi còn là “Kiếm Kỳ Hysilens”, nàng chính là toàn bộ thế giới của ta.</p>
+      <p class="dialogue">“Kaiser nào có khác gì đâu? Con cá của ngài ấy, thanh kiếm của ngài ấy, đại dương của ngài ấy. Theo tôi thấy, sự ỷ lại của ngài ấy dành cho cô chẳng hề ít hơn cô dành cho ngài ấy chút nào.”</p>
+      <p>Thật vậy sao? Nàng công chúa Hải Yêu bối rối tự hỏi. Thật khó lòng gắn liền Kaiser với hai chữ “ỷ lại”. Ít nhất đối với Kaiser, Amphoreus và vũ trụ mới là toàn bộ thế giới của nàng, bằng không cũng chẳng tới nỗi ngay cả khi chú cá nhỏ quan tâm mình mà trong đầu nàng vẫn chỉ toàn công văn giấy tờ.</p>
+      <p>Giữa hai người bọn họ cứ như tấm kính một chiều; Kaiser chỉ liếc mắt là thu trọn nàng vào trong tầm nhìn, còn nàng thì mãi chỉ trông thấy một quầng lửa xanh lam mập mờ xa xôi.</p>
+      <p>Tới tận bây giờ, khi gương mặt được cưng chiều sinh kiêu ấy một lần nữa hiện ra trước mắt, Hysilens mới sực vỡ lẽ. Thì ra, đối với chú mèo hoang cong lưng xù lông giữa con hẻm tối đen, ôm bụng đói giằng co với lũ chó dại và chỉ có thể một mình nghênh chiến trước mọi bất công của thế giới này, việc không dựng lên hàng rào phòng bị chính là thứ thiên vị ở cấp bậc cao nhất.</p>
+      <p>Những thứ khác, em không cho nổi, và có lẽ em cũng chẳng nghĩ mình xứng đáng được sở hữu.</p>
+      <p class="dialogue">……</p>
+      <p class="dialogue">“Ái khanh.”</p>
+      <p class="dialogue">……</p>
+      <p class="dialogue">“Chị Hysilens.”</p>
+      <p>Nàng ôm chặt đứa trẻ trước mặt, hệt như nghìn năm trước từng ôm vị vua nhỏ bé say khướt trong vòng tay.</p>
+      <p>Nhà vua nâng lấy gương mặt nàng, quấn nghịch những lọn tóc của nàng. Nàng cũng khẽ vuốt ve sau gáy đứa trẻ, nâng đỡ cánh tay em.</p>
+      <p>Vị Tước Kiếm Kỳ thuở nào khẽ đặt một nụ hôn lên mu bàn tay nhà vua.</p>
+      <p class="dialogue">“Được, chị hứa với em, sẽ làm kỵ sĩ trung thành nhất của em, bảo vệ em bình yên vô sự.”</p>
+      <p class="thought-break">Đừng bỏ chị đi nữa nhé, Cerydra.</p>
+      <p>Đứa trẻ xoa xoa đầu chú cá, làm bộ làm tịch cất giọng:</p>
+      <p class="dialogue">“Ái khanh miễn lễ.”</p>
+      <p>Ngoài khóe môi sắp sửa chẳng nén nổi nụ cười kia ra, đến cả ngữ khí cũng giống hệt Kaiser thuở trước không khác chút nào.</p>
+      <p class="dialogue">“Chị Hysilens vẫn thích chơi trò đóng vai quân thần nhỉ. Cơ mà lẽ ra phải là em làm bề tôi còn chị làm vua mới đúng chứ? Chị giỏi giang hơn em nhiều lắm mà.”</p>
+      <p class="dialogue">“Đâu có chuyện đó, Tiểu Bệ Hạ yêu quý của chị.” Hysilens khẽ cong khóe môi, “Cái nhà này trước giờ toàn do em quyết hết còn gì.”</p>
+      <p class="dialogue">“Chẳng phải tại lần nào chị Hysilens cũng bảo nghe theo em hết sao! Không thì cũng bảo chẳng có ý kiến gì!” Chú mèo nhỏ tức giận giậm chân, “Nói cứ như em khó hầu hạ lắm, được cưng chiều rồi sinh kiêu không bằng!”</p>
+      <p class="dialogue">“Không được à?” Hysilens bày ra vẻ mặt tủi thân, đôi mắt sáng long lanh nhìn chằm chằm em hệt như một chú cún con,</p>
+      <p class="dialogue">“Chị thấy được cưng chiều sinh kiêu hợp với Tiểu Bệ Hạ nhà chị nhất đấy chứ, người khác có tới đòi chị cũng chẳng cho đâu.”</p>
+      <p>?</p>
+      <p>Đứa nhỏ nghiêng đầu, đứa nhỏ bất lực, đứa nhỏ thở dài. Cái trò đảo lộn luân thường gì thế này, chị chẳng ra dáng chị, em chẳng ra dáng em, lại cứ đóng vai quân với thần.</p>
+      <p>Dù rằng hai người vốn cũng chẳng phải chị em ruột thịt thật.</p>
+      <p class="dialogue">“Rồi rồi rồi, chị giỏi chị giỏi, chị vui là được hết.” Cerydra nheo một mắt lại, khoanh hai tay trước ngực, ra dáng một người lớn thu nhỏ chính hiệu:</p>
+      <p class="dialogue">“Em từng từ chối chị bao giờ chưa? Ái · khanh.”</p>
+      <p>Đây cũng là câu nói mà Kaiser Bệ Hạ từng thốt ra. Quả nhiên, dẫu chẳng còn nhớ nữa, linh hồn của Cerydra vẫn không mảy may thay đổi.</p>
+      <p>Cứ như thể hai người chưa từng chia lìa, và hành trình Truy Hỏa chưa từng hạ màn vậy.</p>
+      <p class="dialogue">“……Tạ ơn long ân của Bệ Hạ.”</p>
+      <p>Hysilens thì thầm khe khẽ, vừa nói vừa chẳng yên phận mà vòng tay ôm lấy cô bé trước mặt.</p>
+      <p class="dialogue">“Thích em nhất đấy, Cerydra. Hôm nay chúng ta ngủ chung đi.”</p>
+      <p class="dialogue">“Vâng.”</p>
+      <p>Cerydra cũng rất dứt khoát tựa cằm lên vai nàng. Em thích được ngủ cùng Hysilens, bởi trước khi ngủ Hysilens đều đọc truyện cho em nghe, còn hát khúc hát ru dỗ em chìm vào giấc ngủ nữa.</p>
+      <p>Tiếng hát của Hải Yêu đích thực là thiên âm, lần nào cũng ru em ngủ một mạch tới sáng, lại chẳng bao giờ gặp phải những cơn ác mộng bị kẻ xấu truy đuổi kia.</p>
+      <p>Hysilens cũng hết mực say mê việc ngủ cùng Cerydra. Nàng có thể nhân cơ hội này dùng ánh mắt phác họa lại gương mặt non nớt ngắm mãi không chán kia, để khi chìm vào cõi mộng, cảm giác như có thể tương phùng trọn vẹn hơn với vị vua của mình.</p>
+      <p>Hơn nữa ở vùng đất cực Bắc giá rét quanh năm như Hyperborea này, thân nhiệt của Cerydra chắc chắn là chiếc lò sưởi tuyệt vời nhất trên đời rồi. (Công chúa Hải Yêu chân thành đề cử, nhưng là hàng phi mại phẩm. Cá: Muốn à? Tự đi mà đẻ một đứa.)</p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p>Những ngày tháng êm đềm như thế trôi qua thật lâu.</p>
+      <p>Hysilens luôn đi cùng em tới quán rượu “làm việc”, và vẫn luôn túc trực tại một vị trí cách Cerydra vài mét, từng giây từng phút để tâm đến an toàn của em mà lại không muốn quấy rầy hứng thú đánh cờ của em.</p>
+      <p>Có mấy lần nàng vừa hoàn thành nhiệm vụ làm bảo tiêu cho đoàn thương nhân là liền tức tốc chạy thẳng tới quán rượu, khớp giờ chuẩn xác hội ngộ cùng Cerydra đang ôm bàn cờ bước tới.</p>
+      <p>Cô bé nhìn sắc mặt mệt mỏi của nàng, bèn khuyên nàng Hải Yêu chẳng biết đã mấy ngày chưa chợp mắt hãy về nhà nghỉ ngơi trước đi; giờ em đã có thân phận quý tộc rồi (một tước vị siêu nhỏ mua bằng tiền), có chuyện gì xảy ra vệ binh sẽ lập tức can thiệp dẹp yên.</p>
+      <p>Thế nhưng nàng công chúa Hải Yêu chỉ lắc đầu, khăng khăng đòi túc trực ngay bên cạnh tự mình bảo vệ, ấy vậy mà chẳng chống lại nổi cơn buồn ngủ cứ gật gà gật gù liên tục.</p>
+      <p>Cerydra trông thấy nàng cúi đầu lia lịa, đôi khi còn giật mình choàng tỉnh vì cú gật quá mạnh rồi lại chẳng kiềm nổi mà khép mắt tiếp; vừa thấy xót xa vô cùng, lại vừa nảy sinh một cảm giác an tâm khi được nâng niu che chở hết mực.</p>
+      <p>Em biết rằng nếu thực sự có biến cố xảy ra, Hysilens vừa giây trước còn lim dim ngái ngủ, ngay giây tiếp theo sẽ lập tức lóe hiện chắn ngay trước mặt em.</p>
+      <p>Tình huống ấy còn chưa hề xảy ra, vậy mà khung cảnh ấy lại hiện lên rõ mồn một, cứ như thể đã khắc sâu vào tận trong mã gen, từ thuở lọt lòng đã là một phần ký ức trong đầu Cerydra, nay vì sự “trở về hàng ngũ” của Hysilens mà thức tỉnh.</p>
+      <p>Giật mình vì suy nghĩ hoang đường của chính mình tới mức đi nhầm một nước cờ, Cerydra chậc lưỡi một tiếng, ép sự tập trung của bản thân quay trở lại với ván đấu.</p>
+      <p>Sau đó em lại nghĩ tới Hysilens thêm mấy lần: bóng lưng nàng tự tay làm món salad Caesar cho em, chất giọng nàng cất lên khi hát cho em nghe, vòng tay khi nàng bế bổng em lên, đôi mày khóe mắt luôn vương ý cười, và sự trầm mặc âm thầm canh giữ phía sau lưng em. Tất cả mọi điều ấy đều thuần thục đến nhường nào, dường như đã diễn đi diễn lại cả ngàn trăm lần, sớm đã hóa thành màu nền cố hữu của chú cá mang tên Hysilens.</p>
+      <p>Ai mới xứng đáng nhận được sự chăm sóc tận tâm tận lực nhường này của nàng công chúa Hải Yêu đây? E rằng chỉ có thể là thần minh trong tộc nàng, hoặc bậc đế vương của một quốc gia nào đó mà thôi. Nhất thời, Cerydra bỗng thấy ghen tị với nhân vật chưa từng gặp mặt kia, rồi lại nhớ ra bản thân mình chẳng qua chỉ là một đứa ăn mày vô tình lạc bước vào cuộc đời Hysilens, ánh mắt liền tối sầm hẳn lại.</p>
+      <p>Chắc chắn rồi sẽ có một ngày Hysilens rời bỏ em mà đi, đi mất hoàn toàn. Đến lúc đó, không biết bản thân còn bị ác mộng hành hạ nữa hay không, vươn tay tìm kiếm cái ôm từ người nằm bên cạnh gối, nhưng rồi chỉ vồ trúng khoảng không lạnh ngắt.</p>
+      <p>Trước kia dường như cũng từng có chuyện như thế. Em nằm nghiêng trên giường, ngủ chẳng hề an ổn; trong mơ toàn là ánh lửa rực trời, tiếng kêu gào thảm thiết, và những lời van xin tha mạng. Em run rẩy cuộn tròn thân thể, mồ hôi lạnh thấm đẫm vầng trán, giữa cơn nửa tỉnh nửa mơ cảm thấy có một người dịu dàng vòng tay ôm lấy em từ phía sau, thế là cơn run rẩy dần dần lắng dịu.</p>
+      <p>Về sau, khi em một lần nữa giật mình tỉnh giấc giữa cơn ác mộng, xoay người định rúc vào vòng tay ấm áp mang hương muối biển kia, nào ngờ chỉ bắt gặp một gương mặt tuyệt mỹ ngập tràn ai oán. Nơi khóe mắt người ấy có ba chiếc vảy cá, trong đôi mắt tím là những con sóng dữ dâng trào cuồn cuộn, gần như muốn vỗ tan xác bản thân em…… thế nhưng khi tất thảy hóa thành hiện thực, đó cũng chỉ là một giọt nước mắt mong manh vương trên gò má.</p>
+      <p>Cerydra muốn đưa tay lau đi giọt nước ấy, nhưng ánh mắt đầy oán hận kia lại đóng đinh em cứng đờ trên ván giường, chẳng tài nào nhúc nhích. Hồi lâu sau, em nghe thấy tiếng thở dài của người ấy.</p>
+      <p class="dialogue">“Năm trăm con người……”</p>
+      <p class="dialogue">“Sao người nỡ lòng nào……”</p>
+      <p>……</p>
+      <p class="dialogue">“Kaiser……”</p>
+      <p>……</p>
+      <p class="dialogue">“Cerydra?”</p>
+      <p>Giọng nói đầy vẻ nghi hoặc kéo em thoát khỏi giấc mộng hồi ức; Cerydra ngơ ngác ngắm nhìn gương mặt Hysilens một thoáng rồi mới chuyển tầm mắt trở lại bàn cờ.</p>
+      <p>Em đã thất thần từ ván thứ mấy thế nhỉ? Thế mà chẳng nhớ nổi nữa, vả lại ván cờ cũng tự kết thúc từ bao giờ một cách đầy kỳ lạ, Cerydra thậm chí còn chẳng nắm được phần thắng thua ngã ngũ ra sao.</p>
+      <p class="dialogue">“Chị Hysilens, vừa rồi chị có thấy ai thắng ván cờ không?”</p>
+      <p class="dialogue">“……? Em thắng đấy chứ, kết thúc ở nước thứ hai mươi lăm. Hôm nay em lại thắng thông từ đầu tới cuối rồi.”</p>
+      <p class="dialogue">“Vậy à…… thế thì tốt quá.”</p>
+      <p>Cerydra cũng hơi bất ngờ trước vẻ bình thản của chính mình; xưa nay chưa từng có một chiến thắng nào lại chẳng gợn nổi lấy một tia sóng trong lòng em như lần này.</p>
+      <p>Hysilens cũng thấy lạ, bèn đưa tay áp lên trán em thử xem.</p>
+      <p class="dialogue">“Đâu có bị sốt đâu nhỉ……” Nàng nói với vẻ mặt đầy khó hiểu.</p>
+      <p>Chính Cerydra cũng chẳng sao lý giải nổi; nhớ tới cảm giác quen thuộc kỳ quặc vừa rồi, em tò mò ngẩng đầu lên hỏi:</p>
+      <p class="dialogue">“Chị Hysilens này, trước đây chúng ta…… từng gặp nhau rồi sao?”</p>
+      <p>Hysilens lập tức hít mạnh một hơi khí lạnh. Nơi đáy mắt nàng thoáng xẹt qua một tia hoảng loạn, tiếp đó lại như đang giằng xé điều gì, sắc tím trong đôi mắt cứ thế sẫm tối dần đi.</p>
+      <p>Cerydra tức thì nhận ra mình không nên hỏi câu hỏi ấy. Trên gương mặt Hysilens không chỉ có nét mệt mỏi, mà còn cả nỗi kinh hoàng luống cuống cùng niềm đau đớn khôn nguôi, giống hệt thứ cảm xúc ánh lên trong mắt ông lão lang thang từng cưu mang chăm sóc Cerydra một thời gian ngắn ngày trước khi buộc phải chia lìa khỏi em.</p>
+      <p>Đó giống như một lời khẩn cầu cấp bách mà ngay cả chính người trong cuộc cũng chẳng hề hay biết, cứ như thể Cerydra không phải kẻ bị bỏ rơi, mà chính họ mới là người bị bỏ lại vậy. Đừng quên ta, đừng để bị thương, đừng…… rời xa ta.</p>
+      <p>Chẳng kịp nghĩ ngợi gì thêm, Cerydra liền kiễng chân lên, ôm chầm lấy Hysilens thật chặt. Vào khoảnh khắc này em giống một người chăm sóc hơn, khẽ vỗ vỗ lưng Hysilens, cố gắng khiến nàng dễ chịu hơn đôi chút.</p>
+      <p class="dialogue">“Em không hỏi nữa, em không hỏi nữa đâu, được không chị?”</p>
+      <p class="dialogue">“……”</p>
+      <p>Hysilens chần chừ một nhịp rồi mới đưa tay ôm đáp lại em. Nàng siết chặt lấy tấm lưng nhỏ nhắn của Cerydra, vùi chóp mũi vào hõm vai em hệt như một chú chó lớn chịu ấm ức, khẽ khàng đáp bằng giọng rầu rĩ:</p>
+      <p class="dialogue">“Ừm.”</p>
+      <p>Nàng không muốn nói dối vị vua của mình, nhưng lại chẳng nỡ để nhà vua nhớ lại. Thứ tâm trạng mâu thuẫn nhường này, ngày trước khi còn làm Tước Kiếm Kỳ, có lẽ chỉ từng trải qua vào những lần nghe thấy nhà vua say rượu buông lời tâm huyết tận đáy lòng, để rồi hôm sau tỉnh dậy lại chẳng nhớ mảy may mà tới hỏi thăm nàng.</p>
+      <p>Kaiser khi ấy, mỗi lần trông thấy ánh mắt muôn vàn giằng xé của nàng cũng chỉ khẽ thở dài một tiếng, rồi lặng lẽ chẳng nói chẳng rằng mà bỏ đi. Vị vua anh minh chưa từng truy cứu câu trả lời của ngày hôm ấy, lẽ dĩ nhiên cũng chẳng hề hay biết lời đáp lại của Hysilens.</p>
+      <p class="thought-break">“Đức Vua ơi, thần không cần tự do, chỉ nguyện đời đời kiếp kiếp ở bên người……”</p>
+      <p>Giá mà Kaiser nghe thấy được, liệu nàng có cảm thán tấm “lòng trung thành” của Kiếm Kỳ Tước chăng? Hay là, sẽ trao cho nàng một biểu cảm khó tả hết thành lời, phức tạp đến tột cùng……</p>
+      <p class="dialogue">“Kaiser……”</p>
+      <p>Tiếng thở dài khe khẽ tựa lời mê sảng ấy nhẹ như chiếc lông vũ lướt qua đầu tim gây ngứa ngáy, lại như đầu kim mảnh khảnh chích qua khiến người ta tê dại, làm bóng dáng nhỏ bé của đứa trẻ ăn mày khựng hẳn lại.</p>
+      <p class="dialogue">“Tôi nhớ người quá đi mất.”</p>
+      <p>Vòng tay đang ôm sau lưng Hysilens của Cerydra càng siết chặt thêm.</p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p>Sau khi “sự cố bất ngờ” lần này khép lại, bầu không khí giữa hai người liền xuất hiện một sự biến chuyển vi tế. Cerydra thường xuyên ngồi thẫn thờ một mình, chỉ khi nào Hysilens gọi ra ăn cơm mới ngoan ngoãn sáp lại gần; ngay cả phản ứng trước quà tặng cũng có chút gượng gạo cười cho có lệ, trông sa sút tinh thần đi trông thấy.</p>
+      <p>Hysilens vô cùng lo lắng trước biểu hiện đó, hỏi han biết bao lần nhưng cũng chỉ nhận lại câu trả lời chẳng bắt bẻ vào đâu được kiểu “đang suy nghĩ nước cờ”.</p>
+      <p>Có lẽ vị vua của mình cần thời gian để tĩnh tâm một chút chăng — Hysilens thầm nghĩ. Dạo gần đây đập vào mắt nàng toàn là dáng vẻ chú mèo hoạt bát tinh anh nhảy nhót tưng bừng, nhưng phần ký ức sắc nét nhất suốt bao lâu nay vẫn luôn là hình ảnh Kaiser cô độc đánh cờ, trầm tư, đọc sách và phê duyệt công văn.</p>
+      <p>Bệ Hạ của nàng vốn dĩ đã là một chú m—…… khụ, một người cực kỳ độc lập, cho nên tiểu Cerydra sau Tái Sáng Thế cũng thích ngồi suy tư một mình vốn chẳng có gì lạ lẫm cả.</p>
+      <p>Chẳng mấy ngày sau, một thông báo khẩn cấp được gửi tới tay Hysilens — là vụ án tiểu thư con nhà phú thương bị bắt cóc, đang gấp rút cần cao thủ tới giải cứu. Vốn dĩ Hysilens chẳng hề muốn đi xa vào thời điểm này, nhưng vừa nhìn thấy tên người bị hại cùng đặc điểm nhận dạng mái tóc vàng đôi mắt lục kia, nét mặt nàng lập tức cứng đờ.</p>
+      <p class="dialogue">“Cerydra.”</p>
+      <p>Nàng cầm lá thư bước đến trước mặt cô bé, quỳ một gối xuống để ngang tầm mắt với em đang ngồi trên ghế,</p>
+      <p class="dialogue">“Chị vừa nhận được một nhiệm vụ khẩn cấp phải đi xa ba, bốn ngày, cơ mà chị hơi lo…… à không, ý chị là nếu em không muốn chị đi, vậy để chị nghĩ cách khác xem sao……”</p>
+      <p>Trong lúc nói câu này, Hysilens thầm gửi lời xin lỗi sâu sắc nhất từ tận đáy lòng tới Aglaea kiếp này hãy còn chưa kịp gặp mặt.</p>
+      <p class="dialogue">“……Chị đi đi.”</p>
+      <p>Cerydra lắc đầu, khẽ đẩy bàn tay đang cầm phong thư của Hysilens ra,</p>
+      <p class="dialogue">“Nhìn vẻ mặt của chị, đối phương hẳn là người quen của chị nhỉ.”</p>
+      <p>Hơn nữa còn là một người cực kỳ quan trọng, cực kỳ được coi trọng nữa. Lần nào cũng vậy, đôi mắt của Hysilens luôn là thứ đầu tiên làm lộ sạch suy nghĩ của nàng; đôi đồng tử ấy lúc này tràn đầy áy náy cùng dịu dàng thương cảm.</p>
+      <p class="dialogue">“Lúc chị Hysilens không có nhà, em sẽ ngoan ngoãn trông nhà cẩn thận, chị đừng lo.”</p>
+      <p>Thế là Hysilens quyến luyến không nỡ rời đi. Ánh nhìn cuối cùng nàng ném lại trước lúc bước ra cửa đã bị Cerydra cố tình né tránh.</p>
+      <p>Mỗi lần trước khi ra ngoài làm việc Hysilens đều có thói quen ngoái đầu nhìn em thêm vài cái. Chẳng biết có phải do chịu ảnh hưởng từ giấc mơ kỳ quặc cùng đoạn đối thoại ngoài quán rượu kia hay không mà lúc này hồi tưởng lại, Cerydra luôn có cảm giác ánh mắt nàng thật ra chẳng hề hội tụ vào chính bản thân em, mà là hướng về một người xa xôi nào đó khác……</p>
+      <p>Nghĩ tới đây đứa trẻ ăn mày giật mình thon thót; quay đầu nhìn lại chỉ thấy tấm rèm cửa kéo kín mít cùng chiếc bàn tròn, trên mặt bàn bày biện ván cờ tàn vừa bị em hất tung một cách bừa bãi vì tâm trạng phiền muộn rối bời.</p>
+      <p>Lắc đầu thở nhẹ, Cerydra bước tới xếp từng quân cờ về đúng vị trí, nào ngờ trong lúc thu dọn lại lỡ trượt tay — một quân “Hậu” rơi xuống gầm bàn rồi cứ thế biến mất tăm hơi.</p>
+      <p>Cerydra mò mẫm trên tấm thảm suốt nửa ngày trời vẫn chẳng tìm thấy, lúc đứng dậy lại còn cụng mạnh một phát vào sau gáy.</p>
+      <p class="aside-meta">Cerydra: Được lắm, toàn đối xử với tôi thế này cả đúng không.</p>
+      <p>Tâm trạng bực bội u uất, em vơ lấy áo khoác và túi tiền rồi đi thẳng ra ngoài. Dù Hysilens đã dặn đi dặn lại rằng cố gắng đừng lên phố một mình, nhưng em cũng chỉ định ra ngoài hít thở cho khuây khỏa rồi về ngay thôi, chắc chẳng xảy ra chuyện gì đâu nhỉ?</p>
+      <p>Đúng mười phút sau khi Cerydra nghĩ như thế, em bị đè chặt lên bức tường trong một con hẻm nhỏ hẻo lánh.</p>
+      <p class="dialogue">“Xem ra dạo này mày sống cũng khấm khá ra phết nhỉ, ranh con.”</p>
+      <p>Cánh tay thô kệch của gã đàn ông siết chặt lấy cần cổ em, khiến Cerydra chẳng phát ra nổi lấy một âm thanh. Mùi hôi thối mục rữa quen thuộc của khu ổ chuột xộc thẳng vào mặt, ngay lập tức đánh thức ký ức sinh tồn đã ngủ yên bấy lâu. Cảm giác nghẹt thở khiến em hoảng loạn; gần như theo bản năng, em tung một cú đá thẳng vào mặt gã.</p>
+      <p>Rầm một tiếng, cả người em ngửa ra sau bị quật mạnh xuống đất, chẳng tài nào cựa quậy nổi. Cơn đau dữ dội làm em mất hẳn cảm giác nơi tay chân, tầm nhìn chao đảo quay cuồng; em muốn há miệng thở dốc hệt như con cá mắc cạn trên bờ, thế nhưng cơ bắp căng cứng chẳng cho phép, đành phải hớp từng hơi nông cạn gấp gáp.</p>
+      <p>Đau, đau quá đi mất. Đúng là một ngày xui xẻo tột độ.</p>
+      <p class="dialogue">“Mày muốn ngoan ngoãn phối hợp với tao, hay muốn ăn thêm mấy cú giống vừa rồi nữa, tự chọn đi.”</p>
+      <p class="dialogue">“Ngươi định, làm gì……”</p>
+      <p class="dialogue">“Tất nhiên là tìm kim chủ bự của mày vòi ít tiền tiêu xài rồi.” Gã đàn ông một tay xách bổng em lên, sải bước hướng về phía khu ổ chuột, “Chặt phăng một cánh tay của mày đi, chắc ả ta cũng ít nhiều biết xót chứ hả?”</p>
+      <p class="dialogue">“……Giết ngươi.”</p>
+      <p class="dialogue">“Cái gì?”</p>
+      <p class="dialogue">“Hysilens sẽ, giết chết ngươi!”</p>
+      <p>Cerydra nghiến răng ken két trừng mắt nhìn gã; ánh mắt ấy giống hệt hồi còn ở khu ổ chuột chẳng sai một ly, hệt như một con mãnh thú khát máu.</p>
+      <p>Gã đàn ông khựng lại giây lát, rồi phá lên cười ha hả. Vốn dĩ gã cứ tưởng Cerydra sau khi được hưởng cuộc sống sung sướng thì đã bị cắt trụi hết móng vuốt, thuần hóa thành một con mèo cảnh nuôi trong nhà rồi chứ. Nào ngờ sau khi ngửi thấy thứ mùi quen thuộc đến mức ăn thịt người chẳng nhả xương kia, bản năng tự vệ khắc sâu trong từng tế bào lại một lần nữa bừng tỉnh.</p>
+      <p>Xem ra con ranh này chưa từng vứt bỏ đứa trẻ ăn mày thuở trước. Trái lại, nó chỉ giấu kín con quái vật ấy xuống dưới mặt nước êm đềm của đời sống nhung lụa, chờ đợi màn toan tính và cuộc chém giết lẫn nhau lần tiếp theo mà thôi.</p>
+      <p>Gã đàn ông đưa em quay trở về cái “nhà” thuở trước kia.</p>
+      <p>Cerydra quá đỗi quen thuộc nơi này: đó là một căn nhà nhỏ dột nát xập xệ, trên nền đất vương vãi đầy đồ đạc bỏ đi, rác rưởi, mảnh thủy tinh vỡ nát, bụi bặm, chiếc ghế gãy mất một chân cùng chiếc bàn tròn bị lật úp dưới đất. Trong góc phòng kê một chiếc ghế sô-pha — bình thường gã đàn ông toàn ngủ ở đó — bên cạnh đổ ngổn ngang mấy vỏ chai rượu rỗng, còn tàn thuốc lá dụi tắt thì vứt bừa bãi khắp mọi nơi.</p>
+      <p>Dưới trướng gã đàn ông này có hơn chục đứa trẻ khu ổ chuột, trước kia Cerydra cũng là một trong số đó. Gã bắt chúng ra đường ăn xin, rồi tước sạch mọi thứ có giá trị từ tay lũ trẻ, ném lại một hai mẩu bánh mì mốc meo. Hơn chục cái miệng chia nhau chừng ấy thức ăn, lúc nào cũng đói meo cồn cào, đừng nói gì tới quần áo hay chăn nệm, thường ngày chỉ cần ngả lưng xuống nền đất góc nhà là ngủ thiếp đi luôn.</p>
+      <p>Mùa đông bọn trẻ cũng vẫn mặc những bộ quần áo rách tươm lê bước ngoài đường. Nếu không xin được đồng nào, gã đàn ông sẽ nghĩ ra đủ trăm phương nghìn kế hành hạ bọn chúng; không ít vết thương trên người Cerydra chính là từ đó mà ra. Để tránh bị đánh đập tàn nhẫn hay bị gí đầu thuốc lá đang cháy vào da thịt, lũ trẻ đều học được cách liều mạng lẻn vào cửa hàng hoặc nhà người giàu trộm cắp mỗi khi đi ăn xin tay trắng. Đương nhiên bị bắt quả tang cũng lại ăn một trận đòn nhừ tử; có biết bao đứa trẻ suy dinh dưỡng lâu năm, sau một trận trừng phạt như thế đã chẳng bao giờ còn gượng dậy nổi nữa.</p>
+      <p>Nếu bản thân không được Hysilens nhặt về, có lẽ kết cục của em cũng thành ra như vậy chăng. Cerydra trừng mắt nhìn gã đàn ông trước mặt — cái tên ghê tởm từng ép buộc hết thảy lũ trẻ phải gọi hắn là “cha” ấy, lúc này đã lục lấy túi tiền trên người em và dùng dây thừng trói chặt cả tay lẫn chân em lại.</p>
+      <p class="dialogue">“Này, tất cả lũ kia lại đây hết cho tao.”</p>
+      <p>Gã đàn ông quát một tiếng, tức thì triệu tập năm sáu đứa trẻ xúm lại.</p>
+      <p class="dialogue">“Dạy cho thứ bẩn thỉu này một bài học, nhưng đừng có đánh chết đấy, còn phải giữ mạng để tống tiền kim chủ của nó nữa.”</p>
+      <p>Thế rồi đầu Cerydra bị trùm kín trong bao tải gai, tiếp đó là vô số nắm đấm và cú đá trút xuống như mưa lên thân thể em. Đứa trẻ ăn mày nghiến chặt khớp hàm, gắng sức cuộn tròn thân mình lại để che chắn những chỗ hiểm yếu khỏi bị đánh trúng; rất nhanh sau đó trong miệng em đã nếm thấy vị tanh nồng của máu.</p>
+      <p class="dialogue">“Ưm……!”</p>
+      <p>Có ai đó đá mạnh trúng bụng em; đứa trẻ ăn mày bật ra tiếng rên nghẹn đắng, trước mắt tối sầm lại, suýt chút nữa thì ngất lịm.</p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p>Đúng vào khoảnh khắc ấy, Hysilens đang ở tận một thành phố xa xôi vừa mới giải cứu xong con tin bỗng nhiên ngửi thấy một mùi máu tanh quen thuộc.</p>
+      <p class="dialogue">“!? Cerydra!”</p>
+      <p>Ánh mắt nàng trong nháy mắt trở nên hung hãn tột độ; chỉ trong chớp mắt, nước biển trong căn phòng đã dâng ngập ngang thắt lưng.</p>
+      <p class="dialogue">“Kaiser làm sao vậy?”</p>
+      <p>Aglaea bám lấy chiếc ghế nổi bập bềnh trên mặt nước, lo lắng cất tiếng hỏi. Nàng bây giờ mới chỉ mười lăm tuổi, xấp xỉ tuổi của Cerydra.</p>
+      <p>Trước khi vụ bắt cóc xảy ra, nàng vẫn đang sống cuộc đời giàu sang hạnh phúc bên cha mẹ tại Okhema; sau khi trùng phùng với Hysilens và một lần nữa tận mắt chứng kiến kiếm thuật của nàng ấy, ký ức kiếp trước bất chợt ùa về hệt như có ai vừa lật tung nắp đậy.</p>
+      <p class="aside-meta">Aglaea: Cái gì gọi là kiếp trước tôi là Bán Thần Lãng Mạn hả??</p>
+      <p>Còn chưa kịp tiêu hóa hết luồng thông tin ập tới tựa tuyết lở ấy, nàng lại suýt nữa bị dòng hải lưu mất kiểm soát cuốn cho quay cuồng chóng mặt. Trong ký ức của nàng, những lúc người bạn thân hiếm hoi mất bình tĩnh tới nhường này chỉ toàn xảy ra khi phát hiện Kaiser bị thương mà thôi.</p>
+      <p class="dialogue">“Tiểu Kim Tôn, tôi phải quay về ngay lập tức.”</p>
+      <p>Chẳng đợi nàng kịp phản ứng, Hysilens điều khiển dòng nước vụt biến mất ra ngoài cửa; đến khi Aglaea đuổi (hay trôi?) theo ra tới ngoài, con cá kia sớm đã chạy biến chẳng còn thấy bóng dáng đâu.</p>
+      <p class="dialogue">“Vẫn cứ nóng vội gió cuốn mây bay như thế……”</p>
+      <p>Aglaea cười khổ, dặn dò qua loa vài câu với nhân viên của thương hội “Kim Chức”, rồi thuê một con Đại Địa Thú phóng bạt mạng về hướng Hysilens vừa biến mất.</p>
+      <p class="aside-meta">(Kaiser! Kim Chức tới hộ giá đây! (×</p>
+      <p>Đợi tới khi cả hai người bọn họ tìm đến được khu ổ chuột ở Hyperborea thì đã trôi qua gần ba tiếng đồng hồ. Sắc trời vừa hửng sáng, trên con phố ban mai phủ đầy lớp tuyết mỏng; chỉ sau một đêm nhiệt độ đã giảm sâu đáng kể, đợt rét đậm mùa đông của Hyperborea chính thức ập đến, ngay cả lũ chim chóc cũng trốn tiệt vào tổ.</p>
+      <p>Rầm! Tấm ván cửa của căn nhà bỏ hoang bị Hysilens tung một cước đá văng.</p>
+      <p>Đập vào mắt nàng là Cerydra đang bị xách bổng giữa không trung; khóe miệng em rỉ máu, hai tay buông thõng, trên người chi chít vết bầm tím sưng tấy vẫn còn rướm máu, thế nhưng đôi mắt xanh sáng rực dưới ánh nắng ban mai kia đang chăm chú nhìn thẳng ra cửa, vừa khít chạm ngay vào bóng dáng Hysilens đầy lo âu cuống cuồng.</p>
+      <p>Trong tay em đang nắm chặt con dao găm, trên người gã đàn ông đang túm cổ em hằn mấy nhát đâm sâu hoắm; nơi góc phòng còn có mấy đứa trẻ trạc đủ mọi lứa tuổi co ro thành một cụm, kinh hoàng nhìn trân trối cảnh tượng trước mắt.</p>
+      <p>Nửa tiếng trước, Cerydra vốn đang nằm im lìm trên nền đất, vừa nghe thấy tiếng bước chân gã đàn ông tiến lại gần có vẻ định gọi đám trẻ ra tay với em lần nữa, đứa trẻ ăn mày liền bật phắt dậy, dốc hết sức bình sinh đâm thẳng vào bụng gã.</p>
+      <p>Cự ly quá gần, gã đàn ông hoàn toàn không kịp trở tay. Ngặt nỗi sức lực của em thật sự quá nhỏ, vết thương từ đòn đầu tiên chưa đủ sức quật ngã đối phương nên em liền bị gã tóm cổ nhấc bổng lên.</p>
+      <p>Đúng lúc ấy, Cerydra ngửi thấy một luồng mùi tanh mằn mặn tựa biển sâu. Hôm qua lúc lục soát người em, gã đàn ông chỉ lấy mất túi tiền chứ không hề phát hiện ra con dao găm giấu trong túi áo em; Cerydra thông minh lập tức đoán ra hẳn là Hysilens đã dùng một loại sức mạnh nào đó che giấu nó đi.</p>
+      <p>Em lại suy đoán thêm một bước nữa: đây hẳn là một tầng bảo hiểm Hysilens bí mật để lại trên người em — nói cách khác, chỉ cần em vừa bị thương, đối phương rất có thể sẽ lập tức phát giác.</p>
+      <p>Ngay khi em sắp sửa không thở nổi nữa, hơi thở thuộc về biển sâu trên người em bỗng trở nên đậm đặc hẳn. Cerydra tức thì nhận ra là Hysilens đã tới, trong lòng thầm thở phào nhẹ nhõm, không còn vùng vẫy vô ích nữa.</p>
+      <p>Sau một tràng tiếng bước chân dồn dập, cánh cửa lớn bị đá tung ra; do đứng ngược hướng ánh sáng ban mai, chính diện khuôn mặt Hysilens bị phủ kín trong bóng râm đen thẫm, hệt như một con mãnh thú sắp sửa bùng nổ.</p>
+      <p>Còn chưa đợi gã đàn ông kịp phản ứng, cổ tay gã đã bị chém đứt gọn gàng. Máu tươi thậm chí chẳng văng nổi lấy một giọt sang Cerydra, bởi em sớm đã được Hysilens ôm chặt bảo bọc trong lòng, lùi ra xa tới tận năm mét.</p>
+      <p class="dialogue">“Thứ rác rưởi như ngươi mà cũng dám động vào em ấy ư.”</p>
+      <p>Giọng nàng Hải Yêu không lớn, nhưng âm thanh lại trầm đục sâu thẳm, vang vọng khắp toàn bộ căn nhà bỏ hoang chẳng khác nào một tiếng gầm trầm kéo dài.</p>
+      <p>Giây tiếp theo, nàng tung một cước đá văng gã đàn ông đập sầm vào vách tường. Cerydra trông thấy trong tay nàng đột ngột hiện ra hai thanh trường kiếm, thân kiếm đỏ tím đan xen hệt như cây vĩ cầm cùng cung đàn vậy. Một đường kiếm đâm thẳng tắp ghim chặt bả vai gã đàn ông dính cứng lên mặt tường.</p>
+      <p class="dialogue">“Ta sẽ không để ngươi dễ dàng đi gặp Thanatos thế đâu.”</p>
+      <p>Trong lúc Hysilens xử lý trừng phạt gã đàn ông, Aglaea đã tiến tới bên cạnh Cerydra, quỳ một gối xuống nâng lấy bàn tay sưng tấy bầm tím của em.</p>
+      <p class="dialogue">“Bệ Hạ, xin hãy để thần chữa thương cho người.”</p>
+      <p class="aside-meta">Cerydra: ? Lại lòi đâu ra thêm một kẻ thích đóng vai nhập tâm nữa thế? Con riêng của Hysilens à?<br/>Cerydra: Cơ mà người này trông cũng khá ưa nhìn đấy, cảm giác trạc tuổi mình.<br/>Hysilens: Khoan đã sai sai rồi nhé, sao cứ có cảm giác sắp bị cướp nhà đến nơi thế này.</p>
+      <p class="dialogue">“Cô là ai?”</p>
+      <p>Cerydra có phần cảnh giác, nhưng đã là người đi cùng Hysilens tới đây thì chắc không phải kẻ xấu, vậy nên em cũng không dùng sức rụt tay lại.</p>
+      <p class="dialogue">“Bệ Hạ không nhớ thần nữa sao? Chẳng lẽ…… à, không, không có gì ạ. Thất lễ rồi, xin phép được tự giới thiệu với người: tôi tên là Aglaea, con gái độc nhất của thương hội ‘Kim Chức’.”</p>
+      <p class="dialogue">“‘Kim Chức’…… Cái thương hội lớn gần như độc chiếm toàn bộ Okhema đó sao? Em từng đọc thấy trên báo rồi.”</p>
+      <p class="dialogue">“Thật vinh hạnh khi được Bệ Hạ biết đến. Tôi với Hysilens là chỗ quen biết cũ; tuy tuổi tác chúng tôi chênh lệch khá nhiều, nhưng cô ấy là…… sư phụ dạy kiếm thuật của tôi.”</p>
+      <p class="dialogue">“Học kiếm thuật với chị Hysilens mà vẫn bị bắt cóc được à? Cô có thật sự học được chữ nào không đấy?”</p>
+      <p class="aside-meta">Aglaea: Cạn lời luôn đấy, tôi cũng mới vừa nhớ lại thôi mà.</p>
+      <p class="dialogue">“Ờm…… học nghệ chưa tinh, thật lấy làm hổ thẹn, hẳn phải thỉnh giáo cô giáo Hysilens chỉ dạy thêm nhiều nữa mới được.”</p>
+      <p>Aglaea có chút ngượng ngùng toát mồ hôi, lại càng kinh ngạc hơn khi thấy Cerydra dẫu không có ký ức kiếp trước vẫn sắc sảo nhạy bén đến thế; nàng cứ có cảm giác đôi mắt xanh kia bất cứ lúc nào cũng có thể nhìn thấu hết thảy những điều nàng đang che giấu.</p>
+      <p class="dialogue">“Xin thất lễ.”</p>
+      <p>Nàng rút từ trong túi áo ra chiếc khăn tay lụa là, nhẹ nhàng lau sạch vết bẩn và máu khô trên mặt Cerydra. Cerydra ngoan ngoãn khép hờ một bên mắt, gò má khẽ nghiêng tựa vào lòng bàn tay nàng.</p>
+      <p class="aside-meta">Aglaea: !!! Bệ Hạ càng ngày càng giống mèo con hơn cả ngày xưa nữa……<br/>Kaiser kiếp trước: (Hắt xì) Đứa nào đang nói xấu ta sau lưng thế.</p>
+      <p>Đợi đến khi Hysilens xử lý xong tên tội phạm đánh bị thương Cerydra rồi sải bước tiến về phía hai người, khuôn mặt Cerydra đã không còn dính lấy một hạt bụi hay vệt máu nào nữa, chỉ còn bên má sưng phù trông hơi ghê rợn nhói lòng.</p>
+      <p>Hysilens bước nhanh một sải tới trước mặt, ôm gọn em vào trong ngực.</p>
+      <p class="dialogue">“Xin lỗi, Cerydra, chị tới muộn rồi.”</p>
+      <p class="dialogue">“Là lỗi của em, đã hứa với chị là sẽ ngoan ngoãn trông nhà mà……” Cerydra chột dạ dời ánh mắt đi chỗ khác, nào ngờ liếc thấy Aglaea đang nén cười trộm.</p>
+      <p class="dialogue">“Hì, Bệ Hạ chịu thành thật nhận sai như vậy thật hiếm thấy lắm đấy……”</p>
+      <p class="aside-meta">Kaiser kiếp trước: (Hắt xì lần 2) ???</p>
+      <p>Ngay giây tiếp theo, chính Aglaea cũng bị một cánh tay rắn chắc nhấc bổng lên, hai chân lơ lửng khỏi mặt đất.</p>
+      <p class="dialogue">“Về nhà thôi. Tiểu Kim Tôn, chị gọi xe đưa em quay về thương hội.”</p>
+      <p class="dialogue">“Vâng, không về sớm chắc phụ thân và mẫu thân em ngất xỉu mất.”</p>
+      <p>Aglaea vịn tay lên vai Hysilens; nàng bây giờ cũng chỉ cao hơn Cerydra chừng nửa cái đầu, trên gương mặt nở nụ cười rạng rỡ giống hệt nghìn năm trước.</p>
+      <p>Nàng ghé sát tai Hysilens thì thầm thật khẽ:</p>
+      <p class="dialogue">“Tôi cứ ngỡ sẽ chẳng bao giờ được gặp lại hai người nữa rồi chứ, Hysilens, Kaiser. Hai người hiện tại đang sống chung đấy à?”</p>
+      <p class="dialogue">“Ừ.” Hysilens cũng bật cười theo, “Cerydra vẫn còn nhỏ quá, tạm thời để tôi đóng vai người giám hộ của em ấy.”</p>
+      <p class="dialogue">“Vậy lần tới tôi gửi cho mấy thùng quần áo sang nhé, nhớ báo cho tôi số đo của Kaiser đấy.”</p>
+      <p class="dialogue">“Được thôi.”</p>
+      <p class="dialogue">“Hai người đang thì thầm chuyện gì thế?” Cerydra cũng tò mò ghé sát lại gần.</p>
+      <p class="dialogue">“Chỉ bảo rằng rất vui được làm quen với em thôi, Kai…… Cerydra.”</p>
+      <p>Aglaea đưa tay ra với em; những ngọn tóc vàng dưới ánh nắng sớm mai ở Hyperborea như thu lại hết khí thế bức người ngày nào, trở nên dịu dàng và thánh khiết lạ thường. Cerydra ngẩn người mất mấy giây rồi mới vươn tay bắt lại.</p>
+      <p>Em thấy biệt danh Tiểu Kim Tôn này thật sự cực kỳ hợp với đối phương.</p>
+      <p class="dialogue">“Rất vui được làm quen với chị, Aglaea.”</p>
+
+      <div class="scene-break">✦ ✦ ✦</div>
+
+      <p>Sau khi đưa Aglaea trở về Okhema bình an vô sự, Cerydra dưới sự giám sát nghiêm ngặt của Hysilens đã trải qua quãng thời gian hai tuần lễ dưỡng thương. Kỳ thực ngay từ tuần đầu tiên các vết thương trên người em đều đã lành hẳn cả rồi, nhưng Hysilens khăng khăng đòi theo dõi thêm một tuần nữa; em không sao lay chuyển nổi ánh mắt tủi thân đáng thương của đối phương, đành chán chường nằm ườn trên giường nghỉ ngơi cho qua ngày.</p>
+      <p>Bởi chẳng có việc gì để làm, ngoài lúc đánh cờ cùng Hysilens, thỉnh thoảng Cerydra cũng nhờ mấy đứa trẻ hàng xóm chạy qua thư viện mượn sách về đọc giúp mình — thường là tranh thủ vào những lúc Hysilens ra ngoài mua thực phẩm hoặc đồ dùng sinh hoạt.</p>
+      <p>Vì tiền boa em cho rất hậu hĩnh nên lũ trẻ nhà hàng xóm đứa nào cũng hớn hở sẵn lòng chạy việc vặt giùm em.</p>
+      <p><em>Cuộc Chiến Công Thành Okhema</em>, <em>Từ Điển Thành Huyền Phong</em>, <em>Toàn Tập Ca Dao Styxia</em>…… quan trọng nhất vẫn là cuốn <em>Ký Sự Truy Hỏa Lần Thứ Nhất</em>, bên trong ghi chép lại toàn bộ sự tích của vị bạo quân lừng danh trong lịch sử mang hiệu “Kaiser”.</p>
+      <p>Dưới đáy túi giấy còn sót lại một quyển nữa; Cerydra rút ra xem thử — ồ hô, <em>Kiếm Cơ Độc Quyền Của Ngài Kaiser</em>, hẳn là nhóc hàng xóm vô tình lấy dư rồi.</p>
+      <p>Em tiện tay lật giở vài trang, sắc mặt bỗng tối sầm lại đôi chút.</p>
+      <p>Không đời nào chứ, vị Kaiser đó lại còn có cái sở thích quái đản này nữa sao? Thế mà lại bắt vị Kiếm Kỳ trung thành nhất của mình đêm nào cũng vào phòng hầu hạ nàng……</p>
+      <p>Khụ hừm. Cerydra dùng sức gấp mạnh bìa sách lại. Cuốn này đối với tuổi em bây giờ vẫn còn hơi sớm quá, huống hồ nhìn là biết rành rành một thiên dã sử thêm mắm dặm muối, kiểu rình giường kể lể bịa đặt, tuyệt đối không thể tin hết được.</p>
+      <p>Chắc là thế nhỉ?</p>
+      <p>Đọc chính sử trước đã. Quang Lịch năm 3860, Kaiser gặp gỡ Kiếm Kỳ. Kể từ đó vị hậu duệ cuối cùng của tộc Hải Yêu vẫn luôn theo sát đoàn quân Truy Hỏa, cho đến tận khi Kaiser đăng cơ làm vua tại Okhema, nàng trở thành thanh kiếm trung thành và sắc bén nhất dưới trướng Kaiser.</p>
+      <p class="manuscript-quote">“Sau đó, ‘Kaiser’ Cerydra cùng ‘Tước Kiếm Kỳ’ Hysilens xuất chinh thảo phạt Georios, thu phục các thành bang nông nghiệp lân cận. Tiếp đến ‘Kaiser’ nhằm hoàn thành thử thách của Luật Pháp đã hiến tế năm trăm Hậu Duệ Chrysos để trở thành Bán Thần. Sau cùng trong trận chiến chinh phạt Phagousa, ngài đã bị chính Tước Kiếm Kỳ thí sát……”</p>
+      <p>Theo mô tả trong sách, Kaiser là một người phụ nữ cao chừng một mét bốn, mái tóc pha sắc trắng xanh, có đôi cánh và cặp đồng tử hình thoi. Còn Tước Kiếm Kỳ là một nữ tử tóc dài đen đỏ, trên đầu cài trâm vỏ ốc biển, đeo hoa tai ngọc trai; nghe đồn chiều cao giữa hai người chênh lệch nhau hơn hai mươi phân.</p>
+      <p>Cerydra thử tưởng tượng khung cảnh ấy trong đầu. Vị Nữ Hoàng nhỏ bé tay cầm quyền trượng, phía sau theo sát là một nữ kỵ sĩ cao ráo thanh nhã — ngẫm ra cũng là một cảnh tượng…… thú vị phết đấy chứ, nghĩ tới đây em bất giác bật cười thành tiếng.</p>
+      <p class="aside-meta">Cerydra: Tôi mà gắt lên là đến bản thân mình cũng cười không trượt phát nào.</p>
+      <p>Theo ghi chép trong sách, sau khi Kaiser băng hà, vị Kiếm Kỳ trung thành tận tụy ấy cũng mất sạch tung tích. Có người nói chẳng bao lâu sau nàng cũng đi theo vị vua của mình rồi, lại có kẻ đồn thực ra nàng vẫn sống nơi đáy biển sâu thẳm tĩnh lặng nhất của Styxia, ngày qua ngày khe khẽ ngâm nga khúc ai ca, mong mỏi vị vua của mình có thể một lần nữa trở về dẫn lối cho chú cá lạc lối lên bờ.</p>
+      <p>Thế nhưng ở trang cuối cùng, Cerydra lại bắt gặp những dòng chữ viết tay thanh tú rõ ràng chẳng phải chữ in:</p>
+      <p class="manuscript-quote">“Quang Lịch năm 46×× (mực đã nhòe mờ không rõ), Helektra nhận được món quà tặng sau cùng đến từ Kaiser. Đó là lời hồi đáp của bậc quân vương dành cho vị thần tử đã trao trọn chân tâm suốt đằng đẵng thời gian, đồng thời cũng là món nợ ân tình của Cerydra dành cho sự chờ đợi ròng rã của người bạn cũ. Đại dương ngoài tầng trời tuy chẳng thể nào xoa dịu được tâm hồn tan nát chẳng trọn vẹn của nàng Hải Yêu, thế nhưng ít nhất vào khoảnh khắc sau cùng nhất, hai người họ đã thông tỏ tấm chân tình dõi theo nhau suốt cả thiên niên kỷ……<br/><br/>Lygus, có lẽ ngươi chung quy vẫn chẳng mảy may rung động trước mối tình nghĩa này. Nhưng Amphoreus sẽ ban tặng cho họ một tương lai hoàn toàn mới.<br/><br/>(Phía dưới là một chữ ký nhòe nét không thể nhận diện)”</p>
+      <p>Cerydra khẽ vuốt ve lớp mực khô tự bao giờ, trong lòng bỗng dâng lên muôn vàn cảm xúc rối bời phức tạp khôn tả. Phía trước còn có ghi lại lời trăn trối cuối cùng của Kaiser, do chính vị Tước Kiếm Kỳ kia thuật lại.</p>
+      <p class="dialogue">“Dù có chọn bơi về phía vùng biển ấy hay không, ta đều chẳng để tâm…… sao. Thân là quân vương, trông thấy thanh kiếm trung thành nhất của mình canh giữ trước mộ phần suốt ngàn năm trời, chỉ để hoàn thành nước chiếu tướng cuối cùng trên bàn cờ.”</p>
+      <p>Em khẽ lẩm bẩm tự nói với chính mình,</p>
+      <p class="dialogue">“Giành chiến thắng rồi, ngươi thật sự có thể ung dung phủi áo bỏ đi sao?”</p>
+      <p>Cerydra nhớ lại mỗi lần thắng cờ xong, em hớn hở chạy tới trước mặt Hysilens, lúc nào cũng bắt gặp đôi mắt tím cong cong tựa vầng trăng khuyết chứa chan sự tin tưởng tuyệt đối của nàng — trong đôi mắt ấy chỉ chứa đựng duy nhất một mình em mà thôi.</p>
+      <p>Vào giây phút ấy, mọi tiếng hò reo náo nhiệt, cổ vũ hay ồn ã xung quanh dường như đều tan biến cả, chỉ còn lại Hysilens mỉm cười bảo em rằng “Chị biết ngay em sẽ thắng mà, Cerydra”, giọng điệu sao mà dịu dàng đến thế.</p>
+      <p>Và cả quân Hậu kia nữa. Trên chiến trường, đó là trợ thủ đắc lực nhất của Cerydra. Nếu nói “Vua” là tồn tại mang uy quyền tối thượng trong quân đội, thì “Hậu” chính là thanh lợi kiếm xứng đôi với nó.</p>
+      <p>Không có “Vua” tất chẳng có “Hậu”, mà thiếu vắng “Hậu”…… chẳng thành “Vua”. Đã mấy lần khi em nhấc quân Hậu lên, ánh mắt vừa khéo chạm phải dáng vẻ Hysilens tựa lên ghế sô-pha chợp mắt nghỉ ngơi; hai hình bóng chồng khít lên nhau, thật sự ăn khớp tự nhiên đến lạ.</p>
+      <p>Vì lẽ đó, làm mất quân Hậu ấy khiến em tiếc đứt ruột chẳng biết phải diễn tả sao cho hết.</p>
+      <p>Cerydra hãy còn đang mải trầm ngâm thì chợt nghe ngoài cầu thang vang lên tiếng giày bốt lộc cộc; biết ngay là Hysilens đã về, em vội vàng nhét vội mấy quyển sách giấu vào khe giữa tấm đệm và ván giường rồi phóng nhanh trở lại phòng khách.</p>
+      <p>Hysilens ôm một chiếc túi giấy to đùng đẩy cửa bước vào, nhìn thấy Cerydra ngồi ngay ngắn trên ghế sô-pha liền bất giác bật cười dịu dàng.</p>
+      <p>Trông em hệt như một chú mèo nhỏ đang ngồi chờ chủ nhân trở về vậy, mở to đôi mắt tròn xoe, thoạt nhìn vừa ngoan ngoãn lại vừa lém lỉnh tinh quái.</p>
+      <p class="dialogue">“Cerydra, có bánh mật mới ra lò còn nóng hổi đây, lại ăn trước đi kẻo lát nữa nguội mất.”</p>
+      <p class="dialogue">“!”</p>
+      <p>Cô bé tóc trắng xanh vừa nghe trúng từ khóa lập tức nhảy phắt xuống khỏi ghế, chạy tót tới trước mặt nàng. Hysilens xoa xoa mái đầu em rồi đưa bánh mật sang; Cerydra nghiêm chỉnh đi tới bàn ăn ngồi vào chỗ ngay ngắn rồi mới bắt đầu đánh chén ngon lành.</p>
+      <p class="dialogue">“Còn có một tin nữa không biết em có muốn nghe không, liên quan tới gã đàn ông đã bắt cóc em đấy.”</p>
+      <p>Hysilens cũng ngồi xuống phía đối diện em, cắn một miếng bánh mật khác, sắc mặt thoáng chút trầm trọng.</p>
+      <p class="dialogue">“Hắn làm sao rồi ạ?”</p>
+      <p class="dialogue">“Hôm đó chị mới chỉ đánh tàn phế hắn rồi ném cho vệ binh thôi. Đụng vào quý tộc nên tòa án Hyperborea tất nhiên xử phạt rất nặng, cơ mà cũng chưa tới mức tử hình. ……Quả nhiên hôm đó chị tự tay xử lý gọn gàng hắn luôn, giả vờ như có kẻ thù cũ tìm tới đòi nợ thì vẫn hơn nhỉ?”</p>
+      <p class="dialogue">“Thật ra em thấy như hiện tại cũng ổn rồi, ít nhất thì hắn không làm vấy bẩn đôi tay của chị.”</p>
+      <p>Cerydra nhấm nháp chiếc bánh mật, thong thả điềm nhiên cất lời.</p>
+      <p>……Thật sự ngày càng giống hệt Kaiser rồi. Vị Nữ Hoàng đối với mọi tội lỗi ngoài tội mưu đồ soán quyền phần lớn đều thiên về khoan dung; cỡ kẻ ỷ mạnh hiếp yếu lại đã tàn phế như thế, ngay cả liếc nhìn một cái cũng thấy uổng phí.</p>
+      <p>Nàng sẽ giao cho Hysilens xử lý những kẻ to gan dám thách thức mình, nhưng cũng từng dặn dò rành rọt rằng không cần để đám người thậm chí chẳng đủ dũng khí đứng đối diện nàng làm vấy bẩn bàn tay của Kiếm Kỳ.</p>
+      <p class="thought-break">(Ngay cả khi hắn đối xử với em nhường ấy, em cũng không hận hắn sao?)</p>
+      <p>Hysilens hé môi định nói, rốt cuộc vẫn chẳng thốt nên lời nào.</p>
+      <p class="thought-break">(Nhưng chị hận tất cả những kẻ toan tính làm hại em.)</p>
+    </article>
+
+    <div class="end-ornament" aria-hidden="true">❖ ❖ ❖</div>
+
+    <footer class="colophon">
+      <div>Nguyên tác: <a href="https://www.pixiv.net/novel/show.php?id=26869363" target="_blank" rel="noopener noreferrer">［海刻］キミの声で、ワタシの名前を呼んでくれ（2）（請以妳的聲音呼喚我名）</a> — Tác giả: 雪君</div>
+      <div>Bản dịch tiếng Việt hoàn chỉnh, không cắt lược.</div>
+      <div class="trilogy-nav">
+        <a href="./Hay_Goi_Ten_Toi_Bang_Giong_Cua_Em_1_VI.html">← Phần 1</a>
+        <span>·</span>
+        <span class="current">Phần 2 (Hiện tại)</span>
+        <span>·</span>
+        <a href="./Hay_Goi_Ten_Toi_Bang_Giong_Cua_Em_3_VI.html">Phần 3 + Ngoại truyện →</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const body = document.body;
+      const bar = document.getElementById("progressBar");
+      const themeBtn = document.getElementById("themeToggle");
+      const fontInc = document.getElementById("fontInc");
+      const fontDec = document.getElementById("fontDec");
+
+      let fontSize = parseInt(localStorage.getItem("bunko_font_size") || "17", 10);
+      fontSize = Math.min(24, Math.max(14, fontSize));
+      root.style.setProperty("--font-size", fontSize + "px");
+      body.style.fontSize = fontSize + "px";
+
+      const savedTheme = localStorage.getItem("bunko_theme") || "light";
+      if (savedTheme === "dark") {
+        root.setAttribute("data-theme", "dark");
+        themeBtn.textContent = "Sáng";
+      }
+
+      fontInc.addEventListener("click", function () {
+        if (fontSize < 24) {
+          fontSize += 1;
+          root.style.setProperty("--font-size", fontSize + "px");
+          body.style.fontSize = fontSize + "px";
+          localStorage.setItem("bunko_font_size", String(fontSize));
+        }
+      });
+
+      fontDec.addEventListener("click", function () {
+        if (fontSize > 14) {
+          fontSize -= 1;
+          root.style.setProperty("--font-size", fontSize + "px");
+          body.style.fontSize = fontSize + "px";
+          localStorage.setItem("bunko_font_size", String(fontSize));
+        }
+      });
+
+      themeBtn.addEventListener("click", function () {
+        const isDark = root.getAttribute("data-theme") === "dark";
+        if (isDark) {
+          root.removeAttribute("data-theme");
+          themeBtn.textContent = "Đêm";
+          localStorage.setItem("bunko_theme", "light");
+        } else {
+          root.setAttribute("data-theme", "dark");
+          themeBtn.textContent = "Sáng";
+          localStorage.setItem("bunko_theme", "dark");
+        }
+      });
+
+      function updateProgress() {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - doc.clientHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        bar.style.width = pct.toFixed(2) + "%";
+      }
+
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      window.addEventListener("resize", updateProgress);
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>

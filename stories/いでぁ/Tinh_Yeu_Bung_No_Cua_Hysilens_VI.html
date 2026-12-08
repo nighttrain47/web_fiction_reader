@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="vi" data-vibe="okhema-banquet">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chuyện Tình Yêu Của Hysilens Bùng Nổ Khiến Cerydra Ăn Thịt Mình — いでぁ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* Vibe tùy chỉnh: Bàn tiệc cẩm thạch thành Okhema, sắc vàng vương quyền hòa cùng màu đỏ rượu trầm u ám */
+    :root,
+    [data-vibe="okhema-banquet"] {
+      --bg-outer: #efeae9;
+      --bg-glow: radial-gradient(ellipse 75% 48% at 84% 0%, rgba(168, 64, 78, 0.14) 0%, rgba(239, 234, 233, 0) 70%),
+                 radial-gradient(ellipse 75% 48% at 16% 0%, rgba(182, 146, 86, 0.14) 0%, rgba(239, 234, 233, 0) 70%);
+      --bg-paper: #fcfafa;
+      --paper-border: rgba(138, 84, 92, 0.18);
+      --paper-shadow: 0 24px 70px rgba(38, 20, 24, 0.09), 0 2px 10px rgba(38, 20, 24, 0.04);
+      --ink-primary: #271f21;
+      --ink-secondary: #6b585c;
+      --ink-muted: #99868a;
+      --accent: #8f3240;
+      --accent-gold: #9e7c44;
+      --accent-line: rgba(143, 50, 64, 0.26);
+      --dialogue-color: #1a1315;
+      --emphasis-bg: rgba(143, 50, 64, 0.065);
+      --control-bg: rgba(252, 250, 250, 0.9);
+      --font-size: 18px;
+    }
+
+    [data-theme="dark"] {
+      --bg-outer: #100c0d;
+      --bg-glow: radial-gradient(ellipse 72% 45% at 84% 0%, rgba(192, 74, 92, 0.16) 0%, rgba(16, 12, 13, 0) 70%),
+                 radial-gradient(ellipse 72% 45% at 16% 0%, rgba(196, 160, 96, 0.12) 0%, rgba(16, 12, 13, 0) 70%);
+      --bg-paper: #181315;
+      --paper-border: rgba(196, 152, 160, 0.14);
+      --paper-shadow: 0 28px 80px rgba(0, 0, 0, 0.62);
+      --ink-primary: #dfd6d8;
+      --ink-secondary: #9e8e92;
+      --ink-muted: #6b5c60;
+      --accent: #cf6b7a;
+      --accent-gold: #cfb076;
+      --accent-line: rgba(207, 107, 122, 0.25);
+      --dialogue-color: #f4ecee;
+      --emphasis-bg: rgba(207, 107, 122, 0.09);
+      --control-bg: rgba(24, 19, 21, 0.9);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-outer);
+      background-image: var(--bg-glow);
+      background-attachment: fixed;
+      color: var(--ink-primary);
+      font-family: 'Noto Serif', 'Georgia', 'Times New Roman', serif;
+      font-size: var(--font-size);
+      line-height: 1.98;
+      letter-spacing: 0.01em;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 20px 80px;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent));
+      z-index: 100;
+      transition: width 0.1s linear;
+    }
+
+    .controls {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--control-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--paper-border);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+      z-index: 90;
+    }
+
+    .controls button {
+      background: transparent;
+      border: none;
+      color: var(--ink-secondary);
+      font-family: 'Noto Serif', serif;
+      font-size: 13px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .controls button:hover {
+      background: var(--emphasis-bg);
+      color: var(--ink-primary);
+    }
+
+    .controls .sep {
+      width: 1px;
+      height: 14px;
+      background: var(--accent-line);
+    }
+
+    .book-sheet {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--bg-paper);
+      border: 1px solid var(--paper-border);
+      box-shadow: var(--paper-shadow);
+      padding: 80px 76px 72px;
+      position: relative;
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .book-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid var(--paper-border);
+      pointer-events: none;
+    }
+
+    header.book-header {
+      text-align: center;
+      padding-bottom: 40px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--accent-line);
+    }
+
+    .ornament-top {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      opacity: 0.85;
+      margin-bottom: 22px;
+    }
+
+    .jp-title {
+      font-family: 'Shippori Mincho', 'Noto Serif', serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+      font-weight: 400;
+    }
+
+    h1.vi-title {
+      font-family: 'Cormorant Garamond', 'Noto Serif', serif;
+      font-size: 2.15rem;
+      font-weight: 500;
+      line-height: 1.28;
+      letter-spacing: 0.015em;
+      color: var(--dialogue-color);
+      margin-bottom: 18px;
+    }
+
+    .meta-line {
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      letter-spacing: 0.05em;
+    }
+
+    .meta-line span.dot {
+      margin: 0 10px;
+      color: var(--ink-muted);
+    }
+
+    aside.author-note {
+      margin: 0 auto 44px;
+      padding: 14px 22px;
+      background: var(--emphasis-bg);
+      border-left: 2px solid var(--accent);
+      font-size: 0.86rem;
+      line-height: 1.78;
+      color: var(--ink-secondary);
+      font-style: italic;
+    }
+
+    aside.author-note strong {
+      font-style: normal;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    article.story p {
+      margin-bottom: 1.15em;
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+
+    article.story p.opening::first-letter {
+      font-family: 'Cormorant Garamond', 'Noto Serif', serif;
+      font-size: 2.55em;
+      float: left;
+      line-height: 0.88;
+      padding-right: 10px;
+      padding-top: 4px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    p.dialogue {
+      color: var(--dialogue-color);
+      margin: 1.3em 0;
+      padding-left: 1.05em;
+      border-left: 2px solid var(--accent-line);
+      letter-spacing: 0.01em;
+      text-align: left;
+    }
+
+    p.dialogue + p.dialogue {
+      margin-top: -0.68em;
+    }
+
+    p.thought-break {
+      margin: 1.55em 0;
+      padding: 12px 20px;
+      background: var(--emphasis-bg);
+      border-left: 2px solid var(--accent-gold);
+      font-style: italic;
+      color: var(--dialogue-color);
+      letter-spacing: 0.02em;
+      text-align: left;
+    }
+
+    p.closing {
+      margin-top: 1.35em;
+      color: var(--dialogue-color);
+    }
+
+    .end-ornament {
+      text-align: center;
+      margin: 56px 0 36px;
+      color: var(--accent);
+      opacity: 0.78;
+      letter-spacing: 0.5em;
+      font-size: 0.9rem;
+      user-select: none;
+    }
+
+    footer.colophon {
+      margin-top: 24px;
+      padding-top: 28px;
+      border-top: 1px solid var(--accent-line);
+      font-size: 0.8rem;
+      line-height: 1.8;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    footer.colophon a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--accent-line);
+    }
+
+    footer.colophon .note {
+      max-width: 540px;
+      margin: 10px auto 0;
+      font-style: italic;
+      color: var(--ink-secondary);
+      opacity: 0.85;
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 24px 12px 60px; }
+      .book-sheet { padding: 56px 24px 48px; }
+      .book-sheet::before { inset: 8px; }
+      h1.vi-title { font-size: 1.75rem; }
+      .controls { top: 12px; right: 12px; }
+    }
+
+    @media print {
+      body { background: #ffffff !important; color: #111111 !important; padding: 0; font-size: 11.5pt; line-height: 1.8; }
+      .controls, .progress-bar { display: none !important; }
+      .book-sheet { box-shadow: none; border: none; padding: 20mm 18mm; max-width: 100%; }
+      .book-sheet::before { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <nav class="controls" aria-label="Tùy chỉnh hiển thị">
+    <button type="button" id="fontDec" title="Thu nhỏ chữ">A−</button>
+    <button type="button" id="fontInc" title="Phóng to chữ">A+</button>
+    <span class="sep"></span>
+    <button type="button" id="themeToggle" title="Chuyển chế độ sáng/tối">Đêm</button>
+  </nav>
+
+  <main class="book-sheet">
+    <header class="book-header">
+      <div class="ornament-top" aria-hidden="true">
+        <!-- Minimalist imperial cloche & crown banquet motif -->
+        <svg width="56" height="24" viewBox="0 0 56 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 17 H12 M44 17 H51" opacity="0.4" />
+          <path d="M16 17 H40" />
+          <path d="M18 17 C18 11.5 22.5 8 28 8 C33.5 8 38 11.5 38 17" />
+          <circle cx="28" cy="6.2" r="1.4" stroke="var(--accent-gold)" />
+        </svg>
+      </div>
+      <div class="jp-title">セイレンスの愛が爆発してケリュドラにカニバリズムさせる話</div>
+      <h1 class="vi-title">Chuyện Tình Yêu Của Hysilens Bùng Nổ Khiến Cerydra Ăn Thịt Mình</h1>
+      <div class="meta-line">
+        Nguyên tác: いでぁ<span class="dot">·</span>Honkai: Star Rail<span class="dot">·</span>Hysilens × Cerydra
+      </div>
+    </header>
+
+    <aside class="author-note">
+      <strong>Lời tác giả:</strong> Tuy nói là ăn thịt đồng loại (cannibalism) nhưng tác phẩm không hề miêu tả quá cụ thể chi tiết. Không có yếu tố máu me kinh dị nên ngoại trừ những bạn không hợp với chủ đề này, mong mọi người có thể thưởng thức câu chuyện. Nếu câu cú có chỗ nào hơi lủng củng mong mọi người bỏ qua, và nếu có nhầm lẫn về cách xưng hô xin cứ góp ý tự nhiên nhé.
+    </aside>
+
+    <article class="story">
+      <p class="thought-break">(Ôi, Kaiser… Kaiser dấu yêu…)</p>
+
+      <p class="opening">Đây là Okhema. Và ngay lúc này, người đang thả hồn tương tư về vị Kaiser — tức Cerydra — chính là cận thần thân cận Hysilens. Yêu mến Cerydra đến chẳng thể nào kìm nén, nàng ta ngày đêm vẫn luôn trăn trở làm sao để có thể mãi mãi ở bên cạnh Cerydra. Và rồi, một ý tưởng lóe lên trong đầu.</p>
+
+      <p class="thought-break">(Đúng rồi, để Kaiser…… fufu, thật nóng lòng đến lúc thực hiện quá đi mất.)</p>
+
+      <p>Lồng ngực Hysilens tràn ngập niềm háo hức mong chờ. Và nàng cứ thế đếm từng khắc chờ đợi thời điểm hành động đến thật nhanh.</p>
+
+      <p>Trong khi đó, về phía Cerydra, chẳng hề hay biết Hysilens đang ấp ủ suy nghĩ như thế, vị hoàng đế vẫn đang nhìn xuống bàn cờ, tính toán bước điều binh tiếp theo. Nói thế chứ, đối với một Cerydra bất bại thì việc bày binh bố trận vốn dễ như trở bàn tay; đồng thời nàng cũng đang bận tâm đến một nỗi phiền muộn khác. Phải, chính là về Hysilens. Không phải về năng lực. Trái lại, nếu chỉ xét riêng hiệu suất công việc thì Hysilens là kiểu người chẳng có điểm nào để chê trách. Nếu chỉ xét riêng công việc mà thôi. Vấn đề nằm ở cách tiếp xúc. Mỗi khi ở bên cạnh hay trò chuyện cùng Cerydra, từ người Hysilens luôn toát ra một sự nhiệt thành nồng cháy mà không thể nào gói gọn chỉ bằng hai chữ “kính trọng”. Thế nhưng Cerydra vẫn không sao hiểu được thứ cảm xúc đó rốt cuộc là gì. Dù trước nay đã suy nghĩ về chuyện ấy không biết bao nhiêu lần, nàng vẫn chưa một lần tìm ra được đáp án thỏa đáng. Đang mải suy tư thì có vẻ đã đến giờ dùng bữa, Hysilens bước đến gọi nàng.</p>
+
+      <p class="dialogue">「Kaiser, bữa ăn đã chuẩn bị xong rồi. Người dùng bữa ngay bây giờ chứ?」</p>
+
+      <p>Hysilens vừa dò xét sắc mặt đối phương vừa lên tiếng hỏi.</p>
+
+      <p class="dialogue">「Ừ, ta ra ngay đây. Vừa khéo ta cũng đang đói bụng.」</p>
+
+      <p>Rời khỏi ghế ngồi, Cerydra bước sóng vai cạnh Hysilens đi về phía bàn ăn. Trên mặt bàn bày biện những món ăn trông vô cùng ngon miệng, hương thơm tỏa ra cũng thật hấp dẫn.</p>
+
+      <p class="dialogue">「Tất cả chỗ này đều là do một tay ngươi nấu sao?」</p>
+
+      <p>Ngắm nhìn bàn ăn rồi ngồi xuống ghế, Cerydra mở lời hỏi.</p>
+
+      <p class="dialogue">「Phải, tôi đã dồn hết tâm tư hướng về Kaiser để nấu đấy. Mong là hợp khẩu vị của người.」</p>
+
+      <p>Sau khi tò mò ngắm nhìn các món ăn, Cerydra liền đưa miếng thịt trong món chính lên miệng nếm thử.</p>
+
+      <p class="dialogue">「Hừm, ngon tuyệt đấy. Cái này là món gì vậy?」</p>
+
+      <p>Có lẽ vì quá ngon miệng, nàng vừa tiếp tục ăn vừa cất tiếng hỏi.</p>
+
+      <p class="dialogue">「Là tôi đấy, Kaiser.」</p>
+      <p class="dialogue">「……Hả?」</p>
+
+      <p>Ngay khoảnh khắc nghe thấy câu trả lời của Hysilens, mọi cử động của Cerydra lập tức đông cứng. Nàng mất một lúc mới kịp hiểu ý nghĩa của câu nói đó. Và ngay giây phút vỡ lẽ, nàng ngẩng phắt đầu lên, để câu nói vừa rồi bật ra khỏi cổ họng.</p>
+
+      <p class="dialogue">「Kaiser. Tôi vẫn luôn suy nghĩ cách để có thể mãi mãi ở bên cạnh Kaiser. Và cuối cùng, tôi cũng nghĩ ra được một phương pháp tuyệt vời rồi.」</p>
+
+      <p>Cất giọng đầy hân hoan khi nói những lời ấy, biểu cảm của Hysilens thoáng nét si mê ngây ngất, đôi mắt ánh lên tia nhìn rực lửa hơn bao giờ hết hướng thẳng về phía Cerydra. Lúc này, thay vì cơn giận dữ trước việc Hysilens tự làm hại bản thân hay chuyện cho nàng ăn thứ không phải thức ăn, Cerydra lại cảm thấy kinh hãi trước dáng vẻ chưa từng thấy của Hysilens, đến mức chẳng thể thốt ra lời nào mà chỉ biết lặng im chờ nghe tiếp.</p>
+
+      <p class="dialogue">「Phương pháp đó chính là để Kaiser ăn thịt tôi. Làm như vậy, máu thịt của tôi sẽ được hấp thụ vào người Kaiser, rồi chẳng mấy chốc sẽ hóa thành một phần thân thể của Kaiser.」</p>
+      <p class="dialogue">「……Ngươi… điên rồi sao…」</p>
+
+      <p>Dù cơn buồn nôn cuộn lên trước sự thật mình vừa ăn thịt Hysilens, nàng vẫn cố gắng gượng ép bật ra được mấy chữ từ sâu trong cổ họng. Thế nhưng dáng vẻ và câu nói ấy chẳng những không dập tắt được ngọn lửa cuồng nhiệt của Hysilens, mà trái lại còn thổi bùng nó lên dữ dội hơn.</p>
+
+      <p class="dialogue">「Người muốn nói thế nào cũng được! Được Kaiser trò chuyện cùng tôi, được Kaiser mở lời với tôi, được Kaiser nhìn thẳng vào tôi, được Kaiser công nhận sự tồn tại của sinh vật mang tên tôi, được cho phép bước vào tầm mắt của Kaiser… tất cả những điều ấy đối với tôi đều là niềm hạnh phúc vô bờ bến!」</p>
+      <p class="dialogue">「Ta… chẳng hiểu ngươi đang nói cái gì nữa…」</p>
+      <p class="dialogue">「Ôi chao, ngay cả dáng vẻ suýt buồn nôn của Kaiser cũng đáng yêu làm sao… Nếu người có lỡ nôn ra hết thì khi đó tôi lại đi lấy thêm thịt của tôi cho người ăn, nên đừng lo lắng nhé.」</p>
+
+      <p>Trong lời nói đó có lấy một mảy may nào đáng để yên tâm cơ chứ? Cảm giác kinh sợ đã hoàn toàn lấn át niềm tin dành cho Hysilens; Cerydra thậm chí nghĩ thà mình nôn hết ra cho xong, nhưng vì lượng vừa ăn vào quá ít nên chẳng thể nào trào ngược lên cổ họng được.</p>
+
+      <p>Mất sạch cảm giác muốn ăn uống, Cerydra đứng bật dậy khỏi ghế, lạnh lùng buông một câu: <em>「Đủ rồi, dọn đồ ăn đi. Đừng bao giờ cho ta ăn thứ quái quỷ này thêm một lần nào nữa」</em> rồi quay lưng bước đi. Trước một Cerydra đang thề thốt trong lòng sẽ không bao giờ để Hysilens nấu ăn thêm lần nào nữa, Hysilens khẽ nói theo:</p>
+
+      <p class="dialogue">「À, tôi hiểu rồi. Fufu… Thế này là mãi mãi ở bên nhau rồi nhỉ, Kaiser…♡」</p>
+
+      <p class="closing">Nghe đến câu cuối cùng khiến sống lưng lạnh toát một cơn ớn lạnh, Kaiser vội sải bước thật nhanh rời khỏi nơi đó, mặc kệ những lời lẩm bẩm một mình của Hysilens còn vọng lại phía sau.</p>
+    </article>
+
+    <div class="end-ornament" aria-hidden="true">· · ✦ · ·</div>
+
+    <footer class="colophon">
+      <div><strong>セイレンスの愛が爆発してケリュドラにカニバリズムさせる話</strong> · いでぁ</div>
+      <div class="note">
+        Nguyên tác đăng tải trên <a href="https://www.pixiv.net/novel/show.php?id=27188150" target="_blank" rel="noopener noreferrer">Pixiv (#27188150)</a> · Fandom: Honkai: Star Rail (Hysilens × Cerydra).
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      const fontDec = document.getElementById('fontDec');
+      const fontInc = document.getElementById('fontInc');
+      const progressBar = document.getElementById('progressBar');
+
+      let fontSize = 18;
+      function updateFont(delta) {
+        fontSize = Math.min(24, Math.max(14, fontSize + delta));
+        root.style.setProperty('--font-size', fontSize + 'px');
+      }
+
+      fontDec.addEventListener('click', () => updateFont(-1));
+      fontInc.addEventListener('click', () => updateFont(1));
+
+      themeBtn.addEventListener('click', () => {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          root.removeAttribute('data-theme');
+          themeBtn.textContent = 'Đêm';
+        } else {
+          root.setAttribute('data-theme', 'dark');
+          themeBtn.textContent = 'Sáng';
+        }
+      });
+
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

@@ -6,6 +6,20 @@
              },
     "stories":  [
                     {
+                        "id":  "chuyen-cerydra-bi-hysilens-de-xuong",
+                        "title":  "Chuyện Cerydra Bị Hysilens Đè Xuống",
+                        "originalTitle":  "ケリュドラがセイレンスに押し倒される話",
+                        "author":  "Juju",
+                        "fandom":  "Honkai: Star Rail",
+                        "pairing":  "Cerydra × Hysilens",
+                        "path":  "stories/Juju/Chuyen_Cerydra_Bi_Hysilens_De_Xuong_VI.html",
+                        "vibe":  "wine-marble",
+                        "accent":  "#7d2948",
+                        "accentDark":  "#d47b98",
+                        "words":  2913,
+                        "excerpt":  "Hôm nay Kiếm Kỳ của ta vẫn đẹp nhường ấy."
+                    },
+                    {
                         "id":  "ca-chet-bi-nuoc-day-troi",
                         "title":  "Cá Chết Bị Nước Đẩy Trôi",
                         "originalTitle":  "死鱼被水推着走",
@@ -200,6 +214,20 @@
                         "excerpt":  "Misuzu có hai chiếc đồng hồ."
                     },
                     {
+                        "id":  "chuyen-tinh-yeu-cua-hysilens-bung-no-khien-cerydra-an-thit-minh",
+                        "title":  "Chuyện Tình Yêu Của Hysilens Bùng Nổ Khiến Cerydra Ăn Thịt Mình",
+                        "originalTitle":  "セイレンスの愛が爆発してケリュドラにカニバリズムさせる話",
+                        "author":  "いでぁ",
+                        "fandom":  "Honkai: Star Rail",
+                        "pairing":  "Hysilens × Cerydra",
+                        "path":  "stories/いでぁ/Tinh_Yeu_Bung_No_Cua_Hysilens_VI.html",
+                        "vibe":  "okhema-banquet",
+                        "accent":  "#8f3240",
+                        "accentDark":  "#cf6b7a",
+                        "words":  1206,
+                        "excerpt":  "Đây là Okhema. Và ngay lúc này, người đang thả hồn tương tư về vị Kaiser — tức Cerydra — chính là cận thần thân cận Hysilens. Yêu mến Cerydra đến chẳng thể nào kìm nén, nàng ta ngày đêm v..."
+                    },
+                    {
                         "id":  "gui-cau-o-the-gioi-bong-toi-phia-ben-kia-anh-sang",
                         "title":  "Gửi Cậu Ở Thế Giới Bóng Tối, Nơi Phía Bên Kia Ánh Sáng",
                         "originalTitle":  "光の先、闇の世界の君へ",
@@ -226,6 +254,20 @@
                         "accentDark":  "#d4946e",
                         "words":  3385,
                         "excerpt":  "Tôi vừa trông thấy một vòng xoáy rực rỡ đủ mọi sắc màu, cứ như ai đó đã trộn sạch cả hộp màu vẽ lại với nhau vậy."
+                    },
+                    {
+                        "id":  "chinh-ta-da-chon-do-la-tat-ca",
+                        "title":  "Chính Ta Đã Chọn, Đó Là Tất Cả.",
+                        "originalTitle":  "僕が選んだ、それが全てだ。",
+                        "author":  "よつふさ",
+                        "fandom":  "Honkai: Star Rail",
+                        "pairing":  "Cerydra × Độc giả nữ",
+                        "path":  "stories/よつふさ/Chinh_Ta_Da_Chon_Do_La_Tat_Ca_VI.html",
+                        "vibe":  "crystal-crimson",
+                        "accent":  "#8f2d4c",
+                        "accentDark":  "#d97c98",
+                        "words":  15412,
+                        "excerpt":  "Ngày hôm ấy, tôi vẫn trải qua một buổi sáng chẳng khác gì mọi ngày thường lệ."
                     },
                     {
                         "id":  "uoc-gi-mot-ngay-nao-do-co-the-noi-ra",
@@ -282,6 +324,48 @@
                         "accentDark":  "#c58ba9",
                         "words":  1836,
                         "excerpt":  "Xoẹt, xoẹt."
+                    },
+                    {
+                        "id":  "hay-goi-ten-toi-bang-giong-cua-em-1",
+                        "title":  "Hãy Gọi Tên Tôi Bằng Giọng Của Em (1)",
+                        "originalTitle":  "［海刻］キミの声で、ワタシの名前を呼んでくれ（1）── 請以妳的聲音呼喚我名",
+                        "author":  "雪君",
+                        "fandom":  "Honkai: Star Rail",
+                        "pairing":  "Hysilens × Cerydra",
+                        "path":  "stories/雪君/Hay_Goi_Ten_Toi_Bang_Giong_Cua_Em_1_VI.html",
+                        "vibe":  "siren-snow",
+                        "accent":  "#6b4d91",
+                        "accentDark":  "#a98cd6",
+                        "words":  11856,
+                        "excerpt":  "“Đợi khi mọi chuyện kết thúc, ta nhất định sẽ trả lại tự do cho ngươi.”"
+                    },
+                    {
+                        "id":  "hay-goi-ten-toi-bang-giong-cua-em-2",
+                        "title":  "Hãy Gọi Tên Tôi Bằng Giọng Của Em (2)",
+                        "originalTitle":  "［海刻］キミの声で、ワタシの名前を呼んでくれ（2）── 請以妳的聲音呼喚我名",
+                        "author":  "雪君",
+                        "fandom":  "Honkai: Star Rail",
+                        "pairing":  "Hysilens × Cerydra",
+                        "path":  "stories/雪君/Hay_Goi_Ten_Toi_Bang_Giong_Cua_Em_2_VI.html",
+                        "vibe":  "siren-snow",
+                        "accent":  "#6b4d91",
+                        "accentDark":  "#a98cd6",
+                        "words":  9121,
+                        "excerpt":  "Chẳng hay từ bao giờ, Cerydra đã đều đặn “làm việc” tại quán rượu suốt gần ba tháng trời, tiền tiết kiệm cũng theo đó mà tăng vùn vụt."
+                    },
+                    {
+                        "id":  "hay-goi-ten-toi-bang-giong-cua-em-3",
+                        "title":  "Hãy Gọi Tên Tôi Bằng Giọng Của Em (3)",
+                        "originalTitle":  "［海刻］キミの声で、ワタシの名前を呼んでくれ（3）── 請以妳的聲音呼喚我名",
+                        "author":  "雪君",
+                        "fandom":  "Honkai: Star Rail",
+                        "pairing":  "Hysilens × Cerydra",
+                        "path":  "stories/雪君/Hay_Goi_Ten_Toi_Bang_Giong_Cua_Em_3_VI.html",
+                        "vibe":  "siren-snow",
+                        "accent":  "#6b4d91",
+                        "accentDark":  "#a98cd6",
+                        "words":  8480,
+                        "excerpt":  "Chẳng cách bao nhiêu ngày, số quần áo Aglaea hứa gửi tới liền được giao đến tận cửa. Điều khiến hai người bất ngờ là nàng ấy còn tiện thể gửi kèm luôn cả chính bản thân mình tới nữa."
                     }
                 ]
 }

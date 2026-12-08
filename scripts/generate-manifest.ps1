@@ -81,6 +81,8 @@ foreach ($file in $htmlFiles) {
   $accentDark = if ($c -match '\[data-theme="dark"\][\s\S]*?--accent(?:-bell)?:\s*(#[0-9a-fA-F]+)') { $matches[1] } else { $accent }
   $opening = if ($c -match '<p class="opening">([\s\S]*?)</p>') {
     ($matches[1] -replace '<[^>]+>', '' -replace '\s+', ' ').Trim()
+  } elseif ($c -match '<article[^>]*class="story"[^>]*>[\s\S]*?<p[^>]*>([\s\S]*?)</p>') {
+    ($matches[1] -replace '<[^>]+>', '' -replace '\s+', ' ').Trim()
   } else { '' }
   if ($opening.Length -gt 190) { $opening = $opening.Substring(0, 187).TrimEnd() + '...' }
 

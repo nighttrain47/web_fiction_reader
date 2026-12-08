@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="vi" data-vibe="obsidian-moon">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Độc Chiếm Dục × Độc Chiếm Dục ＝ (　　　) — 蒼月</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* Vibe tùy chỉnh: Đường đua cỏ lúc hoàng hôn phủ bóng đen của Kế hoạch C, ánh mắt đỏ thẫm và vầng trăng đêm */
+    :root,
+    [data-vibe="obsidian-moon"] {
+      --bg-outer: #eceaf0;
+      --bg-glow: radial-gradient(ellipse 75% 48% at 18% 0%, rgba(162, 54, 72, 0.14) 0%, rgba(236, 234, 240, 0) 68%),
+                 radial-gradient(ellipse 75% 48% at 86% 0%, rgba(56, 68, 112, 0.16) 0%, rgba(236, 234, 240, 0) 68%);
+      --bg-paper: #fbfafc;
+      --paper-border: rgba(96, 86, 118, 0.17);
+      --paper-shadow: 0 24px 72px rgba(24, 18, 36, 0.09), 0 2px 10px rgba(24, 18, 36, 0.04);
+      --ink-primary: #221f2a;
+      --ink-secondary: #5f5870;
+      --ink-muted: #8f88a0;
+      --accent: #94364a;
+      --accent-moon: #475882;
+      --accent-line: rgba(148, 54, 74, 0.26);
+      --dialogue-color: #16131c;
+      --emphasis-bg: rgba(148, 54, 74, 0.065);
+      --control-bg: rgba(251, 250, 252, 0.9);
+      --font-size: 18px;
+    }
+
+    [data-theme="dark"] {
+      --bg-outer: #0b0a10;
+      --bg-glow: radial-gradient(ellipse 72% 45% at 18% 0%, rgba(196, 74, 96, 0.16) 0%, rgba(11, 10, 16, 0) 68%),
+                 radial-gradient(ellipse 72% 45% at 86% 0%, rgba(92, 116, 178, 0.16) 0%, rgba(11, 10, 16, 0) 68%);
+      --bg-paper: #13121a;
+      --paper-border: rgba(176, 168, 200, 0.13);
+      --paper-shadow: 0 28px 84px rgba(0, 0, 0, 0.65);
+      --ink-primary: #dad6e3;
+      --ink-secondary: #9891aa;
+      --ink-muted: #655f78;
+      --accent: #d46c80;
+      --accent-moon: #8ea4d9;
+      --accent-line: rgba(212, 108, 128, 0.25);
+      --dialogue-color: #f2eff7;
+      --emphasis-bg: rgba(212, 108, 128, 0.09);
+      --control-bg: rgba(19, 18, 26, 0.9);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-outer);
+      background-image: var(--bg-glow);
+      background-attachment: fixed;
+      color: var(--ink-primary);
+      font-family: 'Noto Serif', 'Georgia', 'Times New Roman', serif;
+      font-size: var(--font-size);
+      line-height: 1.98;
+      letter-spacing: 0.01em;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 20px 80px;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+    .progress-bar { position: fixed; top: 0; left: 0; height: 2.5px; width: 0%; background: linear-gradient(90deg, var(--accent-moon), var(--accent)); z-index: 100; transition: width 0.1s linear; }
+    .controls {
+      position: fixed; top: 20px; right: 24px; display: flex; align-items: center; gap: 6px; padding: 6px 10px;
+      border-radius: 999px; background: var(--control-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--paper-border); box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08); z-index: 90;
+    }
+    .controls button { background: transparent; border: none; color: var(--ink-secondary); font-family: 'Noto Serif', serif; font-size: 13px; padding: 4px 9px; border-radius: 999px; cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
+    .controls button:hover { background: var(--emphasis-bg); color: var(--ink-primary); }
+    .controls .sep { width: 1px; height: 14px; background: var(--accent-line); }
+    .book-sheet {
+      max-width: 730px; margin: 0 auto; background: var(--bg-paper); border: 1px solid var(--paper-border);
+      box-shadow: var(--paper-shadow); padding: 80px 76px 72px; position: relative; transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+    .book-sheet::before { content: ""; position: absolute; inset: 14px; border: 1px solid var(--paper-border); pointer-events: none; }
+    header.book-header { text-align: center; padding-bottom: 40px; margin-bottom: 36px; border-bottom: 1px solid var(--accent-line); }
+    .ornament-top { display: inline-flex; align-items: center; justify-content: center; color: var(--accent); opacity: 0.85; margin-bottom: 22px; }
+    .jp-title { font-family: 'Shippori Mincho', 'Noto Serif', serif; font-size: 0.94rem; letter-spacing: 0.2em; color: var(--ink-muted); margin-bottom: 14px; font-weight: 400; }
+    h1.vi-title { font-family: 'Cormorant Garamond', 'Noto Serif', serif; font-size: 2.22rem; font-weight: 500; line-height: 1.26; letter-spacing: 0.015em; color: var(--dialogue-color); margin-bottom: 18px; }
+    .meta-line { font-size: 0.84rem; color: var(--ink-secondary); letter-spacing: 0.05em; }
+    .meta-line span.dot { margin: 0 10px; color: var(--ink-muted); }
+    aside.author-note { margin: 0 auto 44px; padding: 15px 22px; background: var(--emphasis-bg); border-left: 2px solid var(--accent); font-size: 0.86rem; line-height: 1.8; color: var(--ink-secondary); font-style: italic; }
+    aside.author-note strong { font-style: normal; color: var(--accent); font-weight: 500; }
+    article.story p { margin-bottom: 1.12em; text-align: justify; text-justify: inter-word; hyphens: auto; }
+    article.story p.opening::first-letter { font-family: 'Cormorant Garamond', 'Noto Serif', serif; font-size: 2.6em; float: left; line-height: 0.88; padding-right: 10px; padding-top: 4px; color: var(--accent); font-weight: 500; }
+    p.dialogue { color: var(--dialogue-color); margin: 1.25em 0; padding-left: 1.05em; border-left: 2px solid var(--accent-line); letter-spacing: 0.01em; text-align: left; }
+    p.dialogue + p.dialogue { margin-top: -0.68em; }
+    p.thought-break { margin: 1.65em 0; padding: 14px 22px; background: var(--emphasis-bg); border-left: 2px solid var(--accent); font-style: italic; color: var(--dialogue-color); letter-spacing: 0.02em; text-align: left; }
+    .scene-break { text-align: center; margin: 44px 0; color: var(--accent-moon); opacity: 0.72; letter-spacing: 0.6em; font-size: 0.86rem; user-select: none; }
+    .end-ornament { text-align: center; margin: 56px 0 36px; color: var(--accent); opacity: 0.8; letter-spacing: 0.45em; font-size: 0.9rem; user-select: none; }
+    footer.colophon { margin-top: 24px; padding-top: 28px; border-top: 1px solid var(--accent-line); font-size: 0.8rem; line-height: 1.8; color: var(--ink-muted); text-align: center; }
+    footer.colophon a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--accent-line); }
+    footer.colophon .note { max-width: 540px; margin: 10px auto 0; font-style: italic; color: var(--ink-secondary); opacity: 0.85; }
+    @media (max-width: 680px) { body { padding: 24px 12px 60px; } .book-sheet { padding: 56px 24px 48px; } .book-sheet::before { inset: 8px; } h1.vi-title { font-size: 1.75rem; } .controls { top: 12px; right: 12px; } }
+    @media print { body { background: #ffffff !important; color: #111111 !important; padding: 0; font-size: 11.5pt; line-height: 1.8; } .controls, .progress-bar { display: none !important; } .book-sheet { box-shadow: none; border: none; padding: 20mm 18mm; max-width: 100%; } .book-sheet::before { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <nav class="controls" aria-label="Tùy chỉnh hiển thị">
+    <button type="button" id="fontDec" title="Thu nhỏ chữ">A−</button>
+    <button type="button" id="fontInc" title="Phóng to chữ">A+</button>
+    <span class="sep"></span>
+    <button type="button" id="themeToggle" title="Chuyển chế độ sáng/tối">Đêm</button>
+  </nav>
+  <main class="book-sheet">
+    <header class="book-header">
+      <div class="ornament-top" aria-hidden="true">
+        <!-- Interlocking crimson & lunar rings motif -->
+        <svg width="56" height="24" viewBox="0 0 56 24" fill="none" stroke-width="1.2">
+          <path d="M4 12 H12 M44 12 H52" stroke="var(--ink-muted)" opacity="0.45" stroke-linecap="round" />
+          <circle cx="23.5" cy="12" r="6.5" stroke="var(--accent)" />
+          <circle cx="32.5" cy="12" r="6.5" stroke="var(--accent-moon)" />
+        </svg>
+      </div>
+      <div class="jp-title">独占欲×独占欲＝(　　　)</div>
+      <h1 class="vi-title">Độc Chiếm Dục × Độc Chiếm Dục ＝ (　　　)</h1>
+      <div class="meta-line">Nguyên tác: 蒼月<span class="dot">·</span>Uma Musume Pretty Derby<span class="dot">·</span>Tachyon × Cafe</div>
+    </header>
+    <aside class="author-note">
+      <strong>Lời tác giả:</strong> Tiểu thuyết TakiCafe từng đóng góp cho tuyển tập hợp tác <em>『TeaTime &amp; CoffeeBreak』</em> phát hành tại kỳ C104 (đăng lại nguyên văn sau hai năm xuất bản). Câu chuyện diễn ra sau Kế hoạch C khi cả hai vẫn đang theo học tại Học viện Tracen, trước lúc chính thức hẹn hò.
+    </aside>
+    <article class="story">
+<p class="opening">Một hành lang thẳng tắp dài hun hút, với những hàng cột dựng đứng cách đều nhau.</p>
+<p>Dọc theo đường hầm dẫn ra trường đua — nơi vinh quang và thất bại đang xoa tay chờ sẵn — những Uma Musume khoác trên mình trang phục thi đấu sải bước đầy kiêu hãnh, gió lướt ngang vai.</p>
+<p>Eishin Flash. Tamamo Cross. Vodka.</p>
+<p>Giải đua GⅠ. Tenno Sho Mùa Thu. Một dàn đối thủ lừng lẫy, xứng tầm với một giải đấu lớn. Trên gương mặt của bất kỳ ai cũng tràn đầy sự chuẩn bị, quyết tâm, căng thẳng, và trên hết là niềm hân hoan được chạy.</p>
+<p>Dù là sân khấu rực rỡ của giải đấu lớn, một cuộc đua phong trào nhỏ bé, hay sân tập nơi chạy cùng đồng đội… nhìn biểu cảm của họ, tôi càng thấm thía rằng rốt cuộc chúng tôi — những tồn tại mang tên Uma Musume — chẳng qua cũng chỉ đang tuân theo bản năng “muốn chạy” và “muốn nhanh hơn” mà thôi.</p>
+<p>Ngay cả tôi, kẻ đang suy ngẫm những điều nghe có vẻ cao siêu ấy, cũng chẳng phải ngoại lệ. Tôi cảm nhận được từng tế bào trong cơ thể đang sôi sục trước niềm hưng phấn khi thách thức giới hạn của bản thân. Tiềm năng của Uma Musume. Phía bên kia của tốc độ. Bởi vì tôi… Uma Musume mang tên Agnes Tachyon, từ trước đến nay vẫn luôn chạy chỉ để tìm kiếm duy nhất điều đó.</p>
+<p>Và cả “cô ấy” nữa.</p>
+<p>Tôi liếc nhìn ra phía sau. Ở cuối hàng ngũ những Uma Musume lộng lẫy đang tản mác bước đi, có một bóng dáng như cái bóng đen, tỏa ra vẻ dị biệt nổi bật đến lạ thường.</p>
+<p>Uma Musume mang màu tóc nâu đen khoác lên mình bộ trang phục thi đấu đen tuyền. Tồn tại đã chọn Kế hoạch C, cùng đồng hành bước đi bên cạnh tôi.</p>
+<p>“Cô ấy” vẫn như mọi khi, bước đi lững thững với đôi mắt như đang dõi theo một chiều không gian lệch đi một nhịp.</p>
+<p>Thế nhưng ――― tôi lại cảm thấy một sự bất thường mong manh từ dáng vẻ ấy của “cô ấy”.</p>
+<p>Vốn dĩ cô ấy là một Uma Musume trầm lặng, không phải kiểu dễ dàng để lộ ngọn lửa đấu chí ra ngoài chỉ vì đây là giải đua lớn, thế nhưng ――― hôm nay, trông cô ấy như đang quấn quanh mình một luồng khí u ám sâu thẳm hơn hẳn mọi ngày.</p>
+<p>“Cô ấy” cũng giống như tôi, từng là kẻ suýt chút nữa mang trong cơ thể một khiếm khuyết chí mạng. Có chuyện gì khiến cô ấy bận tâm sao? Hay cơ thể có gì bất ổn?</p>
+<p>Tôi thoáng do dự trong chốc lát xem có nên bắt chuyện không, nhưng rồi lại thôi.</p>
+<p>Chúng tôi đã gắn bó cùng nhau hơn ba năm trời. Thể trạng của “cô ấy”, không ai nắm rõ hơn chính tôi. Ngay cả trong buổi điều chỉnh cuối cùng ngày hôm qua, tình trạng của cả hai đều rất tốt.</p>
+<p>Hơn nữa, chúng tôi cũng chẳng phải kiểu quan hệ quấn quýt, hỏi han vồ vập lẫn nhau. Bởi vì chúng tôi vừa là đồng chí, vừa là chiến hữu, đồng thời cũng là đối thủ truyền kiếp của nhau.</p>
+<p>Ngay trước mắt là sân khấu của Tenno Sho Mùa Thu đang chờ đợi. Một khi cuộc đua bắt đầu, kết quả là tất cả.</p>
+<p>Tôi hướng mặt về phía trước như bị cuốn vào tiếng hò reo đang dần lớn lên. Tiếng móng sắt gõ vang đầy thách thức tiến về chiến trường nằm ở phía bên kia đường hầm dài.</p>
+<p class="thought-break">（―――CẬU―――）</p>
+<p>Mà chẳng hề hay biết đến giọng nói nặng nề, u tối ấy — dù bị trộn lẫn trong tiếng reo hò vọng lại từ phía ánh sáng, nó vẫn vang lên trầm đục.</p>
+
+<div class="scene-break" aria-hidden="true">· · ·</div>
+
+<p>Giữa tiếng hò reo vang dội bao trùm lấy trường đua, tôi dậm mạnh từng bước chân, đạp tung mặt đường đua cỏ mà lao đi.</p>
+<p>Chạy ở phía trước là Mayano Top Gun đang triệt để áp dụng chiến thuật chạy dẫn đầu. Gần tôi có ba Uma Musume. Song song là Tokai Teio, hơi lùi về sau một chút là Oguri Cap và Daiwa Scarlet.</p>
+<p>Cột mốc furlong báo hiệu còn lại 600 mét vụt lướt qua bên cạnh tôi trong nháy mắt.</p>
+<p>Đến đây vẫn không tệ. 2000 mét là cự ly sở trường của tôi. Tôi đã rèn luyện cơ thể vô cùng kỹ lưỡng để chuẩn bị cho trận này. Nên tung đòn lúc nào đây? Tôi liếc mắt nhìn sang phía ngoài.</p>
+<p>Gần quá. Tokai Teio chạy ở làn ngoài đã ép sát vào từ lúc nào. Ánh mắt tôi chạm phải đôi đồng tử đang bùng cháy đấu chí kia. Trên khóe môi cô ấy nở một nụ cười đầy táo bạo. Nhìn nhận đây là thời điểm quyết định thắng bại sao, định ép tôi ở sát hàng rào trong lại để đoạt lấy vị trí dẫn đầu chắc?</p>
+<p>Làm sao đây? Đua kè với Tokai Teio nằm ngoài chiến thuật. Hay tạm thời thuận theo nước cờ của cô ấy, lùi vị trí xuống rồi vòng ra ngoài bứt phá?</p>
+<p>Một khoảnh khắc do dự ngắn ngủi.</p>
+<p>……Không.</p>
+<p>Tôi đạp xuống mặt đất mạnh mẽ hơn hẳn. Tôi cảm nhận rõ cơ thể mình vừa nâng lên thêm một tầng tốc độ mới. Tầm nhìn vốn đã thu tròn lại do hiệu ứng đường hầm nay càng hẹp hơn nữa, và bóng dáng Tokai Teio bên cạnh đã biến mất tăm.</p>
+<p class="dialogue">「Không thể nào!?」</p>
+<p>Tiếng thốt lên đầy kinh ngạc của Tokai Teio thoáng lọt vào tai, rồi bị cơn gió gào rít bên màng nhĩ nuốt chửng và trôi tuột về phía sau.</p>
+<p>Tôi không thể giảm tốc ở nơi thế này được. Ở phía sau nữa còn có “cô ấy”. Chắc hẳn cô ấy đang hổ rình mồi, nhắm chặt vào tấm lưng của tôi.</p>
+<p>Tấm lưng của Mayano Top Gun đang chạy phía trước dần dần tiến lại gần.</p>
+<p>Tốc độ đã đủ. Vẫn còn có thể đẩy nhanh hơn nữa. Phần còn lại chỉ là thể lực.</p>
+<p>Tôi ý thức được rằng cú nước rút sớm hơn chiến thuật ban đầu đang đặt gánh nặng lên đôi chân mình. Thế nhưng, tôi không còn là tôi của ngày xưa nữa. Nếu là tôi của hiện tại — kẻ đã chọn Kế hoạch C — thì nhất định sẽ chạy trọn quãng đường còn lại. Tin vào điều đó, tôi đạp mạnh hơn nữa xuống mặt đất.</p>
+<p>Thế nhưng.</p>
+<p>（―――？）</p>
+<p>Còn 400 mét.</p>
+<p>Lạ thật.</p>
+<p>“Cô ấy” vẫn chưa lên tới.</p>
+<p>Đáng lẽ ra đây đã là thời điểm cô ấy bắt đầu tung nước rút rồi mới phải.</p>
+<p>Cô ấy đổi chiến thuật sao? Không, không thể nào có chuyện đó. Tôi hiểu “cô ấy” hơn bất kỳ ai, thậm chí hơn cả chính bản thân “cô ấy”. Bởi vì tôi đã từng dâng hiến cả một năm rưỡi của đời mình để bước đi cùng “cô ấy”.</p>
+<p>Tôi đã tính toán cả sự tồn tại của “cô ấy” vào trong chiến thuật của mình, và rèn giũa cơ thể dựa trên điều đó. Sự tồn tại của “cô ấy” là một phần của cuộc đua, và là một phần của tôi.</p>
+<p>Đọc thấu tổng lượng áp lực dồn lên cơ thể trong suốt cuộc đua, luồn qua lỗ kim siêu nhỏ tại giao điểm đỉnh cao trên biểu đồ giữa sức bền và tốc độ tối đa của bản thân. Kế hoạch được tôi luyện tỉ mỉ đến đây vẫn vận hành hoàn hảo.</p>
+<p>Ấy vậy mà, ngay cả khi đã vượt qua mốc 300 mét cuối, tôi vẫn chẳng hề cảm nhận được chút khí tức, áp lực hay hơi thở nào của “cô ấy”.</p>
+<p>Tại sao? Tạp niệm xen lẫn vào ý thức. Hơi thở trở nên nông, bước chân sải ra bắt đầu rối loạn.</p>
+<p>Cú nước rút sớm hơn dự tính. Vài phần mười giây bối rối. Một chút xíu rối loạn trong nhịp thở. Một chút trọng tải dư thừa quá mức.</p>
+<p>―――Ở chân trái, một cảm giác rợn người khẽ “rắc” lên.</p>
+<p>Ngay khoảnh khắc đó, tôi hiểu ra.</p>
+<p>Không thể cố thêm được nữa.</p>
+<p>Đó chính là điềm báo khó chịu từng ập đến với tôi tại giải Satsuki Sho năm xưa.</p>
+<p>Còn 200 mét.</p>
+<p>Đáng lẽ ra ngay tại đây tôi phải sang số đẩy tốc độ lên nữa.</p>
+<p>Nhưng tôi không làm.</p>
+<p>Không ――― là không thể làm.</p>
+<p>Nếu làm thế, cái chân trái này sẽ hỏng mất.</p>
+<p>Tấm lưng nhỏ bé của Mayano Top Gun thoáng chốc xa dần. Hơi thở của Tokai Teio — người lẽ ra tôi đã bỏ lại phía sau lúc nãy — tiến lên ngang hàng rồi vượt qua tôi. Lúc vượt lên, Tokai Teio liếc nhìn tôi với ánh mắt đầy vẻ nghi hoặc.</p>
+<p>Không chỉ riêng Tokai Teio. Từng Uma Musume đang tung cú nước rút cuối cùng lần lượt vượt qua tôi. Có cô còn cất lên tiếng gầm đầy uy lực. Vừa chạy theo quán tính, tôi vừa ngẩn ngơ dõi theo những bóng dáng đang đốt cháy sinh mệnh để lao về phía trước ấy.</p>
+<p>Kể từ lúc đó, rốt cuộc tôi đã nhìn thấy tấm lưng của bao nhiêu Uma Musume rồi nhỉ?</p>
+<p>Thế nhưng ――― trong số đó không hề có bóng dáng của “cô ấy”.</p>
+<p>Khi tôi về tới vạch đích, hầu hết các Uma Musume khác đã nhảy cẫng lên ăn mừng, hoặc cúi gằm chống tay lên gối thở dốc, hay ngước nhìn trời đầy tiếc nuối. Nữ bình luận viên đang hào hứng gọi vang tên của Uma Musume giành chiến thắng, nhưng tôi chẳng thể nhận ra đó là tên ai.</p>
+<p>Tôi ngồi xổm xuống, đặt tay lên chân trái. Cảm giác bất ổn lúc nãy đã lặng xuống. Đương nhiên rồi, vì ngay khoảnh khắc ấy tôi đã từ bỏ việc chạy hết sức. Tôi tuyệt đối không thể để đôi chân này bị hủy hoại. Phán đoán của tôi không hề sai.</p>
+<p>Đúng vậy. Không hề sai.</p>
+<p>Thế nhưng.</p>
+<p>Tôi đứng dậy, đảo mắt nhìn quanh. Tiếng hò reo trong trường đua đã lắng xuống đôi chút. Một vài Uma Musume đang bước đi về phía lối ra của đường đua.</p>
+<p>Không thấy.</p>
+<p>Bóng dáng “cô ấy” không có ở bất cứ đâu.</p>
+<p>Ai đó lo lắng bắt chuyện với tôi, bảo rằng hôm nay trông tôi không được khỏe, nhưng tôi chẳng buồn đáp lại mà lao đi.</p>
+
+<div class="scene-break" aria-hidden="true">· · ·</div>
+
+<p class="dialogue">「Quả nhiên là ở đây sao, Cafe.」</p>
+<p>Đẩy thô bạo cánh cửa mở ra, tôi lên tiếng.</p>
+<p>Phòng chuẩn bị thí nghiệm cũ với những tấm rèm dày kéo kín mít hoàn toàn chối bỏ ánh sáng, chìm trong bóng tối tách biệt khỏi sự tươi sáng bên ngoài. Ngay cả sự ồn ào vốn phải tràn ngập ở phía bên kia bức tường cũng không vọng tới được đây.</p>
+<p>Trong không gian tối tăm sâu thẳm như đáy biển ấy, “cô ấy” ――― Manhattan Cafe đang ở đó.</p>
+<p>Không phải trên vị trí quen thuộc là chiếc ghế sofa mà Cafe mang vào. Ngay phía trước cánh cửa, trong không gian chung của hai người. Bên cạnh chiếc kệ đặt bình siphon pha cà phê và ấm đun nước, cô ấy đang đứng ngây ra đó một cách vô định. Rốt cuộc cô ấy đang nhìn gì, đang nghĩ gì cơ chứ? Cô ấy hơi ngẩng cằm lên, chẳng mảy may đoái hoài đến kẻ xâm nhập vừa phá tan sự tĩnh lặng, ánh mắt dán chặt vào khoảng không vô định mà bất động. Cô ấy đứng sững trong căn phòng lờ mờ tối này, quả thực chẳng khác nào một cái bóng.</p>
+<p>Cái bóng ――― Cafe vẫn mặc nguyên bộ trang phục thi đấu đen tuyền. Vẫn nguyên bộ dạng vừa mới chạy trên sân khấu lớn của giải đua lúc nãy.</p>
+<p>Ngay sau cuộc đua, cô ấy đã bỗng nhiên biến mất khỏi Trường đua Tokyo. Không xuất hiện ở phòng chờ, thậm chí cũng chẳng tham gia Winning Live.</p>
+<p>Nhận ra sự thật đó, tôi cũng tiếc cả thời gian thay đồ, lao thẳng ra khỏi phòng chờ, gạt phăng các nhân viên và những Uma Musume đang cuống cuồng gọi giật lại, rồi cắm đầu chạy một mạch về phòng chuẩn bị thí nghiệm cũ này. Dù tôi chỉ chạy giữ nhịp để không gây thêm gánh nặng cho cái chân trái đang dở chứng, nhưng hình ảnh một Uma Musume mặc trang phục thi đấu lấm lem cỏ và đất chạy giữa phố vào ban ngày ngày nghỉ hẳn đã thu hút không ít ánh nhìn.</p>
+<p class="dialogue">「………Đã về rồi sao.」</p>
+<p>Chẳng thèm nhìn về phía tôi, dáng vẻ như u hồn lẩm bẩm một cách trống rỗng vào khoảng không ấy theo một nghĩa nào đó lại khiến tôi thấy hoài niệm. Hồi chúng tôi mới quen nhau chưa lâu. Hồi Cafe còn đang khổ sở vì chứng bất ổn không rõ nguyên nhân trong cơ thể. Chính tại căn phòng này, cô ấy đã vài lần để lộ dáng vẻ yếu ớt đó trước mặt tôi.</p>
+<p>Mỗi lần như vậy, tôi của ngày xưa đều cảm thấy bứt rứt khó chịu, chỉ mong sao có thể giúp được gì đó cho cô ấy.</p>
+<p>Thế nhưng ――― bây giờ tình hình đã khác.</p>
+<p class="dialogue">「Cuộc đua hôm nay rốt cuộc là sao đây?」</p>
+<p>Vừa gằn giọng chất vấn, tôi vừa sải bước dài tiến về phía Cafe, nắm chặt lấy vai cô ấy rồi ép mạnh thân hình đang quay đi hướng khác ấy phải đối diện với mình. Cái cổ chẳng hề kháng cự của Cafe lắc khẽ một cái như búp bê.</p>
+<p>Nếu là tôi của ngày thường, tôi sẽ không làm ra hành động phi lý trí như thế này. Thế nhưng, riêng lúc này tôi không tài nào kìm nén được cơn kích động đang cuộn trào bên trong mình.</p>
+<p>Đúng vậy. Tôi đang tức giận.</p>
+<p>Agnes Tachyon. Manhattan Cafe.</p>
+<p>Chúng tôi là những Uma Musume mang trong mình khiếm khuyết chí mạng.</p>
+<p>Vì lẽ đó mới có Kế hoạch C. Cùng phơi bày điểm yếu của bản thân, chia sẻ phương pháp giải quyết để khắc phục sự mong manh của thể xác. Trong quá trình đó, nếu có bất kỳ dấu hiệu bất thường nào thì phải khai báo không giấu giếm để cùng nhau bù đắp. Đó là giao ước của chúng tôi. Chúng tôi đã cùng nhau theo đuổi tốc độ và những gì nằm phía bên kia tốc độ theo cách như thế. Lẽ ra phải là như thế.</p>
+<p>Chính vì vậy, màn chạy hôm nay của Cafe là điều tôi hoàn toàn không thể chấp nhận nổi.</p>
+<p class="dialogue">「Tính đến ngày hôm qua, cơ thể cậu chẳng hề có bất kỳ vấn đề nào. Quá trình điều chỉnh của chúng ta rất hoàn hảo. Chúng ta đã bước vào cuộc đua hôm nay với trạng thái sung mãn nhất. Vậy mà bộ dạng thảm hại đó rốt cuộc là có chuyện gì hả?」</p>
+<p>Phải chăng cô ấy đã gặp bất ổn nào đó ở nơi tôi không hề hay biết?</p>
+<p>Tại sao lại không nói với tôi…… người lẽ ra là cộng sự của cậu?</p>
+<p>Đối với tôi — kẻ đã thề sẽ cùng bước chung một con đường — hành động đó chẳng khác nào một sự phản bội tàn nhẫn.</p>
+<p>Trước những lời gặng hỏi gay gắt của tôi, cô ấy lại hướng về phía tôi đôi mắt chẳng thể đọc ra chút cảm xúc nào, như thể chẳng hề cảm thấy mảy may đau đớn hay bận lòng.</p>
+<p>Thế nhưng ―――</p>
+<p class="dialogue">「Chẳng lẽ cậu đang giấu tôi chuyện gì sao?」</p>
+<p>Ngay khoảnh khắc tôi thốt ra câu đó.</p>
+<p>Đôi mắt của Cafe mở trừng lên.</p>
+<p class="dialogue">「Chính cậu mới phải…」</p>
+<p>Đôi môi nhỏ bé vốn mím chặt khẽ mấp máy.</p>
+<p class="dialogue">「……có chuyện cậu vẫn chưa nói với tôi, đúng không?」</p>
+<p>Giọng nói lí nhí ấy lại vang lên rõ mồn một đến rợn người trong căn phòng tối tăm trầm mặc.</p>
+<p class="dialogue">「Tôi sao?」 Trước lời nói hoàn toàn nằm ngoài dự đoán, tôi đánh mất cả khí thế dồn ép lẫn lời đáp trả. 「Với cậu ư?」</p>
+<p>Đó thực sự là chuyện tôi chẳng có chút ấn tượng nào. Trước vẻ mặt cau mày, ánh mắt lảng đi tìm kiếm ký ức của tôi, Cafe lên tiếng với vẻ bực dọc.</p>
+<p class="dialogue">「Cậu đã trả lời cô bé đó như thế nào?」</p>
+<p class="dialogue">「……Cô bé đó……?」</p>
+<p>Cafe rốt cuộc đang nói chuyện gì vậy? Nhìn tôi đang hoàn toàn hụt hẫng khi cơn kích động chực trào lên bỗng mất đi chỗ trút,</p>
+<p class="dialogue">「……Con người như cậu, thật sự là……」</p>
+<p>Cô ấy nói như trút ra một tiếng thở dài.</p>
+<p class="dialogue">「Cậu đang nói gì―――」</p>
+<p class="dialogue">「Hôm qua.」 Lời tôi bị cắt ngang bằng một sự sắc bén như dao chém. 「Hôm qua. Trước khi rời khỏi học viện, cậu đã bị một đàn em gọi lại, đúng không?」</p>
+<p class="dialogue">「……À.」</p>
+<p>Cuối cùng tôi cũng hiểu ra điều mà Cafe muốn nói.</p>
+<p>Ký ức ngày hôm qua mơ hồ ùa về. Đó là lúc sau khi hoàn tất buổi điều chỉnh cuối cùng và bàn bạc cho cuộc đua, tôi giao lại việc dọn dẹp phòng chuẩn bị thí nghiệm cũ cho Cafe rồi trên đường trở về ký túc xá.</p>
+<p>Khi còn chưa ra khỏi khuôn viên học viện, tôi đã bị một Uma Musume gọi lại. Một Uma Musume khối sơ trung mà tôi chưa từng gặp.</p>
+<p>Cô bé ấy với dáng vẻ căng thẳng tột độ đã nói với tôi―――</p>
+<p>Có lẽ đã đọc được từ biểu cảm của tôi, trước khi tôi kịp mở miệng, Cafe đã lên tiếng.</p>
+<p class="dialogue">「Và rồi, cô bé ấy đã tỏ tình với cậu.」</p>
+<p>Đúng vậy.</p>
+<p>Em rất ngưỡng mộ chị, em thích chị, xin hãy hẹn hò với em.</p>
+<p>Uma Musume xa lạ ấy đã nói với tôi như thế.</p>
+<p>Ngay cả ở Học viện Tracen này, chuyện các Uma Musume yêu đương nhau tôi cũng đã nghe không ít. Thế nhưng tôi luôn nghĩ chuyện đó chẳng liên quan gì đến mình. Đúng là dạo gần đây do bị lây từ tính hay chăm lo cho người khác của Manhattan Cafe nên số lần tôi bị các đàn em nhờ cho lời khuyên có tăng lên thật, nhưng tôi chưa bao giờ nghĩ sẽ có một Uma Musume đem lòng ái mộ mình.</p>
+<p class="dialogue">「……Cho đến khi cậu nhắc, tôi đã quên sạch bách rồi đấy. Vì tâm trí tôi chỉ tập trung vào cuộc đua hôm nay mà.」</p>
+<p>Cafe lại để tâm đến chuyện như vậy sao? Tôi vừa thấy khó hiểu vừa tiếp lời.</p>
+<p class="dialogue">「Cậu không xem đến cuối à? Ừ, đương nhiên là tôi đã từ chối vì không có hứng thú với chuyện yêu đương rồi. Cậu hiểu rõ tính cách của tôi thì chẳng cần tôi phải mất công kể cũng biết chứ, đâu phải tôi cố tình giấu giếm gì đâu.」</p>
+<p>Đó hoàn toàn là sự thật. Nó chẳng phải chuyện đáng để đem kể cho cộng sự ngay trước thềm giải đua lớn ――― không, vốn dĩ cho đến khi bị Cafe đào xới lại thế này, nó đã hoàn toàn biến mất khỏi ký ức của tôi. Đối với tôi, đó chỉ là một sự kiện tầm thường không đáng bận tâm.</p>
+<p>Thế nên tôi đã nói với Cafe như thế này.</p>
+<p class="dialogue">「Chuyện đó đâu có liên quan gì đến cậu, phải không?」</p>
+<p>Ngay khoảnh khắc đó.</p>
+<p>Trong phòng chuẩn bị thí nghiệm cũ phủ kín một màu đen kịt, một luồng khí quái dị không rõ nguồn gốc bỗng phồng lên dữ dội. Một tiếng gầm gừ như mãnh thú làm rung chuyển cả không gian…… ngay khoảnh khắc tôi cảm nhận thấy điều đó, tôi đã bị ai đó túm lấy cổ áo và giật mạnh về phía sau. Lực kéo ấy mạnh đến mức ngay cả tốc độ phản xạ và sức mạnh cơ bắp của một Uma Musume cũng không thể chống cự nổi; bị đánh úp bất ngờ, tôi loạng choạng lùi lại vài bước rồi bị đập mạnh lưng vào cánh cửa phòng chuẩn bị thí nghiệm cũ.</p>
+<p class="dialogue">「Khự……!?」</p>
+<p>Chiếc bảng trắng ghi lời nhắn treo trên cửa cấn mạnh vào thịt lưng khiến tôi nhăn mặt vì đau. Chuyện gì vừa xảy ra thế ――― thậm chí còn nhanh hơn cả lúc tôi kịp nắm bắt tình hình, Cafe cũng đã hành động. Mới giây trước còn đứng thẳng đờ đẫn ở đó, thoáng cái bóng dáng Cafe đã hiện ra ngay trước mắt tôi như phim bị cắt khung hình, rồi hai tay cô ấy chống mạnh lên cánh cửa như chẳng để tôi trốn thoát.</p>
+<p class="dialogue">「……Không liên quan……?」</p>
+<p>Khóa chặt mọi đường cử động của tôi, Cafe cất tiếng. Giọng nói ấy tựa như cơn gió khô khốc gào rít nơi đáy địa ngục. Trong đôi mắt đang ngước lên trừng trừng nhìn tôi ở khoảng cách gần đến mức chóp mũi sắp chạm nhau, một lớp cặn tối sâu không thấy đáy đang cuộn xoáy.</p>
+<p class="dialogue">「Lúc nhìn thấy cậu bị gọi lại, chính tôi…… cũng đã nghĩ như thế. Rằng chuyện đó không liên quan gì đến mình. Rằng dù sao cậu cũng chẳng có hứng thú với chuyện yêu đương. Rằng cậu chắc chắn sẽ từ chối lời tỏ tình của cô bé đó. Và rồi…… cậu sẽ chẳng mảy may bận tâm mà xuất hiện ở cuộc đua hôm nay, vẫn chạy như mọi khi, như thể chưa từng có chuyện gì xảy ra. Vì thế tôi đã lập tức rời khỏi đó. ……Nhưng, tôi đã nhầm.」</p>
+<p class="dialogue">「……Có gì khác đâu chứ. Đúng như lời cậu vừa nói, hôm nay tôi vẫn như mọi khi…」</p>
+<p class="dialogue">「Không phải thế………!!」</p>
+<p>Một giọng nói dữ dội đến mức không thể tưởng tượng nổi lại phát ra từ Cafe ngày thường. Nó gầm vang bên tai tôi như một tiếng sét đánh. Có lẽ chính điều đó đã trở thành ngòi nổ. Như con đê vỡ bờ, Cafe bắt đầu tuôn trào từng lời nối tiếp nhau không ngừng nghỉ.</p>
+<p class="dialogue">「Tôi đã nhầm.」</p>
+<p class="dialogue">「Người khác đi… chính là tôi.」</p>
+<p class="dialogue">「Tôi đã lỡ tưởng tượng ra mất rồi.」</p>
+<p class="dialogue">「Hình ảnh cậu đem lòng yêu một người mà tôi không hề quen biết.」</p>
+<p class="dialogue">「Hiện tại cậu không có hứng thú với chuyện yêu đương.」</p>
+<p class="dialogue">「Nhưng còn tương lai thì sao?」</p>
+<p class="dialogue">「Có gì đảm bảo rằng cậu sẽ mãi mãi không bao giờ yêu ai không?」</p>
+<p class="dialogue">「Nhỡ đâu một ngày nào đó, cậu sẽ gắn bó trọn đời với một ai đó ở đâu đó thì sao?」</p>
+<p class="dialogue">「Từ trước đến nay tôi chưa từng nghĩ đến chuyện ấy bao giờ.」</p>
+<p class="dialogue">「Nhưng chỉ cần nghĩ đến thôi, ngực tôi đã đau thắt lại.」</p>
+<p class="dialogue">「Việc chạy đuổi theo cậu bỗng trở nên thật khổ sở.」</p>
+<p class="dialogue">「Tôi chẳng thể chạy như mọi khi được nữa.」</p>
+<p class="dialogue">「Trong tôi…」</p>
+<p class="dialogue">「Tôi chưa bao giờ nghĩ rằng trong bản thân mình lại tồn tại thứ cảm xúc như thế này.」</p>
+<p class="dialogue">「Lại tồn tại thứ tính chiếm hữu như thế này.」</p>
+<p class="dialogue">「Tôi…」</p>
+<p class="dialogue">「―――Tôi không muốn giao cậu cho bất kỳ ai cả.」</p>
+<p>Những lời lẽ vốn tuôn trào như dòng lũ đục ngầu ấy dần dần yếu thế, và cuối cùng, Cafe thốt ra câu nói đó bằng một giọng nhỏ đến mức tưởng như sắp tan biến.</p>
+<p>Đôi mắt cô ấy ướt đẫm, nhìn tôi đầy van nài như muốn bấu víu lấy. Trông thật quen mắt. Mới gần đây thôi, tôi cũng vừa nhìn thấy một ánh mắt giống hệt như vậy.</p>
+<p>Uma Musume đã tỏ tình với tôi ngày hôm qua.</p>
+<p>Đó là một cô bé nuôi mái tóc màu hạt dẻ dài thướt tha giống như Manhattan Cafe.</p>
+<p>Trông cô bé vô cùng căng thẳng. Vừa run rẩy như chú nai con mới chào đời, cô bé vừa nói rằng thích tôi.</p>
+<p>Cafe lúc này cũng đang nhìn tôi bằng biểu cảm giống hệt cô bé ấy. Cả đôi gò má ửng hồng lẫn đôi mắt ướt át như đang sốt đều giống đến lạ.</p>
+<p>Thế nhưng…… cú sốc mà tôi đang phải đón nhận lúc này lại lớn hơn ngày hôm qua gấp bội phần.</p>
+<p class="dialogue">「Cafe, cậu…」</p>
+<p>Ngay cả bản thân cũng chẳng biết mình định nói gì, tôi cứ thế mở miệng.</p>
+<p class="dialogue">「……Cậu cũng, thích tôi sao……?」</p>
+<p>Chính tôi cũng phải giật mình trước câu hỏi vừa buột miệng. Hỏi thẳng đối phương rằng cậu có thích tôi không là hành động vô duyên đến tột cùng — điều đó ngay cả một kẻ mù tịt về tình yêu như tôi cũng thừa hiểu.</p>
+<p>Ấy vậy mà tôi vẫn chẳng thể hỏi cách nào khác.</p>
+<p>Cafe đưa cả hai tay lên che kín mặt, lắc đầu quầy quậy như đang phủ nhận.</p>
+<p class="dialogue">「Tôi không biết nữa…… đây là tình yêu, hay là sự ghen tuông. Chỉ là…… tôi cực kỳ, cực kỳ ghét việc cậu sẽ đi đến bên cạnh một ai khác……」</p>
+<p>Cô ấy nói rằng không biết.</p>
+<p>Chính tôi cũng không biết.</p>
+<p>Đối với tôi, Uma Musume mang tên Manhattan Cafe là một tồn tại không thể thiếu. Là người cộng sự để tôi biết được giới hạn của Uma Musume và những gì nằm phía bên kia giới hạn ấy. Không còn ai khác hiểu rõ về nhau đến tận chân tơ kẽ tóc như thế này. Chắc hẳn sau này cũng sẽ chẳng bao giờ xuất hiện.</p>
+<p>Vì thế, tôi muốn được ở bên Cafe. Tôi muốn cùng cô ấy chạy trọn cuộc đời này, hai người cùng nhau hướng tới tận cùng của tốc độ.</p>
+<p>Thứ cảm xúc này của tôi, tùy vào cách nhìn mà cũng có thể coi đó là tình yêu chăng?</p>
+<p>Nhưng nó lại…… hoàn toàn xa lạ với những rung động phù phiếm như xao xuyến hay tim đập rộn ràng thường thấy trong những câu chuyện tình tràn lan ngoài kia.</p>
+<p>Rốt cuộc tình yêu là gì? Ái mộ là thứ như thế nào?</p>
+<p>Không biết. Tôi không biết, thế nhưng ―――</p>
+<p>Có một hình ảnh vừa hiện lên trong đầu tôi.</p>
+<p>Một tương lai mà cho đến trước khi nghe lời tỏ bày của Cafe, tôi thậm chí chưa từng nghĩ đến khả năng nó xảy ra.</p>
+<p>Giả sử.</p>
+<p>Nếu Manhattan Cafe bảo với tôi rằng cô ấy sẽ bước đi trên một con đường khác với tôi thì sao?</p>
+<p>Nếu cô ấy nói rằng đã tìm thấy thứ quan trọng hơn cả việc chạy cùng tôi, quan trọng hơn cả tôi, rồi rời xa khỏi bên cạnh tôi thì sao?</p>
+<p>Chẳng cần phải suy nghĩ.</p>
+<p>―――Tôi tuyệt đối không cho phép cô ấy rời khỏi tôi.</p>
+<p>Cô ấy vốn dĩ đã là tồn tại không thể thiếu trong cuộc đời tôi rồi. Kể từ khoảnh khắc chọn lấy Kế hoạch C đó, chúng tôi đã trở thành một mối quan hệ như vậy. Một kiểu cộng sinh không bao giờ có thể tách rời ――― hay nói đúng hơn là một mối quan hệ đồng lõa. Cả tôi lẫn Cafe đều không còn cách nào rời khỏi con đường chông gai này được nữa.</p>
+<p>Tôi tự hỏi. Phải chăng sự cố chấp này…… cũng được gọi là “tính chiếm hữu”?</p>
+<p>Nếu đã như vậy.</p>
+<p>Thì thứ cảm xúc mà tôi đang ôm ấp đây ―――</p>
+<p class="dialogue">「……Ha ha.」</p>
+<p>Khi đáp án ấy được rút ra, tôi đã bật cười.</p>
+<p>Thật là một chuyện đơn giản.</p>
+<p>Ôi chao, tại sao đến tận bây giờ tôi mới nhận ra một chân lý giản đơn đến thế nhỉ?</p>
+<p>Tôi thấm thía ra một điều. Chân lý đôi khi trông có vẻ xa xôi vòng vèo, nhưng kỳ thực lại tồn tại ngay sát bên cạnh ta.</p>
+<p class="dialogue">「Ha ha, ha ha ha ha ha ha!! Ra là thế! Ra là thế sao!!」</p>
+<p>Trước việc tôi đột nhiên phá lên cười ha hả, Cafe hướng về phía tôi ánh mắt như đang nhìn một con quái vật khó hiểu.</p>
+<p>Ánh mắt thật hoài niệm. Hồi xưa, trước khi cả hai hiểu nhau sâu sắc như bây giờ, mỗi khi tôi thao thao bất tuyệt về những lý thuyết cao siêu và đề xuất hàng loạt thí nghiệm, cô ấy vẫn luôn phóng về phía tôi ánh nhìn lạnh lẽo như thế này.</p>
+<p>Cái ánh mắt nghi ngờ ấy đã dần chuyển từ cam chịu sang ngán ngẩm, rồi thành nụ cười gượng gạo…… từ bao giờ rồi nhỉ?</p>
+<p class="dialogue">「Này, Cafe. Tôi vừa có chuyện muốn kiểm chứng đây.」 Thật thú vị. Vô cùng thú vị. 「Hừm…… những lúc như thế này phải nói thế nào nhỉ ――― à, đúng rồi. Cứ theo kiểu của Pokke-kun đi.」</p>
+<p>Chẳng mảy may bận tâm đến vẻ bối rối của cô ấy, tôi nhếch khóe miệng lên mà nói.</p>
+<p class="dialogue">「Bước ra ngoài kia một chút đi, Cafe.」</p>
+
+<p>Buổi chiều tà trên sân vận động của Học viện Tracen.</p>
+<p>Hai chúng tôi đang đứng tại một góc của nơi ấy, ngay trên đường đua cỏ. Xung quanh, rất đông các Uma Musume đã bắt đầu tụ tập lại. Hai Uma Musume vừa mới ra sân ở một giải đua lớn ngay lúc nãy và khép lại bằng một kết quả đáng thất vọng, nay lại xuất hiện trong nguyên bộ trang phục thi đấu. Làm sao có thể không thu hút sự chú ý cho được. Thế nhưng, Manhattan Cafe — người vốn dĩ những lúc thế này sẽ khẽ vẫy tay chào các đàn em — lại cứ như bị thứ gì đó ám ảnh, ánh mắt đăm đăm nhìn vào khoảng không vô định. Có lẽ vì cảm nhận được bầu không khí khác thường tỏa ra từ hai chúng tôi, chẳng một cô gái nào dám tiến lại gần bắt chuyện. Họ chỉ đứng giữ một khoảng cách thật xa, nhìn từ ngoài vòng vây rồi hạ giọng thì thầm bàn tán với nhau.</p>
+<p>Chợt, cổ Cafe xoay chậm rãi, kẽo kẹt như một con búp bê máy móc khô dầu, hướng về một điểm giữa đám đông đang dõi theo chúng tôi. Lần theo ánh nhìn ấy, tôi bắt gặp hai Uma Musume.</p>
+<p>Một Uma Musume tóc trắng và một Uma Musume tóc hung đỏ. Cô gái tóc hung đỏ trông rất quen mắt. Chính là cô bé đã tỏ tình với tôi ngày hôm qua. Đứng sát bên cạnh là Uma Musume tóc trắng, đang ôm lấy cánh tay cô gái tóc hung đỏ như để nâng đỡ. Hai cô gái nép sát vào nhau, dõi mắt nhìn chúng tôi. Là tình cờ có mặt ở học viện, hay đã đuổi theo chúng tôi từ tận trường đua Tokyo về đây―――</p>
+<p class="dialogue">「……Ở một nơi thế này, cậu định làm gì vậy ạ……?」</p>
+<p>Cafe lên tiếng, đôi mắt vô cảm vẫn dán chặt vào bóng dáng của hai người họ.</p>
+<p class="dialogue">「Uma Musume chúng ta đã đặt chân lên đường đua thì chuyện cần làm chẳng phải đã quá rõ ràng rồi sao.」</p>
+<p>Tôi giơ cao hai tay lên trời, lớn giọng tuyên bố.</p>
+<p class="dialogue">「Tôi với cậu, hãy đấu một trận tay đôi đi. Đường cỏ, 2000 mét, vòng trái. Làm lại cuộc đua lúc nãy.」</p>
+<p class="dialogue">「……Tôi không hiểu. Cậu đang nói cái gì vậy……?」</p>
+<p class="dialogue">「Đây là một vụ cá cược.」</p>
+<p>Tôi ngắt lời, chĩa thẳng ngón tay về phía Cafe.</p>
+<p class="dialogue">「Nếu tôi nói rằng, cậu thắng thì sẽ có được thứ mình mong muốn, cậu thấy sao?」</p>
+<p class="dialogue">「……Ý cậu là……」</p>
+<p>Trong khoảnh khắc, ánh sáng bừng lên trong đôi mắt Cafe.</p>
+<p class="dialogue">「Nếu tôi thắng…… cậu sẽ đáp lại tình cảm của tôi sao?」</p>
+<p class="dialogue">「Nếu đó là thứ cậu mong muốn.」</p>
+<p class="dialogue">「……Còn nếu cậu thắng thì sao……?」</p>
+<p class="dialogue">「Tôi đã nói là có chuyện muốn xác nhận rồi mà, phải không? Chuyện đơn giản thôi. Khi đó, tôi sẽ có được thứ tôi mong muốn.」</p>
+<p>Gọi là cá cược nhưng nội dung ấy lại quá đỗi qua loa, mập mờ đến mức khó tin. Nếu là Cafe ngày thường, hẳn cậu ấy đã lập tức bác bỏ ngay rằng điều kiện quá không rõ ràng.</p>
+<p>Thế nhưng, Cafe không truy hỏi thêm nữa mà quay lưng lại với tôi. Cậu ấy bước đi chầm chậm, lướt nhẹ như một bóng ma, rồi dừng lại bên cạnh cọc mốc số 20.</p>
+<p class="dialogue">「Tôi không biết cậu đang toan tính điều gì, nhưng……」</p>
+<p>Nói đoạn, cậu ấy liếc ngang, trừng mắt nhìn tôi. Vẫn là ánh nhìn không tài nào đoán thấu cảm xúc ấy, nhưng lại chất chứa một chấp niệm u tối và bỏng rát, đủ sức xuyên thủng bất kỳ sinh vật yếu bóng vía nào.</p>
+<p class="dialogue">「……Tôi sẽ không thua…… tuyệt đối không.」</p>
+<p>―――Thế là đủ rồi.</p>
+<p>Tôi bước tới đứng sóng vai bên cạnh cậu ấy.</p>
+<p class="dialogue">「Hãy dốc toàn lực đi nhé. Đừng có phơi bày bộ dạng thảm hại như cuộc đua lúc nãy đấy.」</p>
+<p>Cafe không nói thêm lời nào nữa. Áp lực tỏa ra từ người cậu ấy càng lúc càng mãnh liệt. Bầu không khí lập tức căng như dây đàn. Sau gáy tôi như có luồng điện chạy qua, râm ran bỏng rát.</p>
+<p class="dialogue">「Sắp đến giờ chuông reo rồi. Lấy tiếng chuông đó làm hiệu lệnh xuất phát nhé.」</p>
+<p>Tôi cảm nhận rõ thần kinh của chính mình cũng đang được mài sắc hướng về cuộc đua trước mắt.</p>
+<p>Sự tĩnh lặng bao trùm lấy không gian. Một khoảnh khắc mong manh và sắc lạnh tựa thủy tinh, tĩnh mịch đến mức tưởng chừng có thể nghe thấy cả nhịp thở bị kìm nén của đám đông đang nín lặng theo dõi.</p>
+<p>Tiếng chuông quen thuộc vang lên, xé toạc sự tĩnh lặng ấy.</p>
+<p>Và thế là――― cuộc đua dành riêng cho hai người, Agnes Tachyon và Manhattan Cafe, chính thức bắt đầu.</p>
+
+<div class="scene-break" aria-hidden="true">· · ·</div>
+
+<p>Cọc mốc báo hiệu còn lại 1800 mét lướt qua tầm mắt.</p>
+<p>Bỏ lại “cô ấy” đang giữ sức cho đôi chân ở phía sau, tôi không ngừng đẩy cao tốc độ.</p>
+<p>Lần này là một trận tay đôi. Không hề tồn tại những toan tính chiến thuật với các Uma Musume khác, chỉ thuần túy là một cuộc đối đầu trực diện dùng năng lực thể chất để phân định thắng thua.</p>
+<p>Bởi vậy, tôi chỉ việc chạy mà thôi.</p>
+<p>Chạy theo đúng ý muốn của bản thân.</p>
+<p>Còn lại 1600 mét.</p>
+<p>Dù đang ở giữa một cuộc tranh tài nghiêm túc, dòng suy nghĩ của tôi lại bay bổng sang một nơi khác.</p>
+<p>Hiện lên trong tâm trí là ký ức về những cuộc đua từ trước đến nay.</p>
+<p>Tôi của trước kia luôn bước đi trên đường đua cỏ chỉ có một mình.</p>
+<p>Dù là bạn chạy song hành lúc tập luyện, hay những đối thủ cạnh tranh quyết liệt trên trường đua, tất cả cũng chỉ là những nhân tố để chứng minh cho lý thuyết và thí nghiệm của tôi mà thôi. Dẫu có chạy cùng bao nhiêu Uma Musume đi nữa, tôi vẫn luôn đơn độc một mình.</p>
+<p>……Là từ khi nào nhỉ.</p>
+<p>Mà “cô ấy” xuất hiện phía sau lưng tôi tựa như một cái bóng.</p>
+<p>Mà nhờ để tâm đến “cô ấy”, đôi chân tôi lại khai phá thêm những khả năng mới.</p>
+<p>Mà tôi — kẻ vốn chỉ chạy vì bản thân mình — lại bắt đầu chạy cùng với “cô ấy”.</p>
+<p>Còn lại 1000 mét.</p>
+<p>Cơ thể nhẹ bẫng. Đắm mình trọn vẹn trong niềm hân hoan được chạy và sự khoái cảm của cuộc tranh đua, tôi sải bước lao đi.</p>
+<p>Phía trước không một bóng người. Đương nhiên rồi, vì ở đây chỉ có tôi và “cô ấy” mà thôi.</p>
+<p>Thế nhưng, ngay lúc này đây, chỉ riêng sự thật rằng bản thân đang chạy ở vị trí dẫn đầu cũng đủ khiến lồng ngực tôi rung lên mãnh liệt hơn bất cứ điều gì.</p>
+<p>Lao vút đi, xé toạc ngọn gió, miệt mài chạy trong thế giới không một bóng người.</p>
+<p>Cảm giác giải phóng không sao diễn tả thành lời khiến cơ thể tôi như sôi trào.</p>
+<p>À――― chính là thứ này, chính khoảnh khắc này mới là điều mà Uma Musume chúng ta hằng khao khát.</p>
+<p>Còn lại 600 mét.</p>
+<p>Ở giải Tenno Sho Mùa Thu lúc nãy, tôi đã tăng tốc ngay tại điểm này.</p>
+<p>Và kết quả là, cái chân trái đáng nguyền rủa này đã gào thét lên. Nó lên tiếng báo hiệu giới hạn.</p>
+<p>Từ lúc đó đến giờ vẫn chưa trôi qua bao lâu.</p>
+<p>Nếu lặp lại điều tương tự ở đây, chuyện cái chân lại tái phát cơn đau là điều hiển nhiên.</p>
+<p>Thế nhưng.</p>
+<p>Tôi chẳng mảy may do dự, dốc trọn linh hồn đạp mạnh xuống mặt đất.</p>
+<p>Thế giới lại một lần nữa gia tốc.</p>
+<p>Sức mạnh tràn trề hơn bao giờ hết.</p>
+<p>Cú vấp ngã lúc nãy rốt cuộc là chuyện gì vậy chứ.</p>
+<p>Đến mức khiến tôi phải tự hỏi như thế, cái chân trái khó chiều của tôi lúc này đang dốc toàn lực tận hưởng niềm vui sướng khi được chạy.</p>
+<p>Thoát khỏi khúc cua.</p>
+<p>Đoạn đường thẳng cuối cùng đã hiện ra trước mắt.</p>
+<p>Con dốc lên sở trường của “cô ấy”.</p>
+<p>Còn lại 400 mét.</p>
+<p>Nào.</p>
+<p>Cũng sắp rồi phải không?</p>
+<p>Manhattan Cafe.</p>
+
+<p class="thought-break">（―――NGƯỜI……）</p>
+
+<p>Tôi nghe thấy một giọng nói.</p>
+<p>Không phải thứ âm thanh truyền đến qua đôi tai.</p>
+<p>Thứ đó làm sao có thể vọng tới được khi bị ngọn gió gào thét lướt qua nuốt chửng.</p>
+<p>Đó là tiếng gào của linh hồn, trực tiếp làm chấn động trái tim tôi.</p>
+
+<p class="thought-break">（NGƯỜI…… MÃI MÃI……）</p>
+
+<p>Tôi cảm thấy da gà nổi khắp người, toàn thân dựng tóc gáy.</p>
+<p>Phía sau lưng, khí thế của Cafe bùng nổ, phình to ra một cách dữ dội.</p>
+<p>Tố chất đặc biệt của Manhattan Cafe. Tài năng. Khát vọng. Sự bộc phát của tất cả những điều ấy.</p>
+<p>Thế giới bị nhuộm thành một màu đen kịt.</p>
+<p>Tầm nhìn, và cả toàn thân tôi như chìm sâu vào trong bóng tối.</p>
+<p>Tựa hồ màn đêm vừa buông xuống.</p>
+<p>Nếu là một Uma Musume bình thường, hẳn sẽ lập tức bị khí thế này nuốt chửng, run sợ và chùn bước.</p>
+<p>Thế nhưng, tôi thì khác.</p>
+<p>Tôi rũ bỏ bóng tối đang quấn lấy mình, tiếp tục đẩy cao tốc độ hơn nữa.</p>
+<p>Tôi biết rõ.</p>
+<p>Tôi đã hiểu thấu rồi.</p>
+<p>Toàn bộ cảm xúc của cậu.</p>
+<p>Toàn bộ khát vọng ấy.</p>
+<p>Một khi đã hiểu rõ――― thì có gì phải sợ hãi nữa chứ.</p>
+<p>Bởi lẽ, tri thức chính là vũ khí của tôi.</p>
+
+<p class="thought-break">（ĐUỔI THEO NGƯỜI―――）</p>
+
+<p>Tôi biết chứ. Tôi vẫn luôn nghe thấy mà.</p>
+<p>Tôi — kẻ vốn hướng đến bên kia vận tốc ánh sáng……</p>
+<p>Từ bao giờ đã đem lòng khao khát được giọng nói này đuổi theo rồi.</p>
+<p>Còn lại 200 mét.</p>
+<p>À, tôi đã chờ.</p>
+<p>Tôi đã luôn chờ cậu đấy.</p>
+<p>Không biết từ lúc nào, bóng dáng Cafe đã tiến lên sánh ngang ngay bên cạnh tôi.</p>
+<p>Đúng hệt như vừa bước ra từ trong bóng tối vậy.</p>
+<p>Tôi có cảm giác như vừa nghe thấy tiếng van nài: xin đừng đi.</p>
+<p>Một giọng nói như sắp bật khóc.</p>
+<p>Đó không phải là thanh âm không lời vọng ra từ cái bóng đang bám riết lấy tôi.</p>
+<p>Mà là lời cầu nguyện thốt ra từ đôi môi của Cafe đang chạy sóng vai ngay bên cạnh.</p>
+<p>Thế nhưng, trái ngược hoàn toàn với giọng nói yếu ớt ấy, Cafe lại đang tỏa ra một bá khí bức người đến rợn tóc gáy.</p>
+<p>Một bước chạy mãnh liệt đến mức dường như có thể bỏ lại phía sau cả cái bóng mà chính cậu ấy đang khoác lên mình.</p>
+<p>Chỉ cần lơ là dù chỉ một chút thôi, cậu ấy sẽ lập tức vượt xa và biến mất về phía chân trời.</p>
+<p>Tôi bật cười.</p>
+<p>Làm sao tôi có thể bỏ cậu lại được chứ.</p>
+<p>Và tôi cũng chẳng hề có ý định để bị bỏ lại phía sau đâu.</p>
+<p>Đôi chân đạp mạnh xuống, tựa hồ muốn nghiền nát cả mặt đất.</p>
+<p>Ngọn gió bị xé toạc lập tức trôi tuột lại phía sau trong chớp mắt.</p>
+<p>Tôi tiếp tục gia tốc hơn nữa.</p>
+<p>Tiến về phía bên kia của giới hạn, cho đến khi chạm tới vận tốc ánh sáng.</p>
+<p>Ánh sáng trải rộng phía trước, cái bóng đuổi riết phía sau.</p>
+<p>Hai thứ vốn đối nghịch ấy lại hòa quyện, tan chảy vào nhau ngay xung quanh tôi.</p>
+<p>Trắng và đen vẽ nên vòng xoáy ốc, rồi từ lúc nào đã biến hóa thành muôn vàn sắc màu rực rỡ chói lòa.</p>
+<p>À.</p>
+<p>Cảnh tượng tôi hằng muốn chiêm ngưỡng chính là đây.</p>
+<p>Manhattan Cafe.</p>
+<p>Nếu là cùng với cậu, nếu có hai chúng ta, tôi nhất định có thể chạm tới bên kia vận tốc ánh sáng.</p>
+<p>Màn phân định này tuyệt đối không phải là dấu chấm hết cho mối quan hệ của hai chúng ta.</p>
+
+<p class="thought-break">Bởi lẽ, câu chuyện của hai chúng tôi bây giờ mới thực sự bắt đầu.</p>
+
+<div class="scene-break" aria-hidden="true">· · ·</div>
+
+<p>Khoảnh khắc lao qua vạch đích, tôi ngửa mặt nhìn lên bầu trời.</p>
+<p>Tôi thắng rồi. Một chiến thắng sát nút chỉ cách đúng một cái mũi.</p>
+<p>Niềm hân hoan khi phá vỡ bức tường giới hạn ngập tràn khắp cơ thể. Tôi có cảm giác chắc chắn rằng mình đã nắm giữ được manh mối cho bước tiến hóa tiếp theo ngay trong lòng bàn tay này.</p>
+<p>Đúng lúc đó―――</p>
+<p class="dialogue">「Uốaaa!」</p>
+<p>Thế giới bỗng dưng đảo lộn hoàn toàn. Vừa cảm nhận một cú va chạm mạnh ngang hông, trọng lực liền biến mất, trời đất quay cuồng. Không biết từ lúc nào, tôi đã ngã ngửa nằm dài trên mặt đất.</p>
+<p>Chẳng cần phải nghĩ cũng biết chuyện gì vừa xảy ra. Giữ nguyên đà lao qua vạch đích, Cafe đã xô thẳng vào tôi. Đến khi định thần lại, Cafe đã ở trong tư thế đè tôi xuống, hai tay chống lên mặt đất, phủ kín lấy người tôi.</p>
+<p>Ngay phía trên tôi là gương mặt của Cafe. Mái tóc đen bóng mượt buông xõa từ bờ vai cậu ấy rủ xuống, bao bọc lấy tôi. Như tấm rèm dày cộp trong phòng chuẩn bị thí nghiệm cũ. Hoặc tựa như tấm màn nhung che khuất sân khấu khỏi ánh nhìn của đám đông.</p>
+<p>Bị che phủ bởi mái tóc của Cafe, trong khoảng không gian chật hẹp ngập trong bóng tối này, lúc này chỉ tồn tại tôi và cậu ấy. Đây là thế giới của riêng hai người, hoàn toàn tách biệt khỏi ngoại giới. Ở nơi bị bóng tối cắt lìa đầy u trầm này, duy chỉ có đôi mắt của Cafe là đang lấp lánh thứ ánh sáng kỳ diệu.</p>
+<p>Tựa như vầng trăng tròn tuyệt đẹp lơ lửng giữa bầu trời đêm.</p>
+<p class="dialogue">「Tachyon-san…… xin cậu đừng đi mà……」</p>
+<p>Nước mắt Cafe từng giọt từng giọt lăn dài. Có lẽ đây là lần đầu tiên tôi thấy cậu ấy khóc. Ít nhất là lần đầu tiên cậu ấy đối diện trực tiếp thế này mà rơi lệ chỉ vì tôi.</p>
+<p>Manhattan Cafe — người vốn ít khi bộc lộ cảm xúc — lại đang khóc vì nghĩ đến tôi――― Ngay khi nhận thức được sự thật ấy, một luồng cảm giác tê rần như dòng điện chạy dọc sống lưng tôi.</p>
+<p>Trong khoảnh khắc đó, tôi hiểu rõ hơn bao giờ hết mình cần phải nói gì.</p>
+<p>Trước khi đề nghị cuộc đua này.</p>
+<p>Câu trả lời mà tôi đã tìm thấy tại phòng chuẩn bị thí nghiệm cũ.</p>
+<p>Tôi đưa tay áp lên gò má mềm mại của Cafe, dùng ngón tay lau đi những giọt nước mắt đang tuôn rơi không ngừng.</p>
+<p>Tôi cất lời.</p>
+
+<p class="thought-break">「Cafe. Chúng ta kết hôn đi.」</p>
+
+<p>Ngay giây phút tôi thốt ra câu đó, Cafe mở trừng mắt to đến mức khiến tôi lo lắng không biết liệu hai vầng trăng kia có rơi xuống mất hay không.</p>
+<p class="dialogue">「…………Hả……?」</p>
+<p>Ngơ ngác.</p>
+<p>Một gương mặt ngây thơ và không chút phòng bị, hoàn toàn xứng với từ ngữ ấy, cứ như tất cả cơn kích động vừa chi phối cậu ấy mới đây đã bị thổi bay sạch sẽ trong tích tắc.</p>
+<p class="dialogue">「Tôi đã nói là có chuyện muốn xác nhận mà, phải không? Qua cuộc đua với cậu, tôi đã một lần nữa chắc chắn rồi. Quả nhiên, tôi cần cậu.」</p>
+<p class="dialogue">「……Cần…… sao ạ?」</p>
+<p class="dialogue">「Để chạm tới tốc độ mà tôi hằng mong muốn, nhất định phải có cậu. Tôi cần cậu. Và cậu cũng cần tôi. Thứ chúng ta tìm kiếm là giống nhau. Phải không? Vậy thì điều còn lại chỉ là một sự đảm bảo vững chắc để cả hai không bao giờ đánh mất nhau. Với chuyện đó, mấy mối quan hệ bấp bênh như người yêu hay đối thủ thì quá nửa vời. Thế nên―――」</p>
+<p class="dialogue">「Nói cách khác……」</p>
+<p>Đôi mắt của Cafe — nãy giờ vẫn đầy vẻ hồ nghi lắng nghe tôi nói liến thoắng — bỗng dưng nheo lại.</p>
+<p class="dialogue">「……Ý cậu là một bản hợp đồng mang tên hôn nhân sao……?」</p>
+<p>Đây là――― vẻ mặt khi Cafe đang cạn lời, không, là khi cậu ấy đang phật ý. Chính là gương mặt tôi từng thấy không biết bao nhiêu lần hồi mới quen biết cậu ấy.</p>
+<p class="dialogue">「……Kết hôn để không buông tay nhau ra…… Lần đầu tiên tôi nghe thấy một lời cầu hôn tệ hại đến thế đấy ạ……」</p>
+<p>Hứng trọn ánh nhìn sắc lẹm như muốn xuyên thủng người mình ở cự ly gần, tôi vội vàng nói tiếp.</p>
+<p class="dialogue">「À, không, không chỉ có thế…… Khi cậu nói…… không muốn giao tôi cho bất kỳ ai…… tôi đã vui đến phát điên lên được. Tôi, ngay cả tôi cũng…… tuyệt đối không đời nào chịu nổi cảnh cậu bị ai khác cướp mất. Thế nên……」</p>
+<p>Những lời thốt ra lắp bắp đến chính tôi cũng chẳng thể tin nổi.</p>
+<p>Lòng mình nghĩ gì, tôi rõ cả.</p>
+<p>Lời cần nói tiếp theo là gì, tôi cũng biết.</p>
+<p>Thế nhưng, hễ cứ định mở miệng nói ra, mặt tôi lại nóng bừng lên.</p>
+<p class="dialogue">「Tôi…… xem ra tôi……」</p>
+<p>Đến tận bây giờ, tôi mới nhớ lại thật rõ ràng về cô gái Uma Musume tóc hung đỏ đã tỏ tình với mình, cùng vẻ mặt dồn nén đầy quyết tâm của cô bé lúc ấy. Tại sao cô bé lại mang biểu cảm cứ như sắp bước vào một trận sinh tử quyết định như vậy.</p>
+<p>Bây giờ tôi đã hiểu. Cuối cùng tôi cũng hiểu rồi.</p>
+<p class="thought-break">「―――Xem ra, tôi đã yêu cậu mất rồi.」</p>
+<p>Lời yêu thương hóa ra lại là thứ khiến con người ta trở nên điên cuồng đến nhường này.</p>
+<p>Cafe thoáng mở to mắt đầy kinh ngạc.</p>
+<p>Và rồi, cậu ấy mỉm cười.</p>
+<p class="dialogue">「Hì. Cậu thật là…… Tachyon-san, cậu đúng là……」</p>
+<p>Đó là một nụ cười rạng rỡ, ngập tràn niềm hạnh phúc từ tận đáy lòng.</p>
+<p>Trên gò má đỏ ửng như lá phong mùa thu, lại thêm một giọt nước mắt nữa lăn dài.</p>
+<p class="dialogue">「……Quả thật là một người kỳ lạ……」</p>
+<p>Người kỳ lạ. Câu nói ấy tôi đã nghe không biết bao nhiêu lần kể từ ngày gặp gỡ Cafe.</p>
+<p>Thế nhưng, khi nghe nó ngay lúc này, âm hưởng ấy lại mang theo vị ngọt ngào chưa từng có.</p>
+<p class="dialogue">「……Cậu thật thất lễ quá đấy nhé. Trong khi tôi vừa mới thực hiện màn tỏ tình lớn nhất cuộc đời mình cơ mà.」</p>
+<p>Tôi thử bĩu môi nói vậy, nhưng Cafe vẫn cứ bật cười khúc khích đầy thích thú. Từ khóe mắt cong xuống, từng giọt lệ trong suốt cứ thế rơi ra. Chẳng buồn lau đi, cậu ấy cất tiếng.</p>
+<p class="dialogue">「Tôi cũng yêu cậu. Tachyon-san.」</p>
+<p>Một chất giọng trầm ấm, thấm sâu vào tận tâm can.</p>
+<p>Vầng trăng chầm chậm hạ xuống.</p>
+<p>À, đẹp quá―――</p>
+<p>Khi tôi vừa kịp nghĩ như vậy, đôi môi cậu ấy đã chạm lên môi tôi.</p>
+<p>Cả sự mềm mại của làn môi, hơi thở nóng hổi, lẫn cảm giác nhồn nhột nơi chóp mũi khẽ chạm vào nhau.</p>
+<p>Tất cả đều hoàn toàn khác biệt so với những nụ hôn với gia đình hồi còn thơ bé.</p>
+<p>Khoảnh khắc vốn dĩ chỉ diễn ra trong chớp mắt ấy, chẳng hiểu sao lại mang đến cảm giác như kéo dài đến tận vĩnh hằng.</p>
+<p>Trái tim tôi đập thình thịch đến ồn ã.</p>
+<p>Như còn vương vấn lưu luyến, đôi môi và gương mặt Cafe từ từ rời xa.</p>
+<p class="dialogue">「Chuyện này…… không ngờ lại xấu hổ thật đấy……」</p>
+<p>Tôi đưa ngón tay khẽ chạm lên đôi môi vẫn còn nóng rực của mình mà lẩm bẩm, Cafe với những vệt nước mắt còn vương trên má lại mỉm cười. Trong đôi mắt cậu ấy lấp lánh một tia tinh nghịch. Đây là lần đầu tiên tôi nhìn thấy biểu cảm ấy của Cafe — hệt như một chú mèo đen phóng khoáng, tùy hứng.</p>
+<p class="dialogue">「Người đề nghị kết hôn là cậu đấy nhé. Khi chúng ta thành vợ của nhau rồi…… sau này sẽ còn làm thế này bao nhiêu lần nữa cơ đấy……?」</p>
+<p>Lại một lần nữa, tôi bị cướp lấy đôi môi.</p>
+<p>Lần này thật mãnh liệt, cuồng nhiệt. Đôi môi bị ngậm mút đến khi phải rời ra tìm kiếm dưỡng khí, vừa kịp hít lấy một hơi lại lập tức bị chiếm đoạt thêm lần nữa. Chẳng biết từ lúc nào, hai tay tôi đã bị nắm chặt, ép xuống mặt đất. Những ngón tay của Cafe đan xen, quấn chặt lấy tay tôi. Cứ như muốn nói rằng sẽ tuyệt đối không để tôi trốn thoát.</p>
+<p>Suốt khoảng thời gian hôn nhau, cậu ấy vẫn luôn nhìn thẳng vào mắt tôi không rời. Đôi mắt ấy ướt át, nóng bỏng và tan chảy trong niềm vui sướng. Tôi không tài nào rời mắt khỏi đó được. Cứ ngỡ như chính bản thân mình cũng sắp bị hơi nóng từ cậu ấy làm cho tan chảy.</p>
+<p>―――Tachyon-san. Tôi thích cậu lắm. Tôi yêu cậu.</p>
+<p>Giữa những nhịp lấy hơi, cậu ấy thì thầm. Cậu ấy đòi hỏi hết lần này đến lần khác.</p>
+<p>Tôi cũng như bị cơn sốt cuốn đi, cứ thế đáp lại cậu ấy.</p>
+<p>Thầm nghĩ rằng hóa ra Cafe lại là một người phụ nữ nồng nhiệt đến thế sao, tôi đồng thời nhận ra bản thân mình lại đang cảm thấy điều đó thật dễ chịu.</p>
+<p>Tôi cứ ngỡ mình đã biết hết mọi thứ về cậu ấy rồi.</p>
+<p>Thế nhưng, vẫn còn……</p>
+<p>Những điều tôi cần khám phá về cậu ấy, xem chừng vẫn còn nhiều vô kể.</p>
+
+<div class="scene-break" aria-hidden="true">· · ·</div>
+
+<p class="dialogue">「Tachyon-san, không nhanh lên là trễ giờ mất đấy ạ……」</p>
+<p>Bị Cafe kéo tay rảo bước thật nhanh, tôi vừa ôm lấy cái đầu choáng váng vừa lê từng bước nặng nề đi theo.</p>
+<p>Ngước mắt nhìn lên, mặt trời đầu hạ đang chói chang gay gắt, rọi xuống thứ ánh nắng có phần tàn nhẫn đối với đôi mắt và bộ não đang thiếu ngủ trầm trọng của tôi.</p>
+<p class="dialogue">「Chờ tôi với Cafe~~~…… cậu cũng biết tôi hầu như chẳng ngủ được chút nào mà~~」</p>
+<p class="dialogue">「Tôi đã nhắc bao nhiêu lần là đi ngủ sớm đi rồi còn gì……? Nửa đêm tôi dậy đi vệ sinh vẫn thấy cậu ngồi ngoài phòng khách, rốt cuộc là cậu đi ngủ lúc mấy giờ vậy……?」</p>
+<p class="dialogue">「Ừm~~~? ……Hình như đến khoảng bốn giờ sáng tôi vẫn còn nhớ đấy.」</p>
+<p class="dialogue">「…………Haizz…………」</p>
+<p>Vừa khẽ thở dài một tiếng, Cafe đang nắm tay kéo tôi liền bước nhanh hơn nữa. Dẫu tôi có yếu ớt lên tiếng phản đối cũng chẳng được cậu ấy đoái hoài. Thật tình, cậu ấy trở nên cứng rắn thế này từ bao giờ vậy không biết.</p>
+<p class="dialogue">「Giờ mới nói thì hơi muộn, nhưng tôi thật sự khâm phục Agnes Digital-san đấy…… Làm cách nào mà cậu ấy có thể giúp một người có nếp sinh hoạt nát bét như cậu thích nghi được với kỷ luật nghiêm khắc của Học viện Tracen vậy……」</p>
+<p class="dialogue">「Digital-kun à, hoài niệm thật đấy nhỉ. Hình như cô bé vẫn còn ở ký túc xá thì phải.」</p>
+<p>Từ khi tốt nghiệp Học viện Tracen và rời khỏi Ký túc xá Ritto đến nay mới chỉ trôi qua chừng hai năm, vậy mà bản thân đã thấy hoài niệm về quãng thời gian ấy, điều đó khiến tôi hơi ngạc nhiên. Phải chăng là bởi tôi đã quen với cuộc sống hiện tại đến thế rồi sao. Khi nhớ lại dáng vẻ của người bạn từng ăn ngủ chung phòng suốt mấy năm trời, một nụ cười tự nhiên nở trên môi tôi.</p>
+<p>Nói thật lòng thì hồi ở ký túc xá, xét về cơ sở vật chất lẫn môi trường sống vẫn tiện nghi hơn, thỉnh thoảng tôi cũng có nghĩ muốn quay lại đó…… nhưng sau một lần lỡ miệng buột ra câu ấy khi trò chuyện với Cafe khiến cậu ấy ỉu xìu hỏi lại rằng “sống với tôi cậu có gì không hài lòng sao ạ”, từ đó về sau tôi luôn tự nhủ tuyệt đối không bao giờ nhắc tới chuyện đó nữa. Đương nhiên, bảo là chẳng có lấy một hai điểm bất mãn thì cũng không đúng, nhưng dù vậy tôi chẳng mảy may muốn quay về cuộc sống không có cậu ấy bên cạnh đâu.</p>
+<p>Đang vừa nắm tay vừa thẫn thờ ngắm nhìn mái tóc đen óng ả của Cafe bước đi phía trước, chẳng mấy chốc chúng tôi đã đặt chân đến nơi cần đến.</p>
+<p>Một khuôn viên rộng lớn với đủ loại đường đua cỏ và đường đua đất. Cả tôi lẫn Cafe đã chạy bao nhiêu cây số tại nơi này rồi nhỉ. Đường tập luyện của Học viện Tracen đang trải rộng ra trước mắt. Phía dưới, rất nhiều Uma Musume đang miệt mài tập luyện theo cách của riêng mình. Chúng tôi ngồi xuống bậc thang ở một vị trí hơi cao, nơi có thể thu trọn toàn cảnh vào tầm mắt.</p>
+<p class="dialogue">「Hừm…… chỗ này cũng hoài niệm thật đấy nhỉ.」</p>
+<p class="dialogue">「……Dù hiện tại thỉnh thoảng tôi vẫn ghé qua…… nhưng đi cùng Tachyon-san thế này, quả thật thấy hoài niệm hẳn ra……」</p>
+<p>Ngọn gió dễ chịu làm lay động thảm cỏ xanh mướt, cuốn theo chút bụi đất, thổi lướt qua cơ thể đang lấm tấm mồ hôi. Cafe đưa tay giữ lấy mái tóc đang bay phấp phới, nheo mắt lại rồi bất giác mỉm cười.</p>
+<p class="dialogue">「Đến tận bây giờ tôi vẫn không thể tin nổi…… chuyện ngày hôm đó lại trở thành truyền thống của các đàn em.」</p>
+<p class="dialogue">「Đúng là không thể tin nổi thật. Tôi nào có ngờ mọi chuyện lại rùm beng đến mức ấy đâu.」</p>
+<p>Là một trong hai người trong cuộc, tôi cũng chỉ biết cười khổ.</p>
+<p>Ngày hôm ấy. Ngày mà Cafe tỏ tình với tôi, và chúng tôi đã đấu một trận tay đôi.</p>
+<p>Hai Uma Musume vừa mới chạy xong một giải đua lớn, cứ thế mặc nguyên trang phục thi đấu xuất hiện trên đường đua của Học viện Tracen rồi bắt đầu một trận quyết đấu tay đôi――― chỉ riêng chuyện đó thôi đã quá đủ để thu hút sự chú ý của các Uma Musume trong học viện rồi, ấy vậy mà ngay khi cuộc đua kết thúc, Cafe lại đè tôi xuống đất. Dù những gì diễn ra sau đó đã bị mái tóc của Cafe che khuất không ai nhìn thấy, nhưng áp sát và kề mặt gần nhau đến mức đó thì chẳng khó để tưởng tượng. Ngay sau giây phút ấy, cả hai chúng tôi đã giật mình khi nhận ra những tiếng reo hò phấn khích đang vang lên vây quanh mình.</p>
+<p>Tin tức ấy ngay trong ngày hôm đó đã lan truyền khắp học viện, thậm chí còn nhanh hơn cả gió. Đám đông đứng xem từ xa không nghe rõ nội dung cuộc trò chuyện của chúng tôi, và chính điều đó lại càng châm ngòi cho vô số lời đồn đoán. Cả tôi lẫn Cafe, bất đắc dĩ trở thành tâm điểm của dư luận, đã phải khổ sở suốt một thời gian dài.</p>
+<p>Và rồi…… câu chuyện ấy vẫn tiếp tục được truyền tai nhau ngay cả sau khi chúng tôi tốt nghiệp, để rồi từ bao giờ đã tạo nên một “truyền thống” tại Học viện Tracen.</p>
+<p>『Khi tỏ tình với người mình đem lòng thương mến, hãy đấu một trận tay đôi. Làm vậy, tấm lòng của bạn nhất định sẽ chạm tới đối phương』――― đại loại là thế.</p>
+<p>Có lẽ nên gọi đó là phiên bản được biến tấu theo phong cách hừng hực nhiệt huyết của Uma Musume, dựa trên mấy 『bùa chú tình yêu chắc chắn thành công』 mà đám thiếu niên thiếu nữ tuổi mới lớn hay ưa chuộng chăng. Lần đầu tiên nghe thấy chuyện đó, tôi đã ngán ngẩm nghĩ thầm rằng nội dung này gọi là “quyết đấu” thì hợp hơn là “truyền thống”.</p>
+<p class="dialogue">「Đâu phải ai cũng có mối quan hệ giống như hai chúng ta. Tôi thấy đó là một tin đồn có độ tái lập quá thấp đấy.」</p>
+<p class="dialogue">「……Dù vậy, nghe nói cũng đã có vài cặp đôi nên duyên nhờ thế đấy ạ. Với lại……」</p>
+<p>Cafe khẽ mỉm cười, hướng ánh nhìn về phía sân tập.</p>
+<p class="dialogue">「……Sắp tới đây sẽ có thêm một cặp nữa đấy.」</p>
+<p>Nơi ánh mắt Cafe hướng tới, trên đường đua cỏ đang có hai Uma Musume.</p>
+<p>Một Uma Musume tóc hung đỏ và một Uma Musume tóc trắng. Cả hai đều mang nét căng thẳng trên gương mặt, nhưng vẫn đang thực hiện các động tác giãn cơ đầy uyển chuyển.</p>
+<p>Trong hai người thấp thoáng đằng xa ấy, Uma Musume tóc trắng đã nhận ra chúng tôi và khẽ vẫy tay đầy rụt rè. Thấy vậy, Uma Musume tóc hung đỏ cũng quay sang phía này, lúng túng cúi đầu chào.</p>
+<p>Cafe nở nụ cười vẫy tay đáp lại họ, rồi nheo mắt quay sang nhìn tôi.</p>
+<p class="dialogue">「……Chắc cậu không quên đâu nhỉ?」</p>
+<p class="dialogue">「Cậu chẳng tin tưởng tôi chút nào nhỉ…… Ít ra tôi vẫn nhớ rõ cô bé từng tỏ tình với mình chứ. Dù trông khí chất của cô bé bây giờ khác hẳn hồi đó.」</p>
+<p>Nếu trí nhớ của tôi không nhầm, cô bé tóc hung đỏ từng để mái tóc dài giống hệt Cafe nay đã cắt thành kiểu tóc tém ngắn cũn đầy năng động. Dù tôi — thật có lỗi — hầu như chẳng biết gì về tính cách của cô bé, nhưng tôi vẫn có cảm giác dáng vẻ hoạt bát này hợp với cô bé hơn nhiều.</p>
+<p class="dialogue">「Nghe nói vốn dĩ cô bé luôn để tóc ngắn đấy ạ. Hồi đó…… vì muốn thu hút sự chú ý của cậu nên mới bắt chước tôi…… cô bé đã nói vậy khi đến tâm sự với tôi.」</p>
+<p>Vừa nói, Cafe vừa nhìn về phía Uma Musume tóc trắng, trên gương mặt ánh lên vẻ dịu dàng trìu mến dành cho cô đàn em dễ thương. Ngay cả sau khi đã rời khỏi Tracen, thỉnh thoảng Cafe vẫn ghé thăm học viện theo lời nhờ vả của các đàn em. Dù vẻ ngoài tạo cảm giác khó gần, nhưng thực chất lại rất chu đáo và luôn đưa ra những lời khuyên chuẩn xác, nên ngay cả ở phòng thí nghiệm nơi tôi làm việc cũng đồn ầm lên rằng có rất nhiều Uma Musume muốn được cậu ấy chỉ bảo.</p>
+<p>Ngay cả với Uma Musume tóc trắng trông còn có phần căng thẳng hơn cả cô bé tóc hung đỏ kia, tôi cũng mang máng thấy quen mắt――― Ngày hôm ấy, cô bé tóc hung đỏ đã đứng nhìn từ xa khi tôi và Cafe thi đấu. Người đã nép sát bên cạnh để nâng đỡ cô bé với gương mặt chực khóc ấy, chính là Uma Musume tóc trắng kia.</p>
+<p class="dialogue">「Người gọi cậu tới đây hôm nay là……」</p>
+<p class="dialogue">「Vâng, chính là cô bé đó. ……『Em sắp tỏ tình với một người bạn rất quan trọng, nên em muốn các tiền bối đến chứng kiến giúp em』…… cô bé đã nhờ tôi như vậy. Không chỉ mình tôi…… mà nhất định phải đưa cả cậu đi cùng nữa.」</p>
+<p class="dialogue">「Hừm……? Đối với cô bé đó, tôi chẳng phải giống như tình địch hay sao.」</p>
+<p class="dialogue">「Con gái tuổi mới lớn là thế đấy ạ……」</p>
+<p>“Dù có lẽ Tachyon-san không hiểu đâu,” Cafe thản nhiên buông lời trêu chọc. Đúng lúc tôi đang phồng má định cãi lại rằng từ ngày hẹn hò với cậu tôi cũng đã có chút hứng thú và hiểu biết về những cung bậc tinh tế ấy rồi đấy nhé, thì Chủ tịch Akikawa và Tazuna bất ngờ xuất hiện trên sân tập. Không chỉ vậy, họ còn thong thả tiến đến ngay bên cạnh hai Uma Musume kia. Tôi thấy rõ trong bàn tay nhỏ nhắn của Chủ tịch đang cầm khẩu súng lệnh dùng khi xuất phát.</p>
+<p class="dialogue">「Này này. Đến cả Chủ tịch học viện cũng đích thân ra mặt cơ à…… Khoan đã, chẳng lẽ cái “truyền thống” này là do bà ấy tung ra đấy chứ?」</p>
+<p class="dialogue">「Biết đâu đấy ạ……」</p>
+<p>Cafe bật cười khúc khích đầy thú vị.</p>
+<p class="dialogue">「Nếu là người đó thì cũng chẳng có gì lạ đâu.」</p>
+<p>Tôi cười khổ, nhún vai. Đã là Chủ tịch Akikawa — người vốn phá cách, năng nổ, và yêu thương các Uma Musume hơn bất kỳ ai, hơn bất kỳ điều gì — thì suy đoán này có lẽ cũng không sai lệch là bao.</p>
+<p>Vị Chủ tịch ấy nở nụ cười rạng rỡ đầy sức sống, mở bung chiếc quạt xếp quen thuộc ra rồi hào hứng hô vang điều gì đó. Đoạn, bà vào tư thế thật oai phong, giương khẩu súng lệnh lên trời.</p>
+<p>Hai Uma Musume đứng sóng vai với ý chí chiến đấu sục sôi ấy, trong khoảnh khắc đó dường như đã trao nhau ánh nhìn rồi cùng mỉm cười. Đôi mắt họ ngập tràn tình cảm yêu mến dành cho đối phương. Chỉ bấy nhiêu thôi cũng đủ để thấy mối gắn kết giữa hai người họ bền chặt đến nhường nào.</p>
+<p>Dưới bầu trời xanh trong vắt đầy sảng khoái, tiếng súng báo hiệu xuất phát vang vọng khắp không gian.</p>
+<p>Đặt cược cả trái tim đang yêu, hai Uma Musume tung bước chạy đầy thanh thoát và tràn ngập sức sống.</p>
+<p>Dáng vẻ rạng ngời niềm vui được chạy ấy, quả nhiên vẫn luôn tuyệt đẹp.</p>
+<p>Bất chợt, có thứ gì đó khẽ chạm dịu dàng vào chiếc đuôi của tôi khi tôi đang mải mê dõi theo cuộc đua.</p>
+<p>Chẳng cần nhìn cũng biết. Một niềm yêu thương dịu ngọt từ từ dâng lên ngập tràn trong lồng ngực.</p>
+<p>Tôi quấn chiếc đuôi của mình lấy đuôi của Cafe.</p>
+<p>Cậu ấy vui vẻ nghiêng người nép sát vào tôi.</p>
+
+<p class="thought-break">Tôi nắm lấy bàn tay trái của người vợ yêu dấu, rồi đặt một nụ hôn lên chiếc nhẫn trên ngón tay ấy.</p>
+    </article>
+    <div class="end-ornament" aria-hidden="true">· · ［Hết］ · ·</div>
+    <footer class="colophon">
+      <div><strong>独占欲×独占欲＝(　　　)</strong> · 蒼月</div>
+      <div class="note">Nguyên tác đăng tải trên <a href="https://www.pixiv.net/novel/show.php?id=28934469" target="_blank" rel="noopener noreferrer">Pixiv (#28934469)</a> · Fandom: Uma Musume Pretty Derby (Agnes Tachyon × Manhattan Cafe).</div>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      const fontDec = document.getElementById('fontDec');
+      const fontInc = document.getElementById('fontInc');
+      const progressBar = document.getElementById('progressBar');
+      let fontSize = 18;
+      function updateFont(delta) { fontSize = Math.min(24, Math.max(14, fontSize + delta)); root.style.setProperty('--font-size', fontSize + 'px'); }
+      fontDec.addEventListener('click', () => updateFont(-1));
+      fontInc.addEventListener('click', () => updateFont(1));
+      themeBtn.addEventListener('click', () => {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        if (isDark) { root.removeAttribute('data-theme'); themeBtn.textContent = 'Đêm'; }
+        else { root.setAttribute('data-theme', 'dark'); themeBtn.textContent = 'Sáng'; }
+      });
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khúc Tình Ca Đá Lục Trụ — raindrop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer: #eaf2f3;
+      --bg-glow: radial-gradient(ellipse 78% 48% at 84% 0%, rgba(168, 224, 228, 0.55) 0%, rgba(234, 242, 243, 0) 72%);
+      --bg-paper: #fbfdfe;
+      --paper-border: rgba(100, 114, 128, 0.17);
+      --paper-shadow: 0 24px 70px rgba(24, 34, 46, 0.08), 0 2px 10px rgba(24, 34, 46, 0.04);
+      --ink-primary: #222830;
+      --ink-secondary: #5c6876;
+      --ink-muted: #8c97a4;
+      --accent: #37858c;
+      --accent-line: rgba(100, 114, 128, 0.25);
+      --dialogue-color: #161b21;
+      --emphasis-bg: rgba(100, 114, 128, 0.065);
+      --control-bg: rgba(252, 252, 253, 0.88);
+      --font-size: 18px;
+    }
+    [data-theme="dark"] {
+      --bg-outer: #0d1014;
+      --bg-glow: radial-gradient(ellipse 72% 45% at 84% 0%, rgba(130, 160, 190, 0.14) 0%, rgba(13, 16, 20, 0) 72%);
+      --bg-paper: #14181e;
+      --paper-border: rgba(164, 180, 196, 0.13);
+      --paper-shadow: 0 28px 80px rgba(0, 0, 0, 0.6);
+      --ink-primary: #d7dee6;
+      --ink-secondary: #909ead;
+      --ink-muted: #5f6c7b;
+      --accent: #6bc4cc;
+      --accent-line: rgba(164, 180, 196, 0.24);
+      --dialogue-color: #eef3f8;
+      --emphasis-bg: rgba(164, 180, 196, 0.09);
+      --control-bg: rgba(20, 24, 30, 0.88);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-outer);
+      background-image: var(--bg-glow);
+      background-attachment: fixed;
+      color: var(--ink-primary);
+      font-family: 'Noto Serif', 'Georgia', 'Times New Roman', serif;
+      font-size: var(--font-size);
+      line-height: 1.98;
+      letter-spacing: 0.01em;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 20px 80px;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+    .progress-bar { position: fixed; top: 0; left: 0; height: 2px; width: 0%; background: linear-gradient(90deg, transparent, var(--accent)); z-index: 100; transition: width 0.1s linear; }
+    .controls {
+      position: fixed; top: 20px; right: 24px; display: flex; align-items: center; gap: 6px; padding: 6px 10px;
+      border-radius: 999px; background: var(--control-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--paper-border); box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06); z-index: 90;
+    }
+    .controls button { background: transparent; border: none; color: var(--ink-secondary); font-family: 'Noto Serif', serif; font-size: 13px; padding: 4px 9px; border-radius: 999px; cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
+    .controls button:hover { background: var(--emphasis-bg); color: var(--ink-primary); }
+    .controls .sep { width: 1px; height: 14px; background: var(--accent-line); }
+    .book-sheet {
+      max-width: 720px; margin: 0 auto; background: var(--bg-paper); border: 1px solid var(--paper-border);
+      box-shadow: var(--paper-shadow); padding: 80px 76px 72px; position: relative; transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+    .book-sheet::before { content: ""; position: absolute; inset: 14px; border: 1px solid var(--paper-border); pointer-events: none; }
+    header.book-header { text-align: center; padding-bottom: 40px; margin-bottom: 36px; border-bottom: 1px solid var(--accent-line); }
+    .ornament-top { display: inline-flex; align-items: center; justify-content: center; color: var(--accent); opacity: 0.85; margin-bottom: 22px; }
+    .jp-title { font-family: 'Shippori Mincho', 'Noto Serif', serif; font-size: 0.92rem; letter-spacing: 0.22em; color: var(--ink-muted); margin-bottom: 14px; font-weight: 400; }
+    h1.vi-title { font-family: 'Cormorant Garamond', 'Noto Serif', serif; font-size: 2.32rem; font-weight: 500; line-height: 1.25; letter-spacing: 0.015em; color: var(--dialogue-color); margin-bottom: 18px; }
+    .meta-line { font-size: 0.84rem; color: var(--ink-secondary); letter-spacing: 0.05em; }
+    .meta-line span.dot { margin: 0 10px; color: var(--ink-muted); }
+    aside.author-note { margin: 0 auto 44px; padding: 14px 22px; background: var(--emphasis-bg); border-left: 2px solid var(--accent); font-size: 0.86rem; line-height: 1.78; color: var(--ink-secondary); font-style: italic; }
+    aside.author-note strong { font-style: normal; color: var(--accent); font-weight: 500; }
+    section.chapter { margin-bottom: 48px; }
+    h2.chapter-title { font-family: 'Cormorant Garamond', 'Noto Serif', serif; font-size: 1.48rem; font-weight: 500; letter-spacing: 0.04em; color: var(--accent); text-align: center; margin: 12px 0 30px; padding-bottom: 12px; border-bottom: 1px solid var(--accent-line); }
+    article.story p { margin-bottom: 1.15em; text-align: justify; text-justify: inter-word; hyphens: auto; }
+    article.story p.opening::first-letter { font-family: 'Cormorant Garamond', 'Noto Serif', serif; font-size: 2.55em; float: left; line-height: 0.88; padding-right: 10px; padding-top: 4px; color: var(--accent); font-weight: 500; }
+    p.dialogue { color: var(--dialogue-color); margin: 1.25em 0; padding-left: 1.05em; border-left: 2px solid var(--accent-line); letter-spacing: 0.01em; text-align: left; }
+    p.dialogue + p.dialogue { margin-top: -0.68em; }
+    p.thought-break { margin: 1.65em 0; padding: 14px 22px; background: var(--emphasis-bg); border-left: 2px solid var(--accent); font-style: italic; color: var(--dialogue-color); letter-spacing: 0.02em; text-align: left; }
+    .scene-break { text-align: center; margin: 40px 0; color: var(--accent); opacity: 0.68; letter-spacing: 0.6em; font-size: 0.85rem; user-select: none; }
+    .end-ornament { text-align: center; margin: 56px 0 36px; color: var(--accent); opacity: 0.75; letter-spacing: 0.5em; font-size: 0.9rem; user-select: none; }
+    footer.colophon { margin-top: 24px; padding-top: 28px; border-top: 1px solid var(--accent-line); font-size: 0.8rem; line-height: 1.8; color: var(--ink-muted); text-align: center; }
+    footer.colophon a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--accent-line); }
+    footer.colophon .note { max-width: 540px; margin: 10px auto 0; font-style: italic; color: var(--ink-secondary); opacity: 0.85; }
+    @media (max-width: 680px) { body { padding: 24px 12px 60px; } .book-sheet { padding: 56px 24px 48px; } .book-sheet::before { inset: 8px; } h1.vi-title { font-size: 1.8rem; } .controls { top: 12px; right: 12px; } }
+    @media print { body { background: #ffffff !important; color: #111111 !important; padding: 0; font-size: 11.5pt; line-height: 1.8; } .controls, .progress-bar { display: none !important; } .book-sheet { box-shadow: none; border: none; padding: 20mm 18mm; max-width: 100%; } .book-sheet::before { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <nav class="controls" aria-label="Tùy chỉnh hiển thị">
+    <button type="button" id="fontDec" title="Thu nhỏ chữ">A−</button>
+    <button type="button" id="fontInc" title="Phóng to chữ">A+</button>
+    <span class="sep"></span>
+    <button type="button" id="themeToggle" title="Chuyển chế độ sáng/tối">Đêm</button>
+  </nav>
+  <main class="book-sheet">
+    <header class="book-header">
+      <div class="ornament-top" aria-hidden="true"><svg width="52" height="24" viewBox="0 0 52 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12 H15 M37 12 H47" opacity="0.4"/><path d="M26 3 L32 8.5 L30 19.5 L22 19.5 L20 8.5 Z"/><path d="M20 8.5 L32 8.5 M26 3 L26 19.5" opacity="0.55"/></svg></div>
+      <div class="jp-title">緑柱石の恋の歌</div>
+      <h1 class="vi-title">Khúc Tình Ca Đá Lục Trụ</h1>
+      <div class="meta-line">Nguyên tác: raindrop<span class="dot">·</span>Uma Musume Pretty Derby<span class="dot">·</span>Tachyon × Cafe</div>
+    </header>
+    <aside class="author-note"><strong>Lời tác giả:</strong> Nhân dịp sinh nhật Cafe. Câu chuyện Tachyon cứ bồn chồn lo lắng mãi trong ngày sinh nhật của Cafe.<br />Chủ đề: <em>Mr. Eastern's Love Song</em> trích từ tập 1 <em>Pleiades Dances / Tender Toys</em> của Yoshimatsu Takashi.</aside>
+    <article class="story">
+<section class="chapter" id="ch-01">
+<p class="opening">Sinh nhật quả là một chuyện kỳ lạ.</p>
+<p>Nào là hồ sơ nộp cho mấy chỗ công quyền, giấy tờ làm thủ tục ở ủy ban, đơn từ các loại…… Nếu kể ra thứ gì dễ thương hơn một chút thì…… là gì nhỉ. Dù sao đi nữa, cơ hội phải viết ngày tháng năm sinh của mình cũng nhiều lắm. Ấy thế mà, đến lúc cận kề rồi, tôi lại chẳng mấy khi cảm thấy sinh nhật của bản thân có gì đặc biệt.</p>
+<p>Ngược lại, với riêng tôi mà nói, từ bao giờ mà tôi lại để tâm đến sinh nhật của cô gái Uma Musume ấy — Manhattan Cafe, người tuy không ở cùng phòng nhưng lúc nào cũng hiện diện trong cùng một không gian với tôi — nhiều đến thế này nhỉ.</p>
+<p>Bản thân Cafe vốn chẳng mấy khi bộc lộ những chuyện như vậy ra ngoài, nhưng một khi đã biết rồi, tôi lại cứ bất giác nghĩ: à, sắp đến sinh nhật Cafe rồi đấy. Thế là tôi lại đâm ra băn khoăn chẳng biết năm nay nên tặng cậu ấy thứ gì.</p>
+<p class="dialogue">「Tachyon-san…… hôm nay cậu cũng không ngủ sao?」</p>
+<p>Ồ, chính chủ đã xuất hiện rồi đây. Đã đến giờ đó rồi sao nhỉ. Dù mấy giờ đi chăng nữa, tôi cũng chẳng định đi ngủ cho đến khi hoàn thành xong công việc đang làm dở.</p>
+<p class="dialogue">「Cafe! Cậu đến đúng lúc lắm, giờ là mấy giờ rồi?」</p>
+<p class="dialogue">「Mười giờ rưỡi rồi ạ. Tôi định đi uống chút nước trước khi ngủ…… chỉ là tình cờ đi ngang qua đây thôi.」</p>
+<p>Thật tình, nói dối mà lộ liễu thế chứ. Cafe từ phòng mình đi lấy nước uống thì cần gì phải vòng qua tận đây. Chắc mẩm là bị cái gọi là “Người Bạn” kia dẫn lối tới rồi. Chứ bảo Cafe tự dưng chẳng có chuyện gì mà lo lắng chạy tới thăm tôi thì cũng hơi khó tin.</p>
+<p class="dialogue">「Được Cafe lo lắng mà ghé qua xem thế này, tôi cũng được yêu quý phết đấy nhỉ.」</p>
+<p>Tôi cố tình buông một câu trêu chọc.</p>
+<p class="dialogue">「Không hẳn là như vậy đâu…… Tôi đã nói rồi mà, chỉ là tình cờ đi ngang qua thôi.」</p>
+<p class="dialogue">「Ừ, đúng thế nhỉ. Này Cafe, nhắc mới nhớ…… sắp đến sinh nhật cậu rồi phải không?」</p>
+<p class="dialogue">「Vâng, nghe bảo năm nay mọi người cũng sẽ tổ chức tiệc sinh nhật cho tôi…… Mọi người ai cũng tốt bụng cả.」</p>
+<p>Cậu ấy nói bằng giọng vui vẻ đến thế, khiến trong lòng tôi bỗng thoáng gợn lên một bóng mây, thầm nghĩ: gì thế chứ. Chuyện đó có ai báo cho tôi đâu. Nói là đương nhiên thì cũng đúng thôi, bởi tôi vốn chẳng thuộc về tập hợp “mọi người” kia.</p>
+<p class="dialogue">「Tachyon-san…… cậu có đến không?」</p>
+<p class="dialogue">「…………Để tôi nghĩ xem đã. Nếu không bận việc gì thì có lẽ tôi sẽ ghé.」</p>
+<p>Để lại một câu “Vậy sao ạ”, Cafe quay về phòng riêng của mình.</p>
+<p>Tôi định gọi với theo tấm lưng cậu ấy, hỏi rằng không phải cậu đi uống nước sao, nhưng rồi lại thôi.</p>
+<p>Nào là “để tôi nghĩ xem đã”. Thật ra trong lòng tôi chẳng mấy hào hứng. Thời gian tôi không ôm việc vào người gần như chẳng có, nên nói thế chẳng khác nào bảo tôi không định đi. Có lẽ Cafe cũng đã nhận ra điều đó rồi.</p>
+<p>Nếu muốn tôi chúc mừng sinh nhật — dù tôi biết cậu ấy chẳng hề nói câu kia với ý đó — thì cứ đến thẳng đây là được rồi mà.</p>
+<p>Nhai đi nhai lại ý nghĩ ấy trong đầu, chính tôi cũng thấy mình thật kỳ cục. Ôi chao, mình làm chuyện ngu ngốc mất rồi. Giá mà cứ nói dối cũng được, bảo rằng “nhất định tôi sẽ đến chứ” thì tốt biết mấy. Đằng này lại hóa ra chẳng khác nào……</p>
+<p>Tôi vò rối tung mái tóc, khẽ thở dài một hơi.</p>
+<p>Dạo gần đây tôi cứ mãi bận tâm về sinh nhật Cafe, vậy mà lại vì chính cái ngày sinh nhật ấy khiến khoảng cách giữa tôi và cậu ấy xa ra hơn trước — chuyện đó quả thật chẳng vui vẻ chút nào.</p>
+<p>Nhưng nếu hỏi tôi có thể hòa vào vòng tròn bạn bè của Cafe để tham dự tiệc sinh nhật hay không, thì chuyện ấy lại càng bất khả thi.</p>
+<p>Thế rồi, vài ngày trôi qua, khi tôi vừa nộp xong một bài luận văn, ngày nghỉ cuối cùng trước sinh nhật Cafe cuối cùng cũng đã tới. Không, phải nói là đã ập tới mới đúng. Nếu muốn đi mua quà thì hôm nay gần như là cơ hội cuối cùng rồi.</p>
+<p>Kể từ hôm đó, tôi hết tự chán ghét bản thân vì sao lúc ấy lại ăn nói như vậy, lại cứ bồn chồn ghé qua xem tình hình của Cafe, hễ suýt bị phát hiện là vội vàng rút lui — nói một cách khiêm tốn nhất thì tình trạng của tôi lúc này cũng chẳng bình thường chút nào.</p>
+<p>Hôm nay cũng thấy hơi khó đối diện với Cafe, nên tôi lén chuồn khỏi phòng chuẩn bị thí nghiệm cũ. May thay, đề tài tôi theo đuổi bấy lâu vừa tạm khép lại một chặng, mà muốn bắt tay vào đề tài tiếp theo thì cần chuẩn bị thêm chút ít. Nghĩ lại thì hình như tôi chưa xin giấy phép ra ngoài, nhưng hôm nay là ngày nghỉ. Đủ mọi học sinh đều ra khỏi học viện. Cứ hòa vào dòng người ấy thì đi mua chút đồ cũng chẳng có gì khó khăn.</p>
+<p>Và thế là, mang theo mục đích tìm món quà tặng Cafe, tôi bước qua ngưỡng cổng Học viện Tracen.</p>
+<div class="scene-break" aria-hidden="true">＊ ＊ ＊</div>
+<p>Rốt cuộc, cho đến tận đúng ngày sinh nhật, tôi vẫn không sao hạ quyết tâm để đi dự tiệc sinh nhật của Cafe được.</p>
+<p>Từ hôm đó tới nay, tôi và Cafe cũng có vài lần chạm mặt, nhưng cả hai chẳng nói chuyện gì nhiều; mà cũng chẳng phải giận dỗi hay làm tổn thương nhau điều gì, nên chỉ dừng lại ở mức chào hỏi qua loa cho có.</p>
+<p>Có lẽ vì hôm nay là sinh nhật nên bận rộn đủ chuyện, Cafe cũng không hề kéo cửa phòng chuẩn bị thí nghiệm cũ. Thế nên, mặt trời cứ lặng lẽ trôi ngang bầu trời mà tôi chẳng hề gặp mặt nhân vật chính của ngày hôm nay.</p>
+<p>Thi thoảng, tôi lại làm chuyện hiếm thấy là kéo rèm cửa ra để xem thế giới bên ngoài đã đến giờ nào, rồi thầm nghĩ “à, mặt trời vẫn còn cao lắm” và đóng rèm lại.</p>
+<p>Cứ thế, tôi giấu chiếc hộp quà mua cho Cafe xuống gầm bàn sao cho người bước vào phòng không thể nhìn thấy, rồi cố tình nghĩ bâng quơ một cách bất cần rằng hay cứ vứt đấy tới sang năm, hoặc đem ra dùng làm vật thí nghiệm luôn cũng được.</p>
+<p>Ấy thế mà, hoàn toàn nằm ngoài dự tính — dường như đã qua rất lâu kể từ lúc mặt trời lặn rồi, vậy mà tôi cứ đinh ninh vẫn mới chỉ là chiều muộn — Cafe đã trở về.</p>
+<p class="dialogue">「Tachyon-san.」</p>
+<p class="dialogue">「! Cafe……」</p>
+<p class="dialogue">「Rốt cuộc cậu vẫn làm việc suốt từ nãy đến giờ sao.」</p>
+<p>Ẩn sau giọng nói ấy, chẳng biết có phải do tôi tưởng tượng hay không, mà phảng phất một nét hụt hẫng — hoặc nếu tôi không quá ngộ nhận, thì là một chút gì đó hơi cô đơn.</p>
+<p>Ngay lúc này, tôi hoàn toàn có thể tiếp tục giấu đi lòng mình mà diễn tròn vai một kẻ khờ khạo. Thế nhưng, tinh thần tôi lúc này lại chẳng cho phép thứ quanh co ấy nữa.</p>
+<p class="dialogue">「Tiệc sinh nhật có vui không?」</p>
+<p class="dialogue">「Vâng, rất vui ạ…… chỉ là, cậu lại không đến thôi.」</p>
+<p>Tôi sững sờ từ tận đáy lòng. Nào ngờ Cafe lại nói ra một câu như thế. Màu mắt của Cafe hôm nay dường như hơi khang khác mọi khi. Nhạt hơn, và có phần mong manh hơn thường lệ.</p>
+<p class="dialogue">「À ừm, cái đó, ấy là…… thôi trước hết, cậu cứ ngồi xuống kia đã đi.」</p>
+<p>Tôi để Cafe ngồi xuống ghế sofa trước, còn mình thì giấu chiếc hộp kia ra sau lưng để cậu ấy không nhìn thấy mà mang lại. Rồi tôi ngồi xuống bên cạnh Cafe.</p>
+<p class="dialogue">「Cafe.」</p>
+<p class="dialogue">「Chuyện gì thế ạ?」</p>
+<p>Cafe trông vẫn hết sức điềm tĩnh. Một cảm giác như thể cậu ấy đã nhìn thấu tất cả những gì sắp xảy ra, hoặc chẳng mấy bận tâm, ấy vậy mà lại không hề tỏ ra hờ hững với tôi.</p>
+<p>Nhưng tôi không còn do dự nữa.</p>
+<p class="dialogue">「Chúc mừng sinh nhật nhé. Nếu cậu không chê…… thì hãy nhận lấy đi.」</p>
+<p>Hạ hết quyết tâm, tôi đưa chiếc hộp nhỏ ra. Đôi mắt Cafe mở to hơn một vòng, rồi cậu ấy mỉm cười dịu dàng tựa thánh mẫu, đón lấy chiếc hộp và khẽ mở ra.</p>
+<p>Đặt ngay ngắn trên chiếc đế trông hệt như hộp đựng nhẫn cưới là một mẫu khoáng vật đá lục trụ Aquamarine. Món quà lưu niệm tuyệt vời từ khu trưng bày thường trực mà tôi mua được ở cửa hàng của Bảo tàng Khoa học Quốc gia thân yêu — viên đá sinh nhật của Cafe. Những món trang sức khéo léo như dây chuyền hay mặt dây đeo cổ thì tôi chẳng biết mua, cũng chẳng biết chọn, nhưng tôi vẫn tin rằng cậu ấy sẽ vui.</p>
+<p class="dialogue">「Phì, tặng mẫu khoáng vật vào ngày sinh nhật cơ đấy……」</p>
+<p>Cậu ấy bật cười đầy thích thú. Ngay khoảnh khắc tôi đang ngẩn ngơ ngắm nhìn mà thầm nghĩ “ôi trời, sao lại dễ thương đến thế này”, Cafe chợt ngước lên chạm mắt với tôi. Bị đánh úp bất ngờ, tim tôi khẽ đập thình thịch.</p>
+<p class="dialogue">「Cảm ơn cậu nhiều lắm. Tôi sẽ giữ gìn thật cẩn thận.」</p>
+<p>Trước nụ cười tràn đầy nâng niu ấy, bản thân tôi chỉ còn đủ sức lắp bắp đáp lại vài tiếng “à”, “tốt quá rồi”.</p>
+<p>Thế nhưng, Cafe dường như đã hoàn toàn nhận ra rằng phản ứng ấy của tôi là bởi tôi đã bị cậu ấy mê hoặc mất rồi.</p>
+</section>
+    </article>
+    <div class="end-ornament" aria-hidden="true">· · ✦ · ·</div>
+    <footer class="colophon">
+      <div><strong>緑柱石の恋の歌</strong> · raindrop</div>
+      <div class="note">Nguyên tác đăng tải trên <a href="https://www.pixiv.net/novel/show.php?id=27452036" target="_blank" rel="noopener noreferrer">Pixiv (#27452036)</a> · Fandom: Uma Musume Pretty Derby (Agnes Tachyon × Manhattan Cafe).</div>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      const fontDec = document.getElementById('fontDec');
+      const fontInc = document.getElementById('fontInc');
+      const progressBar = document.getElementById('progressBar');
+      let fontSize = 18;
+      function updateFont(delta) { fontSize = Math.min(24, Math.max(14, fontSize + delta)); root.style.setProperty('--font-size', fontSize + 'px'); }
+      fontDec.addEventListener('click', () => updateFont(-1));
+      fontInc.addEventListener('click', () => updateFont(1));
+      themeBtn.addEventListener('click', () => {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        if (isDark) { root.removeAttribute('data-theme'); themeBtn.textContent = 'Đêm'; }
+        else { root.setAttribute('data-theme', 'dark'); themeBtn.textContent = 'Sáng'; }
+      });
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Long And Winding Road — raindrop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer: #efeae4;
+      --bg-glow: radial-gradient(ellipse 78% 48% at 82% 0%, rgba(238, 212, 182, 0.62) 0%, rgba(239, 234, 228, 0) 72%);
+      --bg-paper: #fcfaf6;
+      --paper-border: rgba(100, 114, 128, 0.17);
+      --paper-shadow: 0 24px 70px rgba(24, 34, 46, 0.08), 0 2px 10px rgba(24, 34, 46, 0.04);
+      --ink-primary: #222830;
+      --ink-secondary: #5c6876;
+      --ink-muted: #8c97a4;
+      --accent: #875d43;
+      --accent-line: rgba(100, 114, 128, 0.25);
+      --dialogue-color: #161b21;
+      --emphasis-bg: rgba(100, 114, 128, 0.065);
+      --control-bg: rgba(252, 252, 253, 0.88);
+      --font-size: 18px;
+    }
+    [data-theme="dark"] {
+      --bg-outer: #0d1014;
+      --bg-glow: radial-gradient(ellipse 72% 45% at 84% 0%, rgba(130, 160, 190, 0.14) 0%, rgba(13, 16, 20, 0) 72%);
+      --bg-paper: #14181e;
+      --paper-border: rgba(164, 180, 196, 0.13);
+      --paper-shadow: 0 28px 80px rgba(0, 0, 0, 0.6);
+      --ink-primary: #d7dee6;
+      --ink-secondary: #909ead;
+      --ink-muted: #5f6c7b;
+      --accent: #c99878;
+      --accent-line: rgba(164, 180, 196, 0.24);
+      --dialogue-color: #eef3f8;
+      --emphasis-bg: rgba(164, 180, 196, 0.09);
+      --control-bg: rgba(20, 24, 30, 0.88);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-outer);
+      background-image: var(--bg-glow);
+      background-attachment: fixed;
+      color: var(--ink-primary);
+      font-family: 'Noto Serif', 'Georgia', 'Times New Roman', serif;
+      font-size: var(--font-size);
+      line-height: 1.98;
+      letter-spacing: 0.01em;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 20px 80px;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+    .progress-bar { position: fixed; top: 0; left: 0; height: 2px; width: 0%; background: linear-gradient(90deg, transparent, var(--accent)); z-index: 100; transition: width 0.1s linear; }
+    .controls {
+      position: fixed; top: 20px; right: 24px; display: flex; align-items: center; gap: 6px; padding: 6px 10px;
+      border-radius: 999px; background: var(--control-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--paper-border); box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06); z-index: 90;
+    }
+    .controls button { background: transparent; border: none; color: var(--ink-secondary); font-family: 'Noto Serif', serif; font-size: 13px; padding: 4px 9px; border-radius: 999px; cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
+    .controls button:hover { background: var(--emphasis-bg); color: var(--ink-primary); }
+    .controls .sep { width: 1px; height: 14px; background: var(--accent-line); }
+    .book-sheet {
+      max-width: 720px; margin: 0 auto; background: var(--bg-paper); border: 1px solid var(--paper-border);
+      box-shadow: var(--paper-shadow); padding: 80px 76px 72px; position: relative; transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+    .book-sheet::before { content: ""; position: absolute; inset: 14px; border: 1px solid var(--paper-border); pointer-events: none; }
+    header.book-header { text-align: center; padding-bottom: 40px; margin-bottom: 36px; border-bottom: 1px solid var(--accent-line); }
+    .ornament-top { display: inline-flex; align-items: center; justify-content: center; color: var(--accent); opacity: 0.85; margin-bottom: 22px; }
+    .jp-title { font-family: 'Shippori Mincho', 'Noto Serif', serif; font-size: 0.92rem; letter-spacing: 0.22em; color: var(--ink-muted); margin-bottom: 14px; font-weight: 400; }
+    h1.vi-title { font-family: 'Cormorant Garamond', 'Noto Serif', serif; font-size: 2.32rem; font-weight: 500; line-height: 1.25; letter-spacing: 0.015em; color: var(--dialogue-color); margin-bottom: 18px; }
+    .meta-line { font-size: 0.84rem; color: var(--ink-secondary); letter-spacing: 0.05em; }
+    .meta-line span.dot { margin: 0 10px; color: var(--ink-muted); }
+    aside.author-note { margin: 0 auto 44px; padding: 14px 22px; background: var(--emphasis-bg); border-left: 2px solid var(--accent); font-size: 0.86rem; line-height: 1.78; color: var(--ink-secondary); font-style: italic; }
+    aside.author-note strong { font-style: normal; color: var(--accent); font-weight: 500; }
+    section.chapter { margin-bottom: 48px; }
+    h2.chapter-title { font-family: 'Cormorant Garamond', 'Noto Serif', serif; font-size: 1.48rem; font-weight: 500; letter-spacing: 0.04em; color: var(--accent); text-align: center; margin: 12px 0 30px; padding-bottom: 12px; border-bottom: 1px solid var(--accent-line); }
+    article.story p { margin-bottom: 1.15em; text-align: justify; text-justify: inter-word; hyphens: auto; }
+    article.story p.opening::first-letter { font-family: 'Cormorant Garamond', 'Noto Serif', serif; font-size: 2.55em; float: left; line-height: 0.88; padding-right: 10px; padding-top: 4px; color: var(--accent); font-weight: 500; }
+    p.dialogue { color: var(--dialogue-color); margin: 1.25em 0; padding-left: 1.05em; border-left: 2px solid var(--accent-line); letter-spacing: 0.01em; text-align: left; }
+    p.dialogue + p.dialogue { margin-top: -0.68em; }
+    p.thought-break { margin: 1.65em 0; padding: 14px 22px; background: var(--emphasis-bg); border-left: 2px solid var(--accent); font-style: italic; color: var(--dialogue-color); letter-spacing: 0.02em; text-align: left; }
+    .scene-break { text-align: center; margin: 40px 0; color: var(--accent); opacity: 0.68; letter-spacing: 0.6em; font-size: 0.85rem; user-select: none; }
+    .end-ornament { text-align: center; margin: 56px 0 36px; color: var(--accent); opacity: 0.75; letter-spacing: 0.5em; font-size: 0.9rem; user-select: none; }
+    footer.colophon { margin-top: 24px; padding-top: 28px; border-top: 1px solid var(--accent-line); font-size: 0.8rem; line-height: 1.8; color: var(--ink-muted); text-align: center; }
+    footer.colophon a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--accent-line); }
+    footer.colophon .note { max-width: 540px; margin: 10px auto 0; font-style: italic; color: var(--ink-secondary); opacity: 0.85; }
+    @media (max-width: 680px) { body { padding: 24px 12px 60px; } .book-sheet { padding: 56px 24px 48px; } .book-sheet::before { inset: 8px; } h1.vi-title { font-size: 1.8rem; } .controls { top: 12px; right: 12px; } }
+    @media print { body { background: #ffffff !important; color: #111111 !important; padding: 0; font-size: 11.5pt; line-height: 1.8; } .controls, .progress-bar { display: none !important; } .book-sheet { box-shadow: none; border: none; padding: 20mm 18mm; max-width: 100%; } .book-sheet::before { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <nav class="controls" aria-label="Tùy chỉnh hiển thị">
+    <button type="button" id="fontDec" title="Thu nhỏ chữ">A−</button>
+    <button type="button" id="fontInc" title="Phóng to chữ">A+</button>
+    <span class="sep"></span>
+    <button type="button" id="themeToggle" title="Chuyển chế độ sáng/tối">Đêm</button>
+  </nav>
+  <main class="book-sheet">
+    <header class="book-header">
+      <div class="ornament-top" aria-hidden="true"><svg width="56" height="24" viewBox="0 0 56 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"><path d="M5 12 H13 M43 12 H51" opacity="0.4"/><path d="M16 18 C22 18 22 6 28 6 C34 6 34 18 40 18"/></svg></div>
+      <div class="jp-title">The Long And Winding Road</div>
+      <h1 class="vi-title">The Long And Winding Road</h1>
+      <div class="meta-line">Nguyên tác: raindrop<span class="dot">·</span>Uma Musume Pretty Derby<span class="dot">·</span>Tachyon × Cafe</div>
+    </header>
+    <aside class="author-note"><strong>Lời tác giả:</strong> Trước quán cà phê mà Cafe vừa mở, Tachyon đột ngột xuất hiện — sau 15 năm kể từ ngày nàng bất ngờ bay sang Pháp.<br />Chủ đề chính: <em>The Long And Winding Road</em> (The Beatles), cùng các âm hưởng từ Dvořák (<em>Romance</em> Op.11), Sibelius (<em>Caprice</em> Op.24-3) và Ketèlbey (<em>In a Monastery Garden / Angel's Love</em>).</aside>
+    <article class="story">
+<section class="chapter" id="ch-00">
+  <p class="opening">Gần đến giờ đóng cửa, khi tất cả khách hàng đều đã ra về. Tiếng chuông cửa khẽ vang lên thật thanh thoát.</p>
+  <p class="dialogue">「Xin lỗi, hôm nay quán chúng tôi đã hết giờ phục vụ……」</p>
+  <p>Tôi khép cánh tủ đựng chén đĩa lại, nhanh chóng quay người ra, rồi bỗng chốc đông cứng, đứng chôn chân tại chỗ.</p>
+  <p class="dialogue">「Chào, Cafe. Cậu vẫn khỏe chứ?」</p>
+  <p class="dialogue">「Tachyon…… san……」</p>
+  <p>Vẫn mái tóc cắt kiểu wolf-cut và đôi mắt đỏ thẫm giống hệt năm ấy. Vì là người vốn luôn tự cắt tóc cho mình nên chuyện đó cũng là lẽ đương nhiên thôi, thế nhưng tôi lại rơi vào cảm giác như thể thời gian đã hoàn toàn ngừng trôi.</p>
+  <p>Không, gác chuyện đó sang một bên, trước hết đã.</p>
+  <p class="dialogue">「Nếu được cho một tách trà thì tôi biết ơn lắm…… À tất nhiên, tôi sẽ trả tiền đàng hoàng đấy.」</p>
+  <p>Vừa ghì lấy ngực để cố không bị phát hiện ra nhịp tim đang đập dồn dập, tôi vừa mang thực đơn và khăn ướt đến chỗ người ấy — kẻ đã tự ý ngồi vào bàn từ lúc nào.</p>
+  <p>Giờ nhận gọi món cuối cùng là khi nào, tôi đã quên sạch từ lâu rồi.</p>
+</section>
+
+<section class="chapter" id="ch-01">
+  <h2 class="chapter-title"><span class="chapter-mark">■</span> 1.</h2>
+  <p class="opening">Sau khi tốt nghiệp Học viện Tracen, chúng tôi mỗi người một ngả. Nói vậy không có nghĩa là kể từ lễ tốt nghiệp, chúng tôi không còn gặp lại nhau thêm lần nào nữa.</p>
+  <p>Khi lễ tốt nghiệp khép lại, tôi đã nghĩ: à, thế là mình được giải thoát khỏi vai trò người trông chừng Tachyon-san rồi, và cố gắng dứt khoát chuyển sang một cuộc sống mới. Thế nhưng, thói quen lâu năm quả thực là thứ đáng sợ — tuy chẳng thể gọi là bao nhiêu năm dài đằng đẵng, nhưng vài năm của quãng thời gian ấy ảnh hưởng sâu sắc đến tính cách và cả cuộc đời mình đến nhường nào, mãi đến khi đã trưởng thành, tôi mới thấm thía một cách cay đắng — những ngày tháng không có Tachyon-san, nói là thiếu sắc màu thì không hẳn, nhưng rõ ràng đã đánh mất đi một gam màu mang tính quyết định.</p>
+  <p>Chính vì thế, tôi đã chủ động liên lạc với Tachyon-san. Hình như lúc đó là khoảng nửa năm sau khi tôi vào đại học.</p>
+  <p class="dialogue">「Ôi chà, không ngờ cậu lại là người chủ động gọi tôi đấy! Tôi cũng đang thấy thiếu thiếu cái gì đó đây.」</p>
+  <p>Nghe câu thoại đầy vẻ kịch nghệ ấy, lòng tôi đã nhẹ nhõm biết bao nhiêu. Trong quán cà phê chúng tôi cùng ghé vào, nhìn thấy cô ấy vẫn như xưa, thả một lượng đường nhiều đến mức đáng kinh ngạc xuống tách hồng trà, tôi bất giác bật cười. Thực lòng mà nói, tôi không thể phủ nhận mình đã cảm nhận được một niềm hạnh phúc nho nhỏ khi ngắm nhìn Tachyon-san thưởng thức ly hồng trà còn chưa tan hết đường ấy một cách đầy ngon lành.</p>
+  <p>Từ nay về sau, dù thế nào đi nữa, có lẽ Tachyon-san vẫn sẽ tiếp tục “ăn nhờ ở đậu” trong nhịp sống thường nhật của tôi như một điểm nhấn nho nhỏ thế này thôi. Lúc chia tay sau một ngày đi chơi cùng nhau, vừa khẽ vẫy tay, tôi đã nghĩ như thế.</p>
+  <p>Vậy mà. Tachyon-san đã rời khỏi Nhật Bản trong chớp mắt để sang Pháp du học. Thấy dạo gần đây không gặp mặt, tôi gửi tin nhắn thì mãi chẳng thấy hồi âm. Nghĩ bụng không biết có chuyện gì xảy ra, tôi gọi điện cũng không liên lạc được. Một thời gian sau, khi nhận được tin nhắn bảo rằng hiện giờ mình đang ở Paris, tôi thực sự chỉ biết cạn lời.</p>
+  <p>Vì dùng tính năng gọi điện của ứng dụng nhắn tin thay cho điện thoại quốc tế sẽ không mất cước phí, nên có lần chúng tôi đã hẹn giờ để gọi cho nhau sau một quãng thời gian dài. Khi ấy, tôi hỏi bao giờ cậu mới về nước, thì nhận lại câu trả lời thế này.</p>
+  <p class="dialogue">「Ừm, bao giờ về ư. Ngay cả bản thân tôi lúc này cũng chưa biết nữa. Thôi thì, bao giờ rảnh tôi sẽ liên lạc, cậu cứ chờ tôi nhé.」</p>
+  <p>Thôi, đừng kỳ vọng vào con người này nữa. Điều mà tôi đã tự thề với lòng không biết bao nhiêu lần trước đây, tôi lại chẳng chừa mà một lần nữa tự nhủ.</p>
+  <p>Nhưng thực tế đâu có dễ dàng như vậy. Tôi đã cố gắng quên đi Tachyon-san. Một con người như thế, đến một tin nhắn tử tế cũng chẳng gửi, bao giờ về cũng chẳng buồn báo. Vốn dĩ cô ấy chỉ nên là một mối nghiệt duyên thời học viện, giống như một cơn bão thất thường mà thôi. Hãy đuổi bóng dáng Tachyon-san ra khỏi tâm trí và tập trung vào cuộc sống mới đi.</p>
+  <p>Nghĩ vậy, tôi cố sức vùi đầu vào những việc không khiến mình vô tình nhìn thấy hình bóng của Tachyon-san. Nào là đi chơi cùng những người bạn mới quen trong câu lạc bộ ở trường đại học. Nào là giam mình trong thư viện để tập trung tra cứu tài liệu. Hoặc là, vừa để tìm niềm vui mỗi ngày vừa để học hỏi cho tương lai, tôi đi khắp các quán cà phê nổi tiếng ngon từ đầu này sang đầu kia. Tất cả những điều ấy đều trọn vẹn và mang lại cho tôi cảm giác dễ chịu.</p>
+  <p>Thế nhưng, vào những khoảnh khắc bất chợt, tiếng gọi ồn ào 「Cafe~~~!」 ấy, lời rủ rê phiền phức hết chỗ nói 「Được lắm! Nào, bắt tay vào thí nghiệm ngay thôi!」 ấy, và cả tiếng thì thầm trầm lắng đầy mê hoặc 「Cafe」 ấy, lại khiến tôi nhớ nhung đến quay quắt.</p>
+  <p>Những lúc tệ nhất, vào những đêm gặp chuyện buồn, trong căn hộ thuê sống một mình, lúc tắt đèn đi ngủ, có khi tôi đã bật khóc. Cơn gió lay động khung cửa sổ chẳng thể cuốn trôi nỗi cô đơn, và cơn mưa gõ lên mặt kính cũng chẳng thể gột rửa đi ký ức về Tachyon-san. Nếu không có “Người Bạn” ở bên cạnh lặng lẽ dõi theo, có lẽ tôi đã gục ngã mất rồi.</p>
+  <p>Bây giờ cậu đang ở đâu, đang làm gì vậy? Từ dạo ấy chẳng gửi lấy một dòng tin, điện thoại không nghe, tin nhắn thậm chí còn chẳng hiện đã xem. Tôi cứ mãi đứng đó, chẳng thể rời bước khỏi cánh cửa nơi cậu đã quay lưng đi. Ít nhất, hãy cho tôi biết cậu vẫn đang sống tốt chứ.</p>
+  <p>Ngày cuối cùng tôi uống trà cùng Tachyon-san, vào một buổi chiều thu năm nhất đại học khi tiết trời đã bắt đầu se lạnh. Giá như lúc đó, tôi đừng để cậu đi mất……</p>
+  <p>Tôi cứ ôm ấp mãi nỗi hối hận dù có nhai đi nhai lại cũng chẳng thể thay đổi được gì ấy, như một cô gà mái vụng về, mà bước tiếp đến tận hôm nay. Vậy mà Tachyon-san ấy, lúc này đây, lại đang ở ngay trước mắt tôi. Hơn nữa, vẫn trong bộ dạng chẳng khác chút nào so với lần cuối chúng tôi gặp nhau, cứ như thể mới hôm qua hai đứa vẫn còn gặp mặt.</p>
+  <p>“Người Bạn” vốn vẫn luôn ở gần tôi cho đến tận lúc Tachyon-san bước vào, chắc nghĩ hai đứa có nhiều chuyện muốn nói với nhau lắm, nên đã lặng lẽ rời đi đâu mất rồi.</p>
+  <p>Sau khi ghi lại món gọi vào tờ giấy nhớ, tôi bước về phía cửa quán cà phê. Lật tấm biển Open treo ở lối vào sang mặt Close. Để một lần nữa hâm nóng lại mối thâm giao từ mười lăm năm về trước.</p>
+  <div class="scene-break" aria-hidden="true">＊ ＊ ＊</div>
+  <p class="dialogue">「Đến tận bây giờ rồi, cậu còn có việc gì nữa sao?」</p>
+  <p>Dù có biết bao lời muốn nói hơn thế nhiều, tôi lại thấy chán ghét chính bản thân mình chỉ có thể buông ra những câu lạnh lùng như vậy. Tiếng đặt tách hồng trà mà Tachyon-san gọi vang lên khô khốc hơn thường ngày.</p>
+  <p class="dialogue">「Chuyện suốt bao lâu nay không liên lạc…… tôi thực sự thấy có lỗi.」</p>
+  <p class="dialogue">「Câu đó đâu phải là câu trả lời cho tôi.」</p>
+  <p class="dialogue">「Tôi bỗng muốn gặp cậu.」</p>
+  <p>Tôi suýt chút nữa đã muốn đuổi thẳng cô ấy ra khỏi quán. Cô ấy nghĩ tôi đã phải kìm nén những cảm xúc gì trong lòng để sống tiếp cho đến tận ngày hôm nay chứ? Tôi đã phải nỗ lực biết bao nhiêu để quên đi Tachyon-san. Giá như tôi có thể đẩy cô ấy vào một góc khuất của ký ức, sống một cuộc đời thanh thản giữa những mối quan hệ với các Uma Musume và con người mới thì đã tốt biết mấy. Thế mà chính kẻ đầu sỏ đã ngoan cố cản trở điều đó, đến tận bây giờ lại bảo vì muốn gặp tôi nên mới tới.</p>
+  <p class="dialogue">「Vậy nghĩa là, từ trước đến tận bây giờ, cậu vốn chẳng hề muốn gặp tôi sao?」</p>
+  <p>Thật thảm hại khi tôi chỉ thốt ra được những lời lẽ gai góc thế này. Nhưng sau cuộc tái ngộ mới chỉ kịp trao đổi dăm ba câu, làm sao tôi có thể sắp xếp lại mớ cảm xúc trong lòng ngay được chứ.</p>
+  <p class="dialogue">「Kh-không phải đâu. Không phải ý đó. Tôi được nhận về công tác tại một trường đại học ở Tokyo, nên đã về Nhật từ hai tháng trước rồi. Trước đó tôi luôn làm việc ở viện nghiên cứu hóa học của CNRS, nhưng hồi ở bên ấy lúc đổi thiết bị liên lạc mới, toàn bộ danh bạ bên trong bị xóa sạch, nên tôi có muốn liên lạc cũng chẳng có cách nào cả.」</p>
+  <p class="dialogue">「CNRS……?」</p>
+  <p class="dialogue">「Là Trung tâm Nghiên cứu Khoa học Quốc gia Pháp ấy mà. Nó bao gồm mười viện trực thuộc, còn tôi thì ở Viện Nghiên cứu Khoa học Sự sống.」</p>
+  <p class="dialogue">「Cậu làm việc ở một nơi tuyệt vời thế cơ à…… vậy mà cậu lại nghỉ sao?」</p>
+  <p class="dialogue">「……Chà, cũng có nhiều chuyện lắm. Đúng lúc bên này lại có lời mời nữa.」</p>
+  <p>Tốt nhất là không nên dò hỏi sâu hơn về chuyện này. Trực giác mách bảo tôi như vậy. Chắc chắn không phải vì cô ấy gây ra rắc rối gì đâu, nhưng gặng hỏi điều mà Tachyon-san lúc này đang ngập ngừng chẳng khác nào đào khoai tây lên khi trên cây còn chưa có lấy một chiếc lá nào ngả vàng cả.</p>
+  <p class="dialogue">「Dù sao thì, tôi đã về nước vào đầu tháng Chín. Kể từ đó, tôi liên hệ đủ mọi nơi để tìm kiếm Cafe đấy. Đúng là chẳng ngờ lại mất tận hai tháng trời.」</p>
+  <p>Sau đó, Tachyon-san kể cho tôi nghe lý do không thể liên lạc được, hệt như một đứa trẻ vi phạm giờ giới nghiêm đang tìm cách phân trần. Chỉ có điều, lúc này tôi lại muốn biết quãng thời gian qua Tachyon-san đã sống như thế nào hơn, nên đã hỏi cô ấy đủ thứ chuyện bên đó. Nào là cậu có ăn uống đàng hoàng không, có làm nổ ống nghiệm trong căn phòng thuê không, công việc cụ thể ra sao. Dù rằng về phần nội dung công việc, có nhiều chỗ tôi vẫn chưa thể nào hiểu thấu được, nhưng chuyên môn hai đứa khác nhau một trời một vực thế này thì cũng đành chịu thôi.</p>
+  <p class="dialogue">「Còn Cafe thì sao, cậu đã sống thế nào trong suốt thời gian qua?」</p>
+  <p>Tachyon-san thở ra một hơi nhẹ nhõm, dịu dàng đặt tách trà xuống bàn. Cử chỉ chống tay trái lên cằm ấy vẫn chẳng hề thay đổi kể từ lần cuối chúng tôi gặp mặt.</p>
+  <p class="dialogue">「Tôi vừa học đại học, vừa học hỏi về việc mở quán cà phê…… từ chuyện nhập nguyên liệu đến cách quản lý. Quán này là tôi tiếp quản lại từ ông chủ quán đã chăm sóc tôi suốt thời sinh viên, khi ông bước sang tuổi thất thập và nghỉ hưu đấy.」</p>
+  <p class="dialogue">「Ồ! Cậu đã đi một con đường sự nghiệp thật thú vị đấy chứ. Nhưng mà, trường đại học của cậu cũng ở vùng thủ đô đúng không? Đi lại từ đó đến tận đây hẳn là vất vả lắm nhỉ.」</p>
+  <p class="dialogue">「Không, cho đến khi tốt nghiệp đại học, vào các kỳ nghỉ dài ngày, tôi hầu như làm việc theo kiểu ăn ở luôn tại quán. Kỳ nghỉ hè, kỳ nghỉ xuân…… còn kỳ nghỉ đông thì ngắn quá nên tôi chẳng giúp được gì nhiều.」</p>
+  <p>Ông chủ quán ấy đã qua đời vào cuối năm ngoái. Từ hồi tôi còn làm thêm dưới sự dìu dắt của ông, ông đã mang bệnh trong người rồi, đến bác sĩ cũng bảo rằng “ông ấy cầm cự được đến thế là giỏi lắm rồi”. Suốt một thời gian, tôi đã ôm một tia hy vọng mong manh rằng biết đâu, nếu là mình thì vẫn có thể trò chuyện với ông, nhưng chờ mãi ông vẫn chẳng bao giờ xuất hiện. Hỏi “Người Bạn”, cô bé cũng bảo chẳng biết bây giờ ông đang ở đâu.</p>
+  <p class="dialogue">「Này này, Cafe, cậu không sao chứ?」</p>
+  <p class="dialogue">「……Xin lỗi, tôi vẫn còn hơi vương vấn chuyện cũ.」</p>
+  <p>Chiếc khăn tay mà Tachyon-san đưa cho tôi có chất vải mềm mại, dễ chịu vô cùng.</p>
+  <p class="dialogue">「Giá như lúc ấy tôi có thể ở bên cạnh cậu thì tốt biết mấy.」</p>
+  <p>Tachyon-san khẽ lẩm bẩm.</p>
+  <p class="dialogue">「……Hả?」</p>
+  <p class="dialogue">「Không, không có gì đâu. Ý tôi là, cậu cũng không cần phải ép mình quên đi làm gì. Tôi không thể nói mấy lời vô trách nhiệm được, nhưng…… trên đời này vẫn có kha khá chuyện mà thời gian sẽ giúp giải quyết đấy.」</p>
+  <p>Nghe những lời đó, tôi thầm nghĩ: à, cô ấy trưởng thành hơn rồi. Dù cả hai đứa bây giờ đều đã lớn tuổi cả rồi, nói trưởng thành hơn cũng hơi buồn cười. Mười lăm năm ngăn cách giữa chúng tôi quyết chẳng phải là một quãng thời gian ngắn ngủi.</p>
+  <p class="dialogue">「……Cậu có muốn uống thêm một tách trà nữa không?」</p>
+  <p class="dialogue">「Ừ, làm phiền cậu nhé.」</p>
+  <p>Khi tôi hỏi tách thứ hai này chắc nên dùng trà thảo mộc không chứa caffeine sẽ tốt hơn nhỉ, cô ấy đáp lại rằng tùy ý cậu đấy. Giọng điệu ấy không phải kiểu phó mặc cho qua chuyện, mà nghe như đang thầm mong chờ xem tôi của hiện tại sẽ chọn món gì cho cô ấy.</p>
+  <p class="dialogue">「Đây là trà cúc La Mã Đức pha cùng sả chanh. Tôi ngồi cùng cậu được chứ?」</p>
+  <p class="dialogue">「Tất nhiên rồi. Nào, ngồi đối diện tôi đi.」</p>
+  <p>Theo lời mời gọi ấy, tôi ngồi xuống đối diện Tachyon-san. Rõ ràng hôm nay mới là lần đầu tiên cô ấy đặt chân đến đây, vậy mà lại tỏ ra tự nhiên như thể đã là khách quen suốt nhiều năm trời. Phải rồi, từ xưa đến nay, con người này lúc nào cũng thế.</p>
+  <p class="dialogue">「Tachyon-san, thời gian của cậu có ổn không đấy? Chuyến tàu cuối đi về Tokyo hình như là khoảng mười giờ rưỡi……?」</p>
+  <p>Ngay từ đầu Tachyon-san đã tới sát giờ quán đóng cửa. Vậy nên chắc cũng sắp đến lúc cô ấy phải về rồi chứ nhỉ. Nghĩ vậy tôi ngước nhìn đồng hồ, hóa ra đã mười giờ rưỡi mất rồi. Thế nhưng Tachyon-san vẫn thản nhiên mỉm cười.</p>
+  <p class="dialogue">「Cậu không cần lo đâu. Tôi đã đặt phòng khách sạn trước nhà ga và làm thủ tục nhận phòng xong xuôi hết rồi. Chà, giá có hơi chát một chút, nhưng đây là khu du lịch nên cũng đành chịu thôi.」</p>
+  <p>Tôi ngán ngẩm chẳng nói nên lời. Chỉ để đến quán cà phê của tôi mà đặt hẳn phòng khách sạn. Nếu là nhân tiện đi du lịch vài ngày thì còn dễ hiểu, đằng này Tachyon-san lại lên tàu Shinkansen đến đây ngay sau giờ tan làm. Rồi cuối cùng, biết thừa sẽ lỡ chuyến tàu cuối nên thuê luôn một khách sạn đắt đỏ trước nhà ga.</p>
+  <p class="dialogue">「Đúng là người kỳ lạ……」</p>
+  <p>Vậy mà. Một câu chữ bỗng nhỏ giọt xuống như hạt mưa.</p>
+  <p>――Tại sao khi ở bên cạnh một người như thế này, mình lại cảm thấy dễ chịu nhất cơ chứ……</p>
+  <p>Cố gắng né tránh thứ tình cảm cuộn trào trong lòng mình, tôi uống cạn ngụm cà phê còn sót lại.</p>
+  <p>Như dòng nước trong vắt không ngừng tuôn trào từ mạch suối, chúng tôi mải mê đắm chìm trong những câu chuyện vu vơ, rồi khi chợt lắng lại một nhịp, Tachyon-san nhìn tôi với ánh mắt có phần nghiêm túc.</p>
+  <p class="dialogue">「Này Cafe, từ nay về sau, tôi vẫn có thể tiếp tục ghé qua đây chứ?」</p>
+  <p class="dialogue">「Ơ…… như vậy chẳng phải vất vả lắm sao?」</p>
+  <p class="dialogue">「Không hề, chẳng sao cả. Cứ lên tàu Shinkansen là đi thẳng một mạch, cũng chẳng tốn bao nhiêu thời gian đâu. Mãi mới gặp lại được nhau thế này. Với tôi, nếu lại để tuột mất mối duyên này thì thật quá đỗi đáng tiếc…… Cậu thấy sao?」</p>
+  <p class="dialogue">「Tôi thì không phiền đâu…… Vâng, cậu nhất định hãy ghé qua nhé.」</p>
+  <p>Tachyon-san mỉm cười như trút được gánh nặng. Rồi cô ấy nói cảm ơn và nắm lấy tay tôi. Có lẽ, cô ấy đã lo sợ rằng mình sẽ bị tôi từ chối chăng. Cũng phải thôi. Tôi biết rất rõ rằng Tachyon-san dù bề ngoài luôn hành xử ngang tàng bất chấp tất cả, nhưng thực chất lại là người nhạy cảm với những rung động tinh tế trong lòng người khác hơn ai hết.</p>
+  <p>Đồng hồ điểm đúng không giờ. Hai chúng tôi khẽ đưa mắt nhìn nhau rồi cùng đứng dậy.</p>
+  <p class="dialogue">「Để tôi đưa cậu về khách sạn nhé?」</p>
+  <p class="dialogue">「Được không đấy? Vậy thì làm phiền cậu nhé.」</p>
+  <p>Nào, phải đi lấy chìa khóa xe thôi.</p>
+</section>
+
+<section class="chapter" id="ch-02">
+  <h2 class="chapter-title"><span class="chapter-mark">■</span> 2.</h2>
+  <p class="opening">Kể từ dạo đó, Tachyon-san bắt đầu thường xuyên ghé qua quán của tôi. Câu bảo rằng không tốn bao nhiêu thời gian hóa ra chẳng phải là lời nói cứng, vào những ngày tan làm sớm, cô ấy còn gọi cả mấy món ăn no như mì Ý Napolitan hay bò hầm nữa.</p>
+  <p>Vì có những vị khách khác ở đó nên tôi chẳng thể lúc nào cũng chỉ quấn quýt lấy Tachyon-san được, hay đúng hơn là, dù thực ra chẳng cần thiết đến mức ấy, đôi khi tôi vẫn vô tình tỏ ra hơi xa cách với cô ấy. Những lúc như thế, đợi đến khi khách khứa về hết cả rồi, thế nào Tachyon-san cũng giở thói mè nheo như trẻ con. Ngay cả hôm nay cũng vậy, vừa nhai miếng bánh mì kẹp nướng nóng một cách đầy hạnh phúc, cô ấy vừa cằn nhằn thế này.</p>
+  <p class="dialogue">「Này~, dù có khách khác thì thỉnh thoảng cậu cũng để ý đến tôi một chút có sao đâu?」</p>
+  <p class="dialogue">「Lúc nào rảnh tay tôi đều nói chuyện với cậu đàng hoàng rồi còn gì.」</p>
+  <p class="dialogue">「Hừm…… nói thế thì cũng đúng nhưng mà……」</p>
+  <p>Ấy thế nhưng, chỉ cần tôi đưa tay vuốt ve chiếc đuôi của Tachyon-san là cô ấy lập tức ngoan ngoãn hẳn lại, lim dim nhắm mắt đầy khoan khoái.</p>
+  <p>Đợi đến khi Tachyon-san đã nguôi ngoai, cả hai cùng pha thêm một tách hồng trà và một tách cà phê nữa. Nhân lúc cô ấy — sau khi bị bắt chờ đợi suốt buổi — đang rất muốn trò chuyện cùng tôi, tôi lấy hết can đảm mở lời.</p>
+  <p class="dialogue">「Tachyon-san, tôi hỏi cậu một chuyện được không?」</p>
+  <p>Đến lúc này tôi mới lén liếc nhìn bàn tay trái của cô ấy, xác nhận xem trên ngón áp út có đeo thứ gì hay không.</p>
+  <p class="dialogue">「Ừm~, chuyện gì thế?」</p>
+  <p class="dialogue">「Cậu…… hiện tại có đang hẹn hò với ai không?」</p>
+  <p>Tachyon-san nhìn tôi chằm chằm như thể vừa bị đánh úp bất ngờ. Một lát sau, khóe môi cô ấy khẽ giãn ra, rồi đáp lại một cách nhẹ tênh: 「Không có đâu, chẳng với ai cả.」</p>
+  <p class="dialogue">「Cái kỳ tích hẹn hò được với tôi ấy à…… Cafe, chắc chỉ có cậu mới làm nổi thôi. Từ trước đến giờ tôi cũng chưa từng có mối quan hệ kiểu đó với ai hết.」</p>
+  <p class="dialogue">「Thôi nào, đừng có trêu tôi nữa……」</p>
+  <p>Thật tình, con người này. Chẳng thèm để ý đến lòng dạ người khác, cứ thản nhiên buông ra mấy lời như vậy. Đã thế lại chẳng chút khoa trương, chẳng chút ngại ngùng, cứ như thể đang trả lời câu hỏi trưa nay ăn món gì vậy.</p>
+  <p>Mới nghe một câu trả lời thế này thôi, đời nào tôi lại dễ dàng xiêu lòng cơ chứ.</p>
+  <p>Thế nhưng, chính tôi cũng bị cuốn theo lời nói ấy của Tachyon-san, hay có lẽ là bị bầu không khí có phần mị hoặc của quán cà phê lúc đêm muộn làm cho mềm lòng, nên một câu nói vô ý đã bất giác buột khỏi miệng.</p>
+  <p class="dialogue">「Giá như cậu quay lại muộn hơn năm năm nữa, thì tôi đã có thể quên được cậu rồi.」</p>
+  <p class="dialogue">「Cậu — người đã nhớ đến một kẻ mười lăm năm trời bặt vô âm tín như tôi cho đến tận hôm nay ư? Tôi chẳng tin nổi chỉ cần thêm vỏn vẹn năm năm là cậu quên được đâu nhé.」</p>
+  <p>Tôi chẳng thể nói lại được lời nào. Chỉ thấy trong lòng hơi bứt rứt, nên đành quay trở về sau quầy để pha một mẻ cà phê mới.</p>
+  <p>Hôm đó, cho đến tận lúc Tachyon-san ra về, chẳng hiểu sao cả hai đứa đều ít nói hẳn đi.</p>
+  <p>Như thường lệ — chuyện này giờ đã trở thành một thói quen ăn sâu rồi — sau khi đưa Tachyon-san ra nhà ga và trở về nhà.</p>
+  <p>Nằm trên giường, tôi cứ nhớ lại cuộc trò chuyện với Tachyon-san.</p>
+  <p>――Tại sao mình lại hỏi một chuyện như thế cơ chứ.</p>
+  <p>Nghĩ kỹ lại thì có khi hơi thất lễ thật. Chuyện đó thì tôi xin rút kinh nghiệm. Nhưng Tachyon-san đã trả lời mà chẳng mảy may do dự.</p>
+  <p>Nghe câu trả lời ấy, chẳng hiểu sao lòng tôi lại thấy yên tâm hẳn. Sợi dây căng thẳng trong người bỗng chùng xuống một chút. Chính vì thế mà tôi mới lỡ buột miệng nói ra câu “giá như muộn hơn năm năm nữa”.</p>
+  <p>Rõ ràng là tôi đang để tâm đến Tachyon-san. Tôi vẫn chưa biết nên đặt tên cho thứ cảm xúc này là gì. Nhưng ngẫm lại thì, đúng như Tachyon-san đã nói trúng tim đen, suốt mười lăm năm gần như bặt vô âm tín, tôi vẫn chẳng thể nào quên được con người ấy, và trước nhịp sống thường nhật có sự hiện diện của cô ấy đột ngột quay trở lại, dù có phần bất đắc dĩ, tôi vẫn cảm thấy thật dễ chịu. Thế này thì làm sao có thể gạt phắt đi mà bảo Tachyon-san chỉ là một người quen thuộc kiểu nghiệt duyên được nữa.</p>
+  <p>Mối duyên với cô ấy — thứ đã được nối lại một cách kỳ diệu — sẽ còn kéo dài đến bao giờ? Chuyện đó tôi vẫn chưa thể biết. Chẳng có gì đảm bảo rằng nó sẽ bền vững suốt cả cuộc đời. Thế nhưng, nếu có thể, tôi lại nảy sinh ý muốn chẳng bao giờ buông tay khỏi sợi dây ấy nữa. Dù chẳng hề có lời hứa hẹn nào, sâu thẳm trong lòng, tôi vẫn tin chắc rằng người ấy sẽ lại ghé qua quán của tôi.</p>
+  <p>Cảm nhận thứ tình cảm đã bị lãng quên bấy lâu nay đang khe khẽ nhưng chắc chắn hồi sinh trở lại, tôi bước xuống giường, kéo tấm rèm cửa ra.</p>
+  <p>Phía bên kia những chiếc lá đã nhuốm màu thu bắt đầu lác đác bay rơi, vầng trăng tựa như lớp kem béo ngậy đang lơ lửng mơ màng.</p>
+  <div class="scene-break" aria-hidden="true">＊ ＊ ＊</div>
+  <p>Năm nay tuyết rơi muộn hơn thường lệ một chút, mãi đến khoảng cuối tháng Mười Một. Vậy mà, đúng như bản tin dự báo rằng lượng tuyết vẫn ở mức trung bình mọi năm, chẳng mấy chốc khung cảnh xung quanh đã hóa thành một thế giới bạc trắng.</p>
+  <p>Có lẽ vì cuối năm đến gần nên bận rộn hơn, Tachyon-san không còn ghé qua thường xuyên như hồi mùa thu nữa. Sau khi khách về hết, lúc đang rửa bát hay lau bàn, hễ tôi lỡ buột miệng than thở 「Hôm nay cũng không đến sao……」, là cô bé ấy lại xuất hiện và hỏi tôi rằng, cô đơn à?</p>
+  <p class="dialogue">「Đâu có, chẳng phải thế đâu…… Người ta cũng có công việc của mình mà.」</p>
+  <p>Miệng thì nói vậy, nhưng nhìn thấy bản thân mình đâu đó vẫn vương vấn một nỗi hụt hẫng mơ hồ, tôi lại tự ngán ngẩm: mình trở nên yếu đuối quá nhanh rồi đấy.</p>
+  <p>Việc trang trí quán cũng đã hoàn tất, từ ngày mai sẽ bắt đầu phục vụ thực đơn Giáng sinh. Năm nay vẫn là những món quen thuộc như mọi năm gồm bánh Stollen, bánh khúc cây Bûche de Noël và bánh quy gừng hình người được vẽ khuôn mặt búp bê bằng kem đường icing, thế nhưng khách hàng đều rất thích thú. Tachyon-san cũng thích đồ ngọt, chắc hẳn cô ấy sẽ vui lắm đây. Cứ như thế, chẳng biết từ lúc nào, tôi lại đang nghĩ đến Tachyon-san mất rồi.</p>
+  <p>Thứ Ba của tuần mà ngọn nến cuối cùng trên vòng hoa Mùa Vọng được thắp lên. Dưới ánh đèn đường trải dài trên con phố tối mịt khi mặt trời đã lặn hẳn, những hạt tuyết bột lặng lẽ lướt qua.</p>
+  <p>Cũng vì trời đổ tuyết nên khách hàng hôm nay đều ra về sớm hơn một chút, chỉ còn lại mình tôi. Ngay cả bóng dáng của “Người Bạn” hôm nay cũng chẳng thấy đâu. Cô bé ấy thi thoảng vẫn thất thường như thế.</p>
+  <p>Đúng lúc tôi đang định lật tấm biển sang mặt Close thì tiếng chuông cửa khẽ vang lên leng keng.</p>
+  <p class="dialogue">「Xin chào quý khách…… Tachyon-san!」</p>
+  <p class="dialogue">「Chào Cafe, cuối cùng công việc cũng xong rồi đây. Cho tôi xin một tách hồng trà nhé……」</p>
+  <p>“Á!”, theo phản xạ tôi vội đưa tay ra. Thế nhưng chẳng thể nào với kịp, Tachyon-san đã vô lực ngã khuỵu xuống.</p>
+  <p class="dialogue">「Tachyon-san! Cậu làm sao vậy, Tachyon-san!」</p>
+  <p class="dialogue">「Cafe…… xin lỗi nhé, vừa nhìn thấy gương mặt cậu…… tự dưng tôi lại thấy yên tâm quá……」</p>
+  <p class="dialogue">「Không sao đâu mà. Trước hết, chúng ta đến bệnh viện thôi.」</p>
+  <p>Tachyon-san vẫn còn cố thốt ra thêm lời nào đó, nhưng tôi chẳng đợi cô ấy nói hết, lập tức cõng cô ấy lên lưng bước ra ngoài. Chỉ kịp khóa cửa quán lại, tôi đưa Tachyon-san lên xe. Phòng khám trong thị trấn chỉ cách đây khoảng năm phút lái xe, cứ đi thẳng tới đó thôi.</p>
+  <p>Tôi vội vàng gọi điện báo trước cho phòng khám rồi nổ máy. Trong lòng không ngừng cầu nguyện mong sao đừng phải là căn bệnh gì nghiêm trọng.</p>
+  <p>Theo lời bác sĩ, Tachyon-san bị chứng chóng mặt. Nói tóm lại là do làm việc quá sức.</p>
+  <p class="dialogue">「Cafe…… xin lỗi cậu nhiều lắm nhé.」</p>
+  <p class="dialogue">「Đừng xin lỗi nữa. Thật tình, cậu cố quá sức rồi đấy……」</p>
+  <p>Nghe đâu ban đầu Tachyon-san còn định đi về trong ngày. Rồi cô ấy cũng chẳng hề nói với tôi rằng cơ thể mình từ lâu đã chạm đến giới hạn. Hay đúng hơn, chính bản thân cô ấy cũng cứ đinh ninh là mình vẫn ổn.</p>
+  <p>Chữ “ổn” của con người này, đặc biệt là khi nói về chính bản thân Tachyon-san, thật đáng kinh ngạc ở chỗ chẳng đáng tin cậy chút nào. Người mà hồi còn thi đấu từng không ngừng dặn dò tôi “đừng có cố quá sức” — nghĩ lại thì từ hồi còn sải bước trên đường đua cỏ, người này vốn đã toàn tự ép mình quá sức rồi — hóa ra lại chính là kẻ cố quá sức nhiều nhất.</p>
+  <p>Ngoài khung cửa sổ, tuyết đang nhảy múa. Tôi để Tachyon-san nằm xuống chiếc giường dành cho khách, lôi chiếc chăn ấm từ trong tủ âm tường ra đắp lên cho cô ấy. Đợi trời sáng, tôi phải đi mua quần áo thay cho Tachyon-san mới được.</p>
+  <p class="dialogue">「Cafe,」</p>
+  <p>Vì cô ấy cất tiếng gọi quá đỗi yếu ớt, tôi bất giác chỉ muốn ở lại ngay bên cạnh.</p>
+  <p class="dialogue">「Không sao đâu. Tôi ở ngay đây mà.」</p>
+  <p>Tôi khẽ vuốt ve Tachyon-san đang nằm cuộn tròn trong lớp chăn. Ở bệnh viện đã đo nhiệt độ và thấy cô ấy không bị sốt, đó ít ra cũng là điều đáng mừng nhất.</p>
+  <p class="dialogue">「Cảm ơn cậu…… xin lỗi nhé, tại tôi mà công việc của cậu……」</p>
+  <p class="dialogue">「Tôi chẳng bận tâm đâu. Nghỉ hai, ba ngày cũng có sao đâu mà. Nào, cậu ngủ đi.」</p>
+  <p class="dialogue">「Ừ…… chúc ngủ ngon.」</p>
+  <p>Đêm nay tốt nhất là để cô ấy ngủ thật ngon giấc. Tôi tắt luôn cả ngọn đèn nhỏ ánh cam rồi khẽ khàng khép cửa lại.</p>
+  <p>Trước lúc rời đi, khi tôi khẽ nói 「Chúc cậu ngủ ngon nhé」, đôi tai của Tachyon-san hơi khẽ động đậy. Dễ thương thật đấy, tôi thầm nghĩ.</p>
+  <div class="scene-break" aria-hidden="true">＊ ＊ ＊</div>
+  <p>Sáng Giáng sinh, Tachyon-san đã khỏe lên đôi chút. Nói vậy thôi chứ vẫn đúng nghĩa là người “mới ốm dậy”, chưa có lại được vẻ hoạt bát tưng bừng thường ngày. Mà thực ra, đằng sau vẻ hoạt bát ấy của cô ấy, phần lớn đều đang chất chứa biết bao suy tư……</p>
+  <p class="dialogue">「Tachyon-san, tôi nấu cháo Giáng sinh rồi đấy, cậu có muốn ăn không?」</p>
+  <p class="dialogue">「Có cả món như thế cơ à! Nhất định phải thưởng thức rồi chứ!」</p>
+  <p>Buổi sáng tôi muốn nấu món gì đó dễ tiêu hóa cho chắc ăn, nhưng lại có suy nghĩ hơi ích kỷ một chút rằng dù sao cũng muốn có không khí Giáng sinh…… Thế là sau khi tìm hiểu đủ thứ, tôi phát hiện ra món cháo sữa có tên <em>Risgrynsgröt</em>. Nghe bảo ở Thụy Điển, người ta hay ăn món này vào sáng Giáng sinh hoặc dùng làm bữa xế.</p>
+  <p>Cho gạo, nước và bơ vào chiếc nồi tôi vẫn thường dùng để nấu các món hầm, rồi bắc lên bếp. Khi nước bắt đầu sôi lăn tăn, chậm rãi khuấy đều từ đáy nồi, đậy vung lại và ninh nhỏ lửa. Tiếp đó cho sữa tươi và nho khô vào, đun sôi bùng lên một lần rồi hạ lửa thật nhỏ tiếp tục ninh nhừ. Cuối cùng chỉ cần nêm nếm gia vị cho vừa miệng là hoàn thành.</p>
+  <p>À suýt quên, không thể thiếu hạnh nhân được. Chỉ thả vào một hạt duy nhất, gọn gàng. Chính hạt này mới là điều đặc biệt đấy.</p>
+  <p class="dialogue">「Nào, tôi rưới thêm sữa lên nhé.」</p>
+  <p class="dialogue">「Ừ, cảm ơn cậu.」</p>
+  <p>Dù cũng không nên để bụng bị lạnh quá, tôi chỉ rưới nhẹ một vòng sữa tươi, rồi dùng thìa đút lên tận miệng cho Tachyon-san.</p>
+  <p class="dialogue">「Ưm…… ngon quá! Quả nhiên cậu đúng là thiên tài nấu nướng mà!」</p>
+  <p class="dialogue">「Hì hì, thấy cậu khỏe lên thế này là tôi mừng rồi.」</p>
+  <p>Tự dưng lại trở thành một ngày Giáng sinh thật tuyệt vời nhỉ. Nói ra thì có hơi có lỗi với Tachyon-san, nhưng với bản thân tôi, tôi có cảm giác như mình vừa nhận được từ Tachyon-san một món quà chẳng hề ngờ tới.</p>
+  <p>Đang lơ lửng trong suy nghĩ ấy, thì Tachyon-san bỗng cất lời.</p>
+  <p class="dialogue">「Chẳng hiểu sao tôi lại thấy mình vừa nhận được từ Cafe một món quà Giáng sinh không tài nào ngờ trước được đấy nhé.」</p>
+  <p>Khoảnh khắc ấy, tôi chợt nhận ra thứ tình cảm mình dành cho Tachyon-san đột nhiên bắt đầu vẽ nên những đường nét thật rõ ràng bên trong lồng ngực.</p>
+  <p class="dialogue">「Tachyon-san……」</p>
+  <p class="dialogue">「Được mà, lại đây đi, Cafe.」</p>
+  <p>Tôi đặt bát cháo xuống bàn, dang rộng vòng tay. Chỉ cần gọi tên nhau thôi mà tâm ý đã thông suốt cả rồi. À, thế là không thể quay đầu lại được nữa rồi, vừa nghĩ bâng quơ như thể chuyện của ai khác, tôi vừa dịu dàng ôm lấy Tachyon-san vào lòng.</p>
+  <p>Giáng sinh vui vẻ. Tôi khẽ thì thầm bên tai Tachyon-san như thế, rồi nhẹ nhàng đặt một nụ hôn lên gò má mềm mại của cô ấy.</p>
+</section>
+
+<section class="chapter" id="ch-03">
+  <h2 class="chapter-title"><span class="chapter-mark">■</span> 3.</h2>
+  <p class="opening dialogue">「Vậy nhé, tôi đi làm đây.」</p>
+  <p class="dialogue">「Vâng, cậu đi cẩn thận nhé.」</p>
+  <p>Buổi sáng, tôi đưa Tachyon-san ra nhà ga để cô ấy đến trường đại học làm việc.</p>
+  <p>Kể từ dạo đó, Tachyon-san đã chuyển về sống chung với tôi. Khi tôi hỏi liệu có ổn không, cô ấy bảo trường có trợ cấp đi lại mà. Trong số các giảng viên quen biết, còn có người đi làm hằng ngày từ tận thành phố H ở tỉnh bên cạnh cơ. Nên chẳng sao cả đâu, cô ấy đã nói thế.</p>
+  <p>Chưa hề tỏ tình với nhau mà đã dọn về sống chung dưới một mái nhà, nghĩ lại cũng có chút kỳ lạ thật đấy. Thế nhưng, với chúng tôi lúc này, như thế là đủ rồi.</p>
+  <p>Cho đến khi chính Tachyon-san chịu mở lời trước, đời nào tôi chịu nói ra từ phía mình cơ chứ. Tôi âm thầm tự thề trong lòng như vậy.</p>
+  <p>Trong khi vẫn nhớ lại gương mặt say ngủ của cô ấy sáng nay — khi đang bám chặt lấy cánh tay tôi mà ngủ ngon lành ngay bên cạnh.</p>
+</section>
+    </article>
+    <div class="end-ornament" aria-hidden="true">· · ✦ · ·</div>
+    <footer class="colophon">
+      <div><strong>The Long And Winding Road</strong> · raindrop</div>
+      <div class="note">Nguyên tác đăng tải trên <a href="https://www.pixiv.net/novel/show.php?id=29114107" target="_blank" rel="noopener noreferrer">Pixiv (#29114107)</a> · Fandom: Uma Musume Pretty Derby (Agnes Tachyon × Manhattan Cafe).</div>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      const fontDec = document.getElementById('fontDec');
+      const fontInc = document.getElementById('fontInc');
+      const progressBar = document.getElementById('progressBar');
+      let fontSize = 18;
+      function updateFont(delta) { fontSize = Math.min(24, Math.max(14, fontSize + delta)); root.style.setProperty('--font-size', fontSize + 'px'); }
+      fontDec.addEventListener('click', () => updateFont(-1));
+      fontInc.addEventListener('click', () => updateFont(1));
+      themeBtn.addEventListener('click', () => {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        if (isDark) { root.removeAttribute('data-theme'); themeBtn.textContent = 'Đêm'; }
+        else { root.setAttribute('data-theme', 'dark'); themeBtn.textContent = 'Sáng'; }
+      });
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

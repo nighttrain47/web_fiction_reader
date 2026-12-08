@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giấc Ngủ Lơ Mơ Và Đôi Mắt Đêm — raindrop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer: #e8edf4;
+      --bg-glow: radial-gradient(ellipse 76% 48% at 84% 0%, rgba(164, 192, 232, 0.5) 0%, rgba(232, 237, 244, 0) 72%);
+      --bg-paper: #fafbfe;
+      --paper-border: rgba(100, 114, 128, 0.17);
+      --paper-shadow: 0 24px 70px rgba(24, 34, 46, 0.08), 0 2px 10px rgba(24, 34, 46, 0.04);
+      --ink-primary: #222830;
+      --ink-secondary: #5c6876;
+      --ink-muted: #8c97a4;
+      --accent: #385b8c;
+      --accent-line: rgba(100, 114, 128, 0.25);
+      --dialogue-color: #161b21;
+      --emphasis-bg: rgba(100, 114, 128, 0.065);
+      --control-bg: rgba(252, 252, 253, 0.88);
+      --font-size: 18px;
+    }
+    [data-theme="dark"] {
+      --bg-outer: #0d1014;
+      --bg-glow: radial-gradient(ellipse 72% 45% at 84% 0%, rgba(130, 160, 190, 0.14) 0%, rgba(13, 16, 20, 0) 72%);
+      --bg-paper: #14181e;
+      --paper-border: rgba(164, 180, 196, 0.13);
+      --paper-shadow: 0 28px 80px rgba(0, 0, 0, 0.6);
+      --ink-primary: #d7dee6;
+      --ink-secondary: #909ead;
+      --ink-muted: #5f6c7b;
+      --accent: #7ea5de;
+      --accent-line: rgba(164, 180, 196, 0.24);
+      --dialogue-color: #eef3f8;
+      --emphasis-bg: rgba(164, 180, 196, 0.09);
+      --control-bg: rgba(20, 24, 30, 0.88);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-outer);
+      background-image: var(--bg-glow);
+      background-attachment: fixed;
+      color: var(--ink-primary);
+      font-family: 'Noto Serif', 'Georgia', 'Times New Roman', serif;
+      font-size: var(--font-size);
+      line-height: 1.98;
+      letter-spacing: 0.01em;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 20px 80px;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+    .progress-bar { position: fixed; top: 0; left: 0; height: 2px; width: 0%; background: linear-gradient(90deg, transparent, var(--accent)); z-index: 100; transition: width 0.1s linear; }
+    .controls {
+      position: fixed; top: 20px; right: 24px; display: flex; align-items: center; gap: 6px; padding: 6px 10px;
+      border-radius: 999px; background: var(--control-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--paper-border); box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06); z-index: 90;
+    }
+    .controls button { background: transparent; border: none; color: var(--ink-secondary); font-family: 'Noto Serif', serif; font-size: 13px; padding: 4px 9px; border-radius: 999px; cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
+    .controls button:hover { background: var(--emphasis-bg); color: var(--ink-primary); }
+    .controls .sep { width: 1px; height: 14px; background: var(--accent-line); }
+    .book-sheet {
+      max-width: 720px; margin: 0 auto; background: var(--bg-paper); border: 1px solid var(--paper-border);
+      box-shadow: var(--paper-shadow); padding: 80px 76px 72px; position: relative; transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+    .book-sheet::before { content: ""; position: absolute; inset: 14px; border: 1px solid var(--paper-border); pointer-events: none; }
+    header.book-header { text-align: center; padding-bottom: 40px; margin-bottom: 36px; border-bottom: 1px solid var(--accent-line); }
+    .ornament-top { display: inline-flex; align-items: center; justify-content: center; color: var(--accent); opacity: 0.85; margin-bottom: 22px; }
+    .jp-title { font-family: 'Shippori Mincho', 'Noto Serif', serif; font-size: 0.92rem; letter-spacing: 0.22em; color: var(--ink-muted); margin-bottom: 14px; font-weight: 400; }
+    h1.vi-title { font-family: 'Cormorant Garamond', 'Noto Serif', serif; font-size: 2.32rem; font-weight: 500; line-height: 1.25; letter-spacing: 0.015em; color: var(--dialogue-color); margin-bottom: 18px; }
+    .meta-line { font-size: 0.84rem; color: var(--ink-secondary); letter-spacing: 0.05em; }
+    .meta-line span.dot { margin: 0 10px; color: var(--ink-muted); }
+    aside.author-note { margin: 0 auto 44px; padding: 14px 22px; background: var(--emphasis-bg); border-left: 2px solid var(--accent); font-size: 0.86rem; line-height: 1.78; color: var(--ink-secondary); font-style: italic; }
+    aside.author-note strong { font-style: normal; color: var(--accent); font-weight: 500; }
+    section.chapter { margin-bottom: 48px; }
+    h2.chapter-title { font-family: 'Cormorant Garamond', 'Noto Serif', serif; font-size: 1.48rem; font-weight: 500; letter-spacing: 0.04em; color: var(--accent); text-align: center; margin: 12px 0 30px; padding-bottom: 12px; border-bottom: 1px solid var(--accent-line); }
+    article.story p { margin-bottom: 1.15em; text-align: justify; text-justify: inter-word; hyphens: auto; }
+    article.story p.opening::first-letter { font-family: 'Cormorant Garamond', 'Noto Serif', serif; font-size: 2.55em; float: left; line-height: 0.88; padding-right: 10px; padding-top: 4px; color: var(--accent); font-weight: 500; }
+    p.dialogue { color: var(--dialogue-color); margin: 1.25em 0; padding-left: 1.05em; border-left: 2px solid var(--accent-line); letter-spacing: 0.01em; text-align: left; }
+    p.dialogue + p.dialogue { margin-top: -0.68em; }
+    p.thought-break { margin: 1.65em 0; padding: 14px 22px; background: var(--emphasis-bg); border-left: 2px solid var(--accent); font-style: italic; color: var(--dialogue-color); letter-spacing: 0.02em; text-align: left; }
+    .scene-break { text-align: center; margin: 40px 0; color: var(--accent); opacity: 0.68; letter-spacing: 0.6em; font-size: 0.85rem; user-select: none; }
+    .end-ornament { text-align: center; margin: 56px 0 36px; color: var(--accent); opacity: 0.75; letter-spacing: 0.5em; font-size: 0.9rem; user-select: none; }
+    footer.colophon { margin-top: 24px; padding-top: 28px; border-top: 1px solid var(--accent-line); font-size: 0.8rem; line-height: 1.8; color: var(--ink-muted); text-align: center; }
+    footer.colophon a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--accent-line); }
+    footer.colophon .note { max-width: 540px; margin: 10px auto 0; font-style: italic; color: var(--ink-secondary); opacity: 0.85; }
+    @media (max-width: 680px) { body { padding: 24px 12px 60px; } .book-sheet { padding: 56px 24px 48px; } .book-sheet::before { inset: 8px; } h1.vi-title { font-size: 1.8rem; } .controls { top: 12px; right: 12px; } }
+    @media print { body { background: #ffffff !important; color: #111111 !important; padding: 0; font-size: 11.5pt; line-height: 1.8; } .controls, .progress-bar { display: none !important; } .book-sheet { box-shadow: none; border: none; padding: 20mm 18mm; max-width: 100%; } .book-sheet::before { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <nav class="controls" aria-label="Tùy chỉnh hiển thị">
+    <button type="button" id="fontDec" title="Thu nhỏ chữ">A−</button>
+    <button type="button" id="fontInc" title="Phóng to chữ">A+</button>
+    <span class="sep"></span>
+    <button type="button" id="themeToggle" title="Chuyển chế độ sáng/tối">Đêm</button>
+  </nav>
+  <main class="book-sheet">
+    <header class="book-header">
+      <div class="ornament-top" aria-hidden="true"><svg width="52" height="24" viewBox="0 0 52 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12 H15 M37 12 H47" opacity="0.4"/><path d="M26 4 L27.6 10.4 L34 12 L27.6 13.6 L26 20 L24.4 13.6 L18 12 L24.4 10.4 Z"/></svg></div>
+      <div class="jp-title">まどろみと夜の瞳と</div>
+      <h1 class="vi-title">Giấc Ngủ Lơ Mơ Và Đôi Mắt Đêm</h1>
+      <div class="meta-line">Nguyên tác: raindrop<span class="dot">·</span>Uma Musume Pretty Derby<span class="dot">·</span>Tachyon × Cafe</div>
+    </header>
+    <aside class="author-note"><strong>Lời tác giả:</strong> Tachyon × Cafe buổi chiều và Cafe × Tachyon ban đêm — một lát cắt thường nhật của hai người khi đã trưởng thành và chung sống.<br />Lấy cảm hứng từ <em>Blue Myth</em> của Yoshimatsu Takashi và tác phẩm <em>Yūboshi</em> (Sao Hôm) của danh họa Higashiyama Kaii.</aside>
+    <article class="story">
+<section class="chapter" id="ch-01">
+<h2 class="chapter-title">1. Nàng tiên buổi chiều</h2>
+<p class="dialogue">「Tôi về rồi đây.」</p>
+<p class="opening">Hiếm hoi lắm tôi mới đến trường đại học vào ngày nghỉ, giải quyết xong một đầu việc rồi trở về ngôi nhà có Cafe đang đợi.</p>
+<p>Không có tiếng đáp lại. Nghĩ rằng có khi cậu không nghe thấy, tôi thử lên giọng lớn hơn một chút.</p>
+<p class="dialogue">「Tôi về rồi đây.」</p>
+<p>Vẫn im ắng như tờ. Tưởng chừng cậu đã ra ngoài mua sắm, tôi cởi áo khoác, đi từ phòng rửa mặt sang phòng khách thì thấy Cafe đang ngủ gục trên bàn ăn.</p>
+<p>Tôi có thể hình dung rõ mồn một vẻ mặt cáu kỉnh đến nhường nào của Cafe nếu tôi dám trêu chọc lúc này, nên tạm thời cứ để mặc cậu ấy yên.</p>
+<p>Tôi bước vào phòng làm việc của mình, thấy tài liệu vẫn vương vãi khắp nơi y nguyên như lúc tôi rời khỏi nhà từ sáng sớm, bèn chỉ đặt cặp xuống rồi rời khỏi phòng. Đây là sự tinh tế theo cách riêng của Cafe. Thực ra, hình như cậu ấy cũng muốn dọn dẹp phòng làm việc cho tôi lắm, nhưng những lúc tôi đang bận rộn đến sát nút thì cậu lại lặng lẽ để nguyên như vậy. Với một kẻ như tôi — vốn dĩ hễ có việc cấp bách là sẽ vùi đầu vào làm bất chấp có Cafe ở bên hay không, đã thế một khi đã bắt tay vào làm thì chẳng chịu dừng lại cho đến khi thực sự hài lòng — sự chu đáo ấy đáng quý hơn bất cứ điều gì. Chẳng biết chừng, tôi cũng đâu có thay đổi gì mấy so với thời còn thi đấu ấy chứ.</p>
+<p>Quay trở lại phòng ăn ngập tràn ánh nắng dịu nhẹ, quả nhiên Cafe vẫn đang say giấc, hơi thở đều đều an yên.</p>
+<p>Thời còn thi đấu, có nói quá lên thì tôi cũng chẳng có nhiều cơ hội ngắm nhìn những giấc ngủ trưa của cậu ấy, nhưng từ khi bắt đầu cuộc sống mà người đời gọi là “sống chung”, bất kể tôi có muốn hay không — mà trong một vạn khả năng cũng chẳng đời nào có chuyện tôi “không muốn” ngắm gương mặt lúc ngủ của Cafe — số lần tôi về nhà bắt gặp Cafe đang ngủ trên ghế sofa, hay gà gật bên khung cửa sổ, để lộ vẻ mặt ngái ngủ ngay cả khi ở ngoài giường ngủ, đã tăng lên nhiều lắm.</p>
+<p>Nếu tôi mà buột miệng bảo “dễ thương quá”, chắc sẽ bị cậu mắng là “đừng có trêu tôi nữa” cho xem.</p>
+<p class="dialogue">「……Dễ thương thật đấy.」</p>
+<p>Nói thế thôi chứ đó là lời thật lòng nên biết làm sao được. Buột miệng thốt ra cũng là lẽ đương nhiên mà.</p>
+<p>Đôi tai cậu cụp xuống, nhìn là biết đang vô cùng thư thái.</p>
+<p>Cafe đã đắp sẵn một chiếc chăn mỏng trên đầu gối, nhưng để chắc ăn, tôi choàng thêm cho cậu một chiếc chăn nữa qua lưng. Nhỡ đâu bị cảm lạnh thì gay go lắm đấy. Trên bàn đặt một cuốn sách dạy làm bánh ngọt. Cậu định làm món gì đây nhỉ? Tôi mong chờ đến không chịu nổi.</p>
+<p>Nghĩ bụng hay là hiếm khi mới rảnh, mình thử chăm sóc cây cối một chút xem sao, tôi bèn tưới nước cho chậu cây cảnh nhỏ đặt trên kệ bên cửa sổ. Đây là chậu cây Cafe mua về theo sở thích và mọi khi vẫn luôn do cậu chăm bón, nhưng chạm tay vào thì thấy đất đã khô rang rồi. Dù sao đi nữa, chắc Cafe cũng đang mệt mỏi lắm. Cậu vốn thuộc kiểu người chẳng mấy khi để lộ điểm yếu, nhưng dạo gần đây hay làm nũng với tôi hơn nên tôi nhận ra ngay. Sao nào, dễ thương lắm đúng không?</p>
+<p class="dialogue">「Ưm…… Tachyon…… san. Mừng cậu về nhà…… oa, tôi lỡ ngủ quên mất rồi.」</p>
+<p>Ôi chao, sao mà dễ thương đến thế này cơ chứ!</p>
+<p class="dialogue">「Chào buổi sáng nhé, Cafe.」</p>
+<p>Tôi cố gắng nói thật điềm tĩnh. Phải giữ vững sự tự chủ mới được.</p>
+<p class="dialogue">「Công việc của cậu đã tạm ổn thỏa rồi sao?」</p>
+<p class="dialogue">「Ừ, tạm thời thì từ giờ đến đầu tuần sau chắc là ổn rồi. Cảm ơn cậu nhé, Cafe.」</p>
+<p class="dialogue">「Không có gì đâu…… Tuần này cậu về đến nhà cũng chỉ ru rú suốt trong phòng làm việc thôi mà. Tốt quá rồi.」</p>
+<p>Từ khi bắt đầu cuộc sống như thế này, chẳng hiểu sao tôi có cảm giác Cafe đã thẳng thắn bày tỏ sự lo lắng dành cho tôi thành lời nhiều hơn trước.</p>
+<p>Hồi còn thi đấu cậu cũng hay chăm lo cho tôi đủ đường đấy, nhưng trong ký ức của tôi, cậu thường nói vòng vo hơn, hay dùng những mật mã mà chỉ mình tôi mới hiểu nổi. Cũng vì thế mà trông cậu rất hay lạnh lùng, xa cách; giờ nghĩ lại, việc tôi đã không gạt phăng hết tấm lòng cậu giấu sau vẻ ngoài ấy vào phút chót, tự mình ngẫm lại cũng thấy bản thân đã đi qua một cây cầu chênh vênh đến nhường nào.</p>
+<p class="dialogue">「A! Phải rồi, tôi có ủ sẵn bột bánh donut trong tủ lạnh đấy. Để tôi chiên ngay bây giờ rồi chúng ta ăn xế nhé.」</p>
+<p>Cái gì cơ! Tôi bất giác thốt lên thành tiếng. Ôi, thật tuyệt vời làm sao. Được ăn bánh donut do chính tay Cafe làm cơ đấy. Thật bõ công tôi cặm cụi làm việc suốt mấy ngày qua.</p>
+<p class="dialogue">「Phần bánh donut cứ để tôi lo, còn Tachyon-san giúp tôi dọn bàn được không?」</p>
+<p class="dialogue">「Tất nhiên rồi. Thế còn cà phê thì sao?」</p>
+<p class="dialogue">「Cái đó cũng để tôi pha. Sáng nay, loại cà phê đặc sản tôi đặt từ lâu lắm rồi cuối cùng cũng đã giao tới. Đã mất công thế thì, mình dùng loại đó luôn……」</p>
+<p>Tôi cứ ngỡ cậu sẽ đi thẳng vào bếp luôn, thế nhưng.</p>
+<p class="dialogue">「Này, Tachyon-san.」</p>
+<p class="dialogue">「Hửm?」</p>
+<p class="dialogue">「Hôm nay, cậu thử uống cà phê xem sao nhé?」</p>
+<p class="dialogue">「Ồ…… Cậu đã đích thân đề nghị như vậy, nghĩa là trong cái thứ cà phê đặc sản đó có loại mà ngay cả tôi cũng uống được chăng?」</p>
+<p>Cafe vui vẻ lấy ra thứ gì đó từ trên kệ rồi giơ lên cho tôi xem.</p>
+<p class="dialogue">「Đây là loại cà phê có hương trà đen đấy. Cậu có thấy chữ Darjeeling viết trên này không?」</p>
+<p class="dialogue">「Có cả thứ như thế nữa cơ à! Hay đấy, dĩ nhiên là cho tôi bỏ thật nhiều đường được đúng không?」</p>
+<p>Cafe hơi cau mày một chút, nhưng rồi vẫn gật đầu bảo “thôi thì một ít cũng được”.</p>
+<p class="dialogue">「Nhưng mà đã mất công rồi, tôi muốn cậu cứ coi như bị tôi lừa mà nếm thử vị nguyên bản xem sao. Nếu có bị đắng quá đến mức khốn khổ thì tôi sẽ tìm cách xử lý giúp cậu mà.」</p>
+<p>Hiếm khi nào Cafe lại nói đến mức ấy. Nghe vậy, tôi cũng thấy xuôi xuôi. Nào ngờ đâu lại có ngày tôi chủ động uống cà phê chứ không phải vì cầm nhầm tách. Đương nhiên, một phần cũng là vì qua quãng thời gian dài sống chung, tôi buộc phải công nhận con mắt tinh tường của Cafe khi chọn những thứ hợp với tôi. Dẫu sao thì tôi vẫn muốn được cho đường vào đấy nhé.</p>
+<p>Mỗi khi Cafe thòng thêm câu chú thích “nếu có bị đắng quá đến mức khốn khổ”, mười phần thì đến tám chín phần đầu lưỡi tôi chắc chắn sẽ phải quằn quại, nhưng cậu đã bảo sẽ tìm cách xử lý giúp rồi thì cứ để cậu ấy xử lý xem sao.</p>
+<p>Nghĩ bụng như thế rồi thưởng thức cùng bánh donut, hương trà đen đúng là rất tuyệt thật, nhưng quả nhiên vẫn đắng nghét, làm tôi bất giác rên lên một tiếng.</p>
+<p>……Mà bản thân tôi sau đó lại dễ dàng bị dỗ ngọt chỉ bằng một nụ hôn, nghĩ cũng thấy mình thật chẳng ra làm sao cả.</p>
+</section>
+
+<section class="chapter" id="ch-02">
+<h2 class="chapter-title">2. Sao Hôm</h2>
+<p class="opening">Tachyon-san vừa mua về một bức tranh. Con người này vốn dĩ xưa nay chưa từng mua tranh bao giờ, nên tôi mới gặng hỏi xem có chuyện gì thế, thì cậu đáp:</p>
+<p class="dialogue">「Chẳng hiểu sao tôi thấy nó hợp với Cafe lắm. Tình cờ đi ngang qua phòng tranh thấy bày ở đó nên mua luôn. Hôm nay hình như chẳng phải ngày kỷ niệm gì đâu nhỉ…… nhưng những thứ thế này một khi đã bỏ lỡ thì cả đời chẳng gặp lại lần thứ hai đâu.」</p>
+<p>Cậu nói một cách nhẹ tênh, thản nhiên cứ như thể vừa nhặt được quả sồi ngoài đường về vậy. Rồi khi lớp giấy gói được cẩn thận mở ra, một sắc xanh thẳm lập tức ập vào mắt tôi.</p>
+<p>Tôi thấy đây đâu phải thứ có thể mua chỉ vì “chẳng hiểu sao” hay “tình cờ”, thế nhưng bức tranh đã hoàn toàn hút lấy ánh nhìn của tôi, khiến mấy lời cằn nhằn tôi vừa định thốt ra lập tức bay biến đi đâu mất.</p>
+<p class="dialogue">「Bức này là…… của họa sĩ Higashiyama Kaii, đúng không?」</p>
+<p class="dialogue">「Quả nhiên cậu biết thật. Cậu rành mấy khoản này lắm mà. Tất nhiên không phải bản gốc đâu nhé. Đây là tranh in đá lithograph thôi.」</p>
+<p>Tác phẩm <em>Sao Hôm</em> của Higashiyama Kaii. Giữa khung cảnh sắc xanh thẳm mà ông hằng yêu mến, bốn thân cây đứng sóng hàng bên nhau. Đưa ánh mắt trượt dần lên phía trên từ cái cây ngoài cùng bên trái, một ngôi sao đơn độc đang lấp lánh. Đó là tuyệt bút cuối đời của người họa sĩ.</p>
+<p class="thought-break">――Đây không phải là phong cảnh của một nơi chốn cụ thể nào cả. Đó là một nơi không ai hay biết, và kỳ thực chính tôi cũng chưa từng đặt chân đến. Nói cách khác, đó là khung cảnh tôi đã nhìn thấy trong giấc mơ.</p>
+<p>Cảm giác chấn động khi lần đầu chiêm ngưỡng bản gốc ở bảo tàng mỹ thuật, cho đến tận bây giờ tôi vẫn không sao quên được. Thế nhưng, bức tranh in đá mà Tachyon-san mua về cũng đủ đẹp đến nao lòng, khiến tôi cứ thế bị cuốn hút vào bên trong.</p>
+<p class="dialogue">「Cảm ơn cậu nhiều lắm. ……Tôi vui…… thật sự rất vui……」</p>
+<p class="dialogue">「Cậu đã nói đến thế thì cũng bõ công tôi ghé ngang qua đó rồi. Đã mất công mua về, hay là mình treo trong phòng ngủ nhé?」</p>
+<p>Phòng ngủ.</p>
+<p>Tôi có hơi bất ngờ, cũng chưa từng nghĩ đến ý tưởng đó bao giờ, nhưng có lẽ vậy lại hay. Quả thực, bức tranh này thay vì ngắm vào ban ngày lúc còn tỉnh táo, đặt ở nơi có ánh trăng rọi vào ban đêm, hòa mình giữa sắc xanh thẳm có lẽ sẽ hợp hơn nhiều.</p>
+<p>Chỉ có một điều khiến tôi hơi bận tâm, đó là vì là tranh in đá nên màu sắc của bức tranh này có phần đậm hơn một chút.</p>
+<p>Tôi không am hiểu nhiều về chuyên môn hội họa, nhưng khi xem ở bảo tàng, tôi có cảm giác ấn tượng của nó nhạt hơn, hay nói đúng hơn là mang tông màu trầm tối hơn một chút. Cũng có thể là do lớp sương mờ của ký ức phủ lên nên tôi mới thấy như vậy chăng.</p>
+<p>Tạm thời, tôi quyết định treo thử trong phòng ngủ theo đúng đề xuất của Tachyon-san. Nếu thấy chưa thực sự hợp thì đổi chỗ sau cũng được mà.</p>
+<p class="dialogue">「Tachyon-san có biết họa sĩ Higashiyama Kaii sao?」</p>
+<p class="dialogue">「Không, tiếc là tôi mù tịt khoản đó. Chỉ mang máng từng nghe qua tên ở đâu đó thôi…… Mấy họa sĩ tôi biết toàn là họa sĩ phương Tây cả.」</p>
+<p>Ấy vậy mà cậu lại tìm thấy bức tranh này, thấy hợp với tôi rồi mua mang về. Đôi khi người ta vẫn nhìn Tachyon-san như một kẻ xa lạ với những thứ thuộc về cảm tính hay rung động nghệ thuật, nhưng ít nhất thì tôi tuyệt đối không nghĩ như thế. Cho dù đó có là trực giác chỉ hoạt động riêng cho những gì liên quan đến tôi đi chăng nữa. ……Nghĩ vậy, lòng tôi cũng chẳng thể tránh khỏi một chút cảm giác rộn ràng, ngượng nghịu.</p>
+<p class="dialogue">「Tạm thời mình ăn tối trước đã nhé. Hôm nay có món thịt heo áp chảo sốt bơ táo cậu thích đấy.」</p>
+<p>Nghe vậy, đôi mắt Tachyon-san sáng rực lên biết bao nhiêu. Trông cậu hệt như một đứa trẻ vậy, lần nào cũng khiến tôi phải bật cười dịu dàng.</p>
+<div class="scene-break" aria-hidden="true">＊ ＊ ＊</div>
+<p>Khi tôi bước vào phòng ngủ, Tachyon-san — người đã tắm xong trước tôi một bước — đang ngồi trên giường ngắm nhìn bức tranh. Cậu ngoan ngoãn nghe theo lời tôi dặn “mặc áo khoác lông cừu vào kẻo lạnh đấy nhé”, mặc vào rất chỉn chu. Tôi thầm nghĩ, sao mà dễ thương quá đỗi.</p>
+<p class="dialogue">「Ồ, Cafe đấy à.」</p>
+<p class="dialogue">「Để cậu đợi lâu rồi. Cậu thấy thế nào?」</p>
+<p class="dialogue">「Ừ, tranh đẹp thật đấy. Tự mình mua về rồi nói thế thì hơi kỳ, nhưng tôi cũng phần nào hiểu được lý do cậu thích nó. Dù chỉ là kiến thức mới chắp vá được thôi nhưng―― chữ này bình thường đọc là “Yūzutsu”, song với tư cách nhan đề bức tranh thì lại đọc là “Yūboshi” đấy nhỉ.」</p>
+<p class="dialogue">「Vâng…… Nghe nói đó là phong cảnh trong giấc mơ đấy ạ.」</p>
+<p class="dialogue">「Từ trước tới giờ tôi chưa có dịp xem tranh của danh họa Higashiyama…… Hôm nào đó thử đi xem một chuyến cũng hay đấy chứ. Có bảo tàng mỹ thuật trưng bày tranh của ông ấy đúng không?」</p>
+<p class="dialogue">「Vâng, theo những gì tôi biết thì…… có ở Nagano và Gifu. Cậu có hứng thú rồi sao?」</p>
+<p class="dialogue">「Tình cờ bắt gặp nó cũng coi như là một cái duyên mà.」</p>
+<p>Tachyon-san quay sang nhìn tôi bằng ánh mắt thật dịu dàng. Ban ngày, hiếm khi nào cậu có ánh mắt như thế. Phải nói là ngay cả nửa đêm khi đang làm việc, mắt cậu cũng thường sáng quắc đầy vẻ say mê cuồng nhiệt hơn nhiều. Chính vì đã quá quen thuộc với một Tachyon-san như thế, nên tôi mới cảm thấy đôi mắt của cậu ngay khoảnh khắc này thật đặc biệt biết bao.</p>
+<p class="dialogue">「Đúng nhỉ…… Hôm nào xin nghỉ được dài ngày một chút, chúng ta cùng đi nhé.」</p>
+<p class="thought-break">――Từ trước đến nay, tôi đã chu du qua biết bao đất nước và vẽ ký họa. Ấy thế mà, khung cảnh trong giấc mơ của một đêm nọ ấy, không hiểu sao tôi mãi chẳng thể nào quên.</p>
+<p>Phòng ngủ nhuốm một màu xanh thẳm. Tôi cố tình không bật đèn. Thực ra tôi cũng chẳng rõ thứ gì đang nhuộm xanh căn phòng này. Chỉ là, trong đêm nay khi ở bên Tachyon-san, tôi cảm thấy bức tranh này và sắc màu này mới hợp nhau làm sao.</p>
+<p class="dialogue">「Nào, mau lại đây đi chứ. Đứng mãi thế kia lạnh lắm đấy.」</p>
+<p>À, phải rồi nhỉ. Vì mải mê ngắm nhìn khung cảnh này mà tôi bất giác cứ đứng mãi ở đó. Nghe theo lời mời gọi của Tachyon-san, tôi chui vào trong giường. Ngay lúc ấy, cậu cũng cởi chiếc áo khoác lông cừu ra.</p>
+<p class="dialogue">「……Ngày mai Tachyon-san phải đi sớm đúng không nhỉ?」</p>
+<p class="dialogue">「Không, chẳng sớm lắm đâu. Tầm lúc quán cà phê của cậu bắt đầu mở cửa tôi mới ra khỏi nhà cơ.」</p>
+<p>Nghe câu trả lời ấy, tôi nhổm người dậy khỏi chiếc giường mình vừa nằm xuống, rồi ghé người lên trên Tachyon-san.</p>
+<p class="dialogue">「Ôi chà, đôi mắt cậu đã nhuốm trọn sắc đêm mất rồi kìa.」</p>
+<p>Tachyon-san rất hay dùng cách nói này. Chẳng biết cậu có hay rằng chính đôi mắt của bản thân cậu cũng đang như thế hay không nữa.</p>
+<p class="dialogue">「Là màu của bức tranh này đã lây sang đấy.」</p>
+<p>Một ngày nào đó, giá mà tôi có thể cùng Tachyon-san đặt chân đến một nơi có phong cảnh giống như bức tranh này. Tôi cứ mơ mộng như vậy.</p>
+<p>Tachyon-san cởi chiếc cúc trên cùng của bộ đồ ngủ tôi đang mặc. Tôi cũng làm y như thế, đặt tay lên chiếc cúc trước ngực cậu rồi khẽ khàng tháo ra.</p>
+<p>Nếu tôi bảo là do bị bức tranh mê hoặc, chắc sẽ bị cậu mắng mất thôi. Thế nhưng, trước bốn thân cây đứng lặng lẽ, trước rặng rừng xanh xếp hàng có phần đậm sắc hơn một chút, trước bóng hình in xuống mặt nước, và trước ngôi sao hôm lấp lánh phía xa xăm, cả con người tôi đã bị nhuộm trọn trong sắc xanh ấy mất rồi.</p>
+<p>Tôi nhìn sâu vào mắt Tachyon-san. Trong căn phòng ngủ treo bức tranh ấy, chúng tôi khẽ chạm môi nhau. Không nhắm mắt, để hình bóng đối phương in trọn trong đồng tử của nhau. Những ngón tay đan chặt vào nhau. Hơi thở của cả hai khẽ làm rung động đôi tai.</p>
+<p class="thought-break">――Có lẽ, với tấm thân này vốn chẳng còn đủ sức lên đường du ngoạn nữa, tôi đặt từng nét cọ mà lòng thầm nghĩ rằng nơi đây sẽ trở thành chốn dừng chân an yên cuối cùng của đời mình.</p>
+</section>
+    </article>
+    <div class="end-ornament" aria-hidden="true">· · ✦ · ·</div>
+    <footer class="colophon">
+      <div><strong>まどろみと夜の瞳と</strong> · raindrop</div>
+      <div class="note">Nguyên tác đăng tải trên <a href="https://www.pixiv.net/novel/show.php?id=27643871" target="_blank" rel="noopener noreferrer">Pixiv (#27643871)</a> · Fandom: Uma Musume Pretty Derby (Agnes Tachyon × Manhattan Cafe).</div>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      const fontDec = document.getElementById('fontDec');
+      const fontInc = document.getElementById('fontInc');
+      const progressBar = document.getElementById('progressBar');
+      let fontSize = 18;
+      function updateFont(delta) { fontSize = Math.min(24, Math.max(14, fontSize + delta)); root.style.setProperty('--font-size', fontSize + 'px'); }
+      fontDec.addEventListener('click', () => updateFont(-1));
+      fontInc.addEventListener('click', () => updateFont(1));
+      themeBtn.addEventListener('click', () => {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        if (isDark) { root.removeAttribute('data-theme'); themeBtn.textContent = 'Đêm'; }
+        else { root.setAttribute('data-theme', 'dark'); themeBtn.textContent = 'Sáng'; }
+      });
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

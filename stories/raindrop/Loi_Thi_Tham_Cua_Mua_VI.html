@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lời Thì Thầm Của Mưa — raindrop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer: #eaeff4;
+      --bg-glow: radial-gradient(ellipse 78% 48% at 80% 0%, rgba(186, 206, 228, 0.52) 0%, rgba(234, 239, 244, 0) 72%);
+      --bg-paper: #fafcfe;
+      --paper-border: rgba(100, 114, 128, 0.17);
+      --paper-shadow: 0 24px 70px rgba(24, 34, 46, 0.08), 0 2px 10px rgba(24, 34, 46, 0.04);
+      --ink-primary: #222830;
+      --ink-secondary: #5c6876;
+      --ink-muted: #8c97a4;
+      --accent: #4b6b8a;
+      --accent-line: rgba(100, 114, 128, 0.25);
+      --dialogue-color: #161b21;
+      --emphasis-bg: rgba(100, 114, 128, 0.065);
+      --control-bg: rgba(252, 252, 253, 0.88);
+      --font-size: 18px;
+    }
+    [data-theme="dark"] {
+      --bg-outer: #0d1014;
+      --bg-glow: radial-gradient(ellipse 72% 45% at 84% 0%, rgba(130, 160, 190, 0.14) 0%, rgba(13, 16, 20, 0) 72%);
+      --bg-paper: #14181e;
+      --paper-border: rgba(164, 180, 196, 0.13);
+      --paper-shadow: 0 28px 80px rgba(0, 0, 0, 0.6);
+      --ink-primary: #d7dee6;
+      --ink-secondary: #909ead;
+      --ink-muted: #5f6c7b;
+      --accent: #82a8cc;
+      --accent-line: rgba(164, 180, 196, 0.24);
+      --dialogue-color: #eef3f8;
+      --emphasis-bg: rgba(164, 180, 196, 0.09);
+      --control-bg: rgba(20, 24, 30, 0.88);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-outer);
+      background-image: var(--bg-glow);
+      background-attachment: fixed;
+      color: var(--ink-primary);
+      font-family: 'Noto Serif', 'Georgia', 'Times New Roman', serif;
+      font-size: var(--font-size);
+      line-height: 1.98;
+      letter-spacing: 0.01em;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 20px 80px;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+    .progress-bar { position: fixed; top: 0; left: 0; height: 2px; width: 0%; background: linear-gradient(90deg, transparent, var(--accent)); z-index: 100; transition: width 0.1s linear; }
+    .controls {
+      position: fixed; top: 20px; right: 24px; display: flex; align-items: center; gap: 6px; padding: 6px 10px;
+      border-radius: 999px; background: var(--control-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--paper-border); box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06); z-index: 90;
+    }
+    .controls button { background: transparent; border: none; color: var(--ink-secondary); font-family: 'Noto Serif', serif; font-size: 13px; padding: 4px 9px; border-radius: 999px; cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
+    .controls button:hover { background: var(--emphasis-bg); color: var(--ink-primary); }
+    .controls .sep { width: 1px; height: 14px; background: var(--accent-line); }
+    .book-sheet {
+      max-width: 720px; margin: 0 auto; background: var(--bg-paper); border: 1px solid var(--paper-border);
+      box-shadow: var(--paper-shadow); padding: 80px 76px 72px; position: relative; transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+    .book-sheet::before { content: ""; position: absolute; inset: 14px; border: 1px solid var(--paper-border); pointer-events: none; }
+    header.book-header { text-align: center; padding-bottom: 40px; margin-bottom: 36px; border-bottom: 1px solid var(--accent-line); }
+    .ornament-top { display: inline-flex; align-items: center; justify-content: center; color: var(--accent); opacity: 0.85; margin-bottom: 22px; }
+    .jp-title { font-family: 'Shippori Mincho', 'Noto Serif', serif; font-size: 0.92rem; letter-spacing: 0.22em; color: var(--ink-muted); margin-bottom: 14px; font-weight: 400; }
+    h1.vi-title { font-family: 'Cormorant Garamond', 'Noto Serif', serif; font-size: 2.32rem; font-weight: 500; line-height: 1.25; letter-spacing: 0.015em; color: var(--dialogue-color); margin-bottom: 18px; }
+    .meta-line { font-size: 0.84rem; color: var(--ink-secondary); letter-spacing: 0.05em; }
+    .meta-line span.dot { margin: 0 10px; color: var(--ink-muted); }
+    aside.author-note { margin: 0 auto 44px; padding: 14px 22px; background: var(--emphasis-bg); border-left: 2px solid var(--accent); font-size: 0.86rem; line-height: 1.78; color: var(--ink-secondary); font-style: italic; }
+    aside.author-note strong { font-style: normal; color: var(--accent); font-weight: 500; }
+    section.chapter { margin-bottom: 48px; }
+    h2.chapter-title { font-family: 'Cormorant Garamond', 'Noto Serif', serif; font-size: 1.48rem; font-weight: 500; letter-spacing: 0.04em; color: var(--accent); text-align: center; margin: 12px 0 30px; padding-bottom: 12px; border-bottom: 1px solid var(--accent-line); }
+    article.story p { margin-bottom: 1.15em; text-align: justify; text-justify: inter-word; hyphens: auto; }
+    article.story p.opening::first-letter { font-family: 'Cormorant Garamond', 'Noto Serif', serif; font-size: 2.55em; float: left; line-height: 0.88; padding-right: 10px; padding-top: 4px; color: var(--accent); font-weight: 500; }
+    p.dialogue { color: var(--dialogue-color); margin: 1.25em 0; padding-left: 1.05em; border-left: 2px solid var(--accent-line); letter-spacing: 0.01em; text-align: left; }
+    p.dialogue + p.dialogue { margin-top: -0.68em; }
+    p.thought-break { margin: 1.65em 0; padding: 14px 22px; background: var(--emphasis-bg); border-left: 2px solid var(--accent); font-style: italic; color: var(--dialogue-color); letter-spacing: 0.02em; text-align: left; }
+    .scene-break { text-align: center; margin: 40px 0; color: var(--accent); opacity: 0.68; letter-spacing: 0.6em; font-size: 0.85rem; user-select: none; }
+    .end-ornament { text-align: center; margin: 56px 0 36px; color: var(--accent); opacity: 0.75; letter-spacing: 0.5em; font-size: 0.9rem; user-select: none; }
+    footer.colophon { margin-top: 24px; padding-top: 28px; border-top: 1px solid var(--accent-line); font-size: 0.8rem; line-height: 1.8; color: var(--ink-muted); text-align: center; }
+    footer.colophon a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--accent-line); }
+    footer.colophon .note { max-width: 540px; margin: 10px auto 0; font-style: italic; color: var(--ink-secondary); opacity: 0.85; }
+    @media (max-width: 680px) { body { padding: 24px 12px 60px; } .book-sheet { padding: 56px 24px 48px; } .book-sheet::before { inset: 8px; } h1.vi-title { font-size: 1.8rem; } .controls { top: 12px; right: 12px; } }
+    @media print { body { background: #ffffff !important; color: #111111 !important; padding: 0; font-size: 11.5pt; line-height: 1.8; } .controls, .progress-bar { display: none !important; } .book-sheet { box-shadow: none; border: none; padding: 20mm 18mm; max-width: 100%; } .book-sheet::before { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <nav class="controls" aria-label="Tùy chỉnh hiển thị">
+    <button type="button" id="fontDec" title="Thu nhỏ chữ">A−</button>
+    <button type="button" id="fontInc" title="Phóng to chữ">A+</button>
+    <span class="sep"></span>
+    <button type="button" id="themeToggle" title="Chuyển chế độ sáng/tối">Đêm</button>
+  </nav>
+  <main class="book-sheet">
+    <header class="book-header">
+      <div class="ornament-top" aria-hidden="true"><svg width="52" height="24" viewBox="0 0 52 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12 H14 M38 12 H47" opacity="0.4"/><path d="M26 4 C26 4 21 11 21 14.5 C21 17.3 23.2 19.5 26 19.5 C28.8 19.5 31 17.3 31 14.5 C31 11 26 4 26 4 Z"/><path d="M24 14.8 C24 16 24.8 17 26 17" opacity="0.6"/></svg></div>
+      <div class="jp-title">雨のささやき</div>
+      <h1 class="vi-title">Lời Thì Thầm Của Mưa</h1>
+      <div class="meta-line">Nguyên tác: raindrop<span class="dot">·</span>Uma Musume Pretty Derby<span class="dot">·</span>Tachyon × Cafe</div>
+    </header>
+    <aside class="author-note"><strong>Lời tác giả:</strong> Tachyon × Cafe trong một ngày mưa rơi.<br />Nhạc chủ đề: <em>The Rain Outside the Window</em> (Fan Tao), <em>Rendezvous with Rain</em> (M. Hayrapetyan), <em>Love Story</em> (Indila — bản chuyển soạn piano của Flavio Belardo).</aside>
+    <article class="story">
+<section class="chapter" id="ch-01">
+<h2 class="chapter-title">1. Quên mang ô</h2>
+<p class="opening dialogue">「Ôi chà, trời đổ mưa rồi kìa.」</p>
+<p>Nghe tiếng một vị khách nói, tôi ngẩng mặt lên nhìn thì thấy bên ngoài mưa đã bắt đầu rơi rào rào. Đúng là trời có nhiều mây thật, nhưng dự báo thời tiết đâu có nói sẽ mưa đâu cơ chứ.</p>
+<p>Sau khi mang cà phê và bánh ngọt khách gọi ra bàn, tôi chợt thấy bận tâm về Tachyon-san. Hình như sáng nay lúc ra khỏi nhà, người ấy chẳng hề mang theo ô thì phải……</p>
+<p>Theo những gì tôi biết, cậu ấy tuyệt đối không phải kiểu người chu đáo đến mức lúc nào cũng thủ sẵn ô gấp trong túi. Chắc hẳn hôm nay trong nhà lại sắp có thêm một chiếc ô nhựa trong suốt nữa rồi. Người ấy cứ hễ trời mưa là không mang ô, lần nào cũng mua hẳn một chiếc mới đem về. Nhiều đến mức tôi cứ nghĩ chẳng mấy chốc có khi mở được cả tiệm bán ô mất thôi. Vì giá để ô đã chật cứng không nhét nổi nữa rồi, nên tôi có lấy vài chiếc cho những vị khách bất chợt gặp mưa mượn…… nhưng dù thế nào thì cũng phải có giới hạn chứ.</p>
+<p>Tranh thủ lúc vắng lượt gọi món và đang đun nước sôi, tôi nhắn vội một tin ngắn qua LANE cho Tachyon-san: 〈Tôi đến đón cậu nhé?〉</p>
+<p>Vừa lau chén đĩa, tôi vừa lơ đãng ngắm cảnh vật bên ngoài. Mưa mùa này sẽ làm hoa anh đào rụng mất, nên tôi không thích lắm. Thế nhưng, cảm giác an yên mơ hồ trong bầu không khí ẩm ướt rất riêng của những ngày mưa thì lại là thật.</p>
+<p>Tối nay, khi mặt trời đã lặn, hẳn Tachyon-san sẽ phải trở về trong cái lạnh — hay là tôi nấu món bò hầm rượu vang cho cậu ấy ăn nhỉ. Đợi qua giờ ăn trưa vãn khách rồi bắt tay vào làm là vừa kịp.</p>
+<p>Vừa lắng tai nghe tiếng mưa khẽ vang len lỏi qua những câu chuyện rì rầm của khách hàng, tôi vừa thầm nghĩ như thế.</p>
+<div class="scene-break" aria-hidden="true">＊ ＊ ＊</div>
+<p>Kết thúc tiết giảng, tôi nhìn ra ngoài cửa sổ thì thấy trời đã đổ mưa. Nguy rồi, tôi đâu có mang ô theo đâu.</p>
+<p class="dialogue">「Á, cô ơi, vẻ mặt đó là lại quên mang ô nữa rồi phải không ạ?」</p>
+<p>Cô nghiên cứu sinh cao học mà tôi hướng dẫn từ năm kia lên tiếng bắt chuyện. Cô bé này rất giỏi đọc vị người khác, nhiều lúc khiến tôi cũng phải nể phục.</p>
+<p class="dialogue">「Em đoán trúng phóc đấy. Chà chà, gay go rồi đây.」</p>
+<p class="dialogue">「Cô lại định mua ô mới đem về nữa ạ?」</p>
+<p class="dialogue">「Giá để ô ở nhà sắp tràn ra đến nơi rồi, có khi tôi sắp bị mắng tới nơi mất thôi. Làm sao giờ nhỉ, chạy bộ về luôn chăng?」</p>
+<p class="dialogue">「Đúng như em nghĩ…… Cô đừng làm vợ cô phiền lòng quá chứ ạ. Hay để em cho cô mượn ô của em nhé?」</p>
+<p class="dialogue">「Thế thì em bị ướt mất còn gì. Không sao đâu, kiểu gì cũng có cách thôi. Mà này, về bài báo cáo hôm nay của em ấy. Em làm khá tốt đấy, hay là trau chuốt thêm rồi gửi dự hội thảo khoa học xem sao? Hạn nộp bản tóm tắt vẫn còn dư dả thời gian mà.」</p>
+<p class="dialogue">「Ơ, được thật ạ!? Em muốn tham gia ạ!」</p>
+<p class="dialogue">「Tất nhiên là mấy chỗ tôi vừa góp ý lúc nãy thì em cố gắng chỉnh sửa hết mức có thể nhé…… Chi tiết hơn thì lát nữa tôi sẽ gửi kèm thể lệ cho em, nhớ kiểm tra kỹ đấy.」</p>
+<p>Trong số các nghiên cứu sinh chỗ tôi, dù vẫn còn hơi non tay nhưng có những em làm nghiên cứu rất khá. Nào ngờ có ngày tôi lại đứng ở vị trí dìu dắt thế hệ đi sau thế này, nhưng hóa ra cũng chẳng tệ chút nào.</p>
+<p>Dọn dẹp xong xuôi mọi thứ, tôi rút điện thoại ra định liên lạc với Cafe thì thấy máy đã sập nguồn vì hết pin. Mà hình như Cafe từng dặn tôi đừng mua thêm ô nữa thì phải…… Thế thì đành phải chạy bộ về thật rồi.</p>
+<p>Nói thật lòng thì cầm ô che còn phiền phức hơn, nên chạy về cũng chẳng sao cả.</p>
+<p>Không biết tối nay ăn món gì đây nhỉ.</p>
+<div class="scene-break" aria-hidden="true">＊ ＊ ＊</div>
+<p class="dialogue">「Tôi về rồi đây.」</p>
+<p>Nghe tiếng gọi vọng vào, tôi cầm chiếc khăn bông bước ra tiền sảnh. Trước hết là thở phào nhẹ nhõm vì bữa tối đã nấu kịp giờ. Cứ nghĩ ít nhiều gì cậu ấy cũng sẽ dính mưa, nhưng vừa mở cánh cửa thông ra lối vào, trước mắt tôi lại là một Tachyon-san ướt sũng đến không ngờ.</p>
+<p class="dialogue">「C-Cậu làm sao thế này!?」</p>
+<p class="dialogue">「Tôi quên mang ô ấy mà, nghĩ mua thêm nữa thì ngại quá nên chạy bộ về luôn đấy.」</p>
+<p class="dialogue">「Đúng là tôi có nói thêm ô nữa thì phiền thật…… nhưng cậu mà bị cảm lạnh thì còn phiền hơn gấp bội. ……Nói sao nhỉ, vì tôi lo lắm mà.」</p>
+<p>Trước mắt tôi đành trùm khăn lên đầu cậu ấy, nhẹ nhàng lau giúp. Cứ như trẻ con vậy.</p>
+<p class="dialogue">「Tôi đoán kiểu gì cậu cũng quên mang ô nên có nhắn bảo để tôi ra đón rồi mà…… cậu bận lắm sao?」</p>
+<p class="dialogue">「À, ra là thế à. Vậy thì có lỗi với cậu quá. Điện thoại tôi hết sạch pin nên chẳng xem được gì cả.」</p>
+<p>Đến mức này thì tôi thật sự cạn lời, nhất thời chẳng biết nói gì nữa. Nên gọi là vụng về hay là vô tư lự đây. Người này lúc nào cũng cứ cố sức ở mấy chỗ kỳ cục như thế. Nhưng thấy cậu ấy ngoan ngoãn nghe theo lời tôi dặn “đừng mua nữa” mà chạy bộ về, tôi cũng chẳng nỡ trách mắng nhiều.</p>
+<p class="dialogue">「Lần sau, dù trời nắng thì cậu cũng nên mang theo một chiếc ô gấp bên mình đấy nhé.」</p>
+<p class="dialogue">「Hảa~ vướng víu hành lý lắm.」</p>
+<p class="dialogue">「Còn đỡ hơn là để ướt sũng…… Thôi được rồi, nước tắm tôi pha sẵn rồi đấy, cậu mau vào tắm đi.」</p>
+<p>Nghe vậy, Tachyon-san nói “Cảm ơn nhé” rồi định bước về phía phòng tắm, nhưng chợt ngoái đầu lại.</p>
+<p class="dialogue">「Cậu không vào cùng sao?」</p>
+<p class="dialogue">「…………Tôi đâu có bị ướt đâu mà.」</p>
+<p>Chỉ một chút thôi, thật sự chỉ do dự đúng một chút thôi, nhưng rồi tôi vẫn tiễn Tachyon-san vào tắm một mình. Bởi tôi còn phải lo dọn bàn ăn nữa mà.</p>
+<p>……Hơn nữa, lát nữa vào buổi tối, kiểu gì hai đứa chẳng tắm chung một lần nữa.</p>
+</section>
+<section class="chapter" id="ch-02">
+<h2 class="chapter-title">2. The Rain Outside the Window</h2>
+<p class="opening">Ăn tối xong, tôi chỉ lặng lẽ ngồi trên ghế sofa cùng Tachyon-san. Tôi vô cùng yêu thích khoảng thời gian này. Thi thoảng Tachyon-san cũng bận rộn, ăn xong là lại chui tọt vào phòng làm việc, nhưng tối nay xem ra cậu ấy có thể ở bên tôi.</p>
+<p class="dialogue">「Trời vẫn còn mưa nhỉ.」</p>
+<p class="dialogue">「Ừ nhỉ…… nghe bảo mưa sẽ kéo dài đến tận ngày mai đấy.」</p>
+<p>Nghe tiếng mưa rơi, tôi cảm thấy tâm trí mình như dịu lại dần. Khi tôi chia sẻ điều đó với Tachyon-san, cậu ấy liền dạy cho tôi một khái niệm nghe khá lạ tai: thứ đó gọi là dao động 1/f.</p>
+<p class="dialogue">「Trong bài báo khoa học tôi đọc hôm trước có chỉ ra rằng đặc tính tần số của tiếng mưa tương ứng với dao động 1/f. Nói một cách đơn giản, dao động 1/f là một nhịp điệu mang lại cảm giác dễ chịu. Nó đưa não bộ về trạng thái sóng alpha, tạo nên cảm giác thư giãn. Từ lâu các nghiên cứu đã phát hiện ra nhịp sinh học của cơ thể sống về cơ bản đều mang dao động 1/f, mà tiếng sóng biển, tiếng gió hay tiếng chim hót cũng tương tự như thế. Cả Uma Musume chúng ta cũng vậy thôi. Thế nên việc nghe tiếng mưa thấy lòng bình yên hoàn toàn có nguyên lý khoa học cả đấy. Với lại……」</p>
+<p>Điểm tuyệt vời ở Tachyon-san là hễ tôi khơi ra chuyện gì, gần như chắc chắn cậu ấy sẽ bắt đầu kể về những nghiên cứu xoay quanh chuyện đó. Có những lúc rất thú vị, mà thật lòng thì cũng có lúc tôi chẳng mấy hứng thú, nhưng chỉ riêng việc ngắm nhìn và lắng nghe Tachyon-san say sưa nói chuyện thôi đã đủ vui rồi. Nhìn cậu ấy hào hứng kể hết chuyện này đến chuyện kia cho mình nghe, tôi lại bất giác nghĩ: ôi sao mà đáng yêu, sao mà dễ thương đến thế. Lý do tôi bị cậu ấy thu hút có khá nhiều, nhưng có lẽ một trong số đó chính là nằm ở điểm này.</p>
+<p>Dần dà câu chuyện ngày càng hăng say và trở nên hóc búa hơn, nên tôi chỉ nghe nửa tai rồi hướng tâm trí về tiếng mưa. Len lỏi qua màn âm thanh rào rào không dứt là tiếng mưa gõ lộp bộp lên mái nhà, rồi tiếng nước từ mái nhỏ xuống ban công, bắn lên tách tách. Cùng gọi chung là “tiếng mưa”, nhưng hóa ra lại có biết bao giai điệu đang ngân vang. Giá cứ được lặng lẽ tận hưởng tiếng mưa thế này mãi…… Đang miên man nghĩ như vậy thì,</p>
+<p class="dialogue">「Chính giọng nói thì thầm ở tầm cỡ như thế này…… lại là âm thanh nghe rõ và đẹp nhất đấy.」</p>
+<p>Một cảm giác rờn rợn chạy dọc sống lưng, đuôi tôi dựng đứng cả lên. Theo phản xạ, tôi vội đưa tay bịt chặt miệng Tachyon-san lại.</p>
+<p class="dialogue">「Phà phê~, phà~ phê~」</p>
+<p>Thấy cậu ấy ú ớ gọi tên mình, tôi đành tạm thời thả ra. Hóa ra chẳng biết từ lúc nào câu chuyện đã chuyển sang chủ đề cách nghe giọng nói rồi. Không chịu nghe kỹ quả nhiên bị phản tác dụng ngay.</p>
+<p class="dialogue">「Cafe vẫn nhạy cảm với giọng thì thầm y như ngày nào nhỉ, dễ thương lắm đấy.」</p>
+<p class="dialogue">「A-Ai bị làm như thế mà chẳng giật mình cơ chứ……!」</p>
+<p class="dialogue">「Chà, xin lỗi, xin lỗi nhé. Thấy tâm trí cậu cứ trôi tuột ra ngoài trời mưa nên tôi định bày trò chọc ghẹo chút thôi mà.」</p>
+<p class="dialogue">「Lát nữa cậu cứ chờ đấy……!」</p>
+<p>Trước khi đi ngủ, tôi nhất định phải trả đũa lại một vố mới được. Thi thoảng cũng phải cho cậu ấy nếm mùi một chút chứ.</p>
+<p>Tạm gác chuyện đó sang một bên, tôi đứng dậy định đi pha chút cà phê vì lúc này uống là hợp nhất.</p>
+<p>Tôi pha trà đen cho Tachyon-san, còn mình thì nhâm nhi cà phê, lặng lẽ ngắm mưa rơi. Khi tôi hỏi “Tachyon-san có thấy vui không?”, cậu ấy đáp tỉnh bơ rằng “Được thảnh thơi ngồi bên cạnh cậu thế này thì tất nhiên là vui rồi”.</p>
+<p>Nghĩ lại thì ngày xưa tôi hơi ngại trời mưa. Tuy vẫn đỡ hơn những ngày nắng gắt chói chang oi ả, nhưng khi những đám mây màu chì sà xuống nặng trĩu, những tồn tại không phải con người lại trở nên phấn khích hơn hẳn. Thấy “Người Bạn” vui vẻ thì tôi cũng mừng, nhưng nhiều khi lại kéo theo cả những thứ chẳng hay ho gì, khiến tôi khổ sở vì đau đầu và khó thở suốt.</p>
+<p>Thế nhưng, bây giờ đã khác rồi. Chẳng biết có phải do thể chất tôi đã cải thiện hơn trước hay không, mà những hiện tượng tâm linh nặng nề như thế cũng không còn xảy ra nữa. Quan trọng hơn cả, nhờ có Tachyon-san ở bên, ngay cả những đêm mưa cũng chẳng còn khiến tôi thấy u ám nữa.</p>
+<p>Tôi khẽ nắm lấy bàn tay của Tachyon-san.</p>
+<p class="dialogue">「Ừm, có chuyện gì thế?」</p>
+<p>Cái kiểu ngay lúc này mà vẫn hỏi lý do, quả thật vẫn y nguyên như xưa chẳng đổi.</p>
+<p class="dialogue">「Không có gì đâu ạ, chỉ là tự dưng…… tôi muốn làm thế này thôi.」</p>
+<p class="dialogue">「Vậy sao……」</p>
+<p>Giọng cậu ấy thật êm dịu. Tachyon-san cứ để yên cho tôi nắm tay mình. Bàn tay cậu ấy thật ấm áp. Tôi ước gì cứ được ở mãi như thế này.</p>
+<p>Bức màn đêm và tấm rèm mưa ngăn cách chúng tôi khỏi thế giới bên ngoài. Ngả mình trên chiếc sofa, chỉ có hai người với nhau. Tĩnh lặng đến mức như thể nghe thấy cả hơi thở của đối phương, thế nhưng lại chẳng hề đáng sợ chút nào.</p>
+<p>Tiếng nhạc báo hiệu bồn tắm đã xả đủ nước ấm vang lên. Tôi và Tachyon-san nhìn nhau khẽ trao ánh mắt, rồi cùng đứng dậy. Thường ngày luôn là một người vào trước rồi lát sau mới gọi người kia, nhưng hôm nay tôi lại muốn vào cùng nhau ngay từ đầu. Xem chừng Tachyon-san cũng nghĩ giống vậy.</p>
+<p>Chắc hẳn là tại chúng tôi đã lắng nghe lời thì thầm ngọt ngào của cơn mưa ngoài khung cửa sổ đang khẽ khàng thủ thỉ mất rồi.</p>
+</section>
+    </article>
+    <div class="end-ornament" aria-hidden="true">· · ✦ · ·</div>
+    <footer class="colophon">
+      <div><strong>雨のささやき</strong> · raindrop</div>
+      <div class="note">Nguyên tác đăng tải trên <a href="https://www.pixiv.net/novel/show.php?id=27859173" target="_blank" rel="noopener noreferrer">Pixiv (#27859173)</a> · Fandom: Uma Musume Pretty Derby (Agnes Tachyon × Manhattan Cafe).</div>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      const fontDec = document.getElementById('fontDec');
+      const fontInc = document.getElementById('fontInc');
+      const progressBar = document.getElementById('progressBar');
+      let fontSize = 18;
+      function updateFont(delta) { fontSize = Math.min(24, Math.max(14, fontSize + delta)); root.style.setProperty('--font-size', fontSize + 'px'); }
+      fontDec.addEventListener('click', () => updateFont(-1));
+      fontInc.addEventListener('click', () => updateFont(1));
+      themeBtn.addEventListener('click', () => {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        if (isDark) { root.removeAttribute('data-theme'); themeBtn.textContent = 'Đêm'; }
+        else { root.setAttribute('data-theme', 'dark'); themeBtn.textContent = 'Sáng'; }
+      });
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

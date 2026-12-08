@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="vi" data-vibe="sunset-paws">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Temari Thuộc Phe Chó Hay Phe Mèo? — 梅樹雨雲</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer: #f5efe9;
+      --bg-paper: #fdfcf8;
+      --ink: #241f1c;
+      --ink-soft: #483d37;
+      --muted: #7c6d66;
+      --accent: #b85c38;
+      --accent-sky: #3e628f;
+      --accent-soft: rgba(184, 92, 56, 0.08);
+      --border: #e6dcd4;
+      --shadow: 0 18px 50px rgba(42, 26, 18, 0.08);
+      --font-size: 17px;
+    }
+
+    html[data-theme="dark"] {
+      --bg-outer: #110e0d;
+      --bg-paper: #1a1514;
+      --ink: #ece6e1;
+      --ink-soft: #c7bdb5;
+      --muted: #93867e;
+      --accent: #df8864;
+      --accent-sky: #7da5d9;
+      --accent-soft: rgba(223, 136, 100, 0.11);
+      --border: #2e2522;
+      --shadow: 0 22px 60px rgba(0, 0, 0, 0.58);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 48px 16px 88px;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(184, 92, 56, 0.07), transparent 44%),
+        radial-gradient(circle at 82% 88%, rgba(62, 98, 143, 0.07), transparent 46%),
+        var(--bg-outer);
+      color: var(--ink);
+      font-family: "Noto Serif", "Shippori Mincho", Georgia, serif;
+      font-size: var(--font-size);
+      line-height: 1.92;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-sky));
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    .controls {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(32, 18, 12, 0.12);
+      z-index: 90;
+      font-family: "Cormorant Garamond", "Noto Serif", serif;
+    }
+
+    .controls button {
+      background: transparent;
+      border: none;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .controls button:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .controls .sep {
+      width: 1px;
+      height: 14px;
+      background: var(--border);
+    }
+
+    .book-sheet {
+      position: relative;
+      max-width: 710px;
+      margin: 0 auto;
+      padding: 64px 58px 56px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      box-shadow: var(--shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .book-sheet::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--accent-sky), transparent);
+      border-radius: 4px 4px 0 0;
+    }
+
+    header.book-header {
+      text-align: center;
+      padding-bottom: 32px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ornament-top {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+      color: var(--accent);
+      opacity: 0.88;
+    }
+
+    .jp-title {
+      font-family: "Shippori Mincho", "Cormorant Garamond", serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    h1.vi-title {
+      font-family: "Cormorant Garamond", "Noto Serif", serif;
+      font-size: 2.08rem;
+      font-weight: 600;
+      line-height: 1.28;
+      margin: 0 0 14px;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+
+    .meta-line {
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .meta-line .dot {
+      margin: 0 9px;
+      color: var(--accent-sky);
+    }
+
+    aside.author-note {
+      margin: 0 0 36px;
+      padding: 18px 24px;
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 4px 4px 0;
+      font-size: 0.91em;
+      line-height: 1.78;
+      color: var(--ink-soft);
+    }
+
+    aside.author-note p {
+      margin: 0 0 0.5em;
+      text-indent: 0;
+    }
+
+    aside.author-note p:last-child {
+      margin-bottom: 0;
+    }
+
+    aside.author-note strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    article.story p {
+      margin: 0 0 1.08em;
+      text-indent: 1.8em;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    article.story p.opening {
+      text-indent: 0;
+    }
+
+    article.story p.opening::first-letter {
+      float: left;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 3.3em;
+      line-height: 0.86;
+      padding: 4px 10px 0 0;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    article.story p.dialogue {
+      text-indent: 0;
+      padding-left: 0.2em;
+    }
+
+    .end-ornament {
+      margin: 44px auto 12px;
+      text-align: center;
+      color: var(--accent);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.35em;
+    }
+
+    footer.colophon {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    footer.colophon a {
+      color: var(--accent-sky);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    footer.colophon a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .author-nav {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 0.87rem;
+    }
+
+    .author-nav .current {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 20px 10px 64px; }
+      .book-sheet { padding: 42px 22px 36px; }
+      h1.vi-title { font-size: 1.65rem; }
+      .controls { top: 10px; right: 10px; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; color: #000; }
+      .controls, .progress-bar { display: none !important; }
+      .book-sheet { box-shadow: none; border: none; max-width: none; padding: 20mm; }
+      .book-sheet::before { display: none; }
+      aside.author-note { background: #f6f6f6; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <nav class="controls" aria-label="Tùy chỉnh hiển thị">
+    <button type="button" id="fontDec" title="Thu nhỏ chữ">A−</button>
+    <button type="button" id="fontInc" title="Phóng to chữ">A+</button>
+    <span class="sep"></span>
+    <button type="button" id="themeToggle" title="Chuyển chế độ sáng/tối">Đêm</button>
+  </nav>
+
+  <main class="book-sheet">
+    <header class="book-header">
+      <div class="ornament-top" aria-hidden="true">
+        <svg width="88" height="30" viewBox="0 0 88 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 22 H78" stroke="var(--accent-sky)" stroke-width="0.9" opacity="0.5"/>
+          <path d="M31 20 L34 8 L41 15 L47 15 L54 8 L57 20" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="44" cy="18" r="2" fill="var(--accent-sky)"/>
+        </svg>
+      </div>
+      <div class="jp-title">手毬は犬派？猫派？</div>
+      <h1 class="vi-title">Temari Thuộc Phe Chó Hay Phe Mèo?</h1>
+      <div class="meta-line">
+        Nguyên tác: 梅樹雨雲<span class="dot">·</span>Gakuen Idolmaster<span class="dot">·</span>Ume &amp; Hiro × Temari
+      </div>
+    </header>
+
+    <aside class="author-note">
+      <p><strong>Lời tác giả:</strong></p>
+      <p>Câu chuyện kể về bé Temari luôn tự nhận bản thân là kẻ bị mọi người ghét bỏ, nhưng thực chất lại được tất cả yêu thương cưng chiều hết mực đại loại thế. Dù tác phẩm có lấy cảm hứng dựa trên commu Thẻ Hỗ Trợ <em>『Tìm Thấy Rồi Nhé.』</em> (đoạn Hiro và Temari cùng nhau đi tìm mèo) với <em>『Nụ Cười Tỏa Nắng, Song Hoa Nở Rộ』</em> (đoạn Ume và Temari chơi đùa cùng cún con), nhưng các bạn chưa xem qua chắc vẫn đọc hiểu ngon lành chẳng gặp trở ngại gì đâu.</p>
+    </aside>
+
+    <article class="story">
+      <p class="opening">Phòng học nhuộm rực sắc đỏ ráng chiều. Buổi sinh hoạt cuối ngày vừa khép lại, đám bạn cùng lớp nhốn nháo rôm rả tỏa về ngả đường riêng của mỗi đứa.</p>
+      <p>Lại còn loáng thoáng nghe thấy tiếng rủ rê nhau đi hát karaoke với ra tiệm trò chơi điện tử nữa chứ — đúng là lũ người vô lo vô nghĩ.</p>
+      <p>Rõ ràng đã cất công thi đỗ vào Học viện Hatsuboshi đầy đủ trang thiết bị tối tân để trở thành thần tượng thế này rồi, vậy mà tan học xong lại chẳng chịu đi tập luyện, chẳng lẽ chúng không thấy lãng phí lắm hay sao?</p>
+      <p>Đương nhiên tôi hiểu thừa đâu phải ai bước chân vào ngôi trường này cũng mang tham vọng trở thành thần tượng đỉnh cao. Bởi thế nên mỗi người cứ tận hưởng đời sống học đường sao cho xứng với mục tiêu của riêng mình là được rồi…… dẫu hiểu thế thật nhưng mà.</p>
+      <p>Cứ nhìn vào những thứ lấp lánh rực rỡ vô tư nhường ấy, thi thoảng sự chói chang đó lại suýt chút nữa làm tôi lạc mất phương hướng. Con đường đơn độc tôi đang chạy tới vị trí thần tượng hàng đầu cứ thế lung lay chao đảo, khiến cái tôi nhút nhát vẫn giấu kín tận sâu trong tim chực chùng bước dừng chân lại.</p>
+      <p>Ngày trước khi còn hoạt động chung nhóm, chưa từng bao giờ tôi rơi vào trạng thái ấy. Chính bản thân tôi khi đó tỏa sáng rạng ngời, lao thẳng về phía vầng thái dương mục tiêu chẳng chút chần chừ. Thế nhưng hào quang đó vốn dĩ là nhờ có Misuzu và Rinha ở bên cạnh; tôi tự ý thức rõ ràng rằng bản thân mình của hiện tại sau khi giải tán nhóm chẳng còn chút ánh sáng rực rỡ nào như thuở xưa nữa.</p>
+      <p>Chẳng những thế, sau bao xích mích rắc rối từ hồi sơ trung mà bị bạn bè xung quanh xa lánh ghét bỏ, đôi lúc tôi cũng bất an tự hỏi liệu với bộ dạng thế này mình có trụ nổi với nghề thần tượng hay không — nhưng dù vậy, thà tiếp tục tiến bước hướng về tương lai còn hơn quay đầu trở lại làm cái con người cũ đáng ghét của ngày xưa. Dẫu cho trên con đường đó tôi có vô tình làm ai tổn thương rồi bị người ta căm ghét đi chăng nữa.</p>
+      <p>Bởi thế nên hôm nay cũng vậy, tôi vẫn bước chân hướng về phòng tập sau giờ tan trường. Dẫu chỉ nhích thêm được một bước nhỏ nối tới tương lai mình hằng mong ước, để hát lên những khúc ca chỉ có một mình tôi.</p>
+      <p>──Đang lúc vừa sải bước dọc hành lang vừa tự củng cố quyết tâm trong lòng như thế, từ phía sau bỗng vang lên tiếng bước chân chạy lộp cộp vội vã. Cứ đinh ninh đó lại là âm thanh chẳng liên quan gì tới mình nên tôi chẳng buồn để tâm; nào ngờ tiếng bước chân ấy không hề chạy sượt qua ngang hông mà càng lúc càng dồn thẳng sát ngay sau lưng, khiến tôi giật mình hoảng sợ vội quay phắt người lại.</p>
+      <p class="dialogue">“Temari-chaaaan!!”</p>
+      <p class="dialogue">“Kyaaaa?!”</p>
+      <p>Trước bóng người lao thẳng tới với đà tốc độ chẳng hề suy giảm, tôi cuống cuồng bật bước nhảy lùi né tránh ── nhưng né không kịp hết, cứ thế bị đối phương ôm chầm gọn lỏn chìm nghỉm trong cảm giác ấm áp mềm mại.</p>
+      <p class="dialogue">“Hì hì, bắt được cậuuu rồiii nhaaa!”</p>
+      <p class="dialogue">“Khoan đã……! Ume, tự dưng cậu giở trò quái gì thế hả?!”</p>
+      <p>Chẳng kịp hiểu mô tê gì trước biến cố bất ngờ từ trên trời rơi xuống, tôi gắt gỏng cằn nhằn cô nàng vừa nhào tới ôm cứng lấy mình — chính là Ume.</p>
+      <p>Cú húc vai kinh hồn mà bình thường Saki vẫn hứng chịu suốt ấy mà; trông bên ngoài Saki lần nào cũng đón gọn trực diện ngon ơ như chuyện hiển nhiên thật đấy, nhưng đứng từ ngoài nhìn vào là biết thừa cậu ta phải gồng sức cố nhịn đau dữ lắm rồi. Tuy thể hình của tôi có nhỉnh hơn Saki một tẹo đi nữa, song ăn trọn cú đánh úp bất ngờ kiểu này thì kiểu gì cũng tan xương nát thịt cho xem. Tới mức tôi còn muốn tự vỗ tay khen ngợi bản thân vì đã kịp nhảy lùi lại giảm bớt lực va chạm vừa nãy nữa là đằng khác.</p>
+      <p class="dialogue">“Hihi~. Tại tớ ngửi thấy mùi của Temari-chan bay tới từ hướng này nên mới chạy vọt lại đây đấy chứ?”</p>
+      <p class="dialogue">“Cái lý do đó hoàn toàn chẳng giải thích cho hành động lao vào ôm chầm lấy người ta chút nào hết á!? Mà mùi hương cái gì chứ, chẳng lẽ mùi cơ thể của tôi nồng nặc tới mức đó luôn à……?!”</p>
+      <p class="dialogue">“Không đâu nha, tớ thích mùi của Temari nhất trên đời luôn đấy? Khịt khịt, mùi của nắng ấm ban mai — à không, họ Tsukimura nên phải là mùi của ánh trăng mới đúng nhỉ?”</p>
+      <p class="dialogue">“Này, đừng có vừa ôm chặt dính lấy người ta vừa hít lấy hít để như thế chứ……!”</p>
+      <p>Tôi dốc sức đẩy vai cô nàng Ume đang phì phò khụt khịt mũi thản nhiên buông ra mấy câu xấu hổ muốn chết kia để tách ra. Thế nhưng hòng thắng nổi về mặt thể lực trước sức mạnh quái vật đứng hàng đầu chẳng chỉ trong khối năm nhất mà còn khắp cả học viện như Ume quả thực là chuyện bất khả thi.</p>
+      <p class="dialogue">“Ơ kìa~? Xung quanh đây có ma nào đâu mà, ôm chút xíu thì có sao đâu nào?”</p>
+      <p class="dialogue">“Có sao rất lớn là đằng khác! Dạng cảnh tượng này mà bị ai bắt gặp là thế nào cũng bùng nổ tin đồn kỳ quặc cho xem……”</p>
+      <p class="dialogue">“Ra vậy, Temari-chan đang lo lắng chuyện vướng phải bê bối đấy à! Ý thức chuyên nghiệp với tư cách thần tượng cao ngút trời như thế đúng là ngầu bá cháy luôn nha~!”</p>
+      <p>Scandal cái đầu cậu ấy, tôi đâu có nói chuyện đao to búa lớn tới mức đó đâu cơ chứ……. Cơ mà thấy cậu ta tự suy diễn rồi tự giác chịu nới lỏng buông người ra thì thôi cũng tạm ổn vậy. Không hề có chuyện tôi thấy hơi tiếc nuối chút cảm giác mềm mại đầy đặn của cơ thể Ume vừa biến mất đâu nhé…… tuyệt đối không đời nào có chuyện đó đâu nha!!</p>
+      <p>Thôi bỏ qua chuyện đó sang một bên, tôi ngẩng lên nhìn thẳng mặt Ume. Ngay lập tức đập vào mắt tôi là một món đồ cực kỳ kỳ quặc. Chẳng hiểu vì cớ gì mà trên đầu Ume lại đang đeo một chiếc bờm cài tai chó. ……Ủa thật sự là cái quái gì vậy? Đúng là bình thường Ume cũng sở hữu nét dễ thương quấn người chẳng khác gì một chú chó cỡ lớn thật đấy, nhưng chẳng lẽ nào……</p>
+      <p class="dialogue">“Ume này, cái thứ trên đầu cậu là gì thế? Đừng bảo cậu định theo đuổi hình tượng thần tượng hệ cún con đấy nhé?”</p>
+      <p class="dialogue">“Thần tượng hệ cún con? Cậu đang nói chuyện gì—— Á á á! Tớ quên khuấy mất là mình vẫn đang đeo nó trên đầu luôn đó!!”</p>
+      <p>Đưa hai tay ôm giữ lấy cặp tai chó giả trên đỉnh đầu, Ume la toáng lên. Đeo nguyên một thứ nổi bật đập vào mắt thế kia trên đầu mà lại quên biến mất tiêu cho được, đúng là một đứa kỳ quặc hết thuốc chữa.</p>
+      <p class="dialogue">“Lộ sạch hết vẻ ngốc nghếch ra rồi đấy. Không biết cậu đeo vì mục đích gì nhưng nhìn xấu hổ chết đi được, mau tháo phăng xuống ngay đi.”</p>
+      <p class="dialogue">“K-không phải đâu mà! Cái này là tớ đeo để khoe cho Temari-chan xem đấy chứ, thấy thế nào hả?!”</p>
+      <p class="dialogue">“Đeo để cho tôi xem á? Hỏi thấy thế nào là sao chứ, tôi hoàn toàn chẳng hiểu đầu cua tai nheo câu chuyện ra sao hết…… trơn ấy.”</p>
+      <p>Đang lúc hướng đôi mắt lạnh nhạt chỉ toàn dấu chấm hỏi nhìn sang Ume, ánh mắt tôi liền chạm thẳng vào cái liếc ngước nhìn lên từ phía dưới của cậu ta. Chẳng biết có phải do thái độ lạnh lùng của tôi làm tủi thân hay không mà đôi mắt Ume thoáng ươn ướt long lanh, khơi gợi lên trong lòng người ta thứ bản năng che chở hệt như trước một chú cún con bị bỏ rơi ngoài đường.</p>
+      <p class="dialogue">“……Thì cũng, coi như khá hợp với cậu đấy? Bản thân Ume vốn dĩ tính tình cũng giống cún sẵn rồi mà.”</p>
+      <p>Không chắc đây có phải những lời Ume đang mong chờ được nghe hay không, nhưng ít nhất tôi cũng đã khen được một câu vô thưởng vô phạt an toàn rồi. Vừa nghe dứt lời, cả gương mặt Ume bỗng bừng sáng rực rỡ như hoa nở.</p>
+      <p class="dialogue">“Thật thế á?! Vậy thì, cậu có thích tớ không?”</p>
+      <p class="dialogue">“Hả?!”</p>
+      <p class="dialogue">“Á chết, tớ lỡ miệng nói nhầm! K-không phải hỏi có thích tớ đâu, ý tớ là cậu có thích loài chó không ấy?!”</p>
+      <p>Ume mặt mũi đỏ bừng lúng túng cuống cuồng sửa lại lời vừa thốt ra.</p>
+      <p>H-hết cả hồn……. Không đời nào tôi ngờ có ngày lại bị chính chủ hỏi thẳng mặt một câu đường đột xem tôi có thích Ume hay không chứ. Huống hồ đáp án đầu tiên xẹt ngang trong đầu tôi lúc ấy lại đúng ngay chữ “thích” mới chết chứ……. Dĩ nhiên vì tôi đâu có ghét Ume nên xét theo hướng nghiêng về vế thích cũng chẳng sai tí nào thật, cơ mà tôi tuyệt đối chẳng phải loại người có thể nhẹ tênh thốt ra mấy lời nhường ấy trước mặt người ta đâu.</p>
+      <p class="dialogue">“Chẳng hề ghét đâu nhé, loài chó ấy. ……Mà trả lời câu hỏi đó rốt cuộc mang ý nghĩa gì cơ chứ? Việc tôi thích chó hay ghét chó đâu có hệ trọng gì đâu nhỉ.”</p>
+      <p class="dialogue">“Hệ trọng cực kỳ luôn ấy chứ! Nhìn xem này, ngay tại đây đang có sẵn một chú cún cực kỳ thích Temari-chan nhé! Cậu cứ thoải mái xoa đầu bao nhiêu tùy thích luôn gâu!”</p>
+      <p class="dialogue">“Hả, hả……?”</p>
+      <p>Ume vừa luyên thuyên nói mấy câu kỳ quặc vừa chìa hẳn đỉnh đầu hướng thẳng về phía trước mặt tôi. Tôi mới chỉ bảo không ghét thôi chứ đã thốt ra câu “rất thích” hồi nào đâu cơ chứ. Vả lại dẫu bảo giống cún thật nhưng nhìn từ góc độ nào đi nữa thì Ume rành rành vẫn là Ume chứ có phải con chó thật đâu.</p>
+      <p>Không hề đuổi cắn sủa ầm ĩ lung tung, cũng chẳng hề sợ hãi dè chừng lánh xa tôi chút nào, lúc nào cũng tràn đầy duyên dáng đáng yêu quấn quýt.</p>
+      <p>Nói một cách thật lòng nhất thì…………………… đúng thế, Ume dễ thương thật đấy.</p>
+      <p>Tôi bất giác nhớ lại lần trước khi cùng Ume chơi đùa với chú cún con ngoài công viên. Hồi đó vừa nghe cậu ta nói mấy chuyện kiểu muốn được chạm vào người nọ kia là tôi đã mất bình tĩnh chạy trốn thẳng cẳng mất……</p>
+      <p>Không, kể cả bây giờ thì sao chứ? Tuyệt đối không phải tự dưng tôi chủ động muốn sờ mó hay có ý đồ gì đen tối đâu nhé? Chẳng qua chỉ đơn thuần là chút tò mò trong sáng thuần túy thôi. Rằng nếu bây giờ mình thử dồn tình cảm dịu dàng xoa đầu Ume giống hệt chú cún hôm nọ thì sẽ ra sao, và cậu ta sẽ bày ra phản ứng thế nào đây?</p>
+      <p class="dialogue">“Temari-chan ơi? Cậu không định xoa đầu cho tớ à……?”</p>
+      <p class="dialogue">“Khự, đừng có nhìn tôi bằng cái ánh mắt cún con tội nghiệp đó nữa mà……”</p>
+      <p>Chắc vì thấy tôi đứng bất động mãi chẳng nhúc nhích nên Ume liền ngước đôi mắt ỉu xìu buồn bã nhìn sang. Chiếc cân trong lòng vốn đang nghiêng sẵn về phía muốn đưa tay ra xoa liền lập tức trĩu nặng xuống trước biểu cảm ấy.</p>
+      <p>Tôi dốc sức kìm chặt bàn tay chỉ chực vươn ra của mình lại. Đảo mắt quan sát xung quanh một lượt, xem chừng hoàn toàn chẳng có bóng người nào hết.</p>
+      <p>Hướng tầm mắt quay trở lại đỉnh đầu của Ume, tôi cắn răng hạ quyết tâm.</p>
+      <p class="dialogue">“…………Thật tình hết cách với cậu luôn đấy. Đã nài nỉ tới mức đó rồi thì tôi miễn cưỡng xoa đầu cho một chút vậy.”</p>
+      <p class="dialogue">“Thật luôn á?! Tuyệt quá đi mất———!! Vậy xin nhờ cậu cả đấy nhé!”</p>
+      <p>Bộ dạng ủ rũ buồn thiu ban nãy bỗng tan biến như một lời nói dối, gương mặt Ume tức thì bừng nở nụ cười rạng rỡ đúng chuẩn thương hiệu thường ngày.</p>
+      <p>Cậu ta khao khát được chính tay tôi xoa đầu tới nhường ấy cơ à. Dẫu chẳng rõ nguyên cớ đằng sau là gì, nhưng được người ta mong mỏi nồng nhiệt tới thế tự dưng lại chẳng thấy khó chịu chút nào cả.</p>
+      <p>Tôi rụt rè vươn bàn tay ra, nhẹ nhàng chạm khẽ lên đỉnh đầu Ume. Cảm giác mềm mịn êm ái tựa bông xốp truyền thẳng vào lòng bàn tay. Ngẫm lại mới thấy trước nay tôi hầu như chẳng mấy khi chạm vào mái tóc của người khác bao giờ. Vừa tận hưởng cảm giác lạ lẫm đầy kỳ diệu nơi đầu ngón tay chưa từng biết tới, tôi vừa chậm rãi vuốt nhẹ xuôi theo mái tóc.</p>
+      <p>Chắc tại bị ấn tượng về hình ảnh phóng khoáng năng động của Ume đánh lừa nên tôi cứ ngỡ tóc cậu ta hẳn phải cứng xơ lắm chứ; nào ngờ chạm vào thực tế lại suôn mượt nhẹ tay dễ chải đến bất ngờ, đúng là một sự tương phản ngoài sức tưởng tượng.</p>
+      <p class="dialogue">“Phù a~……”</p>
+      <p class="dialogue">“Cái âm thanh kỳ cục gì vừa phát ra thế hả……”</p>
+      <p class="dialogue">“Tại sướng rơn cả người lên ấy mà, hì hì hì……”</p>
+      <p>Mới chỉ vuốt nhẹ có vài cái thôi mà Ume đã bật ra chất giọng mềm nhũn như sắp tan chảy đến nơi rồi.</p>
+      <p>Nghe thấy âm thanh ấy ngay cả tôi cũng bất giác thấy nhồn nhột rộn ràng trong lòng, thành ra cứ thế tiếp tục khẽ khàng vuốt ve mãi không dứt tay.</p>
+      <p class="dialogue">“Thêm nữa, xoa nữa đi mà~”</p>
+      <p class="dialogue">“V-vẫn chưa đủ cơ à? Đúng là trơ trẽn hết chỗ nói mà……”</p>
+      <p>Ume dúi dụi đỉnh đầu vào sát lòng bàn tay tôi như đang đòi hỏi thêm nữa. Bất đắc dĩ tôi đành hơi dùng thêm chút lực ấn giữ lấy đầu cậu ta. Hệ quả đương nhiên là mái tóc chỉnh tề bị xoa rối bung tơi bời xù cả lên.</p>
+      <p class="dialogue">“Hì hì~, phê quá xá luôn~”</p>
+      <p class="dialogue">“Thế à. Tóc tai cậu giờ bù xù thảm hại hết cả rồi kia kìa.”</p>
+      <p class="dialogue">“Tan học rồi nên vô tư đi! Cậu muốn vò rối xù xì hơn nữa cũng thoải mái luôn ấy!”</p>
+      <p class="dialogue">“Thế thì đâu còn gọi là xoa đầu nữa đâu cơ chứ……”</p>
+      <p>Tôi đâu có ý định vò cho đầu tóc Ume rối tung nát bét làm gì. Dẫu sao kiểu tóc bình thường vốn vẫn cực kỳ hợp với dáng vẻ của Ume mà.</p>
+      <p>Nhắc mới nhớ, cái kiểu tóc xinh xắn này chắc hẳn sáng nào cũng do chính tay Saki tỉ mỉ buộc cho đây nhỉ? Chắc chắn trăm phần trăm rồi, Saki bình thường vẫn luôn cưng chiều Ume quá trời quá đất cơ mà. Dẫu ngày thường lúc nào tôi cũng va chạm khắc khẩu với Saki suốt, nhưng riêng cái gu thẩm mỹ làm tóc này của cậu ta thì kể ra khen một câu cũng chẳng hổ thẹn chút nào.</p>
+      <p>Bởi thế, tôi hết sức cẩn thận vuốt ve thật nhẹ nhàng xuôi theo nếp tóc để cố gắng không làm hỏng mất dáng tóc vốn có. Kỳ lạ thay, cứ giữ nhịp điệu như vậy thì sâu trong trái tim tôi cũng nhen lên một cảm giác bình yên dịu êm đến lạ. Làn sóng dịu dàng trào dâng ngập tràn khiến tôi chỉ muốn cảm nhận hơi ấm từ Ume nhiều hơn nữa — một khoảng thời gian quý giá khôn cùng cứ thế chậm rãi trôi qua.</p>
+      <p>Tôi hiểu vì sao Saki lại chiều chuộng Ume đến thế rồi. Cứ hễ nhận được chút thiện ý nào trao tới là lập tức đón nhận bằng tất cả chân thành rồi chuyển hóa thành niềm vui sướng trọn vẹn — chắc hẳn phải gọi cậu ta là bậc thầy chuyên nghiệp trong khoản được người đời yêu quý mới xứng. Có lẽ ở Ume tồn tại những phẩm chất hoàn toàn trái ngược lại một trăm tám mươi độ so với một kẻ bị ghét bỏ như tôi.</p>
+      <p>Vừa thầm thấm thía thấu hiểu Ume sâu sắc hơn, tôi vừa liên tục vuốt nhẹ từ đỉnh đầu xuôi xuống theo chiều suôn mượt của mái tóc hết lượt này tới lượt khác. Mải mê tập trung toàn bộ tâm trí vào lòng bàn tay đến mức quên luôn cả thời gian trôi đi tự bao giờ, cho tới một khoảnh khắc tôi chợt giật mình sực tỉnh lại. Chắc chừng này cũng đủ rồi nhỉ, nghe người ta bảo loài chó mà bị vuốt ve nhiều quá mức đôi khi lại đâm ra cáu kỉnh ấy…… ơ khoan, vốn dĩ cậu ta có phải con chó thật đâu cơ chứ.</p>
+      <p>Vừa nghĩ thế toan rụt bàn tay về, bỗng nhiên cô nàng Ume suốt nãy giờ vẫn ngoan ngoãn đứng yên hưởng thụ lại bất thình lình nhúc nhích động đậy.</p>
+      <p class="dialogue">“Ume……?”</p>
+      <p><em>Bịch</em> một tiếng thật khẽ, Ume cứ thế tựa thẳng vầng trán dựa sầm vào ngực tôi. Trước sức nặng bất ngờ đổ ập xuống người, còn chưa kịp để lý trí phản ứng lại thì hai bàn tay tôi sớm đã tự động vòng ôm lấy eo Ume để đỡ gọn lấy thân hình cậu ta.</p>
+      <p class="dialogue">“Khoan đã, nặng muốn chết luôn đấy nhé……!”</p>
+      <p class="dialogue">“……Khò, khò……”</p>
+      <p class="dialogue">“Ume ơi……!? Ngủ khò mất tiêu luôn rồi hả?!”</p>
+      <p>Đôi mắt khép lại bình yên thanh thản, hơi thở đều đều nhẹ bẫng phát ra tiếng ngủ say.</p>
+      <p>Rõ ràng vừa nãy đã thấy cậu ta đột nhiên ngoan ngoãn im lìm lạ thường rồi mà. Cơ mà ai mà ngờ nổi chỉ xoa đầu chút xíu thôi vậy mà cậu ta lại ngủ gục ngay giữa lúc vẫn đang đứng thẳng thế này đâu chứ.</p>
+      <p>Ume bây giờ mỏng manh dễ ngã tới mức chỉ cần tôi buông lơi chút sức là kiểu gì cũng đổ ập xuống sàn ngay lập tức; thế nhưng cứ gồng người cố đỡ lấy cậu ta thì các phần cơ thể lại áp sát khít vào nhau, vừa mềm mại vừa hòa quyện truyền sang hơi ấm nóng bỏng. Thân nhiệt của Ume ấm áp vừa vặn thấm dần vào cơ thể vốn hay bị lạnh tay chân của tôi, mang lại cảm giác dễ chịu khoan khoái chẳng khác gì đang ôm chặt một chiếc túi sưởi khổng lồ cả──</p>
+      <p>──Không được nghĩ bậy! Gay go to rồi, phải mau chóng đánh thức cậu ta dậy mới được……. Cảnh tượng ôm ấp Ume dính sát ngay vào ngực thế này giữa hành lang mà lỡ bị ai đi ngang bắt gặp thì chết chắc luôn……!</p>
+      <p>Ấy thế nhưng cuộc đời thật quá đỗi phũ phàng; khi tôi còn chưa kịp xoay xở tìm cách thoát khỏi tình huống tiến thoái lưỡng nan kia thì khoảnh khắc định mệnh đã tới mất rồi. Tiếng bước chân lộp cộp nhẹ nhàng thanh thoát từ phía sau lưng cứ thế tiến lại mỗi lúc một gần hơn.</p>
+      <p class="dialogue">“Temari ơi, xem ra cậu đang gặp rắc rối to rồi nhỉ.”</p>
+      <p class="dialogue">“Hi-Hiro hả?! Không phải như cậu nghĩ đâu nhé!!”</p>
+      <p>Chủ nhân của tiếng bước chân kia chẳng phải ai xa lạ mà chính là Hiro. Xui xẻo thế nào mà lại để đúng một người có quen biết thân thiết với cả tôi lẫn Ume bắt gặp tại trận cơ chứ……!</p>
+      <p class="dialogue">“Tình cảm mặn nồng thắm thiết thế này kể cũng tốt lắm đấy. Cơ mà chí ít cũng nên lựa chọn địa điểm cho phù hợp một chút chứ, nhỉ.”</p>
+      <p class="dialogue">“~~~~~~~~~~~!! Không phải, đã bảo không phải thế mà!! Chuyện này hoàn toàn có nguyên do sâu xa đàng hoàng đấy nhé……!”</p>
+      <p>Cả khuôn mặt tôi nóng bừng bốc hỏa lên dữ dội vì ngượng chín cả người. Rất muốn mở miệng giải thích phân trần cho ra ngô ra khoai, nhưng đầu óc rối tung mù mịt chẳng biết phải bắt đầu gỡ rối từ đầu đuôi chỗ nào nữa.</p>
+      <p>Khóe mắt nóng ran chực trào ra nước mắt tới nơi vì uất ức. Vậy mà trước bộ dạng luống cuống của tôi, Hiro vẫn giữ nguyên chất giọng bình thản điềm tĩnh lạ thường mà tiếp lời:</p>
+      <p class="dialogue">“Yên tâm đi, tớ hiểu hết rồi mà. Chẳng qua tại Ume năn nỉ đòi cậu xoa đầu giống cún con chứ gì?”</p>
+      <p class="dialogue">“!? Sao cậu lại biết tỏng chuyện đó thế hả……?”</p>
+      <p class="dialogue">“Thật ra hôm nay, tớ mới vừa tán gẫu với Ume xong đấy. Bàn luận xem rốt cuộc Temari thuộc phe chó hay phe mèo. Để kiểm chứng giả thuyết ấy bọn tớ chuẩn bị sẵn bờm tai cài đầu đi tìm Temari, ai dè Ume vừa đánh hơi thấy gì xong liền chạy biến hết tốc lực mất tiêu.”</p>
+      <p class="dialogue">“Tại sao sau lưng tôi lại lôi mấy chuyện vớ vẩn nhảm nhí thế này của tôi ra bàn tán xôn xao chứ hả?!”</p>
+      <p class="dialogue">“Hì hì. Chủ đề xoay quanh Temari dạo này đang là trào lưu nóng hổi nhất bên Lớp 2 đấy nhé. Một bên là kinh nghiệm từng cùng tớ đi tìm mèo lạc của cậu, đụng độ với bên kia là trải nghiệm cùng Ume chơi đùa với cún — cuộc tranh luận tất yếu phải bùng nổ kịch liệt thôi mà, nhỉ.”</p>
+      <p class="dialogue">“Khoan đã, bên Lớp 2 bàn tán về tôi nhiều tới mức đó luôn à?! Hèn gì dạo gần đây tôi cứ hay có cảm giác bị người ta nhìn trộm sau lưng, hóa ra đầu sỏ gây ra chuyện đó toàn bộ đều tại mấy người các cậu đấy hả!? Hí!!?”</p>
+      <p>Mải kích động trước câu chuyện quá đỗi đáng bận tâm của Hiro nên tôi bất giác lớn giọng gắt toáng lên. Thế là cô nàng Ume trong lồng ngực tôi liền cựa quậy xoay người nhúc nhích, làm tôi lỡ miệng thốt ra một tiếng kêu kỳ quái.</p>
+      <p class="dialogue">“Chị hai ơi ồn quá đi à……”</p>
+      <p class="dialogue">“Tôi không phải chị gái của cậu đâu nhé?!”</p>
+      <p class="dialogue">“Vậy thì chuyển sang làm mẹ luôn đi?”</p>
+      <p class="dialogue">“Đừng có đứng đấy nói nhảm nhí nữa, mau nghĩ cách giúp tôi lôi cậu ta dậy đi Hiro! Đứng đỡ kiểu này nặng muốn sụn cả lưng luôn rồi đấy! Lắc cỡ nào cậu ta cũng chẳng chịu tỉnh đâu này!”</p>
+      <p class="dialogue">“Trông rõ mệt nhọc vất vả nhường kia mà sao vẻ mặt cậu nhìn có vẻ cũng chẳng lấy làm phật ý chút nào thế nhỉ?”</p>
+      <p class="dialogue">“K-không hề có chuyện đó nhé! Thôi kệ đi, mau giúp tôi nhanh…… ơ khoan, cậu đang lúi húi làm cái gì thế hả?”</p>
+      <p>Rõ ràng biết thừa tôi đang cầu cứu khẩn thiết nhường kia, vậy mà Hiro vẫn ung dung thảnh thơi cúi xuống lục lọi chiếc cặp xách đeo bên người. Rồi thứ cậu ta rút ra là một chiếc bờm cài đầu na ná cái Ume đang đeo, nhưng thiết kế lại khác biệt đi một chút.</p>
+      <p>Món đồ kia, xét theo cái mạch câu chuyện vừa rồi thì chẳng lẽ……?</p>
+      <p class="dialogue">“Đeo vào xong xuôi rồi đây……. Hì hì, Mèo Hiro xuất hiện rồi đấy, nhé. Sao nào, có hợp với tớ không?”</p>
+      <p>Quả nhiên đúng boong như mình đoán mà! Ume làm chó thì dĩ nhiên Hiro phải đóng vai mèo rồi. Chẳng chỉ đeo mỗi chiếc bờm tai mèo không đâu, cậu ta còn khum hai bàn tay thành vuốt mèo đặt ngay trước vai, lại còn khẽ uốn nhẹ eo tạo dáng — ôi trời ơi, ranh ma cố tình thả thính quá mức quy định rồi đấy……</p>
+      <p class="dialogue">“M-mấy thứ đó thế nào chẳng được. Có cần thiết bắt tôi phải trả lời đâu chứ.”</p>
+      <p class="dialogue">“Cậu chịu trả lời đàng hoàng thì tớ mới ra tay giúp cho đấy, nhé.”</p>
+      <p class="dialogue">“Rành rành là đang ép người ta phải mở miệng khen cho bằng được còn gì……. Đeo thứ đó mà được khen hợp bộ mặt cậu cũng thấy vui nổi à?”</p>
+      <p class="dialogue">“Chỉ cần cậu chịu mở lời trả lời tớ là được hết, còn trả lời thế nào thì cứ thuận theo trực giác đầu tiên của Temari là ổn mà.”</p>
+      <p>Xem chừng thứ cậu ta đòi hỏi là một câu nhận xét thật lòng thẳng thắn đây mà. Thế thì giá mà tôi có thể thốt ngay ra câu “Chẳng hợp chút nào” cho xong chuyện thì khỏe biết mấy…… cơ mà ngước mắt nhìn kỹ lại một lượt, vóc dáng mảnh khảnh của Hiro kết hợp với cặp tai mèo quả thật ăn khớp đến lạ lùng. Nếu đem tấm hình tạo dáng lúc này in thành đồ lưu niệm bày bán thì chắc chắn đám người hâm mộ cuồng nhiệt của Hiro chẳng dừng lại ở mức phát cuồng nữa mà lên thẳng cơn điên loạn mất thôi — nó tôn lên một cách hoàn hảo nét mong manh phảng phất cùng vẻ tự do phóng khoáng cố hữu của Hiro.</p>
+      <p>L-làm sao bây giờ đây……. Biết thế vừa nãy thà cắn răng để cậu ta ép nói cho xong. Bây giờ mà để lộ tiếng lòng thật sự ra thì chẳng khác nào thú nhận toẹt với cậu ta rằng mình thấy “Mèo Hiro đáng yêu quá đi mất”. Chuyện ấy xấu hổ chết đi được mất thôi. Nhưng bắt bản thân mở miệng nói dối trơ trẽn cũng khó chịu muốn ói, vả lại đứng trước mặt Hiro thì có nói dối cũng bị nhìn thấu sạch sành sanh trong một nốt nhạc cho xem……</p>
+      <p>……Đang lúc mải vắt óc suy tính đắn đo đủ đường như vậy, thời hạn đếm ngược đã hết veo tự bao giờ.</p>
+      <p class="dialogue">“Thôi được rồi, để tớ đánh thức Ume dậy nhé.”</p>
+      <p class="dialogue">“Hả? Tôi còn chưa kịp trả lời câu nào mà……?”</p>
+      <p class="dialogue">“Đáp án thì viết rõ mồn một lên hết mặt cậu rồi kia kìa. ‘Mèo Hiro đáng yêu quá trời luôn’, nhỉ.”</p>
+      <p class="dialogue">“Hức!? Làm gì có chuyện đó được!! Người đời ai cũng bảo tôi lạnh lùng khó đoán chẳng bao giờ để lộ tâm tư trên mặt hết cơ mà!!”</p>
+      <p class="dialogue">“Hihihi……. Chính cái phản ứng giãy nảy đó mới là bằng chứng đanh thép nhất chứng tỏ tớ đoán trúng tim đen rồi đấy.”</p>
+      <p class="dialogue">“Hả, ơ…………”</p>
+      <p>Bị cậu ta vạch mặt xong tôi mới giật mình nhận ra. Trời ơi, hóa ra vừa rồi mình mới tự khai sạch sành sanh hết trơn luôn rồi……</p>
+      <p>Cái tính nết này của Hiro thật sự đáng sợ kinh khủng khiếp. Bất cứ suy nghĩ nào tôi cố giấu nhẹm chẳng chịu lộ ra ngoài đều bị cậu ta nhìn thấu không sót một mẩu nào hết á, ghét thật sự luôn rồi đấy……</p>
+      <p class="dialogue">“Hiro đúng là…… tính tình xấu xa cực độ luôn ấy.”</p>
+      <p class="dialogue">“Có lẽ thế thật nhỉ. Vậy Temari có ghét một đứa tính tình xấu xa như tớ không?”</p>
+      <p>Hiro hơi khom người thấp xuống, ghé sát ánh mắt nhìn xoáy thẳng vào đồng tử tôi. Nghĩ tới cảnh cậu ta cố ý bày ra hành động này dù biết tỏng cảm xúc thật của tôi là ruột gan tôi lại sôi lên sùng sục vì tức tối……</p>
+      <p class="dialogue">“……Chẳng ghét. Chính bản thân tôi tính tình cũng chẳng tốt đẹp gì cho cam. Tôi cũng tự ý thức rõ ràng mình luôn bị tất cả mọi người ghét bỏ mà.”</p>
+      <p class="dialogue">“Chuyện đó chưa chắc đâu nhé? Theo tớ thấy thì tất cả mọi người, chính vì những nét đó — à không, bao gồm cả những khía cạnh đó nữa, nên mới yêu quý Temari tới nhường ấy đấy.”</p>
+      <p class="dialogue">“Đời nào có chuyện vô lý thế. Chỉ có mỗi mình Hiro là kẻ lập dị khác người thôi.”</p>
+      <p class="dialogue">“Vậy nghĩa là cậu chịu thừa nhận việc tớ rất thích Temari rồi đúng không? Nếu thế thì tạm thời bây giờ tớ bằng lòng với kết quả này rồi đấy.”</p>
+      <p>Chẳng biết có chuyện gì mà vui sướng tới mức đó, khóe môi Hiro khẽ giãn mềm ra đầy vẻ mãn nguyện.</p>
+      <p>Ngay cả bản thân tôi cũng chưa từng vặn vẹo tiêu cực tới mức cho rằng một Hiro luôn sẵn sàng quấn lấy trò chuyện với mình bất chấp tôi có buông lời cay nghiệt ra sao lại ghét bỏ mình cả. Vả lại, trông Hiro cứ có cảm giác là kiểu người chẳng biết ghét bất kỳ ai trên đời; thành ra tôi còn nghĩ nếu để tới mức bị Hiro ghét thì chắc nhân phẩm làm người của kẻ đó coi như chấm dứt thật sự luôn rồi.</p>
+      <p>Dẫu vậy đi nữa, cả Hiro lẫn Ume đều cứ sáp lại dụi đầu vào một đứa như tôi chẳng khác gì mấy con thú cưng nhỏ, thực sự chẳng thể nào tìm nổi từ gì để miêu tả khác hơn hai chữ “lũ quái nhân”.</p>
+      <p class="dialogue">“Nào, Ume ơi. Dậy mau đi. Chọc chọc—”</p>
+      <p class="dialogue">“Kyaaa?! Nhột muốn chết— ủa khoan, sao tớ lại đang được Temari-chan ôm chặt cứng thế này?!”</p>
+      <p>Vừa bị Hiro chọc nhẹ vào hông sườn, Ume liền bật nảy người tỉnh dậy chỉ trong chớp mắt. Thế rồi ngay khi chạm mắt với tôi ở cự ly sát rạt chẳng chừa lấy một kẽ hở, cả khuôn mặt cậu ta lập tức đỏ bừng lên như quả gấc.</p>
+      <p class="dialogue">“C-cậu tự đổ ập người dựa sang phía tôi chứ bộ……. Được tôi xoa đầu có chút xíu mà lăn ra ngủ khò luôn là sao, bộ cậu chẳng có chút cảnh giác nào hết à?”</p>
+      <p class="dialogue">“Nhắc mới nhớ, đang lúc được Temari-chan xoa đầu dịu dàng thế kia……! Bàn tay vuốt ve của Temari-chan cảm giác sướng phê quá mức mất tiêu rồi sao ấy?!”</p>
+      <p class="dialogue">“Sướng tới mức ngủ gục luôn tại trận cơ mà, nhỉ. Temari ơi, tớ cũng muốn được cậu xoa đầu âu yếm giống thế nữa. Xin được chiêm ngưỡng tài nghệ của cậu.”</p>
+      <p class="dialogue">“Cái gì cơ?! Hiro-chan cũng ở đây từ lúc nào vậy hả! Dám toan tính cướp mất Temari-chan khỏi tay tớ, đồ mèo ăn trộm gian xảo này!”</p>
+      <p class="dialogue">“Phát ngôn vừa rồi của cậu đã vi phạm ‘Hiệp định Cấm Độc Chiếm Temari Của Lớp 2’ rồi đấy nhé. Temari à, bên này xin phép thu hồi Ume mang về trước nha.”</p>
+      <p class="dialogue">“Hả? Ừ, cậu cứ tự nhiên……”</p>
+      <p>Vừa nới vòng tay thả Ume ra ngoài, cậu ta liền bị Hiro tóm gọn lôi xềnh xệch tách ra khỏi người tôi.</p>
+      <p>Cuối cùng mới lấy lại được chút bình tĩnh, đầu óc tôi bỗng tràn ngập dấu chấm hỏi chẳng hiểu vừa nãy cái quái gì mới xảy ra nữa. Tự dưng lại bị cuốn vào một vở hài kịch nhảm nhí chẳng hiểu mô tê gì hết. Thôi ít ra mọi chuyện xem chừng cũng đã giải quyết ổn thỏa rồi nên kể cũng tốt, cơ mà chưa kịp bước chân vào phòng tập luyện mà đã thấy mệt bở hơi tai một cách vô nghĩa mất rồi.</p>
+      <p class="dialogue">“Xong xuôi! Vậy thì từ giờ ba đứa mình cùng nhau đi chơi đi nào!”</p>
+      <p>“Vậy thì” cái khỉ gì mới được chứ? Cô nàng Ume mới ngủ dậy mà năng lượng đã căng tràn đầy ắp kia cứ thế phán như đinh đóng cột chuyện đã chốt hạ xong xuôi.</p>
+      <p class="dialogue">“Khoan đã. Tớ vẫn chưa được Temari xoa đầu cho lấy một cái nào hết đấy nhé. Chuyện đi chơi tính sau lúc đó đi.”</p>
+      <p class="dialogue">“Không nhé, tôi sắp phải vào phòng tập ngay bây giờ đây, chẳng rảnh rỗi đâu mà đi chơi với lại xoa đầu cho cậu.”</p>
+      <p>Không thể tiếp tục hùa theo trò đùa của hai người này thêm được nữa. Bầu không khí rạng rỡ vô tư kiểu ấy đối với tôi vẫn cứ chói chang lóa mắt quá mức. ──Dẫu rằng kỳ thực tôi tuyệt chẳng hề ghét bỏ chút nào cả.</p>
+      <p class="dialogue">“Ưm ừm, vậy thì mình thi đấu thông qua tập luyện luôn đi!! Hiro-chan này, ai tập luyện đạt phong độ xuất sắc hơn sẽ được thưởng phần xoa đầu từ Temari-chan — chơi kèo thi đấu kiểu đó chịu không nào!”</p>
+      <p class="dialogue">“Hì hì……. Chẳng thấy tớ có mảy may phần thắng nào cả luôn ấy. Cơ mà cũng hay đấy, nhỉ. Tớ nhận kèo thách đấu này.”</p>
+      <p class="dialogue">“Hả, đừng nói hai cậu định lẽo đẽo bám theo tôi vào tận phòng tập thật đấy nhé?”</p>
+      <p class="dialogue">““Không được sao?””</p>
+      <p class="dialogue">“……Tùy mấy người, muốn làm gì thì làm.”</p>
+      <p>Chẳng hiểu vì sao tự dưng bản thân mình lại bị đem ra làm phần thưởng cuộc thi đấu một cách vô lý nhường kia, nhưng nếu họ thật lòng muốn chăm chỉ tập luyện dưới bất kỳ hình thức nào thì tôi cũng chẳng có quyền gì ngăn cấm cả.</p>
+      <p>Và thế là ba đứa chúng tôi cùng nhau kéo thẳng vào phòng tập.</p>
+      <p>Đối với một đứa xưa nay chỉ quen cắm đầu nhìn thẳng về phía trước như tôi, buổi tập hôm ấy quả thật ồn ào náo nhiệt khác thường — hết bên trái đòi phe chó tới bên phải bênh phe mèo chí chóe không ngừng, khiến tôi khó lòng tập trung trọn vẹn nổi. Thế nên thành quả luyện tập hôm đó cũng chỉ tàm tạm thôi. Cơ mà lại vui vẻ lạ thường, tới mức tôi bất giác thầm nghĩ rằng thi thoảng không phải tập luyện trơ trọi một mình mà tụ tập ba đứa cùng nhau rèn luyện thế này kể ra cũng chẳng tệ chút nào.</p>
+      <p>──Và rồi, tối đêm hôm ấy.</p>
+      <p>Điện thoại của tôi nhận được một tin nhắn bí ẩn từ Hiro gửi sang với dòng chữ vỏn vẹn <em>『Cảm ơn vì bữa tiệc thịnh soạn nha』</em>. Đính kèm bên dưới là một tệp ảnh chụp; tò mò chẳng hiểu thứ gì mà nhấn mở ra xem ── đó lại chính là bức ảnh chụp trộm khoảnh khắc tôi đang ôm chặt lấy Ume ngay giữa hành lang ban chiều.</p>
+      <p class="dialogue">“~~~~~~~~~~~~!!?”</p>
+      <p>Tôi quằn quại lăn lộn khắp mặt giường vì ngượng chín cả mặt mày.</p>
+      <p>Không đời nào ngờ nổi cậu ta đã lén chụp hình lại tự bao giờ, rõ ràng suốt lúc đó chẳng hề lộ ra lấy một lời nói hay cử chỉ nào khả nghi hết trơn……! Tâm tư của bản thân thì bị nhìn thấu sạch sành sanh không sót một ly, còn suy nghĩ trong đầu Hiro thì tôi lại chẳng tài nào đoán trúng nổi nửa phân — xem ra cả đời này tôi thực sự chẳng còn cửa nào thắng nổi Hiro mất rồi.</p>
+    </article>
+
+    <div class="end-ornament" aria-hidden="true">❖ ❖ ❖</div>
+
+    <footer class="colophon">
+      <div>Nguyên tác: <a href="https://www.pixiv.net/novel/show.php?id=27565820" target="_blank" rel="noopener noreferrer">手毬は犬派？猫派？</a> — Tác giả: <a href="https://www.pixiv.net/en/users/123721292" target="_blank" rel="noopener noreferrer">梅樹雨雲</a></div>
+      <div>Bản dịch tiếng Việt hoàn chỉnh, không cắt lược.</div>
+      <div class="author-nav">
+        <a href="./Temari_Duoc_Hiro_Ru_Ngam_Trang_Sau_Khi_Tu_Choi_VI.html">← Tác phẩm 1: Ngắm trăng</a>
+        <span>·</span>
+        <span class="current">Tác phẩm 2: Phe Chó hay Phe Mèo (Hiện tại)</span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const body = document.body;
+      const bar = document.getElementById("progressBar");
+      const themeBtn = document.getElementById("themeToggle");
+      const fontInc = document.getElementById("fontInc");
+      const fontDec = document.getElementById("fontDec");
+
+      let fontSize = parseInt(localStorage.getItem("bunko_font_size") || "17", 10);
+      fontSize = Math.min(24, Math.max(14, fontSize));
+      root.style.setProperty("--font-size", fontSize + "px");
+      body.style.fontSize = fontSize + "px";
+
+      const savedTheme = localStorage.getItem("bunko_theme") || "light";
+      if (savedTheme === "dark") {
+        root.setAttribute("data-theme", "dark");
+        themeBtn.textContent = "Sáng";
+      }
+
+      fontInc.addEventListener("click", function () {
+        if (fontSize < 24) {
+          fontSize += 1;
+          root.style.setProperty("--font-size", fontSize + "px");
+          body.style.fontSize = fontSize + "px";
+          localStorage.setItem("bunko_font_size", String(fontSize));
+        }
+      });
+
+      fontDec.addEventListener("click", function () {
+        if (fontSize > 14) {
+          fontSize -= 1;
+          root.style.setProperty("--font-size", fontSize + "px");
+          body.style.fontSize = fontSize + "px";
+          localStorage.setItem("bunko_font_size", String(fontSize));
+        }
+      });
+
+      themeBtn.addEventListener("click", function () {
+        const isDark = root.getAttribute("data-theme") === "dark";
+        if (isDark) {
+          root.removeAttribute("data-theme");
+          themeBtn.textContent = "Đêm";
+          localStorage.setItem("bunko_theme", "light");
+        } else {
+          root.setAttribute("data-theme", "dark");
+          themeBtn.textContent = "Sáng";
+          localStorage.setItem("bunko_theme", "dark");
+        }
+      });
+
+      function updateProgress() {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - doc.clientHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        bar.style.width = pct.toFixed(2) + "%";
+      }
+
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      window.addEventListener("resize", updateProgress);
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>

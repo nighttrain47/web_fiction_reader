@@ -214,6 +214,20 @@
                         "excerpt":  "Misuzu có hai chiếc đồng hồ."
                     },
                     {
+                        "id":  "nhung-ngay-lam-mama-chang-nhu-y",
+                        "title":  "Những Ngày Làm “Mama” Chẳng Như Ý",
+                        "originalTitle":  "「まま」ならない日々",
+                        "author":  "アメリア",
+                        "fandom":  "Gakuen Idolmaster",
+                        "pairing":  "Hiro \u0026amp; Temari",
+                        "path":  "stories/アメリア/Nhung_Ngay_Lam_Mama_Chang_Nhu_Y_VI.html",
+                        "vibe":  "buttercup-nursery",
+                        "accent":  "#3b7494",
+                        "accentDark":  "#7cb6db",
+                        "words":  13686,
+                        "excerpt":  "Kể từ ngày Temari biến nhỏ thành em bé, cuộc sống thường nhật của Hiro liền rẽ sang một trang hoàn toàn khác."
+                    },
+                    {
                         "id":  "chuyen-tinh-yeu-cua-hysilens-bung-no-khien-cerydra-an-thit-minh",
                         "title":  "Chuyện Tình Yêu Của Hysilens Bùng Nổ Khiến Cerydra Ăn Thịt Mình",
                         "originalTitle":  "セイレンスの愛が爆発してケリュドラにカニバリズムさせる話",
@@ -242,6 +256,20 @@
                         "excerpt":  "Tôi có một 『Người Bạn』 vô hình không thể thấy bằng mắt thường."
                     },
                     {
+                        "id":  "buoc-toi-ben-canh-contrast",
+                        "title":  "Bước Tới Bên Cạnh “Contrast”",
+                        "originalTitle":  "「コントラスト」の隣へ",
+                        "author":  "きゅうりの麦茶",
+                        "fandom":  "Gakuen Idolmaster",
+                        "pairing":  "Temari × Hiro",
+                        "path":  "stories/きゅうりの麦茶/Buoc_Toi_Ben_Canh_Contrast_VI.html",
+                        "vibe":  "starlight-contrast",
+                        "accent":  "#274478",
+                        "accentDark":  "#7da6e8",
+                        "words":  24499,
+                        "excerpt":  "Chẳng rõ đã là mùa xuân thứ bao nhiêu trong đời nữa vừa ghé sang."
+                    },
+                    {
                         "id":  "cho-den-khi-con-sot-ha-xuong",
                         "title":  "Cho Đến Khi Cơn Sốt Hạ Xuống",
                         "originalTitle":  "熱が冷めるまで",
@@ -254,6 +282,48 @@
                         "accentDark":  "#d4946e",
                         "words":  3385,
                         "excerpt":  "Tôi vừa trông thấy một vòng xoáy rực rỡ đủ mọi sắc màu, cứ như ai đó đã trộn sạch cả hộp màu vẽ lại với nhau vậy."
+                    },
+                    {
+                        "id":  "mui-huong-cua-temari",
+                        "title":  "Mùi Hương Của Temari",
+                        "originalTitle":  "手毬の匂い",
+                        "author":  "つくし",
+                        "fandom":  "Gakuen Idolmaster",
+                        "pairing":  "Saki / Kotone / Hiro × Temari",
+                        "path":  "stories/つくし/Mui_Huong_Cua_Temari_VI.html",
+                        "vibe":  "citrus-peach",
+                        "accent":  "#c75b4c",
+                        "accentDark":  "#e48374",
+                        "words":  1748,
+                        "excerpt":  "“Saki!!! Rốt cuộc cậu đang làm cái trò quái gì thế hả??”"
+                    },
+                    {
+                        "id":  "temari-duoc-hiro-ru-ngam-trang-ngay-sau-khi-vua-tu-choi",
+                        "title":  "Temari Được Hiro Rủ Ngắm Trăng Ngay Sau Khi Vừa Từ Chối",
+                        "originalTitle":  "振ったばかりの広からお月見に誘われた手毬",
+                        "author":  "梅樹雨雲",
+                        "fandom":  "Gakuen Idolmaster",
+                        "pairing":  "Hiro × Temari",
+                        "path":  "stories/梅樹雨雲/Temari_Duoc_Hiro_Ru_Ngam_Trang_Sau_Khi_Tu_Choi_VI.html",
+                        "vibe":  "moonlight-dango",
+                        "accent":  "#324b7d",
+                        "accentDark":  "#8caae6",
+                        "words":  5666,
+                        "excerpt":  "Đêm trung thu, dư âm mùa hạ đã hoàn toàn lùi xa nên tiết trời có phần se se lạnh. Chẳng mấy chốc nữa thôi lại sắp bước vào cái mùa hễ đi ngủ là không thể rời xa chiếc túi chườm nước nóng..."
+                    },
+                    {
+                        "id":  "temari-thuoc-phe-cho-hay-phe-meo",
+                        "title":  "Temari Thuộc Phe Chó Hay Phe Mèo?",
+                        "originalTitle":  "手毬は犬派？猫派？",
+                        "author":  "梅樹雨雲",
+                        "fandom":  "Gakuen Idolmaster",
+                        "pairing":  "Ume \u0026amp; Hiro × Temari",
+                        "path":  "stories/梅樹雨雲/Temari_Thuoc_Phe_Cho_Hay_Phe_Meo_VI.html",
+                        "vibe":  "sunset-paws",
+                        "accent":  "#b85c38",
+                        "accentDark":  "#df8864",
+                        "words":  6102,
+                        "excerpt":  "Phòng học nhuộm rực sắc đỏ ráng chiều. Buổi sinh hoạt cuối ngày vừa khép lại, đám bạn cùng lớp nhốn nháo rôm rả tỏa về ngả đường riêng của mỗi đứa."
                     },
                     {
                         "id":  "uoc-gi-mot-ngay-nao-do-co-the-noi-ra",

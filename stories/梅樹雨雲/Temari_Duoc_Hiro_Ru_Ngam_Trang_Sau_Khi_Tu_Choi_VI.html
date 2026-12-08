@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="vi" data-vibe="moonlight-dango">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Temari Được Hiro Rủ Ngắm Trăng Ngay Sau Khi Vừa Từ Chối — 梅樹雨雲</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer: #eef0f5;
+      --bg-paper: #fdfcf7;
+      --ink: #1e2330;
+      --ink-soft: #3d4558;
+      --muted: #6c7488;
+      --accent: #324b7d;
+      --accent-moon: #c4842b;
+      --accent-soft: rgba(50, 75, 125, 0.08);
+      --border: #dfe2ec;
+      --shadow: 0 18px 50px rgba(22, 30, 54, 0.08);
+      --font-size: 17px;
+    }
+
+    html[data-theme="dark"] {
+      --bg-outer: #0b0e16;
+      --bg-paper: #131824;
+      --ink: #e4e8f2;
+      --ink-soft: #bcc4d8;
+      --muted: #8892aa;
+      --accent: #8caae6;
+      --accent-moon: #ebb055;
+      --accent-soft: rgba(140, 170, 230, 0.11);
+      --border: #252e42;
+      --shadow: 0 22px 60px rgba(0, 0, 0, 0.58);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 48px 16px 88px;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(196, 132, 43, 0.07), transparent 42%),
+        radial-gradient(circle at 82% 88%, rgba(50, 75, 125, 0.07), transparent 46%),
+        var(--bg-outer);
+      color: var(--ink);
+      font-family: "Noto Serif", "Shippori Mincho", Georgia, serif;
+      font-size: var(--font-size);
+      line-height: 1.92;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-moon));
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    .controls {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(15, 22, 42, 0.12);
+      z-index: 90;
+      font-family: "Cormorant Garamond", "Noto Serif", serif;
+    }
+
+    .controls button {
+      background: transparent;
+      border: none;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .controls button:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .controls .sep {
+      width: 1px;
+      height: 14px;
+      background: var(--border);
+    }
+
+    .book-sheet {
+      position: relative;
+      max-width: 710px;
+      margin: 0 auto;
+      padding: 64px 58px 56px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      box-shadow: var(--shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .book-sheet::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--accent-moon), transparent);
+      border-radius: 4px 4px 0 0;
+    }
+
+    header.book-header {
+      text-align: center;
+      padding-bottom: 32px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ornament-top {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+      color: var(--accent-moon);
+      opacity: 0.9;
+    }
+
+    .jp-title {
+      font-family: "Shippori Mincho", "Cormorant Garamond", serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    h1.vi-title {
+      font-family: "Cormorant Garamond", "Noto Serif", serif;
+      font-size: 2.02rem;
+      font-weight: 600;
+      line-height: 1.28;
+      margin: 0 0 14px;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+
+    .meta-line {
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .meta-line .dot {
+      margin: 0 9px;
+      color: var(--accent-moon);
+    }
+
+    aside.author-note {
+      margin: 0 0 36px;
+      padding: 18px 24px;
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent-moon);
+      border-radius: 0 4px 4px 0;
+      font-size: 0.91em;
+      line-height: 1.78;
+      color: var(--ink-soft);
+    }
+
+    aside.author-note p {
+      margin: 0 0 0.5em;
+      text-indent: 0;
+    }
+
+    aside.author-note p:last-child {
+      margin-bottom: 0;
+    }
+
+    aside.author-note strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    article.story p {
+      margin: 0 0 1.08em;
+      text-indent: 1.8em;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    article.story p.opening {
+      text-indent: 0;
+    }
+
+    article.story p.opening::first-letter {
+      float: left;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 3.3em;
+      line-height: 0.86;
+      padding: 4px 10px 0 0;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    article.story p.dialogue {
+      text-indent: 0;
+      padding-left: 0.2em;
+    }
+
+    article.story p.stark {
+      text-indent: 0;
+      margin: 1.4em 0;
+      text-align: center;
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .end-ornament {
+      margin: 44px auto 12px;
+      text-align: center;
+      color: var(--accent-moon);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.35em;
+    }
+
+    footer.colophon {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    footer.colophon a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    footer.colophon a:hover {
+      color: var(--accent-moon);
+      border-bottom-color: var(--accent-moon);
+    }
+
+    .author-nav {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 0.87rem;
+    }
+
+    .author-nav .current {
+      color: var(--accent-moon);
+      font-weight: 600;
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 20px 10px 64px; }
+      .book-sheet { padding: 42px 22px 36px; }
+      h1.vi-title { font-size: 1.58rem; }
+      .controls { top: 10px; right: 10px; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; color: #000; }
+      .controls, .progress-bar { display: none !important; }
+      .book-sheet { box-shadow: none; border: none; max-width: none; padding: 20mm; }
+      .book-sheet::before { display: none; }
+      aside.author-note { background: #f6f6f6; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <nav class="controls" aria-label="Tùy chỉnh hiển thị">
+    <button type="button" id="fontDec" title="Thu nhỏ chữ">A−</button>
+    <button type="button" id="fontInc" title="Phóng to chữ">A+</button>
+    <span class="sep"></span>
+    <button type="button" id="themeToggle" title="Chuyển chế độ sáng/tối">Đêm</button>
+  </nav>
+
+  <main class="book-sheet">
+    <header class="book-header">
+      <div class="ornament-top" aria-hidden="true">
+        <svg width="88" height="32" viewBox="0 0 88 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="44" cy="14" r="9.5" stroke="currentColor" stroke-width="1.35"/>
+          <path d="M10 26 Q28 21 44 26 Q60 31 78 26" stroke="var(--accent)" stroke-width="1" stroke-linecap="round" opacity="0.65"/>
+          <circle cx="62" cy="10" r="1.4" fill="var(--accent)" opacity="0.7"/>
+          <circle cx="25" cy="12" r="1.1" fill="var(--accent)" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="jp-title">振ったばかりの広からお月見に誘われた手毬</div>
+      <h1 class="vi-title">Temari Được Hiro Rủ Ngắm Trăng Ngay Sau Khi Vừa Từ Chối</h1>
+      <div class="meta-line">
+        Nguyên tác: 梅樹雨雲<span class="dot">·</span>Gakuen Idolmaster<span class="dot">·</span>Hiro × Temari
+      </div>
+    </header>
+
+    <aside class="author-note">
+      <p><strong>Lời tác giả:</strong></p>
+      <p>Tôi thấy cặp HiroTema rất tuyệt vời đấy chứ. Một bé Hiro tấn công dồn dập và một bé Temari lúng túng chống đỡ. Thế nhưng thỉnh thoảng Temari cũng tung ra một cú phản đòn sát thương cao chót vót, thành ra kỳ thực cán cân sức mạnh lại cân bằng phết (theo phép tính trong đầu tôi) đấy nha.</p>
+    </aside>
+
+    <article class="story">
+      <p class="opening">Đêm trung thu, dư âm mùa hạ đã hoàn toàn lùi xa nên tiết trời có phần se se lạnh. Chẳng mấy chốc nữa thôi lại sắp bước vào cái mùa hễ đi ngủ là không thể rời xa chiếc túi chườm nước nóng hình nhím rồi đây. Tôi đang leo từng bậc cầu thang vương đầy luồng khí lạnh như báo hiệu mùa đông sắp gõ cửa, tiến thẳng lên sân thượng của trường.</p>
+      <p>Hỏi vì sao đêm hôm khuya khoắt còn mò lên tận sân thượng ư? Chuyện là tại tôi vừa được Hiro rủ đi ngắm trăng cùng nhau đấy.</p>
+      <p>Hiro hình như thích tôi thật thì phải — nói đúng hơn là mấy hôm trước tôi mới được Hiro tỏ tình, và tất nhiên tôi đã thẳng thừng từ chối mất rồi.</p>
+      <p>Không phải vì tôi ghét bỏ gì Hiro đâu, chẳng qua chuyện hẹn hò yêu đương tôi chẳng hiểu mô tê gì hết; thà dành thời gian vô ích cho mấy thứ mù mờ ấy, chi bằng tôi tranh thủ tập luyện thêm dù chỉ một chút để trưởng thành hơn với tư cách thần tượng còn hơn.</p>
+      <p>Thế nên lúc ấy Hiro rút lui cái rụp nhẹ tênh, làm tôi cứ tưởng cậu ta bỏ cuộc luôn rồi chứ; ai dè hôm nay lại bất thình lình mở lời rủ tôi “Cùng đi ngắm trăng đi”.</p>
+      <p>Đã lỡ từ chối người ta xong xuôi rồi nên thú thực giờ gặp riêng hai đứa vẫn thấy hơi ngượng nghịu khó xử. Nhưng mà ngay lúc này, tôi lại đang ngoan ngoãn đi theo lời mời chẳng hề mang tính ép buộc của Hiro đấy.</p>
+      <p>Thì tại cậu ta bảo có chuẩn bị sẵn bánh trôi dango cơ mà, lại còn tôn trọng bảo đợi tôi tập luyện xong hết rồi hẵng lên cũng được nữa chứ. ……Dẫu rằng cứ nghĩ tới cảnh Hiro đang đứng đợi sẵn nên tôi mất tập trung chẳng dồn hết tâm trí vào buổi tập nổi, thành ra xét cho cùng cũng chẳng tinh tế chu đáo gì cho cam.</p>
+      <p>Leo hết dãy cầu thang, tôi đặt tay nắm lấy cánh cửa dẫn ra sân thượng rồi đẩy mở. Ngay tức khắc, giọng hát của Hiro bất ngờ vọng thẳng tới tai tôi:</p>
+      <p class="dialogue">“Lu~na~ Say~ May~be~~~♪”</p>
+      <p class="dialogue">“Cậu đang hát cái gì thế hả……”</p>
+      <p>Cùng với ngọn gió lạnh lẽo bên ngoài, giọng hát nhẹ bẫng thư thái như thổi bay hết mọi căng thẳng lẫn ngượng ngùng lướt khẽ qua tai tôi. Cảm giác kỹ thuật ngân giọng rung hôm nay nghe tự nhiên hơn hẳn ngày trước thì phải. Đương nhiên rồi, chính tay tôi chỉ dạy cho cậu ta cơ mà, không tiến bộ hơn thì tôi biết ăn nói làm sao.</p>
+      <p>Hiro đang ngẩng đầu ngắm bầu trời, vừa nghe thấy tiếng tôi liền quay phắt lại nhìn đáp trả:</p>
+      <p class="dialogue">“A, Temari đấy à. Cậu chịu lên thật rồi kìa.”</p>
+      <p class="dialogue">“Thì tại tớ nghe bảo có bánh trôi dango chứ sao. Mà khoan, đừng có tự tiện nghêu ngao hát bài của tớ như thế chứ.”</p>
+      <p class="dialogue">“Hì, xin lỗi nhé. Tại vừa ngắm trăng vừa nghĩ về Temari nên tớ lỡ miệng ngân nga theo lúc nào không hay.”</p>
+      <p class="dialogue">“À, ờ……”</p>
+      <p>Chỉ nghe qua cái giọng điệu ấy thôi cũng đủ cảm nhận rõ mồn một rằng lời tỏ tình hôm nọ tuyệt chẳng phải trò đùa cợt, mà cậu ta thật lòng thích tôi đến nhường nào.</p>
+      <p>Chẳng biết phải ứng xử thế nào trước một Hiro như thế, tôi bèn chọn ngồi bệt xuống một chỗ cách cậu ta khoảng hai thân người.</p>
+      <p class="dialogue">“Lại gần đằng này hơn chút nữa cũng được mà.”</p>
+      <p class="dialogue">“Chẳng thích tí nào, thấy kỳ kỳ sao ấy.”</p>
+      <p class="dialogue">“Bảo chẳng thích nghe phũ phàng quá đấy nhé. Rõ ràng cậu biết thừa tâm ý của tớ rồi còn gì.”</p>
+      <p>Nhìn Hiro vừa nói câu ấy vừa khẽ mỉm cười, mái tóc được ánh trăng rọi sáng khẽ lay bay trong gió, tỏa ra một sắc thái huyền bí đẹp đẽ chẳng kém gì vầng trăng kia.</p>
+      <p class="stark">Đẹp thật đấy.</p>
+      <p>Một vẻ đẹp mong manh tới mức chẳng còn từ nào khác để hình dung nổi. ……Nhưng mà ngại chết đi được nên đời nào tôi dám nói thẳng ra miệng.</p>
+      <p class="dialogue">“Sao thế, tự dưng nhìn tớ chằm chằm vậy?”</p>
+      <p class="dialogue">“Đâu, làm gì có……”</p>
+      <p class="dialogue">“Hì hì, không nói ra tớ cũng đoán trúng phóc nhé. Để tớ đọc vị cho cậu xem.”</p>
+      <p class="dialogue">“Hả?!”</p>
+      <p>Bị cậu ta buông lời bằng vẻ mặt tràn ngập tự tin chẳng rõ lấy đâu ra, trái tim tôi chao đảo một nhịp làm cả gương mặt nóng bừng lên.</p>
+      <p>Chẳng lẽ mình để lộ rõ ràng dễ đoán tới mức đó luôn sao……? Còn chưa kịp ngẫm lại thái độ của bản thân thì Hiro đã mở miệng phán tiếp:</p>
+      <p class="dialogue">“Đích xác là cái bộ mặt đang gào lên ‘Bụng đói meo rồi, mau mang bánh dango ra đây nhanh lên’ đúng không nào.”</p>
+      <p class="dialogue">“……”</p>
+      <p>Sai bét nhè từ đầu tới cuối luôn rồi. Chẳng lẽ nào trong mắt Hiro, cậu ta thật sự coi tôi chỉ là một đứa tham ăn tục uống thôi hay sao……?</p>
+      <p class="dialogue">“Ơ kìa, phản ứng gượng gạo thế kia. Đoán trật rồi à?”</p>
+      <p class="dialogue">“……Đúng chóc rồi đấy.”</p>
+      <p>Nhưng mà ở tình huống này, nếu không gật đầu xác nhận đáp án của Hiro là đúng, thì chẳng khác nào tự miệng thừa nhận mình còn để tâm tới Hiro nhiều hơn cả những gì cậu ta tưởng. Nếu thế thì thà bị coi là đứa háu ăn còn dễ chịu hơn vạn lần.</p>
+      <p class="dialogue">“May quá đi mất. Cơ mà hiếm khi mới có dịp ngắm trăng, vậy mà Temari lại mê bánh hơn ngắm trăng à nha.”</p>
+      <p class="dialogue">“Đâu phải thế, cái giờ giấc bụng đói cồn cào thế này chẳng phải do chính Hiro chỉ định hay sao.”</p>
+      <p class="dialogue">“Kế hoạch lôi kéo dụ dỗ nhằm khiến Temari xuôi lòng dù chỉ một chút trót lọt thành công mỹ mãn thế này tớ mừng lắm luôn. Nào, đợi ăn no căng bụng rồi chúng ta cùng ngắm trăng sau nhé. Đây, mời cậu.”</p>
+      <p>Vừa nói, Hiro vừa rút từ trong cặp ra một chiếc đĩa bọc màng bọc thực phẩm cẩn thận. Ngọn núi bánh trôi dango trắng muốt xếp chồng hình kim tự tháp trông ngon lành mơn mởn đến mức kích thích thẳng trung khu cơn đói trong tôi sau giờ tập luyện căng thẳng.</p>
+      <p class="dialogue">“Nhìn ngon phết đấy chứ, chỗ này là tự tay Hiro làm cả à?”</p>
+      <p class="dialogue">“Ăn thử một miếng biết đâu lại nhận ra ngay ấy.”</p>
+      <p class="dialogue">“Tôi đâu có rành chuyện nấu nướng của Hiro tới mức chỉ cần ăn một miếng là đoán ra nổi có phải cậu làm hay không đâu chứ……”</p>
+      <p>Vừa càu nhàu chê bai trong lòng chẳng hiểu cậu ta lấy căn cứ vào đâu mà phán thế, tôi vẫn đưa tay nhón lấy viên bánh trên đỉnh chóp rồi bỏ tọt vào miệng.</p>
+      <p class="dialogue">“Xin mời…… Ủa khoan, cái vị này chẳng lẽ là của Misuzu——”</p>
+      <p>Độ dẻo dai mềm mịn vừa phải hòa quyện cùng vị ngọt thanh tao tinh tế. Trước hương vị hợp gu hoàn hảo ấy, trong đầu tôi lập tức hiện lên một gương mặt quen thuộc.</p>
+      <p class="dialogue">“Cậu nhận ra ngay thật kìa.”</p>
+      <p class="dialogue">“Năm nào Misuzu cũng làm cho tôi ăn mãi, đương nhiên phải nhận ra chứ. Tớ cứ tưởng với tính cậu thì Hiro kiểu gì cũng tự tay làm lấy, thành ra hơi bất ngờ đấy. Cơ mà nếu muốn làm tôi vui lòng thì thay vì tự chế mấy món tệ hại, nhờ cậy Misuzu quả thật là một lựa chọn khôn ngoan đấy.”</p>
+      <p>Vừa dứt lời tôi lại nhón thêm một viên nữa đưa vào miệng. Nghĩ tới việc nếu hồi đó không kịp làm lành với Misuzu thì năm nay chắc chẳng còn được ăn món truyền thống mỗi năm một lần này nữa rồi, nay lại được nhân đôi niềm vui thành ra ngon gấp bội phần. Chỉ riêng khoản đó thôi cũng đủ khiến tôi thầm cảm ơn Hiro rối rít. Duy chỉ có điều……</p>
+      <p class="dialogue">“Chằm chằm~~~……”</p>
+      <p>Đang muốn thong thả nhấm nháp thưởng thức hương vị thì Hiro cứ dán mắt nhìn chằm chằm vào tôi không chớp lấy một cái, khiến tôi cứ bồn chồn ngồi chẳng yên chút nào.</p>
+      <p class="dialogue">“Cái gì thế……? Cậu cứ nhìn chằm chằm kiểu đó khiến tôi khó nuốt quá đấy.”</p>
+      <p class="dialogue">“Tại dáng vẻ Temari lúc ăn trông đáng yêu quá mức nên tớ ngắm thôi mà.”</p>
+      <p class="dialogue">“Gì cơ……! Sao cậu có thể mặt dày thản nhiên thốt ra mấy câu xấu hổ muốn chết thế kia hả……”</p>
+      <p class="dialogue">“Với lại, tớ cũng đang canh xem liệu Temari có phát hiện ra điều gì bất thường không nữa.”</p>
+      <p class="dialogue">“Phát hiện ra cái gì cơ? ……Đừng nói là cậu trộn thứ kỳ quái gì vào trong bánh đấy nhé?!”</p>
+      <p class="dialogue">“Ra thế, còn có cả nước cờ đó nữa ha. Lần tới tớ sẽ cân nhắc tham khảo thử.”</p>
+      <p class="dialogue">“Khỏi cần đâu nhé! Nhìn phản ứng của cậu thì chắc không có bỏ bùa bỏ thuốc gì rồi…… Ủa khoan đã?”</p>
+      <p>Dù sao vẫn dè chừng đôi chút, tôi thử nhai kỹ kiểm tra lại hương vị viên bánh trong khoang miệng. Thế rồi tôi phát hiện ra một điểm khác thường nho nhỏ. Đó chẳng phải dị vật hay mùi vị kỳ quặc gì. Mà là nếu tính theo tay nghề của Misuzu làm ra thì vị ngọt giữa các chỗ có vẻ hơi không đồng đều lắm.</p>
+      <p class="dialogue">“Cái đĩa bánh này, có thật sự là do Misuzu làm không thế?”</p>
+      <p class="dialogue">“Tớ chưa từng mở miệng bảo đó là do Misuzu làm bao giờ đâu nhé. Đấy chắc chắn là món dango của Misuzu, nhưng tuyệt nhiên không phải dango do Misuzu tự tay nhào nặn đâu.”</p>
+      <p class="dialogue">“Khoan đã, nghe cứ xoắn não kiểu gì ấy nhỉ…… Ý cậu là có một người khác lấy công thức của Misuzu để tự tay làm ra à?”</p>
+      <p class="dialogue">“Khúc đó giá mà cậu suy luận một phát trúng ngay đáp án hoàn hảo thì tớ vui biết mấy. Người làm ra chẳng phải ai xa lạ mà chính là bổn cô nương đây.”</p>
+      <p class="dialogue">“À, ừ…… Ừ nhỉ, nghĩ lại cũng phải.”</p>
+      <p>Chứ giả sử bây giờ người nặn ra đĩa bánh dango của Misuzu lại là một nhân vật thứ ba chẳng phải Misuzu mà cũng chẳng phải Hiro thì nghe cứ như truyện kinh dị mất thôi.</p>
+      <p>Thôi, gác chuyện đó qua một bên.</p>
+      <p class="dialogue">“Ra vậy, thứ tôi đang ăn lúc này là bánh dango do chính tay Hiro làm đấy à.”</p>
+      <p>Tôi lăn nhẹ viên bánh trên đầu lưỡi như thể đang truy tìm dấu ấn của riêng Hiro. Dẫu rất khẽ khàng thôi, song quả thật càng ăn càng phân biệt rõ chỗ đậm chỗ nhạt khác nhau một chút.</p>
+      <p class="dialogue">“Đúng thế, đấy. Tớ đã dốc sức làm y chang theo công thức rồi, ấy vậy mà vẫn bị Temari phát hiện ra sự khác biệt mất tiêu, nhỉ. Hẳn là phải nỗ lực luyện tập thêm để tiệm cận hương vị nguyên bản hơn mới được.”</p>
+      <p class="dialogue">“Hả? Tại sao lại phải thế chứ? Hương vị của Misuzu là của riêng Misuzu. Còn đây là hương vị của riêng Hiro. Chẳng phải chuyện bên nào ngon hơn hay kém hơn gì đâu, cứ giữ lại hương vị của chính Hiro như thế là tốt rồi.”</p>
+      <p>Độ ngọt không đều nhau đâu có đồng nghĩa với dở tệ. Trái lại kiểu biến tấu lúc đậm lúc nhạt thế này ăn cũng vui miệng chẳng tệ chút nào kia mà.</p>
+      <p>Tôi chỉ nói có bấy nhiêu thôi, ấy thế mà chẳng hiểu sao hai gò má Hiro bỗng chốc đỏ bừng lên rực rỡ.</p>
+      <p class="dialogue">“Quả nhiên chỉ có Temari mới buông ra những câu nói thế này thôi……”</p>
+      <p class="dialogue">“Ủa, sao thế? Tôi chỉ nghĩ được thưởng thức cả hai phiên bản thì lời hơn gấp đôi thôi mà.”</p>
+      <p class="dialogue">“Tớ thích cậu lắm, Temari. Trước giờ vốn đã thích rồi, nay lại càng thích hơn bội phần nữa. Bẹp—”</p>
+      <p class="dialogue">“Khoan đã!? Tự dưng cậu đổ nhào dựa dính vào người tôi làm cái gì thế hả?!”</p>
+      <p>Chẳng rõ lời nào vừa chạm trúng dây đàn nhạy cảm trong lòng cậu ta nữa. Hiro thu hẹp phăng khoảng cách tôi đã cố ý giữ ban nãy chỉ trong nháy mắt, rồi nghiêng đầu tựa thẳng lên bờ vai tôi.</p>
+      <p>Dáng vẻ ấy trông hệt như một người yêu đang hết mực làm nũng đòi âu yếm, khiến trái tim tôi nóng rực lên rồi đập thịch một tiếng vang dội.</p>
+      <p class="dialogue">“Temari vốn sợ lạnh cơ mà, ngồi sát thế này ấm áp hơn hẳn đúng không?”</p>
+      <p class="dialogue">“Đ-đâu có, thời tiết vẫn chưa tới mức rét mướt nhường ấy đâu nhé! Tôi tự lo được!”</p>
+      <p class="dialogue">“Thích cậu vô cùng tận luôn, dính bẹp—”</p>
+      <p class="dialogue">“Khụ! Mau xích ra ngay đi mà!”</p>
+      <p>Vì cậu ta cứ dí sát đầu và vai dụi lấy dụi để vào người tôi chẳng chút nương tay, cảm giác nhột nhạt hòa cùng nỗi xấu hổ trong tôi lập tức chạm ngưỡng giới hạn chịu đựng.</p>
+      <p class="stark">Bịch!</p>
+      <p>Tôi dùng hai tay đẩy bật người Hiro ra xa. Dù tôi hoàn toàn chẳng hề cố ý dùng sức mạnh tới vậy, nhưng lực đẩy vẫn lỡ mạnh tay hơn dự tính khiến thân hình mảnh mai nhẹ bẫng của Hiro ngã nhào xuống sàn sân thượng.</p>
+      <p class="dialogue">“Á…… X-xin lỗi cậu nhé, Hiro!”</p>
+      <p>Rõ ràng biết thừa thể trạng của cậu ta yếu ớt mỏng manh đến nhường nào rồi mà; nếu chỉ vì chuyện cỏn con thế này mà làm cậu ta trầy xước bị thương thì tôi tuyệt chẳng bao giờ tha thứ nổi cho bản thân đâu.</p>
+      <p class="dialogue">“Hiro ơi, có bị thương chỗ nào không thế? ……Hiro?”</p>
+      <p class="dialogue">“……”</p>
+      <p>Cất tiếng gọi mãi mà chẳng thấy hồi âm lại nửa lời. Chẳng lẽ nào, ngất xỉu luôn rồi sao?! Đập đầu xuống đất đến mức bất tỉnh nhân sự thì gay to lắm rồi đấy chứ……</p>
+      <p class="dialogue">“Này, Hiro ơi! Trả lời tớ đi mà, Hiro à……”</p>
+      <p class="dialogue">“Tớ không sao đâu mà, Temari.”</p>
+      <p class="dialogue">“……!! Trời đất ơi, tỉnh táo trả lời được thì mau lên tiếng sớm chút đi chứ……!”</p>
+      <p>Đôi mắt của Hiro đang nằm ngửa thoải mái trên mặt đất bắt gặp bóng dáng tôi, liền khẽ giãn mềm ra đầy ý cười.</p>
+      <p>M-may quá đi mất……. Tối muộn tầm này phòng y tế trường cũng đóng cửa mất rồi, nhỡ xảy ra mệnh hệ gì chắc đầu óc tôi trống rỗng phát điên lên mất thôi.</p>
+      <p class="dialogue">“Hì hì. Thấy Temari lo lắng cho tớ sốt vó thế kia khiến tớ vui quá trời luôn.”</p>
+      <p class="dialogue">“Hừ! T-tôi đâu có lo lắng gì cho cậu đâu nhé. Chẳng qua cậu mà lăn ra ngất xỉu giữa chỗ đồng không mông quạnh thế này thì phiền phức cho tôi lắm thôi.”</p>
+      <p class="dialogue">“Hơn nữa nằm ở tư thế này ngắm trăng rõ mồn một luôn ấy, thành ra tớ mải ngắm mê mẩn quên cả đáp lời.”</p>
+      <p>Nói đoạn, Hiro vươn một cánh tay hướng thẳng lên bầu trời đêm. Làn da trắng muốt lấp lánh dưới ánh trăng, ngỡ như sắp sửa trong suốt tan hòa vào không gian vậy.</p>
+      <p>Nhắc mới nhớ, vốn dĩ hai đứa kéo nhau lên đây là để ngắm trăng cơ mà. Xem chừng cả tôi lẫn Hiro đều quên khuấy mất mục đích chính tự lúc nào không hay.</p>
+      <p>Cánh tay Hiro cứ thế nhẹ nhàng trôi rơi xuống, chạm khẽ lên gò má tôi lúc ấy đang cúi ghé sát từ bên cạnh nhìn xuống gương mặt cậu ta. Cảm giác nhột nhạt làm tôi giật khẽ mình một cái, nhưng vì còn mang mặc cảm áy náy vụ vừa đẩy ngã cậu ta ban nãy nên tôi cũng chẳng nỡ lòng nào gạt phắt ra.</p>
+      <p class="dialogue">“Trăng đẹp thật, nhỉ.”</p>
+      <p class="dialogue">“Tớ còn chưa kịp ngẩng lên nhìn mặt trăng phát nào luôn đấy.”</p>
+      <p class="dialogue">“Hì hì. Có khi Temari hơi thiếu mất tâm hồn phong nhã thi vị đấy nha.”</p>
+      <p class="dialogue">“Hả? Cậu đang coi thường chế giễu tôi đấy à?”</p>
+      <p class="dialogue">“Yên tâm đi, ngay cả một Temari chẳng thèm bận tâm tới phong nhã thi vị tớ cũng vẫn thích hết.”</p>
+      <p class="dialogue">“Quả nhiên đang châm chọc tôi thật mà……”</p>
+      <p class="dialogue">“Nếu cậu thấy bị coi thường thế thì Temari cũng ngước lên ngắm vầng trăng đêm nay rồi phát biểu cảm nghĩ cho tớ nghe xem nào.”</p>
+      <p>Ánh mắt của Hiro rời khỏi gương mặt tôi, hướng thẳng lên bầu trời cao rộng. Đuổi theo tầm nhìn ấy tôi cũng ngẩng đầu nhìn lên, lúc này mới thực sự ngắm trọn vầng trăng.</p>
+      <p>Đó là một vầng trăng tròn vành vạnh không thể trọn vẹn hơn nữa. Ánh sáng rực rỡ chói lòa ấy tựa hồ nuốt chửng hết thảy tinh tú xung quanh, cứ như muốn kiêu hãnh tuyên bố “Hãy ngước nhìn ta đi”.</p>
+      <p>Giá như một ngày nào đó chính bản thân mình cũng trở thành một thần tượng tỏa sáng rạng ngời nhường ấy…… nghĩ tới đó tôi chợt nhớ ra ngay đến danh hiệu Ngôi Sao Số Một mình còn chưa vươn tới nổi, ước nguyện ấy quả thực quá đỗi cao xa ngạo mạn. Vậy nên tôi đành nuốt ngược lời nói ấy vào trong lòng.</p>
+      <p class="dialogue">“Trăng trông……”</p>
+      <p class="dialogue">“Trăng trông thế nào?”</p>
+      <p class="dialogue">“Giống hệt một chiếc bánh gạo nướng senbei khổng lồ ấy.”</p>
+      <p>Chắc chắn Hiro đang kỳ vọng tôi nói ra câu tán dương mỹ miều nào khác cơ, nhưng còn lâu tôi mới chiều ý cậu ta. Bởi lẽ thừa biết mục đích đêm nay của Hiro là dụ tôi thốt ra câu đó chứ còn gì nữa.</p>
+      <p>Cứ ngỡ Hiro sẽ ỉu xìu thất vọng vì chẳng như ý muốn…… nào ngờ cậu ta lại bật cười vang thích thú vô cùng:</p>
+      <p class="dialogue">“Hì hì, hihihihi…… Quả thật tròn xoe trông ngon chẳng kém bánh senbei thật luôn ấy nhỉ.”</p>
+      <p class="dialogue">“Có gì buồn cười tới mức cười ngặt nghẽo thế đâu cơ chứ.”</p>
+      <p class="dialogue">“Đi hết một vòng lớn quay về lại thành ra có nét phong nhã rất riêng, tớ thích kiểu đó lắm.”</p>
+      <p class="dialogue">“Đừng có tự tiện quay tròn cảm nhận kiểu đó nữa đi mà……”</p>
+      <p class="dialogue">“Lần sau tớ sẽ chuẩn bị sẵn cả bánh senbei nữa, nhé. Vậy thôi, mình bắt đầu buổi ngắm trăng nghiêm chỉnh thôi nào? Temari cũng thử nằm ngửa xuống chung với tớ đi?”</p>
+      <p class="dialogue">“Đời nào tôi chịu làm thế. Nền sân thượng trông bẩn kinh lên được, nằm xuống hỏng hết tóc mất, tốt nhất cậu cũng đừng nằm đấy nữa.”</p>
+      <p class="dialogue">“Đằng nào lát nữa về chả đi tắm luôn, vô tư vô tư đi mà.”</p>
+      <p>Rõ ràng đã cất công nhắc nhở tử tế thế rồi, ấy vậy mà Hiro chẳng có dấu hiệu gì định ngồi dậy cả. Cứ cái kiểu yếu ớt mỏng manh mà tính tình lại xuề xòa bất cẩn nhường kia, biết đâu chính là lý do khiến tôi lúc nào nhìn Hiro cũng thấp thỏm đứng ngồi không yên chẳng tài nào rời mắt nổi.</p>
+      <p class="dialogue">“……Thật tình, hết cách với cậu luôn đấy. Hiro này, cậu có gập bụng được không thế?”</p>
+      <p class="dialogue">“Sao tự dưng lại hỏi chuyện gập bụng? Nếu dốc cả tính mạng ra mà làm thì dạo này tớ cũng gập nổi cỡ hai mươi cái rồi đấy.”</p>
+      <p class="dialogue">“Không cần phải bán mạng đâu, thử gập đúng một cái thôi xem nào.”</p>
+      <p class="dialogue">“Ừm, hiểu rồi. Hự, ưm gừ gừ…………”</p>
+      <p>Lời đề nghị đường đột của tôi cũng được cậu ta ngoan ngoãn nghe theo rụp một cái; Hiro gồng hết sức bình sinh gập người lên.</p>
+      <p>Nhưng mà, thứ tư thế kia tuyệt đối chẳng tài nào gọi là gập bụng cho nổi. Do cả lưng lẫn hai chân đồng loạt nhấc bổng khỏi sàn cùng một lúc nên chi bằng gọi đó là động tác giữ thăng bằng chữ V thì hợp lý hơn nhiều. Thôi kệ, mục đích của tôi vốn đâu phải bắt cậu ta tập thể dục nên kiểu gì cũng được tuốt.</p>
+      <p>Ngay trước lúc chút thể lực run lẩy bẩy kia của Hiro kịp cạn kiệt hoàn toàn, tôi ngồi sụp xuống ngay bên cạnh đầu cậu ta rồi khéo léo luồn đôi chân mình trượt xuống bên dưới.</p>
+      <p>Chỉ mới nhấc lưng lên được vỏn vẹn vài giây là Hiro đã kêu “Ọe” một tiếng rồi sập ngửa người xuống cái rầm, suýt nữa thì ăn đòn oan vì một canh bạc đầy mạo hiểm. Chẳng đời nào tôi muốn bị kéo vào mấy canh bạc đứng tim kiểu này lần nữa đâu nhé.</p>
+      <p class="dialogue">“Ơ kìa, sau đầu có cảm giác gì êm mềm thế này. ……Khoan đã, đây chẳng lẽ là cặp đùi của Temari……!?”</p>
+      <p>Vừa phát hiện ra hành động của tôi, Hiro lập tức bật ra tiếng thốt kinh ngạc chưa từng nghe thấy bao giờ. Ra vậy, cái bầu không khí bồng bềnh mờ ảo khó nắm bắt thường ngày của cậu ta, chỉ cần làm thế này là lập tức đông cứng đặc quánh lại ngay được đấy.</p>
+      <p class="dialogue">“Làm thế này thì tóc cậu sẽ không bị bẩn hay xơ hỏng nữa đúng không.”</p>
+      <p class="dialogue">“Ờ… ừm……”</p>
+      <p class="dialogue">“Phản ứng kỳ quặc gì thế kia……”</p>
+      <p class="dialogue">“Tại chuyện cứ ngỡ chỉ xuất hiện trong vọng tưởng bỗng biến thành hiện thực nên tớ hơi rối trí chút ấy mà. Chẳng lẽ nào Temari thật ra cũng thích tớ lắm, đúng không?”</p>
+      <p class="dialogue">“Chẳng qua tôi không nỡ nhìn một kẻ cứ tự tiện hạ thấp giá trị thần tượng của bản thân xuống thế thôi. Vậy nên đừng có được nước làm tới đấy.”</p>
+      <p class="dialogue">“Ra thế. ……Vậy tớ hứa sẽ chẳng được nước làm tới đâu, nên xin hãy để yên như thế này thêm một lát, cùng nhau ngắm trăng đi nhé.”</p>
+      <p class="dialogue">“Ừ.”</p>
+      <p>Trước gương mặt mãn nguyện buông lơi dù chẳng thèm ngắm trăng cũng đã đủ sung sướng của Hiro, tôi chỉ khẽ gật đầu đúng một cái rồi lại ngước mắt hướng về bầu trời đêm.</p>
+      <p>Sau đó hai đứa chúng tôi cùng đếm xem vầng trăng đang chậm rãi trôi ngang nền trời đêm.</p>
+      <p>Lúc thì Hiro kể cho tôi nghe đủ thứ kiến thức vặt thú vị xoay quanh mặt trăng, lúc thì tôi bị cậu ta nài nỉ nên đành khẽ hát lên mấy khúc ca gắn liền với ánh trăng.</p>
+      <p>Dẫu chẳng nhìn thẳng vào mặt nhau, cảm giác hạnh phúc tràn đầy từ Hiro vẫn cứ kỳ diệu truyền thẳng sang người tôi, khiến trái tim tôi như được sưởi ấm tan chảy mà trở nên dịu mềm hơn tự bao giờ.</p>
+      <p>Chẳng rõ thời gian đã trôi qua bao lâu nữa, nhưng vầng trăng trên cao vẫn giữ nguyên dáng hình tròn đầy không mảy may khuyết góc.</p>
+      <p class="dialogue">“Vầng trăng đêm nay, trông giống hệt Temari ấy nhỉ.”</p>
+      <p>Chẳng biết có phải đã cạn vốn chuyện vặt về mặt trăng rồi không mà Hiro bất thình lình ném ra một chủ đề đánh lạc hướng xoáy sâu bất ngờ.</p>
+      <p class="dialogue">“Ý cậu bảo tôi béo tròn quay như cái trăng rằm đấy à?”</p>
+      <p class="dialogue">“Có da có thịt thế gối đầu lên đùi càng êm tay sướng hơn chứ sao, nhé.”</p>
+      <p class="dialogue">“Khụ! Quả nhiên người như Hiro chỉ hợp nằm gối bê tông thôi nhỉ.”</p>
+      <p class="dialogue">“Nói đùa đấy. Chỗ tớ thấy giống ấy, chính là tuy luôn dịu dàng tỏa sáng bao bọc lấy tớ, nhưng tuyệt nhiên chẳng bao giờ chịu nghiêng về phía nào cả.”</p>
+      <p>Vừa suýt chút nữa định rút phăng chân lại ngay lập tức vì câu nói quá đỗi vô lễ ban nãy thì Hiro lại kịp đính chính lại câu chữ. Ấy thế nhưng câu giải thích sau nghe ra lại chẳng khớp với tính cách của tôi chút nào.</p>
+      <p class="dialogue">“Bảo tôi dịu dàng á? Trên đời có người mở miệng nói câu đó chắc chỉ có mỗi một kẻ lập dị như Hiro thôi nhỉ.”</p>
+      <p class="dialogue">“Lúc nào cậu cũng nghiêm khắc rèn giũa tớ, thế nhưng rồi lại luôn lo lắng dõi theo sợ tớ ngất xỉu gục ngã. Làm tới mức ấy mà bảo không dịu dàng thì vô lý quá trời rồi.”</p>
+      <p class="dialogue">“Đó chẳng qua tại riêng Hiro yếu ớt quá mức bình thường thôi chứ bộ.”</p>
+      <p class="dialogue">“Tớ là trường hợp đặc biệt sao, hihihihi……”</p>
+      <p class="dialogue">“Chỉ cắt đúng hai chữ đó ra để tự sướng nghe hồn nhiên vô tư quá rồi đấy nhé? ……Thôi kệ chuyện đó đi. Thế còn chuyện ‘không chịu nghiêng’ là nghĩa sao hả?”</p>
+      <p>Ít nhất chắc chắn không phải theo nghĩa vật lý đơn thuần rồi, song tôi lại chẳng tài nào đoán ra được hàm ý đằng sau câu nói đó.</p>
+      <p>Hiro khẽ cựa quậy nhích nhẹ người, xoay mặt áp sát hướng về phía bụng tôi:</p>
+      <p class="dialogue">“Nghĩa là dẫu tớ có bày tỏ nhiều tới đâu đi chăng nữa, trái tim của Temari vẫn chẳng hề chịu nghiêng về phía tớ chút nào cả, ấy mà.”</p>
+      <p>Âm điệu khi Hiro thốt lên câu nói ấy nghe ra thoáng chút cô đơn hiu quạnh. Bởi suốt cả tối hôm nay cậu ta vốn luôn tỏ ra vui vẻ hớn hở đến nhường kia, chỉ một sự thay đổi nhỏ nhoi ấy thôi cũng đủ tạo nên một cơn chấn động dữ dội nơi đáy lòng tôi.</p>
+      <p>Điều Hiro mong cầu vốn dĩ đơn giản rành mạch tới thế, song lại khó khăn vô vàn. Dù cho tôi hiểu thừa mình nên làm thế nào mới phải, nhưng bản tính cố hữu bên trong lại chẳng cho phép tôi hành động như vậy.</p>
+      <p>──Giá như chính bản thân mình cũng có thể nói thẳng hết mọi cảm xúc thật lòng ra miệng giống hệt như Hiro thì tốt biết bao.</p>
+      <p class="dialogue">“Hiro.”</p>
+      <p class="dialogue">“Ừm?”</p>
+      <p class="dialogue">“Nói cho cậu biết, dù tôi có như thế này đi nữa. …………………………Tôi cũng bận tâm để ý tới Hiro nhiều lắm đấy nhé.”</p>
+      <p class="dialogue">“Hả……?”</p>
+      <p>Tôi vừa rụt rè dò dẫm ranh giới giới hạn tối đa mà bản thân có thể thốt ra thành lời, vừa gắng sức nặn từng chữ thoát khỏi cổ họng:</p>
+      <p class="dialogue">“Dẫu tôi có gắt gỏng nặng lời bao nhiêu cậu cũng chẳng bao giờ nổi giận, ngược lại còn chăm chú lắng nghe đầy thích thú nữa. Cái nét ấy của cậu, tôi th……”</p>
+      <p>Nói tới đúng chữ ấy, đôi môi tôi bỗng cứng đờ chẳng cử động nổi nữa. Ôi trời ơi, hỏng bét rồi. Quả nhiên mình chẳng tài nào bắt chước nổi sự thẳng thắn của Hiro đâu mà.</p>
+      <p class="dialogue">“Thích……?”</p>
+      <p>……Chí ít thì, tôi cũng thấy cậu tốt hơn tất thảy những người khác nhiều lắm.</p>
+      <p class="dialogue">“…………”</p>
+      <p>Chắc chắn một người nhạy bén như Hiro thừa sức nhận ra lúc đầu tôi suýt định nói tiếp từ gì rồi. Ấy thế mà có lẽ vì bị tôi phụ lại kỳ vọng vừa nhen lên nên Hiro chẳng đáp lại nửa lời. Một sự tĩnh lặng ngột ngạt trôi qua khiến tôi ước gì ban nãy thà chẳng gượng mở miệng nói ra còn hơn.</p>
+      <p class="dialogue">“……Giờ cậu hiểu rồi chứ. Tôi chẳng thể nào trở thành vầng trăng tròn vành vạnh được đâu. Tôi chẳng dịu dàng chút nào, chỉ biết lửng lơ nghiêng ngả nửa vời, ấy vậy mà ngay cả tâm ý của Hiro tôi cũng chẳng tài nào đáp lại trọn vẹn nổi. Một đứa như tôi thế này thì…… ủa, Hiro?”</p>
+      <p>Thấy Hiro chậm rãi lồm cồm ngồi bật dậy, cứ ngỡ cậu ta giận dỗi bỏ đi xa khỏi mình rồi cơ — ai dè đâu──</p>
+      <p class="dialogue">“Temari, ôm chặt cái nàooo~~~”</p>
+      <p class="dialogue">“Khoan đã!? Tự dưng cậu ôm chầm lấy tôi làm cái gì thế hả?!”</p>
+      <p>Hoàn toàn trái ngược lại với suy đoán của tôi. Hiro lao tới vùi chặt mặt vào trước ngực tôi, vòng tay ôm siết cứng ngắc không chịu buông.</p>
+      <p>G-gì thế này!? Tình huống quái quỷ gì đang diễn ra thế?! Tự dưng theo cái mạch vừa nãy mà quay ngoắt sang ôm ấp kiểu này là sao, đầu óc cậu ta nghĩ cái quái gì vậy trời!!</p>
+      <p class="dialogue">“Nghe xong lời vừa rồi của cậu, tớ chợt nảy ra một cao kiến siêu đỉnh đấy nhé. Nếu Temari chẳng phải trăng tròn mà chỉ là một vầng trăng khuyết thì sao chứ? Cứ dính chặt lấy nhau thế này cùng với tớ, chẳng phải cậu có cảm giác phần bị khuyết thiếu kia được lấp đầy trọn vẹn rồi hay sao?”</p>
+      <p class="dialogue">“Cái lý lẽ vớ vẩn gì thế kia, đời nào lại nói thế mà nghe được……!”</p>
+      <p class="dialogue">“Nếu Temari không thốt nổi hai tiếng thích, thì phần thiếu hụt ấy để tớ nói bù thay gấp bội cho, nhé. Temari à, tớ thích cậu.”</p>
+      <p class="dialogue">“Hức?!”</p>
+      <p>Hiro vẫn vùi nguyên khuôn mặt vào lồng ngực tôi, buông lời tỏ tình rành rọt chẳng mảy may do dự chút nào:</p>
+      <p class="dialogue">“Tớ thích nét nghiêm khắc với tớ mọi lúc mọi nơi của cậu. Tớ thích nét dịu dàng luôn ra tay cứu giúp tớ của cậu. Tớ thích dáng vẻ ngầu lòi tuyệt đỉnh khi cậu dốc hết toàn lực ca hát trên sân khấu. Tớ thích cả gương mặt đáng yêu ngây ngất như sắp tan chảy mỗi khi cậu được ăn đồ ngon nữa.”</p>
+      <p class="dialogue">“K-khoan đã, Hiro……!”</p>
+      <p>Trước giọng nói như đánh thẳng trực diện vào sâu thẳm trái tim ấy, tim tôi nhảy dựng lên từng hồi dữ dội. Ngượng ngùng xấu hổ tới mức chỉ muốn bỏ chạy mất dép ngay lập tức, thế nhưng tinh thần như vừa bị tháo rời rã từng mảnh khiến cả thân thể chẳng tài nào dồn nổi chút sức lực nào nữa.</p>
+      <p class="dialogue">“Tớ thích sự kỷ luật khắc kỷ nghiêm ngặt cậu tự đặt ra cho chính mình. Tớ thích cả những khoảnh khắc yếu đuối cậu thoảng lộ ra đôi lần.”</p>
+      <p class="dialogue">“Á, ưm ư……”</p>
+      <p class="dialogue">“Thích khuôn mặt cậu, thích giọng nói của cậu, thích đôi bàn tay, thích đôi chân, và thích luôn cả mùi hương trên người cậu nữa.”</p>
+      <p class="dialogue">“Th-thôi dừng lại ngay đi mà…… nếu cậu còn nói thêm nữa chắc tôi xấu hổ phát điên lên mất thôi……!”</p>
+      <p>Tôi đành giơ tay chịu thua khẩn thiết cầu xin cậu ta dừng lại. Mãi tới lúc ấy Hiro mới chịu ngẩng đầu lên — trên mặt rạng ngời vẻ thỏa mãn tột cùng.</p>
+      <p class="dialogue">“Hì hì, mặt Temari đỏ chót như quả gấc luôn kìa.”</p>
+      <p class="dialogue">“Chẳng phải tất cả đều tại Hiro cả hay sao!? Cậu cũng phải biết học chút liêm sỉ e thẹn là gì đi chứ hả?!”</p>
+      <p class="dialogue">“Miễn là được ngắm thấy bộ dạng đáng yêu thế này của Temari, thì còn tâm trí đâu mà e với chẳng thẹn nữa, nhỉ.”</p>
+      <p class="dialogue">“L-lại còn giở trò trêu chọc tôi kiểu đó nữa……! Tôi ghét cay ghét đắng cái tính ấy của cậu nhất trên đời! ……Ơ khoan, người ta đang bảo ghét cậu mà cậu còn nhe răng ra cười cái gì thế hả?!”</p>
+      <p class="dialogue">“Hihihi……. Chẳng phải hồi nãy Temari mới buông lời thừa nhận rằng cậu thích một đứa có bị mắng chửi nặng lời tới đâu cũng chẳng hề giận dỗi như tớ sao? Thế nên tớ hiểu rõ rành rành đây chính là cách bày tỏ tình cảm mang phong cách riêng của Temari mà, nhé.”</p>
+      <p class="dialogue">“K-không phải thế……! Huống hồ tôi đã thốt ra chữ ‘thích’ hồi nào đâu hả!!”</p>
+      <p>Thật tình, thật tình cái con người mang tên Hiro này……! Cứ có cảm giác cậu ta đang khoái trá nghiền ngẫm việc vờn quay cảm xúc của tôi đảo điên loạn xạ lên hết cả thì phải!</p>
+      <p>Ấy thế nhưng lần nào cậu ta cũng bật cười rạng rỡ vui sướng tận đáy lòng như thế, thành ra tôi cũng chẳng tài nào xù móng vuốt mà nổi giận đùng đùng cho đành……</p>
+      <p>……Tôi bỗng mang máng cảm giác rằng, giữa mình và Hiro từ nay về sau cũng sẽ mãi mãi tiếp diễn cái bầu không khí thế này đây. Bất luận tương lai hai đứa có bước vào mối quan hệ như Hiro hằng mong muốn hay không đi chăng nữa. Tôi sẽ cứ mãi bị Hiro xoay như chong chóng, nói sao nhỉ — chắc cả đời này tôi cũng chẳng đời nào thắng nổi cậu ta một ván đâu nhỉ.</p>
+      <p>Hay là…… nếu bản thân mình chịu thẳng thắn bày tỏ hết tình cảm dành cho Hiro bằng lời nói thì liệu Hiro có đỏ mặt ngượng ngùng lúng túng giống hệt mình vừa nãy hay không?</p>
+      <p>Dẫu thấy cái ngày ấy xa vời chẳng tưởng nổi, thế nhưng để chuẩn bị cho một mai kia khi tôi đủ dũng khí đối diện thẳng thắn với tấm lòng của Hiro, ngay từ lúc này có lẽ tôi nên âm thầm gom góp tích lũy dần từng chút một đi thôi.</p>
+      <p>Những điểm mà trong lòng tôi nghĩ rằng, tôi thích ở Hiro đến nhường nào ấy──</p>
+    </article>
+
+    <div class="end-ornament" aria-hidden="true">❖ ❖ ❖</div>
+
+    <footer class="colophon">
+      <div>Nguyên tác: <a href="https://www.pixiv.net/novel/show.php?id=27926092" target="_blank" rel="noopener noreferrer">振ったばかりの広からお月見に誘われた手毬</a> — Tác giả: <a href="https://www.pixiv.net/en/users/123721292" target="_blank" rel="noopener noreferrer">梅樹雨雲</a></div>
+      <div>Bản dịch tiếng Việt hoàn chỉnh, không cắt lược.</div>
+      <div class="author-nav">
+        <span class="current">Tác phẩm 1: Ngắm trăng (Hiện tại)</span>
+        <span>·</span>
+        <a href="./Temari_Thuoc_Phe_Cho_Hay_Phe_Meo_VI.html">Tác phẩm 2: Phe Chó hay Phe Mèo →</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const body = document.body;
+      const bar = document.getElementById("progressBar");
+      const themeBtn = document.getElementById("themeToggle");
+      const fontInc = document.getElementById("fontInc");
+      const fontDec = document.getElementById("fontDec");
+
+      let fontSize = parseInt(localStorage.getItem("bunko_font_size") || "17", 10);
+      fontSize = Math.min(24, Math.max(14, fontSize));
+      root.style.setProperty("--font-size", fontSize + "px");
+      body.style.fontSize = fontSize + "px";
+
+      const savedTheme = localStorage.getItem("bunko_theme") || "light";
+      if (savedTheme === "dark") {
+        root.setAttribute("data-theme", "dark");
+        themeBtn.textContent = "Sáng";
+      }
+
+      fontInc.addEventListener("click", function () {
+        if (fontSize < 24) {
+          fontSize += 1;
+          root.style.setProperty("--font-size", fontSize + "px");
+          body.style.fontSize = fontSize + "px";
+          localStorage.setItem("bunko_font_size", String(fontSize));
+        }
+      });
+
+      fontDec.addEventListener("click", function () {
+        if (fontSize > 14) {
+          fontSize -= 1;
+          root.style.setProperty("--font-size", fontSize + "px");
+          body.style.fontSize = fontSize + "px";
+          localStorage.setItem("bunko_font_size", String(fontSize));
+        }
+      });
+
+      themeBtn.addEventListener("click", function () {
+        const isDark = root.getAttribute("data-theme") === "dark";
+        if (isDark) {
+          root.removeAttribute("data-theme");
+          themeBtn.textContent = "Đêm";
+          localStorage.setItem("bunko_theme", "light");
+        } else {
+          root.setAttribute("data-theme", "dark");
+          themeBtn.textContent = "Sáng";
+          localStorage.setItem("bunko_theme", "dark");
+        }
+      });
+
+      function updateProgress() {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - doc.clientHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        bar.style.width = pct.toFixed(2) + "%";
+      }
+
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      window.addEventListener("resize", updateProgress);
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>

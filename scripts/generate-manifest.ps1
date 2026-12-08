@@ -60,7 +60,7 @@ foreach ($file in $htmlFiles) {
   } else { '' }
 
   $metaRaw = if ($c -match '<div class="meta-line">([\s\S]*?)</div>') {
-    ($matches[1] -replace '<span class="dot">[^<]*</span>', '|' -replace '<[^>]+>', '' -replace '\s+', ' ').Trim()
+    [System.Net.WebUtility]::HtmlDecode(($matches[1] -replace '<span class="dot">[^<]*</span>', '|' -replace '<[^>]+>', '' -replace '\s+', ' ').Trim())
   } else { '' }
   $metaParts = @($metaRaw -split '\|' | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne '' })
 

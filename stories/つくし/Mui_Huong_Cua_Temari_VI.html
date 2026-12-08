@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="vi" data-vibe="citrus-peach">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mùi Hương Của Temari — つくし</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer: #f8f3eb;
+      --bg-paper: #fffdf9;
+      --ink: #26201c;
+      --ink-soft: #4a3f38;
+      --muted: #84746a;
+      --accent: #c75b4c;
+      --accent-gold: #c9922c;
+      --accent-soft: rgba(199, 91, 76, 0.08);
+      --border: #eae0d4;
+      --shadow: 0 18px 50px rgba(48, 30, 20, 0.07);
+      --font-size: 17px;
+    }
+
+    html[data-theme="dark"] {
+      --bg-outer: #120f0d;
+      --bg-paper: #1b1714;
+      --ink: #eee7df;
+      --ink-soft: #cbbeb2;
+      --muted: #98897e;
+      --accent: #e48374;
+      --accent-gold: #e6b450;
+      --accent-soft: rgba(228, 131, 116, 0.11);
+      --border: #302823;
+      --shadow: 0 22px 60px rgba(0, 0, 0, 0.56);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 48px 16px 88px;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(201, 146, 44, 0.07), transparent 44%),
+        radial-gradient(circle at 82% 88%, rgba(199, 91, 76, 0.07), transparent 46%),
+        var(--bg-outer);
+      color: var(--ink);
+      font-family: "Noto Serif", "Shippori Mincho", Georgia, serif;
+      font-size: var(--font-size);
+      line-height: 1.92;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-gold));
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    .controls {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(32, 18, 10, 0.12);
+      z-index: 90;
+      font-family: "Cormorant Garamond", "Noto Serif", serif;
+    }
+
+    .controls button {
+      background: transparent;
+      border: none;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .controls button:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .controls .sep {
+      width: 1px;
+      height: 14px;
+      background: var(--border);
+    }
+
+    .book-sheet {
+      position: relative;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 64px 58px 56px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      box-shadow: var(--shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .book-sheet::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--accent-gold), transparent);
+      border-radius: 4px 4px 0 0;
+    }
+
+    header.book-header {
+      text-align: center;
+      padding-bottom: 32px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ornament-top {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+      color: var(--accent);
+      opacity: 0.85;
+    }
+
+    .jp-title {
+      font-family: "Shippori Mincho", "Cormorant Garamond", serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    h1.vi-title {
+      font-family: "Cormorant Garamond", "Noto Serif", serif;
+      font-size: 2.08rem;
+      font-weight: 600;
+      line-height: 1.28;
+      margin: 0 0 14px;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+
+    .meta-line {
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .meta-line .dot {
+      margin: 0 9px;
+      color: var(--accent-gold);
+    }
+
+    aside.author-note {
+      margin: 0 0 36px;
+      padding: 18px 24px;
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 4px 4px 0;
+      font-size: 0.91em;
+      line-height: 1.78;
+      color: var(--ink-soft);
+    }
+
+    aside.author-note strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    article.story p {
+      margin: 0 0 1.08em;
+      text-indent: 1.8em;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    article.story p.opening {
+      text-indent: 0;
+    }
+
+    article.story p.dialogue {
+      text-indent: 0;
+      padding-left: 0.2em;
+    }
+
+    .end-ornament {
+      margin: 44px auto 12px;
+      text-align: center;
+      color: var(--accent);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.35em;
+    }
+
+    footer.colophon {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    footer.colophon a {
+      color: var(--accent-gold);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    footer.colophon a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 20px 10px 64px; }
+      .book-sheet { padding: 42px 22px 36px; }
+      h1.vi-title { font-size: 1.65rem; }
+      .controls { top: 10px; right: 10px; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; color: #000; }
+      .controls, .progress-bar { display: none !important; }
+      .book-sheet { box-shadow: none; border: none; max-width: none; padding: 20mm; }
+      .book-sheet::before { display: none; }
+      aside.author-note { background: #f6f6f6; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <nav class="controls" aria-label="Tùy chỉnh hiển thị">
+    <button type="button" id="fontDec" title="Thu nhỏ chữ">A−</button>
+    <button type="button" id="fontInc" title="Phóng to chữ">A+</button>
+    <span class="sep"></span>
+    <button type="button" id="themeToggle" title="Chuyển chế độ sáng/tối">Đêm</button>
+  </nav>
+
+  <main class="book-sheet">
+    <header class="book-header">
+      <div class="ornament-top" aria-hidden="true">
+        <svg width="88" height="30" viewBox="0 0 88 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 15 H76" stroke="var(--accent-gold)" stroke-width="0.95" opacity="0.5"/>
+          <path d="M44 5 L47 12 L54 15 L47 18 L44 25 L41 18 L34 15 L41 12 Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="24" cy="15" r="1.8" fill="var(--accent-gold)"/>
+          <circle cx="64" cy="15" r="1.8" fill="var(--accent-gold)"/>
+        </svg>
+      </div>
+      <div class="jp-title">手毬の匂い</div>
+      <h1 class="vi-title">Mùi Hương Của Temari</h1>
+      <div class="meta-line">
+        Nguyên tác: つくし<span class="dot">·</span>Gakuen Idolmaster<span class="dot">·</span>Saki / Kotone / Hiro × Temari
+      </div>
+    </header>
+
+    <aside class="author-note">
+      <strong>Lời tác giả:</strong> Đây là tác phẩm GakuMas thứ hai của tôi rồi nhé. Tôi cực kỳ thích mấy tình huống Temari được tất cả mọi người cưng chiều yêu thương luôn ấy. Cô nàng đó đúng chuẩn có thuộc tính ăn bám được bao nuôi cao ngất ngưởng!!
+    </aside>
+
+    <article class="story">
+      <p class="dialogue opening">“Saki!!! Rốt cuộc cậu đang làm cái trò quái gì thế hả??”</p>
+      <p>Tôi gào toáng lên thế này cũng có nguyên do cả đấy. Bọn tôi theo định hướng của Nhà sản xuất đã lập thành một nhóm mang tên Re;IRIS, gồm ba thành viên là Hanami Saki, Tsukimura Temari, cùng với cô nàng đáng yêu nhất quả đất nhưng lại bị ép làm trưởng nhóm một cách bất đắc dĩ là Fujita Kotone-chan đây.</p>
+      <p>Ban đầu đúng là có xảy ra đủ thứ sự cố tréo ngoe thật, nhưng kể từ lúc Saki trở thành Ngôi Sao Số Một <em>《Prima Stella》</em> tới nay, dẫu vẫn còn lắm vấn đề phát sinh song so với hồi mới thành lập cũng đỡ hơn khối rồi.</p>
+      <p>Và vấn đề lần này chỉ là chuyện nội bộ giữa Saki với đám bọn tôi thôi. Hiếm hoi lắm mới thấy chuyện không dính líu trực tiếp tới Temari, nhưng lại có liên quan gián tiếp. Nói liên quan gián tiếp chính là bởi vì cả tôi lẫn Saki đều thích Temari muốn chết luôn ấy mà. Trước mặt Temari thì bọn tôi giấu nhẹm chẳng dám lộ ra đâu, nhưng hễ lúc nào vắng mặt cậu ta là hai đứa lại lôi chuyện của Temari ra bàn tán sôi nổi.</p>
+      <p>Hôm nay Temari ra ngoài đi chơi với mấy người bên Lớp 2, trong phòng chỉ còn lại mỗi hai đứa tôi và Saki. Đáng ra chỉ định tám chuyện về Temari cho xôm tụ thôi. Ai dè lúc tôi có chút việc lặt vặt rồi tầm trưa quay trở về phòng, liền bắt gặp cảnh Saki đang mặc nguyên bộ quần áo của Temari trên người.</p>
+      <p class="dialogue">“Hì hì, tớ đang mặc đồ của Temari đấy nhé.”</p>
+      <p class="dialogue">“Cậu có cười tươi nhường ấy mà thốt ra thì tôi cũng chẳng hiểu nổi đầu óc cậu nghĩ gì đâu!”</p>
+      <p class="dialogue">“Có cần phải quát ầm lên thế không chứ!”</p>
+      <p class="dialogue">“Hả? Chẳng lẽ nhận thức thông thường của tôi mới là bất thường à?”</p>
+      <p>Cái trò mặc trộm quần áo của người mình thích ấy, trong nhà tôi trước nay tuyệt đối chưa từng tồn tại. Đúng hơn là chưa nghe thấy bao giờ luôn. Saki đúng là có nhiều chỗ lệch lạc so với người bình thường thật. Với cô em gái Ume-chan thì khoảng cách thân thiết quá mức bình thường giữa chị em ruột thịt, còn khoản nấu nướng thì lấy món nghiền sệt làm tiêu chuẩn gia đình cơ mà.</p>
+      <p class="dialogue">“Không, tôi mới chẳng có gì bất thường cả. Mà ngay từ đầu tại sao cậu lại mặc quần áo của Temari hả?”</p>
+      <p class="dialogue">“Thì tại Temari không chịu bỏ vào giỏ đồ giặt mà cứ để ngay trong phòng đấy chứ. Thấy thế đương nhiên là muốn mặc thử rồi còn gì.”</p>
+      <p class="dialogue">“Không đời nào ai lại nảy ra cái ý muốn mặc thử thế hết á.”</p>
+      <p class="dialogue">“Nhưng mà vừa mặc vào đã cảm nhận được mùi hương của Temari, dễ chịu tuyệt đỉnh luôn đấy.”</p>
+      <p class="dialogue">“Khốn kiếp, đưa tôi mặc thử với xem nào!”</p>
+      <p class="dialogue">“Hì, được thôi.”</p>
+      <p>Khoác lên bộ đồ ngủ của Temari mà Saki vừa mới mặc xong, chẳng hiểu do hơi ấm Saki vừa truyền sang hãy còn vương lại hay sao mà thấy ấm áp lạ thường. Huống hồ vừa cúi mũi ngửi thử vùng cổ áo là cảm nhận ngay được mùi hương trực tiếp của Temari phả tới. Ca này gay to rồi đây. Tôi cảm thấy trong não mình vừa có một luồng dopamine chạy rần rật khắp nơi.</p>
+      <p class="dialogue">“Úi giời ôi~~!! Tuyệt cú mèo luôn á trời~~”</p>
+      <p class="dialogue">“Hì hì, biết ngay cậu cũng mê mà. Quả nhiên tớ thấy rất hợp cạ với Kotone.”</p>
+      <p class="dialogue">“Dẫu chẳng muốn thừa nhận tẹo nào nhưng mà, đúng là phê thật đấy nhỉ~”</p>
+      <p>Tôi chẳng muốn thừa nhận đâu. Thật sự không hề muốn thừa nhận chút nào, nhưng xét về phương pháp để trực tiếp cảm nhận mùi hương của Temari thì cách này đích thực là thượng sách mất rồi.</p>
+      <p class="dialogue">“Nghiện thế này thì bỏ làm sao được đây. Còn món nào khác bám mùi Temari nữa không nhỉ?”</p>
+      <p class="dialogue">“Ừm để xem. Hay là đồ lót thì thế nào nhỉ?”</p>
+      <p class="dialogue">“Ý đó hay phết! Hình như Temari cất đồ ngay khúc ngăn kéo bên này phải không nhỉ~? Ô, trúng phóc luôn!!”</p>
+      <p class="dialogue">“Quả nhiên dáng người của Temari chuẩn đẹp thật đấy nhỉ. Dẫu vẫn có khuyết điểm là hay ăn uống quá độ thật.”</p>
+      <p class="dialogue">“Tại là Temari nên đành chịu thôi chứ biết sao giờ, riêng về phía tôi thì cái tâm lý muốn nuông chiều cậu ấy nó lớn lắm luôn ấy nha~. Chắc Saki chẳng hiểu được đâu.”</p>
+      <p class="dialogue">“Đúng là tớ không hiểu thật. Cơ mà dáng vẻ Temari lúc ăn thịt heo chiên xù tonkatsu đúng là đáng yêu hết phần thiên hạ luôn.”</p>
+      <p class="dialogue">“Đấy chính là lý do khiến tôi cứ chiều hư cậu ấy mãi đấy! Nhìn thấy cái bộ dạng ấy là bản năng làm mẹ vốn chẳng tồn tại trong người tự dưng trỗi dậy không ngừng, làm tôi cứ ngỡ cậu ấy là con gái ruột của mình luôn cơ~”</p>
+      <p class="dialogue">“Nhưng nếu chiều chuộng Temari quá đà là kiểu gì cũng vỗ béo cậu ấy tròn quay mất đấy nhé.”</p>
+      <p>Hai đứa mải mê bàn luận chuyện nuôi dạy con cái xoay quanh Temari say sưa đến thế, ấy vậy mà ngay lúc này bọn tôi đang đội nguyên chiếc quần lót của Temari lên đỉnh đầu. Người ngoài nhìn vào hẳn sẽ bảo đầu óc hai đứa đúng là có vấn đề thật rồi. Nhưng bọn tôi chẳng tài nào dừng tay lại nổi. Không cảm nhận được hơi thở mùi hương của Temari là hai đứa chẳng nói chuyện tiếp nổi nữa đâu.</p>
+      <p class="dialogue">“Tớ về rồi đây. Khoan đã, ủa? Hai người đang làm cái gì thế? Cái thứ trên đầu đó là đồ lót của tớ đúng không?”</p>
+      <p class="dialogue">“Đây chẳng lẽ là tình huống tôi không nên nhìn thấy hay sao nhỉ? Cơ mà nhìn phản ứng của Temari là biết ngay diễn biến phía sau đậm chất yêu ma quỷ quái cỡ nào rồi đấy!”</p>
+      <p class="dialogue">“Sao cậu lại trưng ra cái mặt hớn hở thế hả?! Thật sự kinh tởm quá đi mất.”</p>
+      <p>Cánh cửa vừa bất thình lình bật mở, chẳng biết vì lý do gì Temari đã trở về sớm hơn dự kiến, đứng ngay bên cạnh là Shinosawa-san. Mặt mũi Temari tái mét cắt không còn giọt máu, còn Shinosawa-san chứng kiến cảnh tượng trước mắt lại trông đầy vẻ thích thú sung sướng.</p>
+      <p class="dialogue">“C-cái này chỉ là, bọn tôi tiện tay phơi hộ đồ giặt, xong thấy có mùi gì là lạ nên mới ngửi thử chút thôi mà. Đúng không Saki!”</p>
+      <p class="dialogue">“Đ-đúng, đúng rồi đấy. Tại nghe có mùi hơi khang khác nên mới xem thử thôi mà.”</p>
+      <p class="dialogue">“Có mùi lạ thì tự dưng lại mang trùm hẳn lên đầu luôn sao? Chẳng lẽ đây chính là bí quyết giúp Re;IRIS hoạt động thành công rực rỡ đấy à?”</p>
+      <p class="dialogue">“Làm quái gì có chuyện đó! Hiro đừng có đứng đó đùa cợt nữa, mau cứu tôi thật đi mà.”</p>
+      <p class="dialogue">“Đã là lời nhờ vả của bạn thân thì cũng đành chịu vậy.”</p>
+      <p>Thấy Temari mếu máo bám lấy nài nỉ nhờ giúp, Shinosawa-san vừa giây trước còn cười tủm tỉm sung sướng bỗng hít một hơi thật sâu — lập tức một luồng khí lạnh đóng băng tràn ngập khắp căn phòng.</p>
+      <p class="dialogue">“Xin lỗi nhé Temari. Cậu lánh mặt ra ngoài một lát được chứ, tớ mừng lắm đấy. Những chuyện sắp diễn ra tiếp theo e rằng quá kích thích đối với Temari mất rồi.”</p>
+      <p class="dialogue">“Nhìn mặt cậu nghiêm túc thế kia chắc nghiêm trọng lắm. Được rồi, tớ tin tưởng cậu đấy, Hiro.”</p>
+      <p class="dialogue">“Temari đi khuất rồi nhé. Trước hết tớ muốn nghe lời biện minh của hai cậu. Một lời giải thích đủ sức khiến tớ chấp nhận nổi ấy.”</p>
+      <p class="dialogue">“Trước tiên cho tớ xin lỗi. Vì bọn tớ thích Temari quá mức, muốn được cảm nhận mùi hương của cậu ấy nên mới làm ra chuyện tày đình thế này.”</p>
+      <p class="dialogue">“Chuyện đó đâu phải nói với tớ là xong? Phải nói thẳng với chính Temari mới có ý nghĩa chứ, nhỉ?”</p>
+      <p class="dialogue">“Cậu nói chí phải đến mức tớ chẳng cãi lại được nửa lời.”</p>
+      <p class="dialogue">“Tôi cũng phải xin lỗi Temari đàng hoàng mới được. Lỗi cũng tại tôi hăng máu hùa theo rồi hít lấy hít để ngay.”</p>
+      <p class="dialogue">“Xem ra Kotone cũng tự hiểu ra vấn đề rồi nhỉ. Nhưng tuyệt đối không được phép làm mấy hành động quá khích thái quá ngay trước mặt Temari đâu đấy nhé? Tớ muốn Temari mãi mãi giữ được vẻ thuần khiết ngây thơ không vẩn đục.”</p>
+      <p class="dialogue">“Tôi cũng mong Temari mãi giữ được nét ngây thơ trong sáng ấy lắm nha~”</p>
+      <p class="dialogue">“Tớ cũng thế đấy! Temari là đáng yêu nhất ở cái nét hồn nhiên đó mà.”</p>
+      <p>Sau khoảng mười phút nói chuyện phân tích phải trái với Shinosawa-san xong xuôi, bọn tôi gọi Temari quay vào rồi dập đầu xin lỗi bằng tất cả thành ý. Ban đầu Temari đúng là nổi cơn thịnh nộ thật sự luôn, may mà nhờ có Shinosawa-san khéo léo thuyết phục giùm nên mọi chuyện rốt cuộc cũng lắng êm xuôi.</p>
+      <p class="dialogue">“Quả nhiên hai cậu thích tớ thật lòng nhỉ.”</p>
+      <p class="dialogue">“Dẫu chẳng muốn thừa nhận chút nào nhưng mà, đúng là thích Temari muốn chết luôn đấy.”</p>
+      <p class="dialogue">“Tớ cũng thế nhé! Này Temari. Từ giờ chúng ta cùng nhau hát vang lên nào!”</p>
+      <p class="dialogue">“Tớ cũng hát nữa, nhé.”</p>
+      <p class="dialogue">“Hiro. Để tớ dốc toàn tâm toàn lực chỉ dạy cậu luyện hát cho. Có kêu ca than mệt thì tớ cũng tuyệt đối không nương tay đâu đấy.”</p>
+      <p class="dialogue">“Hì hì. Khóa huấn luyện đặc biệt của Temari là tuyệt nhất luôn.”</p>
+    </article>
+
+    <div class="end-ornament" aria-hidden="true">❖ ❖ ❖</div>
+
+    <footer class="colophon">
+      <div>Nguyên tác: <a href="https://www.pixiv.net/novel/show.php?id=27417130" target="_blank" rel="noopener noreferrer">手毬の匂い</a> — Tác giả: <a href="https://www.pixiv.net/en/users/75315699" target="_blank" rel="noopener noreferrer">つくし</a></div>
+      <div>Bản dịch tiếng Việt hoàn chỉnh, không cắt lược.</div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const body = document.body;
+      const bar = document.getElementById("progressBar");
+      const themeBtn = document.getElementById("themeToggle");
+      const fontInc = document.getElementById("fontInc");
+      const fontDec = document.getElementById("fontDec");
+
+      let fontSize = parseInt(localStorage.getItem("bunko_font_size") || "17", 10);
+      fontSize = Math.min(24, Math.max(14, fontSize));
+      root.style.setProperty("--font-size", fontSize + "px");
+      body.style.fontSize = fontSize + "px";
+
+      const savedTheme = localStorage.getItem("bunko_theme") || "light";
+      if (savedTheme === "dark") {
+        root.setAttribute("data-theme", "dark");
+        themeBtn.textContent = "Sáng";
+      }
+
+      fontInc.addEventListener("click", function () {
+        if (fontSize < 24) {
+          fontSize += 1;
+          root.style.setProperty("--font-size", fontSize + "px");
+          body.style.fontSize = fontSize + "px";
+          localStorage.setItem("bunko_font_size", String(fontSize));
+        }
+      });
+
+      fontDec.addEventListener("click", function () {
+        if (fontSize > 14) {
+          fontSize -= 1;
+          root.style.setProperty("--font-size", fontSize + "px");
+          body.style.fontSize = fontSize + "px";
+          localStorage.setItem("bunko_font_size", String(fontSize));
+        }
+      });
+
+      themeBtn.addEventListener("click", function () {
+        const isDark = root.getAttribute("data-theme") === "dark";
+        if (isDark) {
+          root.removeAttribute("data-theme");
+          themeBtn.textContent = "Đêm";
+          localStorage.setItem("bunko_theme", "light");
+        } else {
+          root.setAttribute("data-theme", "dark");
+          themeBtn.textContent = "Sáng";
+          localStorage.setItem("bunko_theme", "dark");
+        }
+      });
+
+      function updateProgress() {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - doc.clientHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        bar.style.width = pct.toFixed(2) + "%";
+      }
+
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      window.addEventListener("resize", updateProgress);
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>

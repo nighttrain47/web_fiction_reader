@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="vi" data-vibe="buttercup-nursery">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Những Ngày Làm "Mama" Chẳng Như Ý — アメリア</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer: #f5f2e9;
+      --bg-paper: #fffdf8;
+      --ink: #22201c;
+      --ink-soft: #443f37;
+      --muted: #787065;
+      --accent: #3b7494;
+      --accent-warm: #c4842c;
+      --accent-soft: rgba(59, 116, 148, 0.08);
+      --border: #e6dfd3;
+      --shadow: 0 18px 50px rgba(34, 30, 20, 0.08);
+      --font-size: 17px;
+    }
+
+    html[data-theme="dark"] {
+      --bg-outer: #0e1015;
+      --bg-paper: #161922;
+      --ink: #e9e6df;
+      --ink-soft: #c4bfb5;
+      --muted: #8f8a82;
+      --accent: #7cb6db;
+      --accent-warm: #e6b45a;
+      --accent-soft: rgba(124, 182, 219, 0.11);
+      --border: #282c38;
+      --shadow: 0 22px 60px rgba(0, 0, 0, 0.58);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      padding: 48px 16px 88px;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(196, 132, 44, 0.07), transparent 44%),
+        radial-gradient(circle at 82% 88%, rgba(59, 116, 148, 0.07), transparent 46%),
+        var(--bg-outer);
+      color: var(--ink);
+      font-family: "Noto Serif", "Shippori Mincho", Georgia, serif;
+      font-size: var(--font-size);
+      line-height: 1.92;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-warm));
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    .controls {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(18, 22, 30, 0.12);
+      z-index: 90;
+      font-family: "Cormorant Garamond", "Noto Serif", serif;
+    }
+
+    .controls button {
+      background: transparent;
+      border: none;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .controls button:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .controls .sep {
+      width: 1px;
+      height: 14px;
+      background: var(--border);
+    }
+
+    .toc-drawer {
+      position: fixed;
+      top: 64px;
+      right: 18px;
+      width: 240px;
+      padding: 14px 16px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      box-shadow: var(--shadow);
+      z-index: 88;
+      display: none;
+      font-size: 0.88rem;
+    }
+
+    .toc-drawer.open { display: block; }
+
+    .toc-drawer .toc-title {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toc-drawer a {
+      display: block;
+      padding: 5px 4px;
+      color: var(--ink-soft);
+      text-decoration: none;
+      border-radius: 3px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .toc-drawer a:hover {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .book-sheet {
+      position: relative;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 64px 58px 56px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      box-shadow: var(--shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .book-sheet::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--accent-warm), transparent);
+      border-radius: 4px 4px 0 0;
+    }
+
+    header.book-header {
+      text-align: center;
+      padding-bottom: 32px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ornament-top {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+      color: var(--accent-warm);
+      opacity: 0.9;
+    }
+
+    .jp-title {
+      font-family: "Shippori Mincho", "Cormorant Garamond", serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    h1.vi-title {
+      font-family: "Cormorant Garamond", "Noto Serif", serif;
+      font-size: 2.08rem;
+      font-weight: 600;
+      line-height: 1.28;
+      margin: 0 0 14px;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+
+    .meta-line {
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .meta-line .dot {
+      margin: 0 9px;
+      color: var(--accent);
+    }
+
+    aside.author-note {
+      margin: 0 0 24px;
+      padding: 18px 24px;
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent-warm);
+      border-radius: 0 4px 4px 0;
+      font-size: 0.91em;
+      line-height: 1.78;
+      color: var(--ink-soft);
+    }
+
+    aside.author-note p {
+      margin: 0 0 0.55em;
+      text-indent: 0;
+    }
+
+    aside.author-note p:last-child {
+      margin-bottom: 0;
+    }
+
+    aside.author-note strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    nav.inline-toc {
+      margin: 0 0 36px;
+      padding: 14px 20px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 16px;
+      font-size: 0.86rem;
+    }
+
+    nav.inline-toc a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+
+    nav.inline-toc a:hover {
+      color: var(--accent-warm);
+      border-bottom-color: var(--accent-warm);
+    }
+
+    section.chapter {
+      margin-bottom: 2.2em;
+    }
+
+    h2.chapter-heading {
+      font-family: "Cormorant Garamond", "Noto Serif", serif;
+      font-size: 1.42rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-align: center;
+      margin: 2.4em 0 1.4em;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.04em;
+    }
+
+    section.chapter:first-of-type h2.chapter-heading {
+      margin-top: 0.4em;
+    }
+
+    article.story p {
+      margin: 0 0 1.08em;
+      text-indent: 1.8em;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    article.story p.opening {
+      text-indent: 0;
+    }
+
+    article.story p.opening::first-letter {
+      float: left;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 3.3em;
+      line-height: 0.86;
+      padding: 4px 10px 0 0;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    article.story p.dialogue {
+      text-indent: 0;
+      padding-left: 0.2em;
+    }
+
+    article.story p.thought-break {
+      text-indent: 0;
+      margin: 1.4em 0;
+      padding: 0 1.4em;
+      text-align: center;
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    article.story blockquote.letter-box {
+      margin: 1.8em 0.8em;
+      padding: 22px 26px;
+      background: rgba(196, 132, 44, 0.06);
+      border-left: 3px solid var(--accent-warm);
+      border-radius: 0 4px 4px 0;
+      font-style: italic;
+      color: var(--ink-soft);
+    }
+
+    article.story blockquote.letter-box p {
+      margin: 0 0 0.85em;
+      text-indent: 0;
+      text-align: left;
+    }
+
+    article.story blockquote.letter-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .scene-break {
+      margin: 2.2em auto;
+      text-align: center;
+      color: var(--accent-warm);
+      letter-spacing: 0.55em;
+      font-size: 0.95rem;
+      opacity: 0.8;
+      user-select: none;
+    }
+
+    .end-ornament {
+      margin: 44px auto 12px;
+      text-align: center;
+      color: var(--accent-warm);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.35em;
+    }
+
+    footer.colophon {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    footer.colophon a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    footer.colophon a:hover {
+      color: var(--accent-warm);
+      border-bottom-color: var(--accent-warm);
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 20px 10px 64px; }
+      .book-sheet { padding: 42px 22px 36px; }
+      h1.vi-title { font-size: 1.65rem; }
+      .controls { top: 10px; right: 10px; }
+      .toc-drawer { right: 10px; width: 215px; }
+      article.story blockquote.letter-box { margin: 1.4em 0; padding: 16px 18px; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; color: #000; }
+      .controls, .progress-bar, .toc-drawer, nav.inline-toc { display: none !important; }
+      .book-sheet { box-shadow: none; border: none; max-width: none; padding: 20mm; }
+      .book-sheet::before { display: none; }
+      aside.author-note { background: #f6f6f6; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <nav class="controls" aria-label="Tùy chỉnh hiển thị">
+    <button type="button" id="tocToggle" title="Mục lục">Mục lục</button>
+    <span class="sep"></span>
+    <button type="button" id="fontDec" title="Thu nhỏ chữ">A−</button>
+    <button type="button" id="fontInc" title="Phóng to chữ">A+</button>
+    <span class="sep"></span>
+    <button type="button" id="themeToggle" title="Chuyển chế độ sáng/tối">Đêm</button>
+  </nav>
+
+  <aside class="toc-drawer" id="tocDrawer" aria-label="Mục lục">
+    <div class="toc-title">Mục lục</div>
+    <a href="#phan-1">Chương 1</a>
+    <a href="#phan-2">Chương 2</a>
+    <a href="#phan-3">Chương 3</a>
+    <a href="#phan-4">Chương 4</a>
+    <a href="#phan-5">Chương 5</a>
+    <a href="#phan-6">Chương 6</a>
+  </aside>
+
+  <main class="book-sheet">
+    <header class="book-header">
+      <div class="ornament-top" aria-hidden="true">
+        <svg width="88" height="32" viewBox="0 0 88 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 25 H70" stroke="var(--accent)" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+          <path d="M32 25 V14 M44 25 V11 M56 25 V14" stroke="var(--accent)" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M32 7 L33.5 9.5 L36 10 L33.5 11.5 L32 13 L30.5 11.5 L28 10 L30.5 9.5 Z" fill="currentColor"/>
+          <path d="M44 4 L45.8 7 L49 7.8 L45.8 9.2 L44 11.5 L42.2 9.2 L39 7.8 L42.2 7 Z" fill="currentColor"/>
+          <path d="M56 7 L57.5 9.5 L60 10 L57.5 11.5 L56 13 L54.5 11.5 L52 10 L54.5 9.5 Z" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="jp-title">「まま」ならない日々</div>
+      <h1 class="vi-title">Những Ngày Làm “Mama” Chẳng Như Ý</h1>
+      <div class="meta-line">
+        Nguyên tác: アメリア<span class="dot">·</span>Gakuen Idolmaster<span class="dot">·</span>Hiro &amp; Temari
+      </div>
+    </header>
+
+    <aside class="author-note">
+      <p><strong>Lời tác giả:</strong></p>
+      <p>Đây là truyện ngắn kể về cuộc sống làm “mama” của Hiro dành cho Temari sau khi bị biến nhỏ thành em bé.</p>
+      <p>Tuyển tập truyện ngắn TemaHiro bao gồm cả tác phẩm này mang tên <em>『Nơi Khởi Đầu Của Thế Giới Rộng Mở (Hirogaru Sekai)』</em> dự kiến sẽ được phát hành tại sự kiện “Comic Treasure 46” ngày 7/9.</p>
+    </aside>
+
+    <nav class="inline-toc" aria-label="Điều hướng chương">
+      <a href="#phan-1">Chương 1</a>
+      <a href="#phan-2">Chương 2</a>
+      <a href="#phan-3">Chương 3</a>
+      <a href="#phan-4">Chương 4</a>
+      <a href="#phan-5">Chương 5</a>
+      <a href="#phan-6">Chương 6</a>
+    </nav>
+
+    <article class="story">
+      <section class="chapter" id="phan-1">
+        <h2 class="chapter-heading">Chương 1</h2>
+
+        <p class="dialogue opening">“Buổi tập hôm nay cũng khắc nghiệt quá trời. Nhà sản xuất mà cứ xếp thực đơn tập luyện thế này đúng chuẩn ác quỷ, ma vương luôn đấy. Nhưng mà, em thích cái kiểu ấy ghê.”</p>
+        <p class="dialogue">“Shinosawa-san, đã là thần tượng thì xin cô hãy kiềm chế những phát ngôn thiếu suy nghĩ thế đi ạ. Vả lại lịch tập hôm nay vẫn còn nhẹ nhàng hơn nhiều so với giáo trình mà học viên thông thường phải tập đấy nhé.”</p>
+        <p class="dialogue">“Hì hì, ánh mắt như đang nhìn rác rưởi kìa…… quả nhiên Nhà sản xuất đúng là người tốt thật đấy nhỉ.”</p>
+        <p>Chuyện xảy ra vào buổi tan học của một ngày nọ.</p>
+        <p>Sau khi kết thúc buổi tập ngoại khóa, Hiro cùng với Nhà sản xuất của mình đang sải bước hướng về phòng làm việc của Nhà sản xuất để bàn bạc kế hoạch cho chặng đường sắp tới.</p>
+        <p>Hiro sau giờ tập luyện tuy dáng đi vẫn lảo đảo xiêu vẹo như mọi khi, nhưng chí ít cũng chẳng còn tới mức ngất lịm bất tỉnh nhân sự nữa rồi. Trái lại, cô bé thậm chí còn dư dả tinh thần để buông lời bông đùa, trông rõ ràng từng ngày đang tích lũy thể lực rất vững vàng.</p>
+        <p>Từ ngày Nhà sản xuất bắt đầu đồng hành cùng sở thích đặc biệt của cô bé, thấm thoắt đã trôi qua hai tháng trời. Trong quãng thời gian ấy, tuy từng bước thật chậm rãi thôi, Shinosawa Hiro quả thực đã gặt hái được những trưởng thành nhất định trên con đường thần tượng.</p>
+        <p class="dialogue">“Nhà sản xuất sao thế ạ? Trông mặt anh khó đăm đăm thế kia?”</p>
+        <p class="dialogue">“Không có gì, chẳng qua tôi đang thầm khâm phục vì ngay cả sau giờ tập cô vẫn đủ sức pha trò thế kia thôi; nhưng tôi hơi phân vân không biết có nên khen thẳng ra không, sợ khen xong động lực tập luyện của cô lại tụt mất ấy mà.”</p>
+        <p class="dialogue">“Hì, thưởng cho em bằng cách xoa đầu một cái cũng được đấy, nhé.”</p>
+        <p class="dialogue">“Chuyện này chưa tới mức đáng phát phần thưởng đâu ạ. Chờ tới hôm nào cô hoàn thành trọn vẹn được giáo trình tập luyện tiêu chuẩn bình thường đã nhé.”</p>
+        <p>Hiro chìa đầu ra đón chờ, còn Nhà sản xuất thì né gọn lỏn bằng động tác thuần thục quen tay.</p>
+        <p>Hiro nhíu nhẹ hàng mày tỏ vẻ bất mãn, thế nhưng Nhà sản xuất hoàn toàn chẳng mảy may bận tâm mà cứ thế nói sang chuyện tiếp theo:</p>
+        <p class="dialogue">“À nhắc mới nhớ, Shinosawa-san này. Dạo gần đây ở Học viện Hatsuboshi đang rộ lên một triệu chứng kỳ lạ lắm đấy, cô có biết chuyện đó không?”</p>
+        <p class="dialogue">“Triệu chứng kỳ lạ? Ý anh là bệnh cúm mùa hay gì ạ?”</p>
+        <p class="dialogue">“Bây giờ đang là tháng Năm rồi, đâu phải mùa dịch cúm hoành hành nữa đâu chứ. Ý tôi là một hiện tượng đặc biệt quái dị hơn thế nhiều cơ. Cô không xem tin tức dạo này à?”</p>
+        <p class="dialogue">“Chắc dạo gần đây em không xem kịp thật. Tại sáng nào cũng có lịch tập rồi còn gì.”</p>
+        <p class="dialogue">“Mấy bài tập thể dục theo đài buổi sáng đó đâu có được tính là giờ tập luyện đâu chứ. Cơ mà quay lại chuyện căn bệnh nọ ─── á, vừa khéo ngay trước mắt có tờ thông báo dán tường kia kìa.”</p>
+        <p>Vừa dứt lời, Nhà sản xuất liền dừng chân lại rồi chỉ tay về phía tờ giấy dán trên vách hành lang.</p>
+        <p>Trên tờ thông báo nổi bật dòng chữ “Đang xác nhận hiện tượng kỳ bí trong khuôn viên trường” kèm theo nội dung chi tiết bên dưới.</p>
+        <p>Xem chừng đây là tờ giấy cảnh báo do Hội học sinh vừa phát hành.</p>
+        <p class="dialogue">“À để xem…… ‘Hiện đang ghi nhận hiện tượng học sinh đột ngột bị biến nhỏ thành trẻ con…… Do có tập tính hễ biến nhỏ xong nhìn thấy ai đầu tiên liền nhận người đó làm cha mẹ, nên học sinh nào phát hiện ra tuyệt đối không làm gì hết mà phải lập tức báo ngay cho Hội học sinh’…… Ủa cái quái gì thế này, Nhà sản xuất?”</p>
+        <p class="dialogue">“Bản thân tôi cũng chịu chẳng hiểu nổi đầu đuôi thế nào đâu, nhưng nghe đâu bên Khoa Phổ thông đã ghi nhận vài ca mắc phải rồi đấy. Vì chưa rõ nguyên nhân phát bệnh nên Shinosawa-san cũng nhớ cẩn thận đề phòng vào nhé.”</p>
+        <p class="dialogue">“Em hiểu rồi…… cơ mà nguyên nhân còn chưa xác định được thì có muốn đề phòng cũng chịu chết đấy chứ, nhỉ.”</p>
+        <p class="dialogue">“Đúng thế thật…… Tuy nhiên, tạm thời theo giả thuyết ban đầu thì hiện tượng hóa trẻ con dường như xảy ra do ‘ăn phải một thứ gì đó qua đường miệng’. Nói tóm lại là cô nhớ tuyệt đối đừng có nhặt bậy đồ ăn rơi ngoài đường đấy nhé.”</p>
+        <p class="dialogue">“Nhà sản xuất ơi, dặn dò tới mức ấy thì đúng là bao bọc quá đà rồi đấy, nhé. Em đâu phải cún con đâu mà tự dưng đi nhặt đồ rơi vãi ngoài đường lên bỏ mồm ăn chứ.”</p>
+        <p>Hiro khẽ nhún vai đầy vẻ ngao ngán, rồi đặt tay xoay lấy nắm đấm cửa phòng Nhà sản xuất:</p>
+        <p class="dialogue">“Huống hồ đã là nữ sinh cao trung rồi thì làm gì có ai đi nhặt đồ ăn vương vãi dưới đất mà──”</p>
+        <p><em>Xoạch!</em> Ngay khoảnh khắc kéo mở cánh cửa trượt, lời nói của Hiro chợt đứt bặt giữa chừng.</p>
+        <p>Văn học vốn có cụm từ hoa mỹ gọi là “nghẹn lời không nói nên câu”, và ngay lúc này Hiro hoàn toàn rơi đúng y chang vào cảnh tượng ấy, câm nín chết trân tại chỗ.</p>
+        <p>Bởi lẽ cảnh tượng bày ra trước mắt thật sự quá đỗi chấn động tâm can.</p>
+        <p>Giữa căn phòng trống, một bóng hình nhỏ xíu đang ngồi bệt gọn lỏn trên sàn nhà.</p>
+        <p class="dialogue">“Ai thế?”</p>
+        <p>Mái tóc xanh tro ánh lam cắt tỉa theo kiểu wolf-cut đặc trưng, cùng đôi mắt xanh lục bảo lấp lánh tựa ngọc quý.</p>
+        <p>Cô bé sở hữu hàng loạt đường nét quen thuộc tới chẳng thể quen hơn ấy đang chớp chớp đôi mắt to tròn, tay nắm chặt vỏ gói bánh kẹo với dáng vẻ ngơ ngác bơ vơ đến lạ.</p>
+        <p class="dialogue">“T-Temari……?”</p>
+        <p>Vừa thì thầm gọi tên cô bạn thần tượng thân quen, Hiro vừa cúi mắt nhìn xuống đống giấy gói vương vãi khắp dưới chân em. Chẳng khác gì vừa hứng chịu một trận oanh tạc, mấy túi đồ ăn vặt lật tung lộn nhào, số bánh kẹo bên trong đã biến mất quá nửa.</p>
+        <p>Và ngồi chễm chệ ngay giữa tâm bãi chiến trường ấy, bé Temari đã hóa nhỏ với khóe miệng dính đầy sô-cô-la lem nhem──</p>
+        <p class="dialogue">“……Mama à?”</p>
+        <p>Cô bé cất giọng ngọng nghịu non nớt buông ra hai tiếng gọi ngọt lịm.</p>
+        <p class="dialogue">“………………Hả?”</p>
+        <p>Hướng về phía Hiro vẫn đang đứng chết trân ngơ ngác, bé Temari loạng choạng chập chững bước tới gần. Dù hai chân cứ vướng víu suýt ngã lăn quay vì bộ quần áo quá khổ rộng thùng thình, em vẫn dốc hết tốc lực nhanh nhất có thể chạy tới níu chặt lấy vạt áo khoác của Hiro.</p>
+        <p class="dialogue">“Mama ơi…… bánh kẹo…… nữa đi ạ……”</p>
+        <p class="dialogue">“Ma…… khoan đã, hả? Hả, hả?!”</p>
+        <p>Hiro theo phản xạ quay phắt mặt sang nhìn Nhà sản xuất. Ánh mắt tràn ngập cầu cứu tha thiết. Thế nhưng Nhà sản xuất sớm đã thở dài một hơi thườn thượt, đưa tay day ấn hai bên thái dương bất lực.</p>
+        <p class="dialogue">“……Shinosawa-san à. Ca này thì dẫu có là tôi đi chăng nữa cũng bó tay toàn tập rồi. Xin thứ lỗi cho sự bất lực này khi chỉ có thể đưa ra lời khuyên sáo rỗng rằng ‘Trước hết hãy bình tĩnh lại đã’.”</p>
+        <p class="dialogue">“Khoan, đừng có bỏ cuộc sớm thế chứ! Đây đúng là mức độ khó khăn mà ngay cả một đứa như em cũng chẳng thấy vui nổi nữa rồi đấy. Á, khoan đã Temari ơi. Đừng có kéo mạnh áo như thế…… r-rách toạc ra mất bây giờ.”</p>
+        <p class="dialogue">“Xin hãy bình tĩnh lại đã, Shinosawa-san. Trước tiên hãy cùng sắp xếp lại tình hình hiện tại. Tsukimura-san sau khi hóa nhỏ đã nhận định cô là mẹ ruột của em ấy. Nghĩa là rất có thể cô chính là người đầu tiên nhìn thấy bộ dạng này…… à không, bị em ấy trông thấy đầu tiên đấy ạ.”</p>
+        <p class="dialogue">“Thế nên là, ờ, ờm, khoan đã…… rốt cuộc em phải xử trí thế nào với tình cảnh này đây……”</p>
+        <p class="dialogue">“Đáng tiếc nhưng e rằng từ giờ cho tới khi sự việc lắng dịu hẳn xuống thì chỉ còn cách cô chịu khó chăm nom em ấy thôi…… Về mặt hình thức mà nói, Shinosawa-san chính là mẹ của bé con này rồi còn gì.”</p>
+        <p class="dialogue">“Hảàà……”</p>
+        <p>Hiro vừa lóng ngóng đỡ lấy đôi bàn tay nhỏ xíu đang ôm cứng lấy chân mình của Temari, vừa quay đầu ngoái nhìn lại Nhà sản xuất:</p>
+        <p class="dialogue">“……Đúng là chẳng như ý chút nào mà, thật tình……”</p>
+        <p>Vừa nói đoạn, cô nàng cứ thế đưa hai tay ôm chặt lấy đầu gục xuống.</p>
+        <p>Nơi góc phòng, lại thêm một mảnh vỏ gói bánh kẹo khác khẽ khàng <em>sột soạt</em> rơi xuống sàn nhà──.</p>
+      </section>
+
+      <section class="chapter" id="phan-2">
+        <h2 class="chapter-heading">Chương 2</h2>
+
+        <p class="opening">Kể từ ngày Temari biến nhỏ thành em bé, cuộc sống thường nhật của Hiro liền rẽ sang một trang hoàn toàn khác.</p>
+        <p>Từ nhịp sống thần tượng thông thường bỗng chuyển thẳng sang cuộc sống làm mẹ bỉm sữa chăm sóc Temari. Nhờ Nhà sản xuất đứng ra giải thích rõ đầu đuôi sự tình nên cô bé cũng được tính diện nghỉ phép hợp lệ, thành thử đã mấy ngày liền Hiro chưa đặt chân tới lớp học.</p>
+        <p class="dialogue">“……Tớ về rồi đây.”</p>
+        <p>Vặn <em>cạch</em> ổ khóa đẩy cửa bước vào phòng riêng trong ký túc xá.</p>
+        <p>Bình thường mọi khi toàn im lìm chẳng buồn lên tiếng chào hỏi lấy một câu mà lẳng lặng bước vào, ấy vậy mà chỉ trong vài ba ngày ngắn ngủi, việc cất tiếng báo về nhà đã nghiễm nhiên biến thành thói quen tự nhiên lúc nào không hay.</p>
+        <p>Lý do đằng sau điều đó đương nhiên chính là vì bên trong phòng có sự hiện diện của bé Temari.</p>
+        <p>Đúng ngay khoảnh khắc cánh cửa phòng vừa hé mở, một khối bông mềm mịn bất thình lình lao vút thẳng tới dưới chân Hiro:</p>
+        <p class="dialogue">“Mamaaaaa ơiiii!!”</p>
+        <p>Chủ nhân vừa gào toáng lên vừa nhào thẳng vào lòng cô bé không ai khác ngoài─── bé con Temari. Trên người em đang mặc bộ đồng phục nhà trẻ chẳng hiểu sao lại có lưu trữ sẵn trong kho vật tư của Học viện Hatsuboshi, trước ngực may nổi bảng tên to đùng thêu chữ “Temari”. Trên mái tóc buộc chiếc nơ xinh xắn. Đôi mắt tròn xoe long lanh thoáng ánh lệ mờ, vừa nhìn thấy bóng Hiro một cái là em lập tức nhào thẳng tới ôm chầm lấy cứng ngắc.</p>
+        <p class="dialogue">“Nói ‘về rồi đây’ thôi chứ…… mới chỉ có năm phút trước mẹ đi đổ rác một xíu xiu thôi mà……?”</p>
+        <p>Miệng lẩm bẩm trêu thế thôi, chứ Hiro vẫn vội vàng ngồi thụp xuống đón trọn lấy thân hình bé nhỏ vào lòng. Trước hơi ấm quấn quýt ôm siết lấy mình chẳng rời ấy, khóe môi cô bất giác giãn nở thành nụ cười dịu dàng.</p>
+        <p class="dialogue">“Nhớ mẹ tới mức khóc nhè luôn đấy à?”</p>
+        <p class="dialogue">“……Không thấy mama đâu hết…… con tủi thân sợ lắm ạ……”</p>
+        <p>Nước mắt lăn tròn từng giọt lã chã rơi xuống, bé Temari dụi chặt khuôn mặt ướt nhèm vào áo Hiro. Trước sức công phá hủy diệt quá đỗi khủng khiếp nhường này, thành trì lý trí của Hiro lại tiếp tục sụp đổ thêm một tầng nữa.</p>
+        <p class="thought-break">(Ca này đúng là chẳng sao kiểm soát như ý nổi mà. Đáng yêu quá mức quy định rồi…… gay go thật đấy.)</p>
+        <p>Tính từ lúc Temari hóa thành em bé tới nay đã trôi qua tròn ba ngày. Thoạt đầu chỉ định đón về nuôi tạm theo kiểu “biện pháp chữa cháy khẩn cấp tạm thời”, ấy thế mà giờ đây cuộc sống chung giữa hai mẹ con đã vào guồng ăn ý mượt mà đến lạ.</p>
+        <p class="dialogue">“Hà…… Quả nhiên đúng là thiên thần. Đây chắc chắn chẳng thể nào là sinh vật nào khác ngoài thiên thần giáng thế được nữa……”</p>
+        <p class="dialogue">“Mama ơi, thiên thần là cái gì thế ạ?”</p>
+        <p class="dialogue">“Hì hì, chính là bé Temari nhà mình đấy chứ ai.”</p>
+        <p>Vừa cười tít mắt dịu dàng xoa đầu em, Temari liền khúc khích bật cười vì nhột nhạt. Chứng kiến trọn vẹn cảnh tượng ấy bên cạnh, Nhà sản xuất chỉ biết nhìn bằng ánh mắt cạn lời mà thở dài thườn thượt:</p>
+        <p class="dialogue">“Shinosawa-san, cô chính thức biến thành bà mẹ cuồng con hết thuốc chữa rồi đấy ạ.”</p>
+        <p class="dialogue">“Thì chuyện này cũng đành chịu thôi chứ biết sao giờ. Nào con gái, nhìn sang bên này đi. Nè, nhìn kìa, ngay góc chụp này đáng yêu vô đối luôn đấy.”</p>
+        <p>Hiro rút phắt điện thoại ra giơ lên căn góc chụp ảnh tách tách. Nhà sản xuất đứng bên chỉ biết nhăn nhó cau chặt hàng mày.</p>
+        <p>Ấy thế nhưng thực lòng mà nói, chính Nhà sản xuất cũng quá đỗi thấu hiểu tâm trạng của Hiro lúc này.</p>
+        <p>Một Tsukimura Temari vốn mang trên mình hàng tá vấn đề tính cách gai góc khó chiều nhường kia mà bây giờ lại ngoan ngoãn nũng nịu bám dính lấy người ta như thế. Rơi vào cái tình cảnh ấy mà bảo giữ được đầu óc tỉnh táo không bị tan chảy mới gọi là chuyện phi thực tế.</p>
+        <p class="dialogue">“Thế nào rồi Shinosawa-san? Công cuộc chăm nom Tsukimura-san tiến triển vẫn thuận lợi cả chứ ạ?”</p>
+        <p class="dialogue">“Hì, anh đoán thử xem nào?”</p>
+        <p class="dialogue">“Chà, nhìn qua cái bãi chiến trường tan hoang khắp phòng thế này thì chắc chẳng mấy thuận lợi rồi đấy ạ……”</p>
+        <p class="dialogue">“Đúng thế đấy. Vất vả kinh khủng luôn. Cơ mà miễn Temari đáng yêu vô đối là coi như ổn áp hết. Đúng không nào, Temari?”</p>
+        <p class="dialogue">“Dạ vâng! Tuy con hổng hiểu gì ráo trọi nhưng hễ Mama nói đúng thì chắc chắn là đúng ạ!”</p>
+        <p>Nụ cười rạng rỡ sáng bừng trên khuôn mặt nhỏ xíu kia đích thực là hiện thân của thiên thần. Chẳng còn sót lại lấy nửa hạt bụi nào của cô nàng Temari mỏ hỗn tính khí thất thường thuở trước; sự ngoan ngoãn ngây thơ trong sáng ấy tựa hồ gột rửa sạch trơn tâm hồn người đối diện.</p>
+        <p>Chẳng biết có phải vì chịu ảnh hưởng từ sức sát thương kinh hồn đó hay không mà nguyên cả buổi chiều hôm ấy chẳng hề sinh ra chút năng suất công việc nào hết.</p>
+        <p>Trên sàn nhà la liệt sách tranh ảnh. Thú nhồi bông. Túi bim bim. Bộ đồ ngủ hình thú thay ra sau khi mặc đồ mới cho Temari. Cả một ngọn núi gối ôm. Mọi thứ vứt bừa bãi ngổn ngang khắp mọi ngóc ngách, chẳng còn tìm đâu ra chút dấu tích nào của căn phòng mang phong cách Shinosawa Hiro thuở nào nữa.</p>
+        <p>Và ở chính giữa trung tâm căn phòng lúc này đang diễn ra cảnh tượng──</p>
+        <p class="dialogue">“Ưm! Nào, há miệng ‘a’ ra xem nào?”</p>
+        <p class="dialogue">“Aaaa~ ạ!”</p>
+        <p>Hiro cầm chiếc thìa nhỏ trên tay, đưa nhẹ tới sát bên miệng bé con Temari. Món bên trong nhìn qua là biết ngay chẳng qua chỉ là sữa chua trộn thêm chút mứt trái cây hết sức đơn giản, thế nhưng nhìn thái độ tung hứng hào hứng giữa hai người cứ ngỡ đang thưởng thức đại tiệc cao lương mỹ vị năm sao không bằng.</p>
+        <p class="dialogue">“Giỏi quá đi! Ăn ngoan hết sạch rồi nhé. Có ngon không con?”</p>
+        <p class="dialogue">“Ngon bá chấy lun ạ!”</p>
+        <p class="dialogue">“‘Ngon bá chấy’…… Phụt, khoan đã, đáng yêu tới mức não của mẹ…… não mẹ sắp tan chảy thành nước rồi mất thôi……!!”</p>
+        <p>Ngồi bệt sụp thẳng xuống sàn tại chỗ, Hiro ôm hai bên má quằn quại rên rỉ vì quá tải sự dễ thương. Nhà sản xuất đứng tựa lưng vào tường vừa lấy khăn lau cặp kính cận thân quen, vừa nhìn cảnh tượng trước mắt bằng đôi mắt tràn đầy vẻ chẳng dám tin nổi sự thật.</p>
+        <p class="dialogue">“Tại sao mọi chuyện rốt cuộc lại biến thành ra nông nỗi này cơ chứ……”</p>
+        <p>Shinosawa Hiro dẫu mang thể chất ốm yếu tuyệt vọng khi làm thần tượng thật đấy, nhưng ít nhất tuyệt đối chẳng phải một kẻ khờ dại đầu rỗng. Thiên tài nhảy cóc vào thẳng đại học hải ngoại và hoàn thành xong toàn bộ chương trình bậc đại học khi tuổi đời mới tròn mười bốn. Ngay cả trong hoạt động thần tượng, trí thông minh bẩm sinh xuất chúng ấy vẫn tỏa sáng rực rỡ, từ ca từ bài hát cho tới động tác vũ đạo chỉ cần lướt qua là ghi nhớ trọn vẹn trong nháy mắt.</p>
+        <p>───Đó mới là Shinosawa Hiro mà anh từng quen biết.</p>
+        <p>Ấy thế mà lúc này, vị thiên tài ấy chỉ cần nghe một đứa trẻ con đáp lại hai tiếng “Mama~!” thôi đã đỏ ửng cả hai bên má lên sung sướng ngây dại.</p>
+        <p>Nơi đó tuyệt nhiên chẳng còn sót lại lấy một mảnh vụn trí tuệ uyên bác thuở trước nào nữa.</p>
+        <p class="dialogue">“Thật sự rốt cuộc tại sao lại thành ra thế này cơ chứ……”</p>
+        <p class="dialogue">“Nhà sản xuất à…… chuyện này vốn dĩ bất khả kháng rồi mà, nhé? Nhìn thử bàn tay nhỏ xíu này đi. Kìa. Vừa bé xíu vừa mềm núng nính, thi thoảng còn nhào nặn véo má phính một cái nữa chứ? Ôi trời ơi cao quý thiêng liêng quá đi mất……!”</p>
+        <p class="dialogue">“Mama ơi, sao chú Sản xuất cứ ôm đầu rầu rĩ thế ạ?”</p>
+        <p class="dialogue">“Ừm để xem. Chắc tại bé Temari nhà mình đáng yêu số một thế giới rồi nên chú ấy choáng ngợp ấy mà.”</p>
+        <p>Hiro lại tiếp tục sáp sát lại cọ má âu yếm với Temari đang ngồi chơi ngay trước mặt.</p>
+        <p>Người ta vẫn thường bảo nuôi con nhỏ sẽ làm thay đổi hoàn toàn một con người, nhưng riêng trường hợp của Hiro thì rõ ràng đang lao dốc không phanh theo chiều hướng hết thuốc chữa mất rồi.</p>
+        <p>Bản năng mẫu tính ẩn giấu bên trong bỗng dưng bùng nổ mất kiểm soát, đẩy cô nàng vào trạng thái tự bản thân cũng chẳng tài nào kìm hãm nổi nữa.</p>
+        <p>Đang lúc Nhà sản xuất còn đang vắt óc đau đầu suy tính xem sắp tới phải giải quyết tình hình ra sao đây, thì chính nhân vật chính lại hoàn toàn chẳng mảy may hay biết tới nỗi sầu muộn ấy.</p>
+        <p class="dialogue">“Phải rồi, Nhà sản xuất này. Gần đây em chợt nghĩ ra một chuyện đấy nhé……”</p>
+        <p class="dialogue">“Chuyện gì thế ạ Shinosawa-san? Sao tôi cứ có dự cảm chẳng lành tí nào vậy……”</p>
+        <p class="dialogue">“Không hề đâu nha. Là một cao kiến siêu cấp vĩ đại luôn đấy.”</p>
+        <p class="dialogue">“Hà……”</p>
+        <p>Trước cách lựa chọn từ ngữ ngô nghê sặc mùi ngốc nghếch mà bình thường một Hiro tỉnh táo tuyệt đối chẳng đời nào thốt ra khỏi miệng, sắc mặt Nhà sản xuất càng thêm phần nghiêm trọng u ám hơn hẳn.</p>
+        <p>Thế nhưng đối với Hiro lúc này thì mọi ánh nhìn ấy đều nhẹ tựa gió thoảng qua tai. Cô bé bỗng chuyển sang vẻ mặt nghiêm túc tuyệt đối, dựng thẳng một ngón trỏ lên hệt như vừa phát minh ra phát kiến vĩ đại nhất thế kỷ rồi dõng dạc tuyên bố:</p>
+        <p class="dialogue">“Sự đáng yêu nhường này, nếu cứ giữ khư khư làm của riêng một mình thì xét kiểu gì cũng là trọng tội tày đình đấy.”</p>
+        <p class="dialogue">“Hả?”</p>
+        <p class="dialogue">“Bởi thế! Việc em ôm giữ một mình thiên thần bé bỏng này, nhìn trên bình diện toàn Trái Đất rõ ràng là quá đỗi kém hiệu quả. Cái sự đáng yêu vĩ đại này nhất định phải được lan tỏa rộng rãi đến nhiều người hơn nữa mới phải.”</p>
+        <p>Trước màn thuyết trình đầy nhiệt huyết bất ngờ không báo trước, Nhà sản xuất chỉ biết chớp mắt liên hồi không thốt nên lời.</p>
+        <p>Nội dung đề xuất vốn dĩ đã sặc mùi bà mẹ cuồng con vô lý chẳng sao hiểu nổi, đằng này ngay cả dáng vẻ hừng hực phấn khích trái ngược hẳn với phong thái trầm lắng uể oải thường ngày của cô nàng cũng khiến Nhà sản xuất cảm thấy sai sai nghiêm trọng.</p>
+        <p>Giờ đây, hình bóng Shinosawa Hiro mà anh từng đào tạo dẫn dắt bấy lâu sớm đã biến mất chẳng còn lấy một mẩu tăm hơi.</p>
+        <p class="dialogue">“À ừm…… nói tóm lại, rốt cuộc ý cô muốn làm gì thế ạ?”</p>
+        <p>Nhà sản xuất đành hỏi lại bằng giọng điệu cạn lời ngán ngẩm.</p>
+        <p>Ngay lập tức Hiro vỗ tay đánh <em>bốp</em> một tiếng rõ kêu rồi hào hứng tuyên bố:</p>
+        <p class="dialogue">“Tóm lại là! Bắt đầu từ ngày mai, em quyết định sẽ đưa Temari cùng đi học tới trường luôn!”</p>
+        <p class="dialogue">“……Hả?”</p>
+        <p class="dialogue">“Thì em đã nói rồi đấy! Em sẽ dắt Temari lên Học viện Hatsuboshi! Temari đáng yêu muốn xỉu luôn đúng không? Không mang đi khoe cho tụi China ngắm nghía cùng thì đúng là tổn thất to lớn cho cả vũ trụ này đấy.”</p>
+        <p class="dialogue">“K-khoan đã, xin dừng lại ngay. Tôi hoàn toàn chẳng hiểu nổi logic gì hết trơn. Tại sao tự dưng lại nhảy sang cái kịch bản đấy chứ? Vả lại đưa Tsukimura-san trong tình trạng hiện tại tới trường học, cô nghĩ mình đủ sức chăm lo quán xuyến trọn vẹn nổi không hả?”</p>
+        <p class="dialogue">“Khoản đó khỏi lo. Em đã vạch sẵn kế hoạch chu toàn hết rồi.”</p>
+        <p>Như thể đã dự liệu trước từ lâu chuyện Nhà sản xuất nhất định sẽ nhảy dựng lên phản đối, Hiro kiêu hãnh dựng thẳng ngón trỏ lên. Sắc mặt cô bé nghiêm túc tập trung tới mức chẳng ai ngờ được đây lại là một con người vừa mới bị trẻ con làm cho tan chảy não bộ.</p>
+        <p>Hiro cứ thế giữ nguyên bé Temari ngồi gọn trên đùi mình rồi thong thả trình bày phương án:</p>
+        <p class="dialogue">“Thứ nhất, trong lớp học sẽ thiết lập riêng một khu vực an toàn dành cho Temari. Chuyện này ngay trong hôm nay em đã liên hệ trao đổi thông qua với cô Asari xong xuôi hết rồi.”</p>
+        <p class="dialogue">“Khoan đã nào…… cô gọi điện trao đổi xong từ lúc nào luôn rồi cơ á?!”</p>
+        <p class="dialogue">“Chuyện đương nhiên rồi. Vừa ôm Temari nằm ườn ra sàn vừa bấm điện thoại nói chuyện, ấy thế mà bất ngờ lại thu xếp đâu vào đấy nhanh gọn cực kỳ luôn. Đúng không hổ danh là giáo viên Khoa Sản xuất — xử lý tình huống nhanh nhạy, làm việc cực kỳ chuyên nghiệp.”</p>
+        <p class="dialogue">“Khoan đã khoan đã đừng có lờ đi thế chứ……”</p>
+        <p>Mặc kệ lời vặn vẹo bất lực của Nhà sản xuất, Hiro vẫn giữ vẻ bình thản điềm nhiên trình bày tiếp:</p>
+        <p class="dialogue">“Thêm vào đó, em sẽ gắn thẻ tên bảng tên rõ ràng cho Temari. Đề phòng lỡ có bị đi lạc đường thì bất kỳ ai nhìn thấy cũng lập tức nhận diện được ngay. À, em còn đặt mua xong xuôi cả địu em bé nữa rồi nhé. Loại đa năng hỗ trợ cả tư thế địu sau lưng lẫn quay mặt ra trước, dòng cao cấp chống mỏi ngay cả khi di chuyển đường dài. Đánh giá tận 4.8 sao, lúc hàng giao tới sờ thử thấy cực kỳ mềm mại thoáng khí tuyệt đối nên…… an tâm tuyệt đối.”</p>
+        <p class="dialogue">“Xin cô đừng có lôi cái năng lực nghiên cứu học thuật siêu phàm ra áp dụng vào ba cái chỗ đấy nữa đi mà. Mà khoan, rốt cuộc cô đặt mua từ cái lúc nào thế hả……”</p>
+        <p class="dialogue">“Hơn nữa, trong học viện có sẵn đội ngũ nhân viên an ninh túc trực nên lỡ xảy ra tình huống khẩn cấp cũng ứng phó được ngay tức thì…… À về khoản ăn uống thì em sẽ chuẩn bị hộp cơm trưa mang theo hợp khẩu vị. Em cũng mua sẵn một chiếc hộp cơm in họa tiết đảm bảo nhìn thấy là Temari thích mê rồi, hào hứng mong được mang ra dùng lắm luôn.”</p>
+        <p class="dialogue">“Cái quái gì thế này…… rốt cuộc tại sao cô lại chuẩn bị chu đáo kỹ lưỡng từng chân tơ kẽ tóc đến thế hả……?”</p>
+        <p class="dialogue">“Tại em đoán chắc chắn thế nào Nhà sản xuất cũng ra sức phản đối kịch liệt chứ sao. Hì hì, em đỉnh quá trời luôn nhỉ?”</p>
+        <p>Vừa dứt lời, Hiro nở nụ cười rạng rỡ chẳng khác nào một “bà mẹ” chính hiệu trăm phần trăm.</p>
+        <p>Nhà sản xuất rất muốn mở miệng vặn lại vài câu phản bác cho bõ tức, thế nhưng mọi lỗ hổng cãi lý đều đã bị cô học trò ranh ma bít chặt sạch sành sanh từ trước mất rồi.</p>
+        <p>Lúc này đây việc duy nhất anh còn làm nổi chỉ còn là đưa tay day vầng trán rồi bật ra tiếng thở dài bất lực:</p>
+        <p class="dialogue">“Đã tính toán chu toàn tới tận nước đó rồi thì tôi cũng đành mặc kệ cho cô muốn làm gì thì làm vậy chứ sao giờ……”</p>
+        <p class="dialogue">“Câu đó nghĩa là anh chính thức cấp phép đồng ý rồi đấy nhé?”</p>
+        <p class="dialogue">“Hà…… Chỉ được phép vài hôm thôi đấy nhé. Với cả hễ có rắc rối gì phát sinh là phải lập tức rút lui ngay lập tức đấy.”</p>
+        <p class="dialogue">“Em biết rồi mà. Cảm ơn Nhà sản xuất nhiều lắm nhé.”</p>
+        <p>Hiro nở nụ cười tươi rói hết cỡ giơ ngón cái ra hiệu cực chuẩn. Đáp lại, Nhà sản xuất chẳng nói thêm nửa lời chỉ lẳng lặng rũ thõng hai bờ vai buông xuôi. Chỉ riêng những lúc giở trò kiểu này mới vận dụng đầu óc thiên tài nhanh nhạy như chớp thế kia — quả thực khiến người ta một lần nữa thấm thía rằng cô bé này vẫn đích thực là Hiro chẳng sai đi đâu được.</p>
+        <p>Trí tuệ siêu việt thiên tài của cô nàng giờ đây đang chạy hết công suất tối đa chỉ để phục vụ cho chứng cuồng con vô bờ bến. Một khi đã rơi tới cảnh giới đó, Nhà sản xuất đúng nghĩa chẳng còn làm được gì hơn nữa rồi.</p>
+        <p class="dialogue">“Mama ơi? Trường học là ở chỗ nào thế ạ?”</p>
+        <p>Ngồi gọn trên đầu gối Hiro, bé Temari khẽ nghiêng đầu hỏi ngây thơ. Trước vẻ mặt trong sáng vô ngần ấy, não bộ của Hiro lại một lần nữa tan chảy thành bọt nước.</p>
+        <p class="dialogue">“Ái chà…… bé Temari nhà mình thông minh ngoan ngoãn quá đi thôi…… Trường học ấy hả, chính là nơi mama tới để học hát với lại học nhảy múa mỗi ngày đấy con. Ngày mai hai mẹ con mình sẽ cùng dắt tay nhau tới đó nhé.”</p>
+        <p class="dialogue">“Hai mẹ con mình cùng đi luôn ạ?”</p>
+        <p class="dialogue">“Ừm, ở đó có cả bạn bè của mẹ nữa cơ, tha hồ để mọi người cưng nựng yêu chiều con hết nấc luôn nhé.”</p>
+        <p>Đêm ngày hôm đó.</p>
+        <p>Sau khi chuẩn bị tươm tất mọi hành trang cần thiết xong xuôi, Hiro đặt bé Temari nằm êm ái trong tấm chăn bông mềm mại rồi tự mình nằm sát xuống bên cạnh ru em ngủ.</p>
+        <p>Đèn huỳnh quang trên trần sớm đã tắt ngấm, ánh sáng duy nhất còn sót lại trong phòng chỉ là ngọn đèn ngủ nhỏ đặt nơi cuối giường. Giữa hơi ấm êm đềm lan tỏa, những ngón tay bé xíu của Temari khẽ quấn lấy bàn tay Hiro chẳng rời.</p>
+        <p class="dialogue">“Mama ơi, ngày mai…… đi học ở trường…… có vui không ạ……?”</p>
+        <p class="dialogue">“Ừm. Nhất định vui lắm đấy. Bởi vì mẹ sắp sửa được giới thiệu bé Temari đáng yêu nhất đời nhà mình cho tất cả mọi người cùng biết rồi mà.”</p>
+        <p>Hiro khẽ thì thầm đáp lời, đồng thời đặt nhẹ lên vầng trán bé bỏng của Temari một nụ hôn thật khẽ.</p>
+        <p class="thought-break">(Mấy ngày vừa qua đúng thật hỗn loạn đảo điên chẳng giống ai hết trơn…… cơ mà, vui thật đấy nhỉ.)</p>
+        <p>Từ trước tới nay, Hiro vốn dĩ luôn tìm kiếm những điều bất như ý không thể đoán trước, song bản thân lại luôn tính toán sẵn mọi lịch trình trong đầu và đặt tính hợp lý lên hàng đầu.</p>
+        <p>Thế nhưng hiện tại lại hoàn toàn khác biệt.</p>
+        <p>Trái tim cô rung động theo từng khoảnh khắc chớp nhoáng ngay trước mắt, lúc bật khóc lúc lại mỉm cười, bị cuốn xoay quay cuồng giữa những ngày tháng hỗn loạn chẳng thể lường trước nổi.</p>
+        <p>Ấy thế mà, cảm giác ấy chẳng hiểu sao lại dễ chịu bình yên đến lạ lùng.</p>
+        <p class="dialogue">“Ngày mai nhất định cũng sẽ trở thành một ngày thật vui vẻ, nhỉ.”</p>
+        <p class="dialogue">“……Dạ ưm.”</p>
+        <p>Dịu dàng vỗ về bờ vai nhỏ của Temari lúc này đã bắt đầu đều đặn cất lên nhịp thở ngủ say, Hiro khẽ khàng khép đôi mi mắt lại.</p>
+        <p>──Ngày mai, hai người sẽ dắt tay nhau cùng tới Học viện Hatsuboshi.</p>
+        <p>Một ngày mới nữa trên hành trình nàng thiếu nữ thiên tài bước đi với tư cách người mẹ của một bé con ba tuổi đang lặng lẽ kéo mở bức màn.</p>
+      </section>
+
+      <section class="chapter" id="phan-3">
+        <h2 class="chapter-heading">Chương 3</h2>
+
+        <p class="dialogue opening">“Hì hì, buổi tập hôm nay cũng lại gian nan chẳng như ý chút nào nhỉ.”</p>
+        <p class="dialogue">“Đúng thế thật ạ, Shinosawa-san. Thực sự khắc nghiệt quá đi mất ạ……”</p>
+        <p class="dialogue">“Cơ mà hôm nay Hiro-chan cố gắng xuất sắc lắm luôn đấy nhé! Kiên trì trụ vững tới tận phút chót chẳng hề ngất xỉu luôn, tới mức ngay cả huấn luyện viên cũng phải tròn mắt kinh ngạc kia kìa.”</p>
+        <p class="dialogue">“Thấy chưa nào, Ume. Dù sao đi nữa thì tớ đang nắm trong tay cả một món vũ khí bí mật siêu cấp cơ mà.”</p>
+        <p>Vài hôm sau đó, sau khi hoàn tất buổi tập căng thẳng vất vả, ba cô gái vừa rảo bước quay trở về lớp học vừa rôm rả trò chuyện tán gẫu đầy vui vẻ.</p>
+        <p>Chủ đề câu chuyện chính là buổi tập nhảy vừa rồi — đặc biệt là chuyện Hiro hôm nay bỗng dưng nỗ lực vượt bậc gấp bội phần bình thường.</p>
+        <p>Lý do giúp Hiro bứt phá kiên cường hơn hẳn mọi ngày, phần lớn chính là nhờ vào sự tồn tại của cái thứ mà cô bé gọi là “vũ khí bí mật” kia.</p>
+        <p class="dialogue">“Vũ khí bí mật ư ạ? À, ra là chuyện đó đấy đúng không ạ.”</p>
+        <p class="dialogue">“Hì hì, chuẩn xác rồi đấy. Sắp sửa được gặp lại em ấy ngay bây giờ thôi.”</p>
+        <p>Nghe China đoán trúng phóc, trên môi Hiro lập tức nở nụ cười rạng rỡ.</p>
+        <p>Và rồi đúng ngay khi đẩy trượt mở cánh cửa lớp học ra, tức thì một giọng nói thân quen liền vang dội bay thẳng tới đón chào họ:</p>
+        <p class="dialogue">“Mamaaaaa ơiiii!!”</p>
+        <p>Từ khoảng không gian an toàn dành riêng cho Temari được bố trí gọn gàng nơi góc lớp học, bóng hình bé nhỏ của em chạy lạch bạch từng bước chân dồn dập lao vút thẳng tới. Dáng chạy dang rộng cả hai cánh tay nhào vào ôm chầm lấy mẹ ấy, dẫu có ngắm bao nhiêu lần đi nữa vẫn mang sức công phá rụng rời con tim đến thế. Hiro bất giác chẳng kịp nghĩ ngợi mà khuỵu phắt hai gối xuống, đón gọn em vào trọn trong lồng ngực ấm áp.</p>
+        <p class="dialogue">“Mama ơi, hôm nay mama tập luyện có cố gắng giỏi giang không ạ?”</p>
+        <p class="dialogue">“Ừm, hôm nay mẹ cố gắng hết mình luôn đấy. Chắc trên màn hình theo dõi đặt ngay đằng kia cũng có chiếu lại đấy…… con có ngắm nhìn mẹ không thế?”</p>
+        <p class="dialogue">“Dạ có ạ, mama cố gắng dữ lắm luôn, giỏi ghê gớm giỏi ghê gớm! Mama hôm nay ngầu bá cháy lun ạ!”</p>
+        <p>Vừa cười tít mắt rạng rỡ như hoa, Temari vừa giơ cả hai bàn tay bé xíu vỗ nhẹ nựng nựng lên hai bên má Hiro. Kể từ ngày bị thu nhỏ lại tới nay, cô bé thực sự đã lột xác hoàn toàn thành một “thiên thần nhí bám mẹ”. Chẳng còn bất kỳ lời lẽ gai góc sắc nhọn nào như thuở xưa nữa, chỉ đơn thuần trao gửi trọn vẹn niềm tin yêu, sự ngưỡng mộ quyến luyến và tình cảm ngọt ngào dành cho duy nhất một mình Hiro.</p>
+        <p>Điều đó khiến lòng Hiro ngập tràn niềm hạnh phúc khôn xiết.</p>
+        <p class="dialogue">“Giỏi ghê gớm luôn hả? Ôi chà chà, được Temari khen ngợi thế này khéo mai mẹ lại ráng cố gắng hăng say hơn nữa mất thôi~”</p>
+        <p class="dialogue">“Không được đâu ạ! Cố gắng quá đà là lát nữa mama lại lăn đùng ngã xỉu cái rầm nữa đấy nhớ!”</p>
+        <p class="dialogue">“Hì, nhớ dai ghê ta. Ngã xỉu thế thì gay go thật nhỉ. Vậy thì hôm nay mẹ con mình thong thả chơi đùa thật đã đời bù lại nhé?”</p>
+        <p class="dialogue">“Hoan hô! Chơi thả ga luôn ạ!”</p>
+        <p>Chứng kiến màn tung hứng ngọt lịm đến rợn người giữa hai người họ, cả Ume lẫn China đứng bên đều bất giác quay sang liếc nhìn nhau câm nín. Vừa thấy ấm áp dễ thương đáng mến, lại vừa nhen lên một cảm giác nhồn nhột ngượng ngùng khó tả. Chứng kiến cô bạn thân thiết của chính mình được một người khác yêu thương đắm đuối tới nhường kia quả thực mang lại một cảm xúc kỳ diệu khó gọi thành tên.</p>
+        <p class="dialogue">“……Này China-chan ơi. Hiro-chan quả thật nâng niu quý trọng Temari-chan hết mực luôn nhỉ.”</p>
+        <p class="dialogue">“Đúng thế thật đấy ạ. Trông Shinosawa-san bây giờ còn tràn đầy sức sống tươi tắn hơn hẳn ngày trước nhiều lắm, nụ cười dịu dàng khi hướng về Tsukimura-san cũng tuyệt mỹ vô cùng. Quả thật cứ như một người mẹ hiền thực thụ vậy ạ…… dẫu rằng cảm giác vẫn hơi bị cuồng con quá đà đôi chút thật……”</p>
+        <p class="dialogue">“Cái gì thế hả China? Tớ cuồng con ở chỗ nào cơ chứ?”</p>
+        <p class="dialogue">“Chính là ở chỗ vì thấy con mình đáng yêu quá mức mà cất công bế bổng đưa vào tận học viện luôn đấy ạ! Nếu chuyện này không gọi là cuồng con thì còn biết dùng danh xưng mỹ miều nào để gọi cho vừa nữa ạ……”</p>
+        <p class="dialogue">“Nói thế quá đáng lắm nha. Đúng không con, Temari cũng thấy mẹ đâu có thế nhỉ?”</p>
+        <p>Thấy Hiro vừa cười vừa quay sang hỏi ý kiến bé con, Temari lập tức reo vang “Con thích mama nhất trên đời!” rồi nhướn người hôn cái chụt lên gò má cô bé.</p>
+        <p>Hiro không sao chống cự nổi đòn chí mạng ấy, lập tức gục ngã ôm tim rên khẽ “Temari ơi đáng yêu quá đi mất rồi”.</p>
+        <p class="dialogue">“Đúng y như lời China-chan nói thật, hết thuốc chữa cuồng con trăm phần trăm rồi……”</p>
+        <p>Ume tròn mắt thốt lên kinh ngạc, còn China cũng nghiêm trang gật đầu đồng tình theo.</p>
+        <p class="dialogue">“Thế nhưng…… kể ra cũng thật tuyệt vời quá chứ ạ. Có thể yêu thương một ai đó sâu sắc nhường ấy, đôi lúc khiến tôi cũng hơi thấy ghen tị đôi chút đấy ạ.”</p>
+        <p class="dialogue">“Hừm hừm, ghen tị lắm đúng không nào?”</p>
+        <p>Hiro kiêu hãnh ưỡn thẳng ngực đầy tự hào. Bất cứ khi nào nhắc tới Temari, niềm tự hào hãnh diện luôn luôn trỗi dậy đầu tiên. Đối với Hiro, Temari chính là một sự tồn tại đặc biệt không gì thay thế nổi. Ngay cả lý do tồn tại của chính bản thân cô giờ đây cũng được tô điểm rực rỡ nhờ có em ấy.</p>
+        <p class="dialogue">“Nói hai cậu nghe này, Temari chính là lẽ sống của đời tớ đấy.”</p>
+        <p class="dialogue">“……Hả?”</p>
+        <p>Trước lời khẳng định quá đỗi thẳng thắn trực diện ấy, cả Ume lẫn China nhất thời ngẩn tò te há hốc mồm. Song ngay khi nhận ra biểu cảm trên gương mặt Hiro tuyệt nhiên chẳng mang lấy nửa phần đùa cợt, hai người dần dần thấu hiểu trọn vẹn sức nặng đằng sau câu nói đó.</p>
+        <p class="dialogue">“Nè, hai cậu còn nhớ chuyện hôm nọ tớ kể không? Cái sáng tất bật chuẩn bị đi học ấy, tự dưng Temari gào ầm lên ‘Mama ơi, đũa sô-cô-la! Đũa sô-cô-la!’ làm tớ hết hồn. Tới lúc chạy vào xem mới hay hóa ra bé con đòi tự mình dùng đũa gắp sô-cô-la ăn, bèn trèo tót lên tận ghế cao trong bếp…… rồi suýt ngã chổng vó xuống đất, làm tớ hú vía một phen vất vả gần chết luôn đấy?”</p>
+        <p class="dialogue">“Á, có chuyện ấy thật ạ…… Thế rồi lúc ấy cậu lao tới đỡ kịp hả cậu?”</p>
+        <p class="dialogue">“Ừm. Nhưng mà lúc đó cái khuôn mặt mếu máo khóc nhè kêu ‘Con sợ quá đi ạ~’ của em ấy đáng yêu kinh khủng khiếp luôn…… kể từ bữa đó tớ toàn cất bánh kẹo lên cao chót vót ngoài tầm với của Temari hết trơn rồi……”</p>
+        <p>Hiro cứ thế hệt như đang giở từng trang cuốn nhật ký ảnh kỷ niệm, say sưa kể hết câu chuyện nhỏ này tới hồi ức khác bên cạnh Temari. Ngày đầu tiên hai mẹ con cùng bước vào bồn tắm chung. Đêm nọ bị tiếng khóc đêm đánh thức khiến sáng hôm sau lết xác tới trường trong bộ dạng thiếu ngủ thâm quầng mắt. Bức thư viết lén nguệch ngoạc nét chữ xiêu vẹo với dòng “Con iu mama lắm ạ”. Tất thảy từng mảnh ghép nhỏ nhoi ấy đều là báu vật vô giá trong ký ức của Hiro.</p>
+        <p class="dialogue">“Nhưng mà…… cứ dính chặt bện vào nhau như keo thế này, lỡ tới lúc Temari-chan trở lại bình thường như cũ thì chẳng phải vất vả khổ tâm lắm sao?”</p>
+        <p>Bất chợt, Ume thốt ra câu hỏi ấy. Giọng điệu hoàn toàn chẳng mang chút ác ý nào — chỉ đơn thuần là cảm nghĩ bộc trực xuất phát từ sự quan tâm chân thành.</p>
+        <p>Ấy thế nhưng, đúng ngay hai chữ “trở lại bình thường” kia lại làm mặt hồ tâm trí Hiro khẽ gợn lên một đợt sóng nhói lòng.</p>
+        <p class="thought-break">───Trở lại bình thường.</p>
+        <p>Phải rồi, quả thật Temari của hiện tại chẳng phải dáng hình thật sự vốn có của em. Đây chẳng qua chỉ là trạng thái tạm thời nhất thời, sớm muộn gì rồi cũng sẽ đi tới hồi kết thúc. Chuyện vốn dĩ đã được xác định rành rành như thế rồi cơ mà. Thế nhưng mỗi lần cúi xuống ngắm nhìn bé Temari đang nũng nịu quấn quýt trước mắt, hiện thực phũ phàng ấy lại ngỡ như trôi dạt tuốt ra tận bên ngoài giấc mơ xa xăm.</p>
+        <p class="thought-break">(……Phải quay về thôi. Đúng thế nhỉ. Rồi một ngày nào đó, em ấy nhất định sẽ quay trở về như xưa mất thôi.)</p>
+        <p>Bất chợt sâu trong lồng ngực thắt chặt lại một cơn đau nhói buốt. Chỉ mới thoáng tưởng tượng tới viễn cảnh tương lai ấy thôi mà Hiro đã ngỡ như toàn bộ hạnh phúc hiện tại đang tan vỡ vụn thành từng mảnh. Sợ hãi quá đi mất. Song còn chưa kịp chìm sâu vào nỗi sợ hãi kia thì tiếng gọi lảnh lót của Temari đã một lần nữa cất lên kéo cô trở lại:</p>
+        <p class="dialogue">“Mama ơi! Chơi với con đi! Con muốn vẽ tranh lên bảng đen cơ!”</p>
+        <p class="dialogue">“Rồi rồi, mẹ ra ngay đây, Temari!”</p>
+        <p>Gượng ép kéo lên khóe môi một nụ cười tươi tắn, Hiro vội vã đứng dậy. Cô siết chặt nắp đậy đè nén lại thứ cảm xúc chỉ chực trào ra nước mắt sâu tận đáy lòng. Chỉ hướng mắt nhìn lấy khoảnh khắc hiện tại, sống trọn vẹn cho riêng giây phút hiện tại. Vào lúc này đây, Hiro chẳng còn đủ dũng khí để lựa chọn con đường nào khác nữa rồi.</p>
+        <p>Kể từ ngày hôm ấy trở đi, bất kể ở trường học hay khi trở về nhà, Temari vẫn trước sau như một nũng nịu quấn lấy Hiro không rời.</p>
+        <p>Sáng thức dậy liền ôm chầm siết chặt thủ thỉ “Chào buổi sáng mama”. Đêm xuống hễ thấy cơn buồn ngủ kéo tới lại rúc vào rù rì “Con muốn nắm tay mama đi ngủ khò cơ~”. Từng mảnh ghép đời thường giản dị nhất ấy đều mang tới cho trái tim Hiro sự bình yên dịu dàng khôn tả.</p>
+        <p>Một Hiro thuở trước khi bước chân vào Học viện Hatsuboshi vốn dĩ luôn được người đời xưng tụng là thiếu nữ thiên tài điềm tĩnh và hoàn hảo tuyệt đối. Cái thời chỉ vận động dựa trên lý tính thay vì cảm xúc và luôn đặt kết quả tối hậu lên trên hết thảy. Thế nhưng giờ đây mọi thứ đã hoàn toàn đổi khác. Vì một sinh linh bé nhỏ vừa hay khóc nhè vừa đỏng đảnh đòi hỏi, nhưng lại đáng yêu khôn xiết chẳng nỡ rời tay này, một Hiro biết trân trọng từng ngày từng giờ để sống thật dịu dàng tận tâm đã ra đời.</p>
+        <p class="thought-break">(Giá như những tháng ngày thế này có thể kéo dài mãi mãi không bao giờ dứt thì tốt biết bao.)</p>
+        <p>Cứ mỗi một lần thoáng nghĩ tới điều ước ấy, lồng ngực cô vừa ấm áp dâng tràn lại vừa bị một cảm giác lạnh lẽo tựa bất an lặng lẽ len lỏi xâm chiếm.</p>
+        <p>Hạnh phúc này có điểm dừng. Và chắc chắn, ngày ấy đang tới rất gần rồi.</p>
+        <p>Ấy vậy nhưng, dẫu biết thế Hiro vẫn thầm nhủ trong tim:</p>
+        <p class="thought-break">(Nếu như hồi kết nhất định phải tới, vậy thì cho tới tận phút cuối cùng ấy, mình muốn vun đắp tạo nên thật nhiều thật nhiều “niềm hạnh phúc” dành cho riêng Temari.)</p>
+        <p>Đêm ngày hôm đó, Hiro khẽ hôn lên vầng trán Temari đang say giấc nồng, rồi ngồi một mình bên mép giường khẽ thở hắt ra một hơi thật nhỏ.</p>
+        <p>───Và rồi, vào buổi sáng ngay ngày hôm sau.</p>
+        <p>Trên cơ thể bé nhỏ của Temari, những dấu hiệu biến đổi đầu tiên tuy thật mong manh đã bắt đầu lặng lẽ xuất hiện.</p>
+      </section>
+
+      <section class="chapter" id="phan-4">
+        <h2 class="chapter-heading">Chương 4</h2>
+
+        <p class="dialogue opening">“Theo kết quả xét nghiệm máu, thành phần gây ra hiện tượng thu nhỏ cơ thể phần lớn đã được đào thải ra ngoài rồi. Chúc mừng nhé, chỉ vài ngày nữa thôi là cháu bé sẽ trở lại bình thường hoàn toàn đấy.”</p>
+        <p class="dialogue">“V-vậy ạ. Chỉ vài ngày nữa thôi……”</p>
+        <p>Sáng sớm ngày hôm sau. Trước mặt Hiro vừa đưa Temari tới bệnh viện tái khám định kỳ, vị bác sĩ điềm đạm thông báo tin vui.</p>
+        <p>Bởi bệnh tình đang chuyển biến hồi phục tốt đẹp nên giọng điệu bác sĩ nghe phấn khởi rạng rỡ là thế, nhưng nét mặt của Hiro tuyệt nhiên chẳng hề tươi tỉnh lên chút nào. Ngoài sảnh chờ bệnh viện, thấp thoáng bóng dáng mấy bà mẹ bồng bế con nhỏ. Cặp mẹ con ngồi đọc truyện tranh cho nhau nghe, ông bố dỗ dành đứa trẻ đang mếu máo làm nũng. Giữa khung cảnh ấy, ngồi ngay sát bên cạnh Hiro lúc này là Temari đang say giấc nồng bình yên với gương mặt ngủ còn thiên thần hơn bất kỳ ai tại đây, khẽ phả ra từng hơi thở đều đều nhẹ bẫng.</p>
+        <p class="dialogue">“……Chỉ vài ngày nữa thôi.”</p>
+        <p>Hiro khẽ nhẩm lặp lại câu nói ấy trong miệng.</p>
+        <p>Lúc mới vừa nghe bác sĩ thông báo, theo phản xạ tự nhiên Hiro suýt chút nữa đã thốt ra câu “May quá rồi”, thế nhưng cô lại ép nuốt ngược hai chữ đó vào sâu tận cuống họng. Không, đáng lẽ ra phải nói thế mới đúng chứ. Nghe người ta bảo “Chúc mừng nhé”, câu đáp lại chuẩn mực nhất hẳn phải là “Xin chân thành cảm ơn bác sĩ” cơ mà. Dẫu sao thì em ấy cũng sắp sửa trở lại bình thường rồi còn gì.</p>
+        <p>Ấy thế nhưng mà──</p>
+        <p class="thought-break">(Trở lại bình thường…… để rồi Temari lại quay về làm cô nàng Temari độc miệng, hay gây sự, lúc nào cũng xù lông gai góc như mọi khi ấy sao……)</p>
+        <p>Ngay khoảnh khắc hình dung ra viễn cảnh đó, sâu trong lồng ngực cô bỗng dâng lên một cơn đau âm ỉ nhức nhối. Chính cơn đau ấy khiến Hiro sực nhận ra muộn màng rằng bấy lâu nay bản thân mình đã trót bị quãng đời sống chung này cướp mất trái tim sâu sắc tới nhường nào.</p>
+        <p>Cái hôm ngồi ăn cơm mà cầm thìa mãi chẳng vững rồi rơm rớm nước mắt mếu máo “Mama ơi~ con hổng ăn được~”.</p>
+        <p>Cái đêm giật mình tỉnh giấc giữa cơn ác mộng đáng sợ, khóc nức nở òa lên khiến cô chẳng nói chẳng rằng chỉ biết ôm ghì lấy Temari vào lòng ngủ thiếp đi bên nhau.</p>
+        <p>Cả những ngày đi học ở trường lúc cô kiệt sức ngã gục giữa buổi tập luyện khiến Temari hoảng hốt làm ầm ĩ cả lên gào khóc “Mama chít mất tiu rồi~”.</p>
+        <p>Tất thảy những điều ấy mới chỉ cách đây vài ngày trước thôi vốn dĩ hoàn toàn chưa từng tồn tại trong cuộc đời Hiro. Vậy mà giờ đây nó sắp sửa đi tới hồi kết mất rồi.</p>
+        <p>Đối diện với sự thật ấy, trong lòng Hiro cứ cuộn lên một thứ cảm xúc rối bời mờ mịt khó tả. Suốt một lúc lâu cô chẳng sao gọi nổi tên thứ cảm xúc đó là gì — thậm chí vốn cứ ngỡ mình chẳng đời nào hiểu nổi. Thế nhưng───</p>
+        <p class="thought-break">(Mình…… vốn dĩ vẫn còn muốn được ở bên cạnh Temari trong dáng vẻ này nhiều hơn nữa cơ.)</p>
+        <p>Đúng giây phút nhận thức được điều đó, khóe mắt cô chợt cay xè nóng bỏng. Sợ từng giọt lệ chực trào rơi xuống ngoài ý muốn, Hiro đành cắn chặt bờ môi dưới kìm nén lại.</p>
+        <p>Thật quá ích kỷ. Chuyện đó cô thừa hiểu chứ. Đối với riêng Temari mà nói, được trở về hình hài cũ rõ ràng mới là điều tốt đẹp nhất. Em có thể quay lại trường học như thường lệ, và tiếp tục nối lại sự nghiệp thần tượng dang dở. Cứ mắc kẹt mãi trong hình hài đứa trẻ ba tuổi thế này sao có thể coi là tốt cho em được. Ngay cả bản thân em ấy, nếu khôi phục lại lý trí tự chủ chắc hẳn cũng sẽ căm ghét chối bỏ bộ dạng hiện tại của mình tới tận xương tủy thôi.</p>
+        <p>Thế nhưng dù vậy đi nữa.</p>
+        <p class="thought-break">(Dù vậy đi nữa…… mình vẫn thấy cô đơn quá.)</p>
+        <p>Hiro khẽ khàng nắm siết lấy bàn tay nhỏ xíu của Temari. Vừa mềm núng nính, vừa tỏa hơi ấm dịu dàng, đáng yêu tới mức chỉ muốn nâng niu mãi mãi.</p>
+        <p>Dẫu cho có quay trở về dáng vẻ ban đầu đi chăng nữa, chỉ mong sao duy nhất ký ức này xin đừng tan biến mất hút.</p>
+        <p>Dù biết thừa ước nguyện ấy chẳng đời nào thành hiện thực nổi, Hiro vẫn chẳng tài nào ngăn mình thầm cầu nguyện điều đó.</p>
+        <p class="dialogue">“Mama ơi, mama khóc nhè đấy à?”</p>
+        <p class="dialogue">“Không có đâu con. Chỉ là gió thổi bay hạt bụi nhỏ vào mắt mẹ một tẹo thôi mà.”</p>
+        <p>Trước ánh mắt lo âu ghé sát lại nhìn trộm của Temari, Hiro mỉm cười nhẹ đáp.</p>
+        <p>Ngay cả những màn đối đáp nho nhỏ thế này thôi cũng chẳng còn làm được bao lâu nữa rồi. Cứ nghĩ tới điều ấy là nước mắt lại bất giác dâng đầy khóe mi.</p>
+        <p>Rõ ràng trước mặt Temari không hề muốn để lộ ra dáng vẻ yếu đuối nhường này chút nào, ấy thế nhưng dẫu cố gắng tới đâu cô cũng sắp chẳng còn gồng nổi nữa mất rồi.</p>
+        <p class="dialogue">“Shinosawa-san…… mọi chuyện ổn thỏa cả chứ ạ?”</p>
+        <p class="dialogue">“Á, Nhà sản xuất đấy à. Vâng, bản thân cuộc kiểm tra sức khỏe thì hoàn tất suôn sẻ hết rồi ạ.”</p>
+        <p class="dialogue">“Chuyện đó vừa nãy tôi cũng đã nghe bác sĩ trao đổi qua rồi. Không phải chuyện ấy, điều tôi muốn hỏi lúc này là tâm trạng cảm xúc của chính cô cơ ạ.”</p>
+        <p class="dialogue">“……Tâm trạng của, em ư?”</p>
+        <p>Hiro nhất thời nghẹn lời. Ngay bên cạnh cô, Temari đang ôm chặt lấy chú thú nhồi bông vào ngực, chăm chú ngắm nghía tờ sticker hình dán mới vừa được bác sĩ thưởng cho trong phòng khám.</p>
+        <p class="dialogue">“Chỉ cần nhìn vào sắc mặt cô lúc này thôi cũng đủ để đoán ra được phần nào rồi. ……Việc giải trừ trạng thái hóa nhỏ xét trên phương diện y học đúng là một tin mừng thật đấy, nhưng đứng từ góc độ của cô thì hẳn là ngổn ngang trăm mối lắm nhỉ.”</p>
+        <p>Từng câu chữ ấy cứ thế nhẹ nhàng len lỏi thấm thẳng vào trong lồng ngực Hiro.</p>
+        <p class="dialogue">“……Em hiểu chứ ạ. Lý trí trong đầu em hiểu hết cả đấy chứ. Rằng việc Temari trở lại bình thường mới là điều đúng đắn nhất. Thế nhưng…… thế nhưng mà, em có lẽ vốn luôn mong muốn được ở mãi bên cạnh đứa trẻ này thôi. Một Temari cứ hễ trông thấy bóng em là liền nở nụ cười rạng rỡ chạy ùa tới, luôn miệng gọi em hai tiếng ‘Mama~’, rồi vừa nhìn dáng vẻ em tập luyện vừa hào hứng nhún nhảy múa theo…… em thật sự đã trót yêu quý một Temari như thế mất rồi.”</p>
+        <p>Trước chất giọng thì thầm tựa như đang vắt kiệt từ tận đáy lòng của Hiro, Nhà sản xuất chỉ im lặng lắng nghe không ngắt lời.</p>
+        <p class="dialogue">“Kỳ cục lắm đúng không anh? Rõ ràng công việc chính là làm thần tượng, vậy mà lúc này quãng thời gian chăm con lại khiến em thấy hạnh phúc hơn gấp bội phần. ……Thứ tâm trạng ngớ ngẩn thế này, em từng nghĩ chắc chẳng có lấy một ai trên đời hiểu nổi đâu.”</p>
+        <p>Đúng lúc ấy, trên gương mặt Nhà sản xuất bỗng khẽ nở một nụ cười điềm đạm hiền hòa:</p>
+        <p class="dialogue">“……Thực ra bất ngờ là ai nấy đều giống hệt nhau cả đấy ạ. Con người vốn dĩ luôn sợ hãi sự đổi thay. Dù cho đáp án đúng đắn đang chờ đợi ở phía trước đi chăng nữa, việc phải buông tay khỏi niềm hạnh phúc đang nắm giữ hiện tại bao giờ cũng đòi hỏi rất nhiều dũng khí. Ngay cả chính tôi cũng vậy thôi — giả sử công việc hiện tại bỗng chốc khép lại mất…… có khi tôi cũng sẽ cháy kiệt sức lực rồi hóa thành trống rỗng không biết chừng. Thế nhưng, dẫu vậy đi nữa chúng ta vẫn buộc phải tiếp tục bước tiếp về phía trước.”</p>
+        <p>Âm điệu ấy bình tĩnh mà ấm áp, tựa như lời động viên anh đang tự nhủ với chính bản thân mình vậy.</p>
+        <p class="dialogue">“Việc cô trân trọng nâng niu quãng thời gian vừa qua. Điều đó tuyệt nhiên chẳng hề sai trái chút nào hết. Trái lại, tôi còn cho rằng đó chính là minh chứng chân thực nhất cho nét nhân bản ấm áp của riêng cô đấy, Shinosawa-san.”</p>
+        <p class="dialogue">“……Nhà sản xuất ơi.”</p>
+        <p class="dialogue">“Tuy nhiên, phàm mọi chuyện trên đời rồi cũng đều có hồi kết. Chính vì lẽ đó, xin cô hãy yêu thương em ấy cho tới tận giây phút sau cùng nhé — yêu thương cả Tsukimura-san bé bỏng lúc này, lẫn Tsukimura-san nguyên bản vốn có của thuở ban đầu.”</p>
+        <p>Cảm nhận khóe mắt sâu bên trong đang dần dần nóng ấm dâng trào, Hiro khẽ gật đầu vâng dạ thật nhỏ.</p>
+        <p>Suốt chặng đường từ bệnh viện quay trở về, Temari tỏ ra ngoan ngoãn trầm lắng hơn hẳn mọi khi. Tay vẫn nắm chặt mấy miếng hình dán được tặng ở phòng khám, em khẽ khe khẽ ngân nga một giai điệu nhỏ trong xe. Nhìn ngắm bóng dáng ấy qua tấm gương chiếu hậu nơi ghế phụ, Hiro khẽ khàng nhắm nghiền đôi mắt lại.</p>
+        <p class="thought-break">(Cảm ơn cậu nhiều lắm, Temari à. Một người như tớ thế mà lại được cậu trao tặng cho biết bao nhiêu điều quý giá nhường này.)</p>
+        <p>Lý do khiến lúc này đây mình buồn bã cô đơn tới phát khóc, chính là vì chỉ trong mấy tuần ngắn ngủi vừa qua, cậu đã bước vào chiếm trọn lấy trái tim mình sâu đậm hơn bất kỳ ai hết.</p>
+        <p class="thought-break">(Bởi thế nên, mình phải chấn chỉnh lại bản thân cho thật đàng hoàng mới được.)</p>
+        <p>Chẳng thể cứ đứng chôn chân mãi tại một chỗ được nữa. Có thể hạ quyết tâm nghĩ được như vậy, tất cả đều là nhờ những lời khuyên của Nhà sản xuất cùng chuỗi ngày tháng tuyệt vời mà cô bé này đã trao tặng cho cô.</p>
+        <p>Về tới nhà, đợi sau khi trông thấy Temari ngoan ngoãn chìm vào giấc ngủ trưa yên bình xong xuôi, Hiro ngồi vào bàn làm việc rồi lật mở quyển sổ tay ghi chép. Đập ngay vào mắt là con số ngày tháng được khoanh ghi thật to rõ: “Ngày 3 tháng 6”. Đó không chỉ là ngày liền trước thời điểm Temari được dự báo trở lại bình thường, mà đồng thời cũng là một ngày vô cùng đặc biệt đối với chính em ấy.</p>
+        <p class="thought-break">(Sinh nhật. Nếu ngày kia là hạn dự kiến trở về bình thường, vậy ngày cuối cùng trọn vẹn còn sót lại chính là……)</p>
+        <p class="dialogue">“Phải rồi, làm tới luôn đi.”</p>
+        <p>Hiro khẽ phì cười một tiếng. Tuy chẳng phải điệu cười ngoác miệng hở răng sảng khoái, nhưng đích thực là gương mặt đã hướng thẳng về phía tương lai.</p>
+        <p>Ngày cuối cùng của bé con Temari, nhất định phải biến nó thành một ngày tuyệt đối chẳng thể nào quên nổi mới được. Cho cả Temari, và cho cả chính bản thân cô nữa.</p>
+        <p class="dialogue">“Kỷ niệm sau cùng sẽ là…… một bữa tiệc sinh nhật tưng bừng, nhỉ.”</p>
+        <p>Đã mất công làm thì phải tổ chức hoành tráng tưng bừng nhất có thể luôn chứ. Một ngày rộn ràng tiếng cười nói, cả nước mắt lẫn những cái ôm siết thật chặt — tới mức đôi tay nhỏ xíu kia tha hồ bốc chiếc bánh kem lên bôi trét nát bét khắp mọi nơi luôn cũng được.</p>
+        <p class="dialogue">“China, Ume ơi…… hai cậu còn thức không thế……”</p>
+        <p>Cô cầm lấy chiếc điện thoại di động trên bàn rồi mở danh bạ liên lạc ra. Những cái tên đầu tiên lập tức đập thẳng vào tầm mắt chính là hai cô bạn thân thiết nhất của cô.</p>
+      </section>
+
+      <section class="chapter" id="phan-5">
+        <h2 class="chapter-heading">Chương 5</h2>
+
+        <p class="dialogue opening">“Cắm thêm phần này nữa là…… xong xuôi!!”</p>
+        <p>Đứng nơi góc bếp khéo léo đặt lên miếng trang trí cuối cùng, Hiro thở phào nhẹ nhõm một hơi thật dài.</p>
+        <p>Trên chiếc bánh kem tự làm vốn được ủ mát lạnh trong tủ, cô đã xếp ngay ngắn xong xuôi dâu tây tươi, bảng tên sô-cô-la cùng lớp kem tươi đánh bông dẫu còn hơi méo mó ngô nghê chút xíu.</p>
+        <p>Ngay phía sau lưng cô, Ume đang tất bật bày biện đĩa chén, còn China thì tỉ mỉ xếp đặt nĩa và thìa ngay ngắn gọn gàng.</p>
+        <p class="dialogue">“Rồi xong! Chỉ còn mỗi việc bưng bê ra bàn nữa thôi nha.”</p>
+        <p class="dialogue">“À thưa Shinosawa-san. Chiếc bánh này thật sự toàn bộ đều do một tay cậu tự làm hết luôn sao ạ?”</p>
+        <p class="dialogue">“Làm sao làm xuể hết nổi chứ. Cốt bánh bông lan là Nhà sản xuất nướng hộ, phần trang trí trên mặt là Ume trổ tài, còn lại thì…… cỡ một nửa là nhờ khí thế và nỗ lực của tớ gộp vào đấy.”</p>
+        <p>Giữa câu chuyện tung hứng pha trò dí dỏm ấy, tiếng cười giòn tan của ba cô gái vang vọng khắp gian bếp.</p>
+        <p>Hôm nay ── mùng 3 tháng 6, chính là ngày sinh nhật của Tsukimura Temari. Thế nhưng đồng thời đây cũng là ngày cuối cùng cô bé còn tồn tại trong hình dáng một đứa trẻ lên ba.</p>
+        <p>Theo báo cáo từ phía bác sĩ, kể từ khoảng tối đêm nay trở đi cơ thể em ấy sẽ dần dần bắt đầu quay trở về độ tuổi vốn có, và dự kiến tới rạng sáng ngày mai là hoàn toàn hồi phục nguyên trạng như xưa. Mọi ký ức trong quãng thời gian hóa nhỏ rất có thể cũng sẽ theo đó mà tan biến sạch sành sanh không còn một dấu vết.</p>
+        <p>Chính vì lẽ đó, Hiro đã quyết định phải dốc toàn lực ăn mừng trọn vẹn “ngày cuối cùng” này thật hoành tráng.</p>
+        <p class="dialogue">“Để mọi người đợi lâu rồi nha~!”</p>
+        <p>Vừa đẩy mở cánh cửa bước vào phòng khách, cảnh tượng đầu tiên lập tức ập thẳng vào tầm mắt chính là hình ảnh bé con Temari hai tay ôm khư khư tô mì ramen to đùng với nụ cười rạng ngời mãn nguyện hết cỡ.</p>
+        <p class="dialogue">“Hiro ơiii, nhiều đồ ngon bá cháy lun nè! Cả món búa chiên xù của chị China nữa, con cũng măm sạch rồi đấy nhớ!”</p>
+        <p class="dialogue">“Không phải ‘búa’ đâu mà là ‘thịt heo chiên xù tonkatsu’ mới đúng ạ, Tsukimura-san.”</p>
+        <p>China vừa cười hiền hậu vừa nhẹ nhàng đính chính sửa sai cho bé con. Cả ba người Hiro, China và Ume đều đã chiều theo đúng thực đơn yêu cầu của Temari mà chuẩn bị tràn ngập những món trẻ con mê tít như mì ramen, thịt heo chiên xù tonkatsu, gà rán karaage và mì Ý xào kiểu Napolitan. Một bàn tiệc rợp rờ sắc nâu vàng và đỏ rực hoàn toàn phớt lờ sạch trơn quy tắc cân bằng dinh dưỡng ── nhưng riêng ngày hôm nay thôi thì thế này mới là chân ái.</p>
+        <p class="dialogue">“Ngon lắm hả con? Con ăn được no căng bụng chưa nào?”</p>
+        <p class="dialogue">“Dạ ngon ạ! Chị China với chị Ume còn đút ‘a~’ tận miệng cho con ăn cơ đấy!”</p>
+        <p class="dialogue">“Chà~ ganh tị quá đi mất thôi. Lần tới mẹ cũng phải đòi hai cô ấy đút cho mới được~”</p>
+        <p>Nghe Hiro trêu đùa vậy khiến China bật cười khúc khích khẽ khàng, còn Temari thì ưỡn thẳng ngực phồng má dõng dạc tuyên bố đầy tự hào: “Được lun ạ!”</p>
+        <p>Một bé con Temari hành xử chẳng khác gì nàng công chúa nhỏ bé bỏng được cả thế giới nâng niu trên tay. Ngắm nhìn dáng vẻ ấy, trong lòng Hiro chợt dâng lên một cảm xúc kỳ diệu khôn tả.</p>
+        <p>Hiro biết rất rõ. Rằng Temari trong dáng hình này thực sự vô tư ngây thơ, thẳng thắn chân thành đến nhường nào ─── là một tồn tại luôn hết lòng tin cậy người khác, dịu dàng nương tựa và xứng đáng được tất thảy mọi người yêu thương.</p>
+        <p>Thế nhưng đồng thời, cô cũng thừa hiểu rằng ngay cả một Temari nguyên bản của thường ngày cũng chẳng qua chỉ vì tính cách rắc rối khó chiều nên hay bị người đời hiểu lầm thôi chứ tuyệt nhiên chưa từng là kẻ lạnh lùng bạc tình bạc nghĩa gì cả.</p>
+        <p>Đứng giữa lằn ranh giao thoa của hai hình bóng ấy, dẫu có bắt cô phải lựa chọn lấy một bên cũng chẳng tài nào chọn nổi.</p>
+        <p>Chính vì thế nên chí ít hãy trân trọng trọn vẹn khoảnh khắc hiện tại ngay lúc này.</p>
+        <p class="dialogue">“……À này, Temari ơi. Mẹ tắt bớt đèn tối xuống một chút được không con?”</p>
+        <p class="dialogue">“Hả? Thôi mẹ ơi tối thui con sợ lắm.”</p>
+        <p class="dialogue">“Yên tâm nào, lát xíu nữa đèn sáng trưng lại liền ngay ấy mà. Tại mẹ sắp biểu diễn cho con xem một phép màu nho nhỏ siêu đỉnh đấy.”</p>
+        <p>Ánh đèn trong phòng được vặn dịu tối xuống, bầu không khí khắp phòng khách thoáng chốc lắng xuống bồng bềnh yên ả.</p>
+        <p>Giữa không gian mờ tối ấy, Hiro từ tốn châm lửa thắp sáng từng ngọn nến.</p>
+        <p>Ba cây nến nhỏ đứng ngay ngắn trên mặt chiếc bánh sinh nhật bé xinh. Thay vì cắm con số thể hiện số tuổi, trên đỉnh mỗi cây nến đều có gắn một ngôi sao nhỏ lấp lánh. Nhìn ngọn lửa nhỏ rung rinh chập chờn trong đêm tối, Temari khẽ tròn xoe đôi mắt reo lên đầy thích thú: “Oa……”</p>
+        <p class="dialogue">“Temari này, con có biết hôm nay là ngày gì đặc biệt không?”</p>
+        <p class="dialogue">“Dạ là ngày sinh nhật của con ạ!”</p>
+        <p class="dialogue">“Đúng rồi đấy. Chúc mừng sinh nhật con nhé. ……Với lại, hôm nay mẹ có một đôi lời tâm sự nho nhỏ muốn kể cho con nghe. Con chịu khó lắng nghe mẹ nói một chút được không nào?”</p>
+        <p>Trước mặt bé Temari đang ngồi ngoan ngoãn trên chiếc ghế nhỏ, Hiro chỉnh thẳng lại sống lưng một chút, rồi chậm rãi rút ra từ túi áo trước ngực một phong thư gấp gọn.</p>
+        <p>Tờ giấy viết thư hơi có chút nếp nhăn nhàu nhĩ do đã bị vo lại viết đi viết lại biết bao nhiêu bận suốt đêm hôm qua, mãi mới hoàn thành nổi bức thư vỏn vẹn một trang này.</p>
+        <p>Hiro hít nhẹ một hơi rồi cất giọng chậm rãi đọc vang từng chữ:</p>
+
+        <blockquote class="letter-box">
+          <p>“Gửi Temari yêu dấu của mẹ.</p>
+          <p>Kể từ cái ngày con bỗng dưng biến thành bé con nhỏ xíu cho tới tận ngày hôm nay ─── mẹ đã được làm ‘mama’ của riêng con suốt ngần ấy thời gian.</p>
+          <p>Thành thật mà nói thì thuở ban đầu mẹ chỉ toàn bối rối luống cuống thôi con ạ. Bởi lẽ đột nhiên Temari lại thu nhỏ lại hệt như em bé sơ sinh, nói năng thì líu nhíu khó hiểu, hở chút là mếu máo khóc òa, tối không chịu ngủ, cơm thì nhất quyết chẳng chịu há miệng ăn……</p>
+          <p>Thế nhưng kỳ lạ lắm con biết không? Một bé con như thế vậy mà dần dà lại mở lòng tin cậy dựa dẫm vào mẹ, rồi nở nụ cười rạng rỡ dành cho mẹ. Tới mức chỉ cần ngồi lặng ngắm nhìn dáng vẻ con say giấc ngủ trưa thôi cũng đủ khiến mẹ cảm thấy hạnh phúc tràn ngập lồng ngực mất rồi.</p>
+          <p>Cho tới khi sực nhận ra, mẹ mới biết mình đã trân trọng con hơn bất kỳ điều gì trên thế gian này.</p>
+          <p>Mẹ đã học được rất nhiều điều quý giá từ con đấy. Rằng dựa dẫm tin tưởng vào người khác quan trọng nhường nào. Rằng ngay cả trong những ngày tháng mọi thứ chẳng như ý nổi, mình vẫn phải luôn tin vào bản thân mình. Và hơn hết thảy, chính là cảm giác yêu thương một ai đó bằng tất cả trái tim mình.</p>
+          <p>Cảm ơn con nhiều lắm, Temari ơi.</p>
+          <p>Cảm ơn vì đã bước tới và làm thay đổi hoàn toàn thế giới của mẹ.</p>
+          <p>Nhưng mà kể từ ngày mai trở đi, một dòng thời gian khác sẽ lại bắt đầu rồi. Dẫu cho sau này khi con lớn trở lại như xưa và quên sạch hết những kỷ niệm từng có bên mẹ…… thì riêng bản thân mẹ sẽ mãi mãi khắc ghi những ngày tháng tuyệt đẹp này vào tim, tuyệt đối không bao giờ quên lãng.</p>
+          <p>Chắc chắn, nhất định rằng con rồi sẽ quay trở lại thành một Tsukimura Temari mạnh mẽ, có đôi chút đanh đá khó chiều, nhưng tận sâu bên trong thực chất lại dịu dàng ấm áp hơn ai hết.</p>
+          <p>Bởi thế nên đây tuyệt nhiên không phải là lời chia tay vĩnh biệt đâu ───</p>
+          <p>Chúc con lên đường bình an nhé. Gửi tới một Temari mới mẻ của ngày mai. Từ mama luôn thương con.”</p>
+        </blockquote>
+
+        <p>Vừa đọc dứt câu chữ cuối cùng, khắp căn phòng khách bỗng chìm vào khoảng tĩnh lặng sâu lắng trong đúng một nhịp ngắn.</p>
+        <p>Ume lén đưa tay quệt nhẹ khóe mắt ươn ướt, còn China thì khẽ khàng nén tiếng sụt sịt nơi đầu mũi.</p>
+        <p>Và rồi───</p>
+        <p class="dialogue">“Mama ơi, tuy có nhiều chữ con hổng hiểu ráo hết đâu cơ mà…… con iu mama nhất trên đời lun!!”</p>
+        <p>Temari nở nụ cười tươi rạng rỡ hết cỡ hô vang câu nói ấy, rồi chụm hai bàn tay nhỏ hướng về phía những ngọn nến lung linh trên bánh kem.</p>
+        <p><em>Phù~</em> Một làn hơi thở bé nhỏ thổi tắt lịm cả ba ngọn lửa nhỏ cùng lúc.</p>
+        <p>Tiếng vỗ tay lách tách vang dội rộn ràng khắp gian phòng, khép lại bữa tiệc sinh nhật ấm áp trọn vẹn nhất.</p>
+        <p>Màn đêm buông xuống.</p>
+        <p>Temari sau một ngày vui chơi mệt lử sớm đã ngủ thiếp say sưa ngoan ngoãn ngay trên đùi Hiro.</p>
+        <p>Mỗi lần chạm nhẹ tay lên mái tóc mềm mại ấy, từng luồng hơi thở êm đềm của giấc ngủ lại khẽ phả nhẹ vào đầu ngón tay cô.</p>
+        <p class="dialogue">“Vậy thì xin phép tôi sẽ đưa Tsukimura-san về lại ký túc xá an toàn nhé. Cô sẵn sàng cả rồi chứ?”</p>
+        <p class="dialogue">“Vâng, sắp sửa trở lại bình thường rồi nên đâu còn cần em túc trực chăm sóc bên cạnh nữa đâu nhỉ.”</p>
+        <p>Hiro cúi nhìn Temari bằng ánh mắt chan chứa yêu thương quyến luyến, rồi khẽ thốt ra câu nói ấy hệt như tự củng cố quyết tâm vững chắc trong lòng.</p>
+        <p>Chỉ cần bước qua rạng sáng ngày mai thôi, trên thế gian này sẽ chẳng còn tồn tại dáng hình bé con Temari này nữa.</p>
+        <p>Ấy vậy nhưng, Hiro cảm thấy lòng mình đã đủ sức hướng thẳng về phía trước rồi. Ôm chặt trong tim sợi dây liên kết bền chặt mà Ume, China, cùng chính đứa trẻ bé bỏng này đã trao tặng cho cô.</p>
+        <p class="thought-break">(Cảm ơn nhé. Thật sự vô cùng hạnh phúc vì đã được gặp gỡ cậu.)</p>
+        <p>Ngọn lửa trên những cây nến sớm đã vụt tắt tự bao giờ.</p>
+        <p>Thế nhưng, ánh sáng dịu ấm của nó thì vẫn cứ mãi rực sáng không bao giờ tắt sâu tận trong trái tim Hiro.</p>
+      </section>
+
+      <section class="chapter" id="phan-6">
+        <h2 class="chapter-heading">Chương 6</h2>
+
+        <p class="dialogue opening">“Buổi tập hôm nay cũng kết thúc tại đây rồi ạ. Shinosawa-san vất vả rồi nhé.”</p>
+        <p class="dialogue">“Phù…… rốt cuộc cũng gồng sức hoàn thành trọn vẹn được rồi đấy.”</p>
+        <p>Cúi đầu chào lễ phép thật sâu, Hiro quay sang nhìn lại hình bóng chính mình phản chiếu trong tấm gương lớn của phòng tập. Hai bên má ướt đẫm mồ hôi lấm tấm, mái tóc rối bời lòa xòa tự nhiên. Nhìn vào dáng vẻ lúc này, chẳng ai dám tin chỉ mới cách đây vài ngày trước thôi, cô nàng vẫn còn một tay ôm chặt thú nhồi bông yêu thích của Temari, tay kia bế bổng dỗ dành một đứa trẻ lên ba đang mếu máo làm nũng — giờ đây cô đã quay trở về trọn vẹn với “cuộc sống bình thường” vốn có rồi.</p>
+        <p>Tsukimura Temari đã trở về hình hài ban đầu.</p>
+        <p>Điều ấy đồng nghĩa với việc những ngày tháng được gọi bằng hai tiếng “Mama” bởi phiên bản em bé lên ba của cậu bạn kia đã chính thức khép lại hoàn toàn.</p>
+        <p>Cuộc sống học đường lại quay trở về quỹ đạo hối hả tất bật như thuở trước, thế nhưng chẳng hiểu sao cứ mang theo từng chuỗi ngày nhạt nhẽo thiếu vắng động lực. Dù cho Misuzu mới đi lưu diễn xa trở về có chạy tới trách móc dò hỏi sao chẳng thèm báo cho mình biết một tiếng, hay dù Ume và China có rôm rả trò chuyện đủ thứ chuyện trên trời dưới biển vào giờ nghỉ trưa đi chăng nữa, tận sâu trong trái tim Hiro vẫn cứ trống hoác một khoảng mênh mông chẳng thể lấp đầy.</p>
+        <p class="dialogue">“……Thôi thì, như thế này cũng là ổn rồi, nhỉ.”</p>
+        <p>Khẽ lẩm bẩm chẳng rõ nói với ai câu ấy, Hiro cúi xuống thắt chặt lại dây giày rồi đứng dậy. Cô cố sức nuốt ngược vào trong những nỗi niềm chỉ chực rỉ tràn qua kẽ hở trống trải nơi cõi lòng mỗi khi lơ đễnh buông lơi cảnh giác.</p>
+        <p>Quyết tâm cũng đã hạ xong hết rồi. Lời chia tay từ biệt cũng đã nói ra đàng hoàng tử tế rồi.</p>
+        <p>Cô chợt nhớ tới hình ảnh chính bản thân mình ngày hôm ấy cố gồng lên nở nụ cười rạng rỡ hết sức chỉ vì sợ mình bật khóc. Bằng cách nào đó cuối cùng cô cũng thốt ra trọn vẹn được hai câu “Cảm ơn con” và “Đi bình an nhé” ngay trên môi cười. Còn bé Temari thì ngây thơ vẫy vẫy bàn tay nhỏ chào tạm biệt. Nụ cười hồn nhiên chẳng còn vương chút ký ức ấy đẹp đẽ dịu dàng hơn hết thảy mọi điều trên đời, và chính vì thế lại càng cứa sâu vào tim cô đau nhói khôn nguôi.</p>
+        <p class="thought-break">───Thôi chuyện khóc lóc yếu đuối đến đây là chấm dứt hoàn toàn nhé.</p>
+        <p>Đáng lẽ ra cô đã tự nhủ chắc nịch như vậy rồi cơ mà.</p>
+        <p class="dialogue">“Mẹ về rồi đây.”</p>
+        <p>Về tới phòng ký túc xá, trong lúc cúi xuống cởi giày, Hiro vô thức buột miệng cất lên tiếng gọi quen thuộc.</p>
+        <p class="dialogue">“……”</p>
+        <p>Đó là thói quen tự nhiên hình thành chỉ vỏn vẹn vài ngày sau khi bắt đầu chung sống bên Temari.</p>
+        <p>Thế nhưng lẽ dĩ nhiên chẳng còn bất kỳ tiếng hồi âm nào vọng lại từ bên trong nữa.</p>
+        <p>Không còn tiếng bước chân lạch bạch bé xíu chạy ùa ra đón mừng kèm tiếng reo “Mama về rồi kìa~!” nữa. Đôi dép đi trong nhà cỡ nhỏ xíu cũng biến mất, đống thú nhồi bông vương vãi bừa bãi khắp phòng cũng chẳng còn đâu thấy nữa.</p>
+        <p>Bất chợt, ánh mắt cô dừng lại nơi chiếc ghế đôn nhỏ dành cho trẻ em đặt trong góc phòng khách. Chắc là vẫn sót lại chưa kịp dọn dẹp đi mất rồi — cô bất giác bật ra một tiếng cười khổ tự giễu.</p>
+        <p>Thế nhưng đúng ngay khoảnh khắc ấy, sợi dây tinh thần căng cứng bấy lâu trong cô bỗng chốc đứt phựt buông lơi hoàn toàn.</p>
+        <p>Căn phòng này─── thuở trước vốn rộng thênh thang tới nhường này sao?</p>
+        <p>Không, đương nhiên diện tích phòng chẳng hề nới rộng thêm được phân nào. Ấy thế nhưng lúc này đây, Hiro thực sự cảm nhận rõ ràng sự trống trải mênh mông ấy.</p>
+        <p>Những ngày vừa qua, căn phòng chật hẹp này vốn luôn ken đặc chật kín biết bao nhiêu khoảng thời gian ấm áp. Một Temari mắt vẫn ngái ngủ vừa đưa tay dụi mắt vừa nắm chặt chiếc thìa nhỏ. Một Temari gào khóc ầm ĩ giãy nảy đòi không chịu gội đầu trong phòng tắm. Một Temari thở phì phò giấc ngủ say sưa rồi vòng tay ôm dính lấy người cô.</p>
+        <p>Từng kỷ niệm, từng mảnh ký ức nhỏ nhoi một đều quý giá đáng yêu đến nhường nào.</p>
+        <p>Và ngay lúc này đây───</p>
+        <p class="dialogue">“……Đúng là ngốc hết chỗ nói mà.”</p>
+        <p>Khoảnh khắc câu nói ấy vừa trượt khỏi bờ môi, những giọt nước mắt nóng hổi liền lăn dài rơi xuống. Một giọt, hai giọt chảy dọc theo gò má. Chẳng tài nào kìm ngăn nổi nữa rồi.</p>
+        <p class="thought-break">───Rõ ràng mình hoàn toàn chẳng hề có ý định khóc nhè đâu cơ mà.</p>
+        <p>Thế nhưng lúc này đây, chính bản thân cô cũng chẳng còn đủ sức tự kiểm soát nổi nữa rồi.</p>
+        <p class="dialogue">“Hức…… ư…… oa aaaaa……”</p>
+        <p>Ngồi sụp thụp xuống sàn nhà, Hiro gục mặt vùi sâu vào hai đầu gối. Đâu còn cần phải gồng mình tỏ ra cứng cỏi kiên cường trước mặt ai nữa đâu. Giữa căn phòng vắng lặng không một bóng người dõi theo, Hiro cứ thế òa khóc nức nở tu tu chẳng khác nào một đứa trẻ lên ba.</p>
+        <p>Có lẽ đây là lần đầu tiên kể từ ngày lọt lòng chào đời tới nay cô mới để cảm xúc vỡ òa mãnh liệt tới tận mức này.</p>
+        <p>Nhưng biết sao được cơ chứ, trái tim trong lồng ngực đang đau thắt quặn lại nhức nhối thế này cơ mà.</p>
+        <p class="thought-break">───Nhưng mà…… cứ dính chặt bện vào nhau như keo thế này, lỡ tới lúc Temari-chan trở lại bình thường như cũ thì chẳng phải vất vả khổ tâm lắm sao?</p>
+        <p>Câu nói năm nào từng nghe Ume nhắc khéo bất chợt vang vọng xẹt ngang qua trong tâm trí cô. Hồi ấy Ume từng cảnh báo rằng tới lúc em ấy trở lại bình thường sẽ vất vả lắm đấy — quả nhiên mọi chuyện diễn ra chuẩn xác từng chữ không sai một ly nào.</p>
+        <p>Con người ta thường chỉ tới khi thực sự đánh mất đi rồi mới sực nhận ra thứ đó từng quan trọng quý giá với mình đến nhường nào. Ấy thế nhưng tới khoảnh khắc kịp nhận ra điều đó, mọi sự sớm đã muộn màng chẳng thể cứu vãn nổi nữa rồi.</p>
+        <p class="dialogue">“Rõ ràng mình…… đã chuẩn bị sẵn tinh thần hết rồi cơ mà, đến cả lời chia tay cũng nói ra đàng hoàng tử tế rồi cơ mà……”</p>
+        <p>Hiro hoàn toàn mất sạch quyền kiểm soát đối với cảm xúc dâng trào của chính mình.</p>
+        <p>Những thứ chẳng thể phân định rạch ròi bằng lý trí cứ thế tràn đầy ứ nghẹn trong lồng ngực, trào ra ngoài chẳng gì ngăn cản nổi.</p>
+        <p>Dù rõ ràng đã tự tay nói lời từ biệt chỉn chu rồi, thế mà vẫn cứ ngu ngốc thầm mong giá như được gặp lại bé con Temari thêm một lần nữa — Hiro căm ghét cái bản thân yếu đuối mâu thuẫn này tới tận cùng.</p>
+        <p>Đúng ngay vào giây phút ấy───</p>
+        <p class="dialogue">“……Cậu bị ngốc à?”</p>
+        <p>Một giọng nói quen thuộc tới mức khắc cốt ghi tâm bất ngờ vang lên giữa căn phòng vắng.</p>
+        <p>Hiro chớp chớp đôi mắt hãy còn nhòe nhoẹt làn lệ, vội vã ngoái đầu nhìn ra phía lối vào cửa chính. Đứng sừng sững ngay nơi ấy chẳng phải ai xa lạ ngoài─── Tsukimura Temari bằng xương bằng thịt.</p>
+        <p>Vẫn nguyên bộ đồng phục học sinh gọn gàng, một bên vai đeo chiếc cặp xách quen thuộc, hai tay khoanh chặt trước ngực, em đang hướng ánh nhìn uể oải lạnh nhạt liếc thẳng về phía này.</p>
+        <p class="dialogue">“……T-Te…… ma…… ri?”</p>
+        <p class="dialogue">“Cái bản mặt khóc nhè trông thảm hại kinh khủng khiếp rồi kia kìa. Tớ cứ nghĩ chắc chẳng đời nào có chuyện ấy đâu, ai dè lại ngồi khóc lóc sướt mướt thật thế này…… quả nhiên cậu đúng là đồ ngốc hết thuốc chữa mà, Shinosawa.”</p>
+        <p class="dialogue">“……S-sao cậu lại……”</p>
+        <p>Đôi môi Hiro run lên bần bật chẳng thành tiếng. Chẳng phân biệt nổi đây đang là giấc mơ hay hiện thực trước mắt nữa. Thế nhưng, Temari thật sự đang đứng sờ sờ ngay tại nơi này.</p>
+        <p class="dialogue">“Tôi có nghe Nhà sản xuất của cậu kể đầu đuôi rồi. Gì mà bảo tôi tự dưng biến thành trẻ con, xong lại còn nhận cậu làm mama các kiểu nữa chứ. Hoang đường tới mức chẳng tin nổi luôn ấy. Đùa cợt cũng phải biết chừng mực thôi chứ, thật tình.”</p>
+        <p class="dialogue">“Nhưng mà…… tại sao cậu lại tìm tới tận đây thế……?”</p>
+        <p class="dialogue">“Đâu có lý do gì to tát đâu? Chỉ hơi để tâm tò mò một chút thôi. Ở trường trông cái bản mặt gồng mình quá sức chẳng hợp tính cách chút nào của cậu là thấy nghi nghi rồi, thế nên mới định tạt qua ngó chừng xem sao thôi mà.”</p>
+        <p>Ngoảnh phắt mặt tránh nhìn sang một bên, Temari buông lời giải thích lạnh nhạt cộc lốc. Giọng điệu kiêu kỳ pha lẫn chút gai góc sắc bén đã lâu lắm rồi mới được nghe lại lần nữa.</p>
+        <p>Thế nhưng, Hiro hiểu rõ mồn một đằng sau vẻ ngoài ấy.</p>
+        <p>Rằng theo cách riêng vụng về của chính em ấy─── vì lo lắng cho cô nên em mới lặn lội tìm tới tận đây.</p>
+        <p>Hiro vừa đưa tay lau nhẹ vệt nước mắt trên má, vừa khẽ nở một nụ cười dịu dàng:</p>
+        <p class="dialogue">“……Cảm ơn cậu nhé.”</p>
+        <p class="dialogue">“Có gì đâu. Chẳng cần cậu phải cảm ơn cảm huệ gì ráo. Mà nói trước luôn đấy nhé, tôi chẳng hề giữ lại lấy một mẩu ký ức nào hết đâu.”</p>
+        <p class="dialogue">“Ừm. Tớ biết rõ chuyện đó mà.”</p>
+        <p class="dialogue">“Nếu đã biết thế rồi thì……”</p>
+        <p class="dialogue">“Không đâu. Dù thế đi nữa tớ vẫn muốn cảm ơn.”</p>
+        <p>Hướng về phía Temari đang vội vã dời ánh mắt tránh né vì ngượng ngùng lúng túng, Hiro nhẹ nhàng gửi trao lời cảm tạ chân thành từ tận đáy lòng.</p>
+        <p>Chẳng cần em phải làm bất kỳ hành động to tát nào hết, vậy mà cô đã cảm nhận rõ rệt cơn đau thắt nơi lồng ngực mình dần dần dịu xuống từng chút một.</p>
+        <p>Chẳng rõ nguyên do vì đâu nữa, thế nhưng Hiro bỗng thấy tinh thần mình lại có đủ dũng khí hướng thẳng về phía trước thêm lần nữa rồi.</p>
+        <p class="dialogue">“Temari này. Cho phép tớ đòi hỏi một chuyện hơi tùy hứng một tẹo được không?”</p>
+        <p class="dialogue">“Chuyện gì? Tùy xem nội dung là cái quái gì đã chứ?”</p>
+        <p class="dialogue">“Hì hì, tớ muốn cậu nắm lấy tay tớ một chút thôi.”</p>
+        <p class="dialogue">“Hả?”</p>
+        <p>Trước lời đề nghị bất ngờ không báo trước ấy, hàng mày Temari lập tức nhíu chặt lại:</p>
+        <p class="dialogue">“Cái trò gì nữa thế. Tự dưng đòi hỏi vô lý chẳng hiểu mô tê gì hết á.”</p>
+        <p class="dialogue">“Mặc kệ đi mà, làm ơn đấy. Tớ chỉ muốn được cậu nắm tay thôi à.”</p>
+        <p class="dialogue">“……Thật tình. Hết nói nổi cái con người như cậu luôn đấy……”</p>
+        <p>Temari vừa thở dài thườn thượt một hơi đầy ngao ngán, vừa khẽ khàng đưa tay nắm lấy bàn tay Hiro.</p>
+        <p>Đó vốn là cử chỉ kỷ niệm quen thuộc đã từng lặp đi lặp lại không biết bao nhiêu lần trong quãng thời gian Hiro làm “mama” của Temari.</p>
+        <p>Kích thước bàn tay tuy có khác biệt lớn so với thuở bé con, ấy thế nhưng dòng hơi ấm dịu dàng truyền sang thì vẫn vẹn nguyên chẳng hề thay đổi chút nào.</p>
+        <p class="dialogue">“……Cảm ơn cậu nhiều nhé, Temari. Nhờ vậy mà tâm trí tớ cuối cùng cũng thông suốt nhẹ nhõm hẳn rồi.”</p>
+        <p class="dialogue">“Nói năng cái quái gì thế…… đúng là đồ ngốc không bằng……”</p>
+        <p>Cúi mắt nhìn xuống cô bạn Hiro lúc này chẳng biết tự bao giờ đã gục đầu nằm gối trọn lên đầu gối mình, Temari khẽ buông lời bằng chất giọng pha lẫn nét ngượng ngùng lúng túng.</p>
+        <p>Đôi bàn tay này chắc hẳn đã từng biết bao nhiêu lần nâng đỡ dìu dắt bản thân mình, biết bao nhiêu lần dịu dàng xoa đầu mình, và biết bao nhiêu lần ôm siết vỗ về mỗi khi mình bật khóc nức nở nhỉ.</p>
+        <p>Đôi tay của người con gái trước mặt lúc này thoáng chút nứt nẻ thô ráp, trên đầu gối còn vương dấu vết trầy xước nho nhỏ chưa tan hết.</p>
+        <p class="thought-break">───Cậu ấy đã cố gắng vất vả tới tận nông nỗi này, tất cả chỉ để vì bản thân mình sao.</p>
+        <p>Mấy lời cảm ơn sáo rỗng vốn dĩ chẳng hợp với tính cách của cô chút nào.</p>
+        <p>Thế nhưng───</p>
+        <p class="dialogue">“……Ờm, cái đó…… cảm ơn cậu nhé.”</p>
+        <p>Âm thanh thì thầm khe khẽ tựa như sắp tan biến vào hư không ấy chẳng rõ có truyền lọt tới tai Hiro hay không nữa.</p>
+        <p>Nhưng chắc chắn một điều là nó đã hiện hữu vẹn nguyên tại nơi đây. Một thứ tình cảm thiêng liêng chẳng sao diễn tả trọn vẹn thành lời đã thực sự lắng đọng lại sâu thẳm giữa hai người họ.</p>
+        <p>Dẫu cho ký ức của những ngày hóa nhỏ có tan biến sạch trơn đi chăng nữa, thế nhưng ── sợi dây gắn kết bền chặt ấy tuyệt đối chẳng bao giờ phai mờ.</p>
+        <p>Khoảng thời gian ngắn ngủi của hai người họ, quả thực đã từng chẳng thể nào “theo ý muốn”.</p>
+        <p>Ấy thế nhưng chính điều đó mới biến nó thành những tháng ngày đáng trân quý, nâng niu và thiêng liêng hơn hết thảy.</p>
+        <p>Kể từ hôm nay trở về sau, có lẽ giữa họ sẽ chẳng còn danh xưng “mama” ấy nữa đâu.</p>
+        <p>Thế nhưng, một mối quan hệ đặc biệt vượt xa hơn thế nữa vẫn luôn hiện diện nguyên vẹn vẹn đầy ngay giữa trái tim cả hai người họ.</p>
+      </section>
+    </article>
+
+    <div class="end-ornament" aria-hidden="true">❖ ❖ ❖</div>
+
+    <footer class="colophon">
+      <div>Nguyên tác: <a href="https://www.pixiv.net/novel/show.php?id=25718567" target="_blank" rel="noopener noreferrer">「まま」ならない日々</a> — Tác giả: <a href="https://www.pixiv.net/en/users/103841347" target="_blank" rel="noopener noreferrer">アメリア</a></div>
+      <div>Bản dịch tiếng Việt hoàn chỉnh, không cắt lược.</div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const body = document.body;
+      const bar = document.getElementById("progressBar");
+      const themeBtn = document.getElementById("themeToggle");
+      const fontInc = document.getElementById("fontInc");
+      const fontDec = document.getElementById("fontDec");
+      const tocToggle = document.getElementById("tocToggle");
+      const tocDrawer = document.getElementById("tocDrawer");
+
+      let fontSize = parseInt(localStorage.getItem("bunko_font_size") || "17", 10);
+      fontSize = Math.min(24, Math.max(14, fontSize));
+      root.style.setProperty("--font-size", fontSize + "px");
+      body.style.fontSize = fontSize + "px";
+
+      const savedTheme = localStorage.getItem("bunko_theme") || "light";
+      if (savedTheme === "dark") {
+        root.setAttribute("data-theme", "dark");
+        themeBtn.textContent = "Sáng";
+      }
+
+      fontInc.addEventListener("click", function () {
+        if (fontSize < 24) {
+          fontSize += 1;
+          root.style.setProperty("--font-size", fontSize + "px");
+          body.style.fontSize = fontSize + "px";
+          localStorage.setItem("bunko_font_size", String(fontSize));
+        }
+      });
+
+      fontDec.addEventListener("click", function () {
+        if (fontSize > 14) {
+          fontSize -= 1;
+          root.style.setProperty("--font-size", fontSize + "px");
+          body.style.fontSize = fontSize + "px";
+          localStorage.setItem("bunko_font_size", String(fontSize));
+        }
+      });
+
+      themeBtn.addEventListener("click", function () {
+        const isDark = root.getAttribute("data-theme") === "dark";
+        if (isDark) {
+          root.removeAttribute("data-theme");
+          themeBtn.textContent = "Đêm";
+          localStorage.setItem("bunko_theme", "light");
+        } else {
+          root.setAttribute("data-theme", "dark");
+          themeBtn.textContent = "Sáng";
+          localStorage.setItem("bunko_theme", "dark");
+        }
+      });
+
+      tocToggle.addEventListener("click", function (e) {
+        e.stopPropagation();
+        tocDrawer.classList.toggle("open");
+      });
+
+      tocDrawer.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          tocDrawer.classList.remove("open");
+        });
+      });
+
+      document.addEventListener("click", function (e) {
+        if (tocDrawer.classList.contains("open") && !tocDrawer.contains(e.target) && e.target !== tocToggle) {
+          tocDrawer.classList.remove("open");
+        }
+      });
+
+      function updateProgress() {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - doc.clientHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        bar.style.width = pct.toFixed(2) + "%";
+      }
+
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      window.addEventListener("resize", updateProgress);
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>

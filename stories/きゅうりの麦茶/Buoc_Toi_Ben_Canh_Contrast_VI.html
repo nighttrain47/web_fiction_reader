@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="vi" data-vibe="starlight-contrast">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bước Tới Bên Cạnh “Contrast” — きゅうりの麦茶</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer: #eef2f7;
+      --bg-paper: #fcfdff;
+      --ink: #1b2232;
+      --ink-soft: #3b455c;
+      --muted: #68738b;
+      --accent: #274478;
+      --accent-sky: #3d7fa1;
+      --accent-star: #b58b3c;
+      --accent-soft: rgba(39, 68, 120, 0.075);
+      --border: #dce2ed;
+      --shadow: 0 18px 50px rgba(22, 34, 62, 0.08);
+      --font-size: 17px;
+    }
+
+    html[data-theme="dark"] {
+      --bg-outer: #0a0e17;
+      --bg-paper: #121725;
+      --ink: #e2e7f3;
+      --ink-soft: #bac3d8;
+      --muted: #8490aa;
+      --accent: #7da6e8;
+      --accent-sky: #7cc4e6;
+      --accent-star: #e2b862;
+      --accent-soft: rgba(125, 166, 232, 0.11);
+      --border: #232c42;
+      --shadow: 0 22px 60px rgba(0, 0, 0, 0.58);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      padding: 48px 16px 88px;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(61, 127, 161, 0.07), transparent 44%),
+        radial-gradient(circle at 82% 88%, rgba(39, 68, 120, 0.07), transparent 46%),
+        var(--bg-outer);
+      color: var(--ink);
+      font-family: "Noto Serif", "Shippori Mincho", Georgia, serif;
+      font-size: var(--font-size);
+      line-height: 1.92;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-sky), var(--accent-star));
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    .controls {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(15, 22, 42, 0.12);
+      z-index: 90;
+      font-family: "Cormorant Garamond", "Noto Serif", serif;
+    }
+
+    .controls button {
+      background: transparent;
+      border: none;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .controls button:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .controls .sep {
+      width: 1px;
+      height: 14px;
+      background: var(--border);
+    }
+
+    .toc-drawer {
+      position: fixed;
+      top: 64px;
+      right: 18px;
+      width: 265px;
+      padding: 14px 16px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      box-shadow: var(--shadow);
+      z-index: 88;
+      display: none;
+      font-size: 0.88rem;
+    }
+
+    .toc-drawer.open { display: block; }
+
+    .toc-drawer .toc-title {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toc-drawer a {
+      display: block;
+      padding: 6px 4px;
+      color: var(--ink-soft);
+      text-decoration: none;
+      border-radius: 3px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .toc-drawer a:hover {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .book-sheet {
+      position: relative;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 64px 58px 56px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      box-shadow: var(--shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .book-sheet::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--accent-sky), var(--accent-star), transparent);
+      border-radius: 4px 4px 0 0;
+    }
+
+    header.book-header {
+      text-align: center;
+      padding-bottom: 32px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ornament-top {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+      color: var(--accent-star);
+      opacity: 0.92;
+    }
+
+    .jp-title {
+      font-family: "Shippori Mincho", "Cormorant Garamond", serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    h1.vi-title {
+      font-family: "Cormorant Garamond", "Noto Serif", serif;
+      font-size: 2.08rem;
+      font-weight: 600;
+      line-height: 1.28;
+      margin: 0 0 14px;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+
+    .meta-line {
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .meta-line .dot {
+      margin: 0 9px;
+      color: var(--accent-sky);
+    }
+
+    aside.author-note {
+      margin: 0 0 24px;
+      padding: 18px 24px;
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 4px 4px 0;
+      font-size: 0.91em;
+      line-height: 1.78;
+      color: var(--ink-soft);
+    }
+
+    aside.author-note p {
+      margin: 0 0 0.55em;
+      text-indent: 0;
+    }
+
+    aside.author-note p:last-child {
+      margin-bottom: 0;
+    }
+
+    aside.author-note strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    aside.author-note a {
+      color: var(--accent-sky);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      word-break: break-all;
+    }
+
+    aside.author-note a:hover {
+      border-bottom-color: var(--accent-sky);
+    }
+
+    nav.inline-toc {
+      margin: 0 0 36px;
+      padding: 14px 20px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 20px;
+      font-size: 0.87rem;
+    }
+
+    nav.inline-toc a {
+      color: var(--accent-sky);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+
+    nav.inline-toc a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    section.chapter {
+      margin-bottom: 2.4em;
+    }
+
+    h2.chapter-heading {
+      font-family: "Cormorant Garamond", "Noto Serif", serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-align: center;
+      margin: 2.4em 0 1.4em;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.03em;
+    }
+
+    section.chapter:first-of-type h2.chapter-heading {
+      margin-top: 0.4em;
+    }
+
+    article.story p {
+      margin: 0 0 1.08em;
+      text-indent: 1.8em;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    article.story p.opening {
+      text-indent: 0;
+    }
+
+    article.story p.opening::first-letter {
+      float: left;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 3.3em;
+      line-height: 0.86;
+      padding: 4px 10px 0 0;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    article.story p.dialogue {
+      text-indent: 0;
+      padding-left: 0.2em;
+    }
+
+    article.story p.stark,
+    article.story p.thought-break {
+      text-indent: 0;
+      margin: 1.55em 0;
+      text-align: center;
+      font-style: italic;
+      color: var(--accent-sky);
+    }
+
+    article.story p.lyrics {
+      text-indent: 0;
+      margin: 0.45em 1.2em;
+      padding-left: 12px;
+      border-left: 2px solid var(--accent-star);
+      font-style: italic;
+      color: var(--ink-soft);
+    }
+
+    article.story p.sns-feed {
+      text-indent: 0;
+      margin: 1.2em 0.6em;
+      padding: 12px 18px;
+      background: rgba(61, 127, 161, 0.06);
+      border-radius: 4px;
+      font-size: 0.92em;
+      color: var(--ink-soft);
+    }
+
+    article.story p.section-label {
+      text-indent: 0;
+      margin: 1.8em 0 1em;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .scene-break {
+      margin: 2.3em auto;
+      text-align: center;
+      color: var(--accent-star);
+      letter-spacing: 0.55em;
+      font-size: 0.95rem;
+      opacity: 0.82;
+      user-select: none;
+    }
+
+    .end-ornament {
+      margin: 44px auto 12px;
+      text-align: center;
+      color: var(--accent-star);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.35em;
+    }
+
+    footer.colophon {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    footer.colophon a {
+      color: var(--accent-sky);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    footer.colophon a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 20px 10px 64px; }
+      .book-sheet { padding: 42px 22px 36px; }
+      h1.vi-title { font-size: 1.65rem; }
+      .controls { top: 10px; right: 10px; }
+      .toc-drawer { right: 10px; width: 225px; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; color: #000; }
+      .controls, .progress-bar, .toc-drawer, nav.inline-toc { display: none !important; }
+      .book-sheet { box-shadow: none; border: none; max-width: none; padding: 20mm; }
+      .book-sheet::before { display: none; }
+      aside.author-note { background: #f6f6f6; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <nav class="controls" aria-label="Tùy chỉnh hiển thị">
+    <button type="button" id="tocToggle" title="Mục lục">Mục lục</button>
+    <span class="sep"></span>
+    <button type="button" id="fontDec" title="Thu nhỏ chữ">A−</button>
+    <button type="button" id="fontInc" title="Phóng to chữ">A+</button>
+    <span class="sep"></span>
+    <button type="button" id="themeToggle" title="Chuyển chế độ sáng/tối">Đêm</button>
+  </nav>
+
+  <aside class="toc-drawer" id="tocDrawer" aria-label="Mục lục">
+    <div class="toc-title">Mục lục</div>
+    <a href="#phan-1">Phần I — Ngôi Sao Số Một (Temari)</a>
+    <a href="#phan-2">Phần II — Đứng Bên Cạnh Ánh Sao (Hiro)</a>
+  </aside>
+
+  <main class="book-sheet">
+    <header class="book-header">
+      <div class="ornament-top" aria-hidden="true">
+        <svg width="88" height="32" viewBox="0 0 88 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 22 L44 8 L76 22" stroke="var(--accent-sky)" stroke-width="0.95" opacity="0.55"/>
+          <path d="M34 14 L36 18 L40 19 L36 20 L34 24 L32 20 L28 19 L32 18 Z" fill="var(--accent)"/>
+          <path d="M54 11 L56.5 16 L62 17.5 L56.5 19 L54 24 L51.5 19 L46 17.5 L51.5 16 Z" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="jp-title">「コントラスト」の隣へ</div>
+      <h1 class="vi-title">Bước Tới Bên Cạnh “Contrast”</h1>
+      <div class="meta-line">
+        Nguyên tác: きゅうりの麦茶<span class="dot">·</span>Gakuen Idolmaster<span class="dot">·</span>Temari × Hiro
+      </div>
+    </header>
+
+    <aside class="author-note">
+      <p><strong>Lời tác giả:</strong></p>
+      <p>Đây là bản đọc thử (sample) của tiểu thuyết dài kỳ cặp TemaHiro <em>『Bước Tới Bên Cạnh “Contrast”』</em> dự kiến phát hành tại sự kiện Gakuen Star Festival 04 tổ chức ngày 15/11.</p>
+      <p>Để xem lại tác phẩm tiền truyện mang tên <em>『Koukei (Cảnh Sắc)』</em>, mời ghé qua đây: <a href="https://www.pixiv.net/novel/show.php?id=27514813" target="_blank" rel="noopener noreferrer">pixiv.net/novel/show.php?id=27514813</a></p>
+      <p>Tài khoản X (Twitter) tại đây: <a href="https://x.com/kiyuuri_aimas?s=11&t=SNUsCxXO07fSwmMqFdR1cg" target="_blank" rel="noopener noreferrer">x.com/kiyuuri_aimas</a></p>
+    </aside>
+
+    <nav class="inline-toc" aria-label="Điều hướng phần">
+      <a href="#phan-1">Phần I — Ngôi Sao Số Một (Temari)</a>
+      <a href="#phan-2">Phần II — Đứng Bên Cạnh Ánh Sao (Hiro)</a>
+    </nav>
+
+    <article class="story">
+      <section class="chapter" id="phan-1">
+        <h2 class="chapter-heading">Phần I — Ngôi Sao Số Một</h2>
+
+        <p class="opening">Chẳng rõ đã là mùa xuân thứ bao nhiêu trong đời nữa vừa ghé sang.</p>
+        <p>Đó cũng là dấu mốc chứng minh rằng tôi đã lên lớp, chính thức trở thành học sinh năm hai rồi. Chuyện lên lớp mỗi năm vốn dĩ tôi đã quen thuộc lắm rồi.</p>
+        <p>Nhưng mà, đó chỉ là câu chuyện của tôi trước đây thôi.</p>
+        <p>Vào kỳ H.I.F mùa đông năm ngoái, thần tượng mang tên Tsukimura Temari đã trở thành Ngôi Sao Số Một.</p>
+        <p>Kể từ ngày giành được danh hiệu ấy, hình tượng thần tượng mang tên Tsukimura Temari thuở trước hầu như đã chẳng còn giữ nguyên vẹn dáng hình ban sơ nữa rồi nhỉ.</p>
+        <p>Dẫu nói thế, bản thân tôi thực chất cũng chẳng thay đổi gì mấy đâu.</p>
+        <p>Sáng vẫn thức dậy đúng giờ như mọi khi, trong giờ học vẫn cứ nghĩ vẩn vơ chuyện khác chẳng tập trung nổi như thường lệ, giờ nghỉ trưa ở căng-tin vẫn giằng xé nội tâm giữa việc tính toán lượng calo với cơn thèm ăn mấy món mình thích.</p>
+        <p>Một nhịp sống thường nhật chẳng mấy khác biệt so với trước kia.</p>
+        <p>Mùa đông ấy, tôi đã cất tiếng hát vì duy nhất một người.</p>
+        <p>Và rốt cuộc cũng có thể yêu thương được con người thật của chính mình.</p>
+        <p>Giá như tôi cũng có một Nhà sản xuất đồng hành bên cạnh thì biết đâu ngày ấy đã tới sớm hơn rồi cũng nên, nhưng bản thân tôi hiện tại giờ đây vẫn có thể ưỡn thẳng ngực tự tin bước tiếp cuộc đời này.</p>
+        <p>Cùng lúc bản thân tôi đổi khác, ánh nhìn và đánh giá của mọi người xung quanh cũng xoay chuyển chóng mặt trong nháy mắt.</p>
+        <p>Hễ bước đi dọc hành lang là lập tức trở thành tâm điểm chú ý, bị xin chụp hình kỷ niệm rồi nài nỉ ký tên liên tục. Hễ vào phòng tập là có lẽ do tiếng tăm từ buổi tập luyện của Ngôi Sao Số Một cộng hưởng vào, bao nhiêu ánh mắt cứ thế đổ dồn về phía tôi mãi không dứt.</p>
+        <p>“Em thấy chị trên ti vi đấy!”, “Em từng đi xem live của chị rồi!”, “Em đọc bài phỏng vấn rồi nhé!”, “Chị là thần tượng lòng em ngưỡng mộ!”, “Em luôn ủng hộ chị!”</p>
+        <p>Nghe những lời chúc tụng tán dương ấy ban đầu tôi cũng đắm chìm trong cảm xúc lâng lâng lắm đấy, nhưng tới giờ thay vì niềm vui thuần túy, thứ đè nặng xuống vai nhiều hơn lại là gánh nặng vô hình.</p>
+        <p>“Thần tượng hàng đầu” — đáng ra sức nặng áp lực ấy chính tôi phải là kẻ thấu hiểu rõ hơn bất kỳ ai mới đúng chứ. Đâu phải không thấy vui, việc được cổ vũ và người đời nhìn nhận con người Tsukimura Temari hoàn toàn chẳng có chút vấn đề nào cả.</p>
+        <p class="sns-feed">『Tsukimura-san, cảm ơn chị rất nhiều vì đã cho phép bọn em kiến tập buổi tập hôm nay ạ!』<br/>『Cảm ơn chị vì lúc nào cũng truyền dũng khí cho em nhé!』</p>
+        <p>Tôi gắng gượng giữ chặt nét mặt bình tĩnh, nở nụ cười đáp lại.</p>
+        <p>Cười thật tự nhiên để không một ai cảm thấy bất an lo lắng.</p>
+        <p>Ngày xưa vốn chẳng hề quen làm thế đâu, vậy mà tới tận bây giờ tôi đã thuần thục tới mức thành thói quen tự bao giờ.</p>
+        <p>Trong phòng tập thì đối với huấn luyện viên và các học viên khác.</p>
+        <p>Tại trường quay thì đối với đối tác làm việc.</p>
+        <p>Ở trường học thì đối với những người coi tôi là hình mẫu ngưỡng vọng.</p>
+        <p>Có lẽ bởi ánh hào quang của danh hiệu tân Ngôi Sao Số Một rực rỡ vượt trên hết thảy mọi thứ khác nên khoảng thời gian tôi luôn luôn bị ánh nhìn của ai đó dõi theo ngày một tăng dần lên.</p>
+        <p>Để tránh biến thành tâm điểm vây quanh, sau khi ăn xong chiếc bánh mì mua ở căng-tin ngoài sân, lúc chuẩn bị quay trở lại lớp học thì──</p>
+        <p>Bất chợt, ánh mắt tôi vô thức hướng về phía phòng học năm hai bên cạnh.</p>
+        <p>Nơi cuối tầm mắt, giữa làn ánh nắng nhạt nhòa phai màu đang rọi xuống, có một chú chim cú đang thẫn thờ phóng tầm mắt ngắm nhìn ra ngoài khung cửa sổ.</p>
+        <p>Khoảnh khắc bắt gặp sinh vật ấy──</p>
+        <p>Hai bờ vai tôi bất giác thả lỏng sức nặng, buột miệng thở phào nhẹ nhõm tự đáy lòng.</p>
+        <p class="dialogue">“……Hiro.”</p>
+        <p>Đáp lại tiếng gọi của tôi, bóng dáng ấy từ tốn xoay đầu ngoái lại — dù nhìn theo chiều hướng tốt hay xấu thì từ hồi năm nhất tới giờ cậu ta vẫn chẳng mảy may đổi khác chút nào.</p>
+        <p class="dialogue">“À, Temari kìa.”</p>
+        <p class="dialogue">“Yahô~, cậu cố tình cất công sang đây gặp tớ đấy à?”</p>
+        <p>Chỉ một câu chào ấy cùng thái độ chẳng hề thay đổi từ ngày xưa kia thôi đã mang lại cho tôi cảm giác bình yên sâu sắc đến mức thấy rằng bản thân chẳng cần phải tô vẽ diễn xuất bất kỳ điều gì trước mặt cậu ta nữa.</p>
+        <p>Nghĩ rằng chuyện sắp nói chẳng tiện đứng ngay trước cửa lớp người ta mà trao đổi, tôi bèn khẽ vẫy tay ra hiệu gọi Hiro; thấy vậy Hiro quay sang nói vài câu với Misuzu và China đang ngồi xung quanh rồi bước ra ngoài hành lang tiến thẳng về phía tôi.</p>
+        <p class="dialogue">“Temari chịu ghé sang Lớp 2 chơi kể cũng hiếm hoi phết rồi đấy, nhỉ.”</p>
+        <p class="dialogue">“À thì…… dạo gần đây tớ hơi bận rộn một chút mà.”</p>
+        <p class="dialogue">“Bởi vì cậu đã đoạt lấy ngôi vị Ngôi Sao Số Một vì tớ cơ mà, nhỉ.”</p>
+        <p class="dialogue">“……Hừ.”</p>
+        <p>Bị nói thẳng tuột sự thật ra mặt thế kia quả nhiên vẫn khiến lòng tôi dấy lên một thứ cảm xúc khó tả khôn cùng, vài giọt mồ hôi lấm tấm khẽ lăn xuống trên trán.</p>
+        <p class="dialogue">“Hì hì, Temari dễ đọc vị quá trời luôn, nhỉ.”</p>
+        <p class="dialogue">“Ồn ào quá đấy…… À phải rồi, Hiro này.”</p>
+        <p>Chợt như nhớ ra chuyện quan trọng, tôi rút chiếc điện thoại thông minh từ túi ra kiểm tra lại bảng lịch trình.</p>
+        <p>Lịch trình của tôi kín mít đặc nghẹt kín lịch dày đặc tới mức bất kỳ ai nhìn vào chắc đi hết một vòng ngạc nhiên rồi cũng phải chuyển sang phát khiếp.</p>
+        <p>Nào là thu âm ghi hình phỏng vấn, tổng duyệt sân khấu live, tập luyện thanh nhạc, vũ đạo, rèn luyện biểu cảm hình thể, rồi cả giờ học trên lớp.</p>
+        <p>Rõ ràng hãy còn là học sinh thôi vậy mà lịch trình còn khắc nghiệt gấp bội phần dân đi làm chính thức — ấy thế mà ngay trước khi sang đây, tôi chợt phát hiện trên bảng thời gian biểu có duy nhất một khoảng trống trơ trọi lọt thỏm.</p>
+        <p>Nhìn thấy ô trống bất ngờ đó, người đầu tiên hiện lên trong tâm trí tôi chính là sự tồn tại của Hiro. ……Dẫu nghĩ nếu buột miệng nói thẳng điều đó ra trước mặt chính chủ chắc sẽ phiền toái rắc rối to lắm nên tôi cứ im ỉm giấu kín trong lòng thôi.</p>
+        <p class="dialogue">“Cái ngày hôm này này.”</p>
+        <p class="dialogue">“Ừm.”</p>
+        <p class="dialogue">“Cậu có rảnh không thế?”</p>
+        <p class="dialogue">“Ngày hôm đó ư?”</p>
+        <p>Thú thực lòng tôi vốn xác định khả năng bị từ chối cao hơn nhiều nên dẫu câu trả lời có thế nào tôi cũng chuẩn bị sẵn tâm lý chấp nhận rồi, thế nhưng──</p>
+        <p class="dialogue">“Ừm, trống lịch hoàn toàn luôn, đấy.”</p>
+        <p>Trước câu trả lời dứt khoát chẳng mảy may ngập ngừng do dự lấy nửa giây ấy, tôi khẽ hít vào một hơi nhẹ rồi từ tốn thở hắt ra thật khẽ.</p>
+        <p>May quá đi mất, hồi nãy mình còn lo sốt vó lỡ lệch lịch thì phải tính sao nữa chứ. Cơ mà ngẫm lại thì ngay từ gốc rễ ý nghĩ đó vốn đã sai bét nhè rồi.</p>
+        <p>Bởi vì đối với lời mời mọc do chính tôi mở miệng rủ rê, làm gì có chuyện Hiro lại từ chối cơ chứ.</p>
+        <p class="dialogue">“Hì hì, được chính Temari mở lời rủ đi hẹn hò…… vui quá trời luôn.”</p>
+        <p class="dialogue">“……Đừng có giống lần trước đang đi chơi nửa chừng lại đột ngột biến mất tăm luôn đấy nhé.”</p>
+        <p>Vừa phụng phịu lườm nhẹ một cái đầy vẻ móc mỉa trách cứ mà buông câu đó xong, thoáng trong khoảnh khắc sắc mặt Hiro dường như khựng cứng lại đôi chút……</p>
+        <p>Nhưng ngay lập tức cậu ta đã nở nụ cười dịu dàng chỉ dành riêng cho một mình tôi ngắm nhìn.</p>
+        <p class="dialogue">“Vì Temari đã cố gắng nỗ lực tới nhường ấy rồi nên tớ tuyệt đối sẽ chẳng rời đi nữa đâu.”</p>
+        <p class="dialogue">“……Thật đấy chứ.”</p>
+        <p>Khác hẳn với tôi đang nhìn cậu ta bằng ánh mắt cạn lời ngán ngẩm, Hiro vẫn giữ nguyên nụ cười rạng rỡ ban nãy mà chăm chú ngắm nhìn tôi không rời. Dẫu rằng gương mặt đó tôi đã ngắm tới mức phát ngấy lên rồi, ấy thế nhưng chẳng hiểu sao hôm nay tâm trạng tôi bỗng thấy phấn chấn hướng về phía trước hơn hẳn đôi chút.</p>
+        <p class="dialogue">“Thế rồi, chúng mình đi đâu đây hả?”</p>
+        <p>Hiro nghiêng đầu hệt như một chú chim cú nhỏ, ghé sát mặt nhìn dò xét hỏi tôi. Nhắc tới chuyện ra ngoài đi chơi thì cũng có khối địa điểm đấy chứ.</p>
+        <p>Mỗi lần đi chơi cùng Misuzu hay Rinha trước đây toàn do hai người kia lên kế hoạch nghĩ sẵn giúp hết, thành ra tôi gần như chẳng mấy khi tự mình đau đầu nghĩ xem đi chơi cùng bạn bè thì nên tới chỗ nào.</p>
+        <p>Lại đi mua sắm cùng nhau như hồi xưa ư? Cơ mà trò đó hai đứa đi suốt rồi, khéo ngay cả Hiro cũng phát ngán lên mất.</p>
+        <p>Công viên giải trí hay rạp chiếu phim kể ra cũng không tệ đấy chứ, ban đầu tôi thoáng nghĩ thế nhưng rồi.</p>
+        <p>Mấy chốn đông đúc thế kia thì dễ lọt vào tầm mắt người đời lắm.</p>
+        <p>Một nơi yên tĩnh nào đó chẳng bị ai quấy rầy ── tôi xoay chuyển guồng suy nghĩ trong đầu.</p>
+        <p>Dốc hết tâm trí nghĩ ngợi, cân nhắc, rồi lại nghĩ tiếp mãi.</p>
+        <p>Ngay lúc này đây, tôi chỉ muốn hai đứa được ở riêng bên nhau tại một nơi thật tĩnh lặng mà thôi.</p>
+        <p>Nghĩ tới đó, trong đầu tôi bất chợt lóe lên một địa điểm vô cùng lý tưởng:</p>
+        <p class="dialogue">“Thủy cung.”</p>
+        <p class="dialogue">“Thủy cung ư?”</p>
+        <p>Vừa nghe tôi khẽ buông ra hai chữ ấy, Hiro liền nhìn tôi bằng vẻ mặt đầy bất ngờ.</p>
+        <p class="dialogue">“Đúng thế đấy, cậu có ý kiến phàn nàn gì không?”</p>
+        <p class="dialogue">“Không đâu, chẳng có gì hết.”</p>
+        <p class="dialogue">“Tự dưng Temari đâm ra thích ngắm cá hồi nào thế?”</p>
+        <p class="dialogue">“Đâu có, bình thường thôi mà.”</p>
+        <p class="dialogue">“Bình thường thôi à.”</p>
+        <p>Toan định giải thích thêm câu gì đó, thế nhưng lời nói bỗng nghẹn ứ nơi cuống họng.</p>
+        <p>Bởi lẽ nếu bảo muốn tìm nơi yên tĩnh thì kiểu gì Hiro cũng sẽ đề xuất mấy chỗ khác ngay. Đâu phải mấy chỗ đó tệ hại gì đâu, cơ mà……</p>
+        <p>Chẳng hiểu sao ngay lúc này tôi lại nhất quyết muốn đến thủy cung cho bằng được.</p>
+        <p class="dialogue">“Chẳng qua tự dưng thấy muốn ngắm nhìn một chút, với cả.”</p>
+        <p class="dialogue">“Hôm hẹn hò lần trước, giữa chừng tự dưng lại đổi lịch đột xuất đấy thôi……”</p>
+        <p>Lý do đằng sau vốn dĩ chỉ đơn giản vậy thôi.</p>
+        <p>Đơn thuần chỉ vì tôi muốn ngắm nhìn dáng vẻ đàn cá thong dong bơi lội giữa làn nước xanh thẳm, và bởi lần trước phải vội vàng rời khỏi thủy cung quá sớm theo việc riêng của Hiro nên duy nhất lần này tôi muốn hai đứa được thong thả tận hưởng trọn vẹn thời gian bên nhau.</p>
+        <p class="dialogue">“Hì hì, được thôi, nhé?”</p>
+        <p class="dialogue">“Hai đứa mình cùng vui vẻ tận hưởng thật đã đời nhé, Temari.”</p>
+        <p>Ngắm nhìn nụ cười tươi tắn tựa hồ sắp phát ra tiếng reo trong trẻo ấy, tôi bỗng cảm thấy sức nặng đè trên vai cùng nỗi u uất sâu trong lồng ngực như vơi nhẹ đi phần nào.</p>
+        <p>Khoảnh khắc bình dị giản đơn khi được trò chuyện và ở bên cạnh Hiro nhường này, tôi yêu thích và cảm thấy an lòng hơn bất kỳ ai hết trên đời.</p>
+        <p>Không phải thần tượng hàng đầu, không phải Ngôi Sao Số Một Tsukimura Temari.</p>
+        <p>Quãng thời gian được sống đúng là một Tsukimura Temari bình thường thế này đối với tôi chính là sợi tơ nhện cứu rỗi mà tôi bám víu giữ lấy hy vọng giữa chốn trần gian.</p>
+
+        <div class="scene-break">＊</div>
+
+        <p>Kết thúc một ngày làm việc bận rộn không đổi như mọi khi, tôi rảo bước quay trở về khu ký túc xá của mình. Ngay cả dọc đường đi bộ cũng luôn phải để ý dè chừng ánh nhìn xung quanh; tôi hơi tăng tốc bước chân chạy vút qua dãy cầu thang ký túc xá rồi đẩy mở cửa phòng.</p>
+        <p>Cửa phòng không khóa sẵn từ trước, và bên trong phòng tôi đèn điện đã sáng trưng rực rỡ tự bao giờ.</p>
+        <p class="dialogue">“Mừng cậu đã về nhà, Mari-chan.”</p>
+        <p class="dialogue">“……Ừm, tớ về rồi đây, Misuzu.”</p>
+        <p>Sau mùa đông năm ấy, tôi và Misuzu đã chính thức làm hòa lại với nhau và vào mùa xuân bước sang năm hai bọn tôi đã xin thu xếp chuyển về ở chung cùng một phòng ký túc xá. Căn phòng vốn dĩ trước kia một mình tôi ở rộng thênh thang nay tuy có hơi chật chội đi một chút xíu, nhưng tới hiện tại lại trở thành không gian riêng tư tràn ngập bầu không khí thân quen ấm cúng nhất của riêng tôi.</p>
+        <p class="dialogue">“Hôm nay mọi việc vẫn vất vả lắm hả cậu?”</p>
+        <p class="dialogue">“……Cũng, tàm tạm thế thôi.”</p>
+        <p>Gắng sức đè nén cơn buồn ngủ kéo ập xuống mí mắt, tôi tiếp tục câu chuyện.</p>
+        <p class="dialogue">“Từ dạo lên ngôi vị Ngôi Sao Số Một tới giờ trông cậu cứ như đang gồng mình quá sức ấy nhỉ…… có thật sự ổn không thế?”</p>
+        <p class="dialogue">“Ổn mà ổn mà, Misuzu đúng là hay lo bò trắng răng quá đi mất……”</p>
+        <p class="dialogue">“Cậu lúc nào cũng có thể thoải mái tâm sự bàn bạc với tớ hoặc Shinosawa-san đấy nhé.”</p>
+        <p>Vẫn nguyên bộ tạp dề đeo trên người, Misuzu lại hướng ánh mắt đầy vẻ lo lắng sâu sắc nhìn thẳng vào tôi. ……Để tới mức khiến chính cô bạn thanh mai trúc mã kiêm người hâm mộ số một của mình phải lo âu thế này, xem ra bản thân tôi vẫn còn non nớt lắm hay sao nhỉ. Tuy nghĩ thầm thế trong đầu nhưng nếu nói toẹt ra miệng khéo chỉ càng làm Misuzu thêm phần bận lòng lo lắng mất thôi.</p>
+        <p class="dialogue">“Tớ biết rồi mà. Mà nè Misuzu…… hôm nay cậu nấu món gì thế?”</p>
+        <p class="dialogue">“Hôm nay tính trước tới chuyện ngày mai của cậu nên tớ làm món gà áp chảo đấy, Mari-chan.”</p>
+        <p class="dialogue">“……Hử? Sao mà Misuzu biết trước được lịch trình ngày mai của tớ vậy?”</p>
+        <p class="dialogue">“Lúc nãy tớ vừa nhận được tin nhắn từ Shinosawa-san gửi qua ấy mà…… thế nên tớ mới chuẩn bị nấu nướng sẵn sàng đón ngày mai luôn đấy.”</p>
+        <p class="dialogue">“Ra thế à, ừ. Cảm ơn cậu nhé, Misuzu.”</p>
+        <p>Tôi gửi lời cảm ơn tới Misuzu vì đã luôn chu đáo suy nghĩ giúp tôi từ thực đơn bữa tối, rồi đặt hành lý về đúng góc riêng của mình.</p>
+        <p>Qua khung cửa sổ mở hé đón gió thoáng khí, từng làn gió mát rượi êm ái thổi ùa vào phòng.</p>
+        <p>Làn gió ấy nhẹ nhàng lau khô hết giọt mồ hôi cùng nỗi mệt nhọc trên người tôi rồi cuốn bay đi tận phương trời nào. Phía cuối tầm mắt nhìn ra bên ngoài, vầng trăng sáng vằng vặc chói lọi đang tỏa sáng soi rọi khắp thế gian, hắt ánh bạc rực rỡ xuống mặt đất.</p>
+        <p class="dialogue">“……Làm hình mẫu cho một ai đó ngưỡng vọng, cơ à.”</p>
+        <p>Vầng thái dương thuở xưa bọn tôi từng ngước nhìn ngưỡng vọng ấy, chẳng biết từ bao giờ đã bị chúng tôi vượt mặt bỏ lại phía sau.</p>
+        <p>Và rồi mang tới khoảnh khắc hoàng hôn lịm tắt cho người ấy.</p>
+        <p>Chắc hẳn người kia cũng từng mang trong lòng biết bao nỗi hối tiếc day dứt lắm nhỉ — đang lúc mải suy nghĩ vẩn vơ chuyện đó, đầu óc tôi bất chợt xẹt ngang một ý nghĩ đáng sợ vô cùng.</p>
+        <p>Nhỡ đâu một ngày kia, chính bản thân tôi cũng giống như vầng thái dương thuở trước mà chìm lặn tắt lịm mất thì──</p>
+        <p class="dialogue">“……Mình tuyệt đối sẽ không trở thành như thế đâu.”</p>
+        <p>Tôi vươn tay hướng về vầng trăng đang lơ lửng trên cao kia rồi siết chặt nắm tay bóp vụn ánh trăng trong lòng bàn tay.</p>
+        <p>Chính vì bản thân tôi thuở trước từng khao khát cháy bỏng trước ánh hào quang ấy để rồi hôm nay trở thành tồn tại được muôn người hướng về ngưỡng mộ──</p>
+        <p>Nên tôi buộc phải đuổi theo giấc mơ này mãi mãi không bao giờ được phép dừng bước.</p>
+        <p class="dialogue">“Mari-chan ơi, bữa tối dọn xong xuôi hết rồi đấy nhé.”</p>
+        <p class="dialogue">“À, ừm. Tớ ra ngay đây.”</p>
+        <p>Dẫu có ngồi nghĩ ngợi chuyện ấy ngay lúc này cũng chẳng giải quyết được tích sự gì.</p>
+        <p>Tạm gác hết mớ suy tư hỗn độn đó qua một bên, tôi tiến lại ngồi vào bàn ăn cùng Misuzu.</p>
+        <p>Tới tận một năm trước trên bàn ăn vẫn ngập tràn mấy món béo ngậy đậm vị khoái khẩu của tôi, thế nhưng kể từ mùa đông ấy tôi đã nhờ Misuzu chế biến những món ăn thanh đạm bớt dầu mỡ hơn hẳn.</p>
+        <p>Bày biện gọn gàng trên mặt bàn là bát cơm ngũ cốc hãy còn nghi ngút khói nóng hòa cùng phần ức gà áp chảo xém vàng ruộm bắt mắt. Ăn kèm thêm đĩa dưa muối truyền thống và chén súp miso đậu hũ rong biển ấm bụng. Theo hiệu lệnh “Xin mời ăn cơm” của tôi, hai đứa cùng chĩa đũa bắt đầu bữa tối.</p>
+        <p class="dialogue">“……Ừm, quả nhiên tài nghệ nấu nướng của Misuzu vẫn đỉnh cao số một nhỉ.”</p>
+        <p class="dialogue">“Hihihi, thấy cậu khen ngon miệng thế này tớ vui hơn hết thảy luôn đấy.”</p>
+        <p>Trao gửi câu khen quen miệng chẳng khác gì món quà đáp lễ chân thành, tôi thong thả thưởng thức trọn vẹn bữa ăn ấm áp theo nhịp độ riêng của bản thân.</p>
+        <p>Nói lời cảm tạ sau bữa ăn xong xuôi, tôi lần lượt thực hiện chu trình quen thuộc mỗi tối từ tắm rửa, đánh răng cho tới chuẩn bị đồ đạc ngày mai rồi chui thẳng vào chăn đi ngủ.</p>
+        <p class="dialogue">“Mari-chan ơi.”</p>
+        <p class="dialogue">“Chuyện gì thế, Misuzu.”</p>
+        <p class="dialogue">“Chúc cậu ngủ ngon nhé, ngày mai nhớ đi chơi thật vui vẻ đấy nha.”</p>
+        <p class="dialogue">“……Ngủ ngon. Với cả, cảm ơn cậu.”</p>
+        <p>Ôm theo tấm thân nặng trĩu mệt nhoài, đôi mi mắt tôi cứ thế khép nghiền lại.</p>
+        <p>Và ngay lập tức, tôi rơi thẳng vào giấc ngủ sâu đen kịt chẳng mảy may vương vấn bất kỳ giấc mộng nào.</p>
+
+        <div class="scene-break">＊</div>
+
+        <p class="dialogue">“───chan ơi.”</p>
+        <p class="dialogue">“────chan ơi.”</p>
+        <p>Nghe văng vẳng tiếng gì thế không biết, mắt vẫn còn buồn ngủ díp cả lại thế này làm ơn đừng có gọi dậy mà.</p>
+        <p class="dialogue">“Mari-chan.”</p>
+        <p>Ồn ào quá đi mất thôi…… vẫn chưa tới giờ phải dậy đâu cơ mà……</p>
+        <p class="dialogue">“Mari-chan ơi!!”</p>
+        <p class="dialogue">“Ối giời ơiiiiiii!!?”</p>
+        <p>Nghe thấy tiếng gọi vang dội thẳng bên màng nhĩ, tôi giật bắn người bật phắt dậy ngồi thẳng lưng như lò xo. Còn chưa kịp định thần chuyện quái gì vừa xảy ra, tôi cứ thế để nguyên mái đầu bù xù rối tung nếp ngủ quay mặt sang nhìn chủ nhân giọng nói kia.</p>
+        <p class="dialogue">“M-Misuzu hả!! Có chuyện gì thế?! Sao lại gọi tớ gấp gáp vậy?!”</p>
+        <p class="dialogue">“May quá đi mất rồi…… tớ gọi hết lần này tới lần khác mà cậu chẳng buồn nhúc nhích tỉnh dậy nên tớ lo muốn chết đi được……”</p>
+        <p class="dialogue">“X-xin lỗi cậu nhé…… Mà khoan bây giờ mấy giờ rồi thế?!”</p>
+        <p>Tôi vắt kiệt công suất bộ não hãy còn đờ đẫn quay cuồng, cuống cuồng liếc mắt nhìn thẳng lên kim đồng hồ. Thời khắc khắc nghiệt hiện trên mặt kính đang chỉ sát nút ranh giới không biết chạy hết tốc lực liệu có còn kịp giờ hẹn gặp Hiro hay không nữa.</p>
+        <p class="dialogue">“Quần áo thay sẵn và túi hành lý tớ đều đã sắp xếp chu toàn hết cho cậu rồi đấy, mau chuẩn bị ngay lập tức thôi nào.”</p>
+        <p class="dialogue">“Ừ-ừm! Thật sự cảm ơn cậu nhiều lắm luôn, Misuzu……!”</p>
+        <p>Xưa nay tôi vốn dĩ chẳng bao giờ mắc cái tật ngủ nướng trễ giờ cả, ấy thế mà tréo ngoe thế nào lại chọn đúng ngay hôm nay mà ngủ quên cho được — tự thấy ghét cay ghét đắng bản thân vì sự cố ngớ ngẩn ấy tới mức mặt mày nhăn nhó như vừa nhai nhầm bồ hòn đắng ngắt, tôi cuống cuồng tròng vội quần áo lên người.</p>
+        <p class="dialogue">“Đi đường nhớ cẩn thận đừng để xảy ra sơ suất gì đấy nhé.”</p>
+        <p class="dialogue">“Cảm ơn cậu Misuzu! Tớ đi đây nhé!!”</p>
+        <p>Quàng vội chiếc túi đeo vai bên trong có sẵn phần bữa sáng do Misuzu chuẩn bị sẵn, tôi đẩy cửa phòng ký túc xá phát ra tiếng rầm vang dội rồi cắm đầu chạy thục mạng hướng thẳng về điểm hẹn.</p>
+        <p class="dialogue">“Hự! Phải rồi……!”</p>
+        <p>Giữa lúc vẫn đang guồng chân chạy băng băng, tôi lôi vội kính râm và khẩu trang đã để sẵn trong túi xách đeo lên mặt. Đâu chỉ đơn thuần để phòng trường hợp chẳng rõ có ai nhận ra nhìn ngó hay không, một lý do lớn khác nữa là thương hiệu mang tên “Tsukimura Temari” hiện tại thực chất mong manh dễ vỡ biết nhường nào.</p>
+        <p>Khi tôi dốc sức chạy cắm đầu lao về phía trước hệt như thuở trước chưa từng toan tính gì, phía trước mắt dần dần hiện ra điểm hẹn quen thuộc nơi nhà ga — và đứng ngay tại đó, mái tóc mang sắc màu tôi yêu thích khẽ tung bay trong gió, tựa như một vị nữ thần kiều diễm hiện diện ngay trước mắt tôi.</p>
+        <p class="dialogue">“Hiro ơi!!”</p>
+        <p class="dialogue">“Oa, Temari.”</p>
+        <p class="dialogue">“Hộc…… hộc…… xin lỗi nhé, tớ để cậu phải chờ lâu lắm rồi phải không……?”</p>
+        <p class="dialogue">“Không vấn đề gì hết (no problem).”</p>
+        <p>Vừa giơ ngón cái ra hiệu cực ổn trước mặt tôi với vẻ mặt rạng ngời thích thú, ấy vậy mà trên vầng trán thanh tú kia của Hiro dường như vẫn lộ rõ vài giọt mồ hôi lấm tấm rịn ra.</p>
+        <p class="dialogue">“……….”</p>
+        <p class="dialogue">“? Sao thế Temari, trong người thấy không khỏe ở đâu à?”</p>
+        <p class="dialogue">“……Thay vì lo cho tớ thì chính tớ mới thấy lo cho Hiro hơn đấy nhé……”</p>
+        <p class="dialogue">“Hihihi, Hiro-chan đang ở phong độ thể trạng (condition) đỉnh cao nhất mọi thời đại nên vô tư luôn, nhé.”</p>
+        <p>Chống cả hai tay lên hông ưỡn ngực theo tư thế như sắp phát ra âm thanh “Hừm, thấy tớ oách chưa!” để tự hào khoe khoang sự tự tin tràn trề với tôi, dáng vẻ lúc này của Hiro nói sao nhỉ — quả thật mang chút nét đáng yêu ngộ nghĩnh hệt như một chú thú nhỏ vậy.</p>
+        <p>Chẳng nắm tay nhau bước đi ngay từ đầu như lần trước, hai đứa sóng vai nối bước nhau đi qua cổng soát vé nhà ga rồi cùng ngồi kề bên nhau trên hàng ghế chờ sân ga. Ngồi giết thời gian một lát, đoàn tàu hỏa từ từ tiến vào sân ga kéo theo luồng gió ấm áp dịu nhẹ.</p>
+        <p>Vì hãy còn đang vào khung giờ sáng sớm, vả lại chuyến tàu bọn tôi chọn lên có vẻ đa số dân công sở đều đã xuống hết ở ga này rồi nên──</p>
+        <p>Khoang tàu lúc này tựa như hóa thành thế giới riêng chỉ thuộc về duy nhất hai người tôi và Hiro vậy.</p>
+        <p>Tiếng còi hiệu báo tàu khởi hành vang lên bên tai, thân toa tàu bắt đầu lắc lư nhịp nhàng <em>cạch, cạch</em> đưa đẩy hai đứa thật êm ái.</p>
+        <p class="dialogue">“Temari ơi Temari à.”</p>
+        <p class="dialogue">“……Lần này lại chuyện gì nữa?”</p>
+        <p class="dialogue">“Dính bẹp—”</p>
+        <p>Vừa mới nghe tiếng cọ nhẹ <em>sột soạt</em> thoáng qua, quay mắt nhìn lại đã thấy ngay cảnh tượng Hiro nghiêng đầu gối thẳng lên bờ vai tôi như tìm được chiếc gối ôm êm ái. Chữ “nặng” tất nhiên đời nào tôi nỡ thốt ra khỏi miệng, cơ mà cảm giác gò má mềm mại mịn màng của Hiro áp sát trên vai thế này chẳng hiểu sao khiến tim tôi thoáng rộn lên một cảm xúc kỳ lạ đôi chút.</p>
+        <p class="dialogue">“……Thật tình luôn đấy, thấy cậu chẳng thay đổi chút nào làm tớ an tâm hẳn ra ấy.”</p>
+        <p class="dialogue">“Nhờ có công của Temari hết đấy, nhé.”</p>
+        <p>Bởi vì bờ vai đã bị trưng dụng làm điểm tựa thế kia nên tôi cũng chẳng dám cử động mạnh tay mạnh chân bừa bãi, đành ngoan ngoãn ngồi yên thả hồn nhìn dòng cảnh vật trôi vun vút ngoài ô cửa kính.</p>
+        <p>Hồi trước mỗi khi ra ngoài đi chơi với Hiro tôi từng được ngắm nhìn biết bao khung cảnh mới lạ độc đáo, ấy vậy mà chẳng rõ vì sao hôm nay mắt tôi lại cảm thấy cảnh vật xung quanh nhạt nhòa mất hết sắc màu.</p>
+        <p>Lắng nghe giọng trưởng tàu thông báo tên trạm dừng sắp tới qua loa, tôi bắt đầu thu xếp chuẩn bị xuống tàu. May mắn là hành lý mang theo cũng gọn nhẹ đơn giản, nên tôi đưa tay khẽ chọc nhẹ đánh cái <em>bốp</em> nhè nhẹ lên gò má Hiro đang tựa trên vai mình để đánh thức cậu ta chuẩn bị xuống xe.</p>
+        <p>Tôi nắm lấy bàn tay cử động chậm chạp lờ đờ của Hiro kéo theo cùng bước xuống, hai đứa nhún chân bật nhảy nhẹ nhàng đáp xuống mặt nền sân ga. Bầu trời bên ngoài tuy có phủ chút mây mù âm u thật đấy, nhưng may sao chẳng có dấu hiệu gì báo hiệu trời sắp đổ mưa giông bão tố cả.</p>
+        <p class="dialogue">“Hiro này, quãng đường đi bộ tới đó hơi xa một chút đấy, cậu đi nổi không thế?”</p>
+        <p class="dialogue">“Vô tư lự (mou mantai), Hiro-chan lúc này tràn trề sinh lực (powerful) lắm nhé.”</p>
+        <p class="dialogue">“……Người ta dùng cái từ đó để diễn tả việc có thể lực à?”</p>
+        <p>Thở dài ngao ngán một tiếng <em>hà</em> rõ dài, song trước bộ dạng vô tư chẳng đổi của Hiro lòng tôi cũng thấy tươi sáng nhẹ nhõm hẳn lên đôi phần. Hai bàn tay đan vào nhau dắt bước đi tiếp, hai đứa nối gót bước qua khỏi cửa soát vé nhà ga.</p>
+        <p>Nắm chặt lại bàn tay đan xen lẫn nhau một lần nữa, hai đứa sóng vai sánh bước trên con đường rìa biển dẫn thẳng tới khu thủy cung. Cơn gió tiết xuân ấm áp dễ chịu hòa quyện cùng mùi vị mằn mặn đặc trưng của biển khơi càng tôn bật thêm bầu không khí lãng mạn, thổi bùng lên niềm háo hức mong chờ hướng về điểm đến phía trước. Mang theo nguyên vẹn niềm kỳ vọng ấy, cuối cùng thủy cung hiện ra ngay trước mắt hai đứa theo đúng nghĩa đen hoàn toàn khớp với mường tượng của tôi, khiến lòng tôi thoáng gợn lên một tia an tâm khe khẽ.</p>
+        <p>Mua gộp trọn một cặp vé vào cửa cho cả hai người xong xuôi, hai đứa cùng bước chân tiến vào bên trong.</p>
+        <p>Cánh cửa kính tự động trước mặt phát ra tiếng cơ khí êm dịu khẽ khàng trượt mở ra hai bên như chào đón bước chân chúng tôi.</p>
+        <p>Lướt qua làn da đầu tiên là luồng khí mát lạnh dễ chịu; vừa đón nhận hơi lạnh khoan khoái ấy, hai đứa vừa thong thả bước dọc vào khu trưng bày được thắp sáng bởi hệ thống đèn chiếu dịu nhẹ tiết chế. Ánh sáng rọi xuống cũng mờ ảo thâm trầm, tạo cảm giác tựa hồ chính bản thân mình đang chìm sâu dần xuống lòng đại dương bao la vậy.</p>
+        <p class="dialogue">“Trông chẳng khác gì lạc bước sang một thế giới hoàn toàn khác ấy, nhỉ.”</p>
+        <p class="dialogue">“……Đúng thế thật đấy.”</p>
+        <p>Thủy cung quả thực là một không gian kỳ diệu biết bao; mọi âm thanh ồn ào phiền nhiễu nơi trần thế cũng đều tan biến mất dạng phía bên kia làn nước xanh. Những âm thanh duy nhất còn lọt vào tai lúc này chỉ là tiếng máy bơm lọc nước tuần hoàn đều đều, điểm xuyết vài tiếng reo hò thích thú nho nhỏ của lũ trẻ con. Vừa lắng nghe thứ thanh âm êm tai ấy, tôi chợt dừng chân đứng lại. Thu trọn vào trong tầm mắt là bể kính khổng lồ chứa cả một thế giới xanh thẫm mênh mông bất tận; từng đàn cá tung tăng bơi lội nhịp nhàng chẳng hề va chạm lẫn nhau, lấp lánh ánh bạc tựa muôn ngàn hạt bụi sao rơi.</p>
+        <p class="dialogue">“……Đẹp quá đi mất.”</p>
+        <p>Đúng ngay khoảnh khắc tiếng thì thầm ấy vừa thoát khỏi đầu lưỡi tôi, một bóng hình ánh bạc khổng lồ nổi bật lao vút ngang qua như xé toạc làn nước. Con cá ấy quẫy mạnh chiếc đuôi to lớn đầy uy lực rồi phóng thẳng biến mất khỏi tầm mắt.</p>
+        <p>Đó là cá ngừ đại dương.</p>
+        <p class="dialogue">“Bơi nhanh kinh khủng luôn, nhỉ.”</p>
+        <p class="dialogue">“……Ừm.”</p>
+        <p>Trong khi Hiro đang thán phục thốt lên câu cảm thán ấy, đầu óc tôi lại bất giác trôi dạt sang một suy nghĩ hoàn toàn khác. Rằng loài cá kia hễ một khi ngừng bơi lội thôi là lập tức chẳng thể tiếp tục tồn tại sống sót được nữa.</p>
+        <p>Để duy trì nối dài mạng sống của chính bản thân mình, chúng buộc phải dốc sức bơi mãi về phía trước không có lấy một điểm dừng.</p>
+        <p class="dialogue">“Không biết chúng có thấy mệt mỏi không nhỉ.”</p>
+        <p>Giọng nói thắc mắc của ai đó bất chợt khẽ vang bên tai.</p>
+        <p class="dialogue">“……Chắc chắn là không được phép nghỉ ngơi đâu.”</p>
+        <p class="dialogue">“Tại sao thế?”</p>
+        <p class="dialogue">“Bởi vì hễ dừng lại một giây là mọi thứ chấm hết ngay tức khắc.”</p>
+        <p>Hiro chẳng hề suy nghĩ sâu xa gì thêm, chỉ nhẹ nhàng gật đầu đồng tình thật khẽ.</p>
+        <p>Con cá ngừ đại dương ấy cho tới lúc này vẫn chưa hề ngừng nhịp bơi. Lao vút về phía trước nhanh hơn bất kỳ sinh vật nào khác, không nghỉ ngơi, không chùn bước — chỉ để giành lấy quyền được sống.</p>
+        <p>Ẩn đằng sau dáng vẻ mỹ lệ đầy kiêu hãnh kia, chẳng hiểu sao trong mắt tôi lại tựa hồ trông thấy nỗi thống khổ giằng xé không lời.</p>
+
+        <div class="scene-break">＊</div>
+
+        <p>Tiến sâu thêm một đoạn vào bên trong nữa, đập thẳng vào tầm mắt là bức tường kính xanh thẳm bao phủ trọn vẹn không gian. Giữa sắc xanh thăm thẳm sâu hút ngỡ như sắp nuốt chửng cả ánh sáng kia, một bóng hình khổng lồ chậm rãi lướt ngang qua mặt kính. Con vật đang ung dung lững thững bơi lội kia là một chú cá nhám voi khổng lồ. Quy mô đồ sộ đến choáng ngợp khiến người xem ngỡ như cả thế giới này đều đang xoay chuyển thuận theo nhịp bơi của sinh vật ấy. Và vây kín xung quanh cơ thể đồ sộ đó là hàng đàn cá mòi tí hon nối đuôi tiến bước — chẳng còn phân biệt nổi từng cá thể riêng lẻ nữa, hàng trăm hàng nghìn tia sáng bạc ấy kết tụ lại tựa như cùng hóa thành một sinh mệnh khổng lồ duy nhất.</p>
+        <p class="dialogue">“Rõ ràng tự mình lập thành từng bầy lớn thế kia rồi mà tại sao chúng vẫn cứ lẽo đẽo bơi theo con cá to đùng đó mãi thế nhỉ?”</p>
+        <p class="dialogue">“Chẳng phải tại làm thế thì thấy an tâm vững dạ hơn sao.”</p>
+        <p>Trước câu hỏi tò mò của Hiro, tôi bất giác buột miệng trả lời tự bao giờ không hay.</p>
+        <p class="dialogue">“An tâm ư?”</p>
+        <p class="dialogue">“Chỉ cần ngay phía trước có một tồn tại to lớn và hùng mạnh hơn bản thân mình dẫn lối, thì tự khắc chẳng cần nghĩ ngợi gì cũng sẽ cảm thấy an toàn yên tâm hơn hẳn chứ sao.”</p>
+        <p class="dialogue">“……Hì hì, nghe cứ giống hệt như Temari ấy, nhỉ.”</p>
+        <p><em>Két—</em> Chẳng rõ có thật hay không, nhưng sâu trong lồng ngực tôi bỗng vang lên một tiếng rạn nứt kẽo kẹt khô khốc.</p>
+        <p class="dialogue">“……Chuyện đó thì ai mà biết được nhỉ.”</p>
+        <p>Tôi gượng ép dán vội lên khuôn mặt một nụ cười chỉnh trang cứng nhắc. Bởi lẽ bản thân tôi chẳng tài nào mở miệng phủ nhận được câu nói đó. Làm sao tôi có thể ngang nhiên đường hoàng vỗ ngực tự hào đến thế, thậm chí ngay cả chuyện cất tiếng hát vì một ai đó vào lúc này có lẽ tôi cũng chẳng còn làm nổi nữa rồi.</p>
+        <p>Ấy vậy mà, thế gian ngoài kia lại cứ không ngừng đổ dồn bao nhiêu kỳ vọng nặng trĩu lên vai tôi.</p>
+        <p>Cứ chất chồng từng lớp từng đôi giày mang danh “Nếu là Tsukimura Temari thì nhất định làm được” lên đôi chân mình, để rồi tới khi giật mình ngoái nhìn lại, tôi sớm đã bị ép buộc phải phình to hóa thành một tồn tại đồ sộ vĩ đại hơn chính bản thân “tôi” thực thụ mất rồi. Ngoái đầu nhìn lại, dừng chân nghỉ bước, hay thong thả bước đi bộ — vì chẳng được phép làm bất kỳ điều nào trong số đó nên tôi chỉ còn duy nhất một con đường là cắm đầu chạy thục mạng mà thôi.</p>
+
+        <div class="scene-break">＊</div>
+
+        <p>Sau khi ghé quán cà phê dọc đường ăn nhẹ chút lót dạ cho hai đứa xong xuôi, bọn tôi lại tiếp tục tiến bước vào sâu bên trong khu tham quan. Băng qua khu trưng bày các loài bò sát và lưỡng cư, căn phòng cuối cùng hai đứa đặt chân tới tối om tăm hơn hết thảy mọi không gian trước đó — hầu như chẳng hề bật bất kỳ ánh đèn chiếu sáng dư thừa nào, chỉ có duy nhất những bể kính phát sáng lờ mờ lập lòe trong bóng tối. Hướng mắt nhìn tới chiếc bể tròn đặt giữa không gian ấy, bên trong có biết bao con sứa biển đang lững lờ trôi nổi.</p>
+        <p>Nở tung ra, rồi khép lại, trôi nổi bồng bềnh; lại mở ra, rồi khép lại.</p>
+        <p>Hệt như đang hít thở từng nhịp sống, đàn sứa cứ thế liên tục dập dìu trôi mãi.</p>
+        <p class="dialogue">“Ồ…… cảm giác cứ như một không gian huyền bí kỳ ảo thế nào ấy nhỉ.”</p>
+        <p class="dialogue">“Trông cứ như đang mặc kệ dòng nước cuốn trôi tới đâu thì sống tới đó ấy.”</p>
+        <p>Vừa lắng nghe nhận xét của Hiro bên tai, tôi vừa hướng ánh nhìn chăm chú vào sâu trong bể kính.</p>
+        <p>Đàn sứa bên trong đều đặn trôi dạt một cách quy củ, tự do bồng bềnh theo đúng ý nguyện tự nhiên — thế nhưng đúng lúc đang dõi theo khung cảnh ấy, ánh mắt tôi chợt vô tình lướt chạm vào góc khuất nơi rìa bể.</p>
+        <p>Ở tận dưới đáy bể, có duy nhất một con sứa chìm nghỉm nằm im bất động chẳng hề nhúc nhích.</p>
+        <p>Những sợi xúc tu rủ thõng mềm oặt, chiếc mũ dù bồng bềnh thuở nào nay hơi nhăn nhúm xẹp lép lại, tựa hồ đang lặng lẽ tuyên bố rằng nó tuyệt chẳng bao giờ còn có thể nổi lên được thêm lần nào nữa. Chỉ có duy nhất dòng nước nhân tạo tuần hoàn chạy luẩn quẩn trong bể thỉnh thoảng lướt qua, lay động thân thể vô tri ấy đong đưa dập dềnh như cố tạo ảo giác rằng nó vẫn còn đang chuyển động được vậy.</p>
+        <p class="dialogue">“……Temari ơi, con sứa kia là……”</p>
+        <p>Hiro cũng đã nhanh chóng nhận ra sinh vật đang nằm ngay nơi cuối tầm mắt của tôi rồi.</p>
+        <p class="dialogue">“……Cậu thừa biết rồi còn hỏi làm gì.”</p>
+        <p class="dialogue">“Con sứa đó, đã chết từ bao giờ rồi đấy.”</p>
+        <p>Tự bao giờ chẳng hay, tôi đã thốt ra câu nói lạnh lẽo ấy khỏi miệng.</p>
+        <p class="dialogue">“Ra thế à.”</p>
+        <p class="dialogue">“……Ừm.”</p>
+        <p>Hiro im lặng hẳn đi trong thoáng chốc, rồi lại lặng lẽ đứng sánh vai cạnh tôi tiếp tục ngắm nhìn chiếc bể kính chứa đàn sứa trôi nổi kia.</p>
+        <p>Loài sứa hoàn toàn không có khả năng tự lựa chọn dòng chảy cho cuộc đời mình. Chỉ biết phó mặc toàn bộ thân mình thuận theo dòng nước mà sinh tồn. Biển động gầm gào liền bị đánh dạt vào vùng nước cạn, biển êm sóng lặng lại lênh đênh phiêu bạt giữa đại dương. Bất kể con sứa ấy có mang vẻ đẹp mỹ miều lung linh tới nhường nào đi chăng nữa, nó vẫn tuyệt đối chẳng thể nào chống cự lại nổi dòng hải lưu khổng lồ của thiên nhiên. Dưới ánh đèn nhỏ xíu rọi thẳng từ trên trần xuống chẳng khác gì ánh trăng lạnh lẽo, tôi cứ thế chẳng tài nào dời nổi ánh mắt khỏi sinh linh bất động nằm dưới đáy kia. Một khả năng hoàn toàn có thật bất chợt hiện lên rõ mồn một trong tâm trí tôi.</p>
+        <p>Nhỡ đâu một ngày nào đó, bản thân mình bỗng dưng chẳng thể làm nổi bất kỳ điều gì nữa thì sao? Khi chẳng còn đủ sức đáp lại kỳ vọng của muôn người và đánh mất luôn ánh hào quang thần tượng để ai nấy noi theo ngưỡng vọng nữa?</p>
+        <p>Có lẽ chính bản thân tôi rồi cũng sẽ tắt lịm chìm xuống hệt như vầng thái dương thuở trước mất thôi.</p>
+        <p>Nếu chuyện đó thật sự xảy ra, cuộc đời tôi rốt cuộc sẽ đi về đâu đây?</p>
+        <p>Cảm giác như đôi cánh vốn đang mọc sau lưng mình bất chợt phát ra tiếng rạn nứt gớm ghiếc rồi gãy gục rụng rơi từng mảng đang dần dần bủa vây xâm chiếm lấy toàn thân tôi.</p>
+        <p class="dialogue">“……Temari ơi?”</p>
+        <p>Như để xé tan gạt phăng âm thanh đáng sợ ấy đi, giọng gọi đầy vẻ lo âu của Hiro vang lên ngay bên cạnh, rốt cuộc cũng kéo được hồn tôi quay trở về thực tại.</p>
+        <p class="dialogue">“……Hiro.”</p>
+        <p class="dialogue">“Cũng sắp tới giờ về rồi nhỉ?”</p>
+        <p class="dialogue">“……Ừm, về thôi.”</p>
+        <p>Tôi lặng lẽ gật đầu xác nhận, rồi cứ thế sánh bước đi tiếp bên cạnh Hiro.</p>
+        <p>Tôi vẫn có thể cất bước bước tiếp về phía trước, thế nhưng con sứa nhỏ nằm lại dưới đáy bể kia rốt cuộc cho tới tận giây phút cuối cùng vẫn chẳng bao giờ cựa mình thêm lần nào nữa.</p>
+
+        <div class="scene-break">＊</div>
+
+        <p class="sns-feed">『Xin chân thành cảm ơn quý khách đã ghé thăm thủy cung của chúng tôi ngày hôm nay.』<br/>『Chỉ còn ít phút nữa thôi là tới giờ đóng cửa tham quan. Kính mời quý khách đang chuẩn bị ra về───』</p>
+        <p>Tiếng loa thông báo vang lên dịu êm khắp tòa nhà, khẽ báo hiệu cho hai đứa biết thời gian đã cạn.</p>
+        <p class="dialogue">“Đúng lúc ghê (good timing), canh chuẩn thời gian thật đấy, nhỉ.”</p>
+        <p>Miệng nói vậy với nét mặt đầy vẻ mãn nguyện, thế nhưng ánh mắt của Hiro vẫn lưu luyến nhìn ngắm lại dãy bể kính một lần cuối. Trong bể thủy tinh phía xa, ánh đèn xanh thẫm huyền ảo bắt đầu tắt dần theo quy trình, nhường chỗ lại cho sắc sáng bình thường lộ rõ.</p>
+        <p class="dialogue">“……Hôm nay Hiro đi chơi có thấy vui không thế?”</p>
+        <p>Vừa sánh bước đi cạnh nhau hướng về phía lối ra, tôi khẽ cất tiếng hỏi nhỏ.</p>
+        <p class="dialogue">“Ừm.”</p>
+        <p>Chỉ vỏn vẹn một cái gật đầu khẽ khàng tựa như sắp phát ra tiếng <em>khụt</em> nho nhỏ ấy thôi đối với tôi cũng đã quá đỗi mãn nguyện đủ đầy rồi. Không cần nói thêm câu đối đáp dư thừa nào nữa, tôi cũng khẽ gật nhẹ đầu theo rồi cùng nhau bước thẳng về phía cửa kính tự động.</p>
+        <p>Bất chợt, chẳng rõ vì cớ gì tôi lại vô thức ngoái đầu nhìn lại phía sau một lần. Thứ còn sót lại phía sau lưng là không gian trưng bày mờ tối yên ắng, ấy vậy mà từng đàn cá vẫn đang miệt mài bơi lội bất tận giữa thế giới xanh biếc không ngừng nghỉ.</p>
+        <p>Chỉ riêng nơi chốn ấy thôi dường như sở hữu một dòng chảy thời gian hoàn toàn khác biệt với thế giới bên ngoài.</p>
+        <p class="stark">───Hẹn một ngày nào đó, lại quay trở về.</p>
+        <p>Vừa thầm nghĩ thế trong đầu, hai đứa cùng bước xuyên qua cánh cửa tràn ngập ánh nắng ban chiều.</p>
+        <p>Ngay khoảnh khắc vừa đặt chân ra ngoài, luồng không khí nóng ẩm mang hơi nắng đối với khoảnh khắc kỳ diệu vừa rồi quả thực hơi oi bức liền ập tới ôm trọn lấy cả hai người. Mùi muối biển mằn mặn hòa quyện cùng tiếng sóng vỗ rì rào êm ả. Một thế giới hoàn toàn khác xa thế giới dưới lòng nước trong thủy cung lúc này đang hiện hữu rõ ràng ngay trước mắt.</p>
+        <p class="dialogue">“Ồi ôi…… nhiệt độ chênh lệch khủng khiếp thật sự luôn……”</p>
+        <p class="dialogue">“Chuyện đương nhiên rồi còn gì.”</p>
+        <p class="dialogue">“Trong đó mát lạnh quá thể, ra đây khéo tớ ngất xỉu mất thôi……”</p>
+        <p class="dialogue">“Khoan đã, cậu mà lăn ra ngất xỉu ngay giữa chỗ này là tớ cũng bó tay không vác nổi về đâu đấy……”</p>
+        <p>Những câu chuyện phiếm chẳng có lấy nửa phần quan trọng, trên con đường về bình dị chẳng có chút sự kiện gì đặc sắc.</p>
+        <p>Giá như khoảng thời gian ngỡ như cả thế gian này chỉ tồn tại duy nhất hai chúng tôi nhường ấy có thể kéo dài mãi mãi không bao giờ kết thúc thì tốt biết bao.</p>
+        <p>Chẳng biết từ lúc nào, tôi đã trót thầm nhen lên trong lòng một ước nguyện nho nhỏ nhường kia.</p>
+
+        <div class="scene-break">＊</div>
+
+        <p>Chuyến tàu điện chiều về có phần tĩnh lặng yên ả hơn hẳn lúc sáng đi. Đám trẻ con thấm mệt sau ngày dài vui chơi, những cô cậu học sinh từ câu lạc bộ thể thao trở về, cùng các anh chị nhân viên công sở tan làm đều đang gà gật buồn ngủ tựa lưng trên ghế tận hưởng khoảng thời gian riêng của mình.</p>
+        <p>Giữa khoang tàu rung lắc đều đặn theo nhịp điệu quen thuộc.</p>
+        <p>Tôi lặng lẽ phóng mắt nhìn ra khung cửa sổ, ghi khắc trọn vẹn cảnh sắc ráng chiều nhuộm đỏ cả bầu trời vào sâu trong đáy mắt.</p>
+        <p class="dialogue">“Ngáp……” <em>(Phù oa…)</em></p>
+        <p class="dialogue">“Buồn ngủ rồi à?”</p>
+        <p class="dialogue">“Ừm, hơi hơi buồn ngủ một tẹo thôi.”</p>
+        <p class="dialogue">“……Thật tình hết cách với cậu luôn đấy.”</p>
+        <p>Tôi vòng tay kéo nhẹ thân hình đang gật gà lắc lư theo nhịp tàu chạy của Hiro sát lại gần hơn, đặt cậu ta tựa êm ái lên bờ vai mình làm gối nằm thoải mái nhất có thể. Trông cái mặt ngơ ngác chớp mắt như sắp kêu “Ủa?” ra tiếng thế kia thôi, ấy vậy mà chỉ thoáng một chớp mắt đã khép nghiền mi mắt chìm thẳng vào giấc ngủ yên bình tự bao giờ. Giữa lúc tiếng thở đều đều nhẹ bẫng bên tai phải mang lại cho tôi một cảm giác an tâm dịu êm lạ kỳ, tôi lại tiếp tục ngước mắt nhìn ra khung cảnh ngoài cửa sổ thêm lần nữa.</p>
+        <p>Cảnh sắc phố phường lướt trôi vun vút qua tấm kính trong suốt, phản chiếu mờ ảo gương mặt chính bản thân tôi đan xen lên trên đó. Gương mặt ấy hoàn toàn chẳng khác biệt gì so với hình ảnh Tsukimura Temari vẫn xuất hiện rạng rỡ trên sóng truyền hình hay mặt báo truyền thông.</p>
+        <p class="thought-break">……Chí ít cho tới lúc này, mình vẫn chưa hề đổ vỡ.</p>
+        <p>Tự xác nhận chắc nịch điều đó trong tim xong, có lẽ cũng vì thấm mệt sau cả ngày dài, đôi mắt tôi cứ thế khẽ khép lại theo lúc nào chẳng hay.</p>
+
+        <div class="scene-break">＊</div>
+
+        <p class="dialogue">“Hiro ơi, dậy đi, sắp xuống tàu rồi đấy.”</p>
+        <p class="dialogue">“Hửm oa…… tới nơi rồi cơ à?”</p>
+        <p>Khoảnh khắc tôi mở mắt ra thì đoàn tàu sớm đã chuẩn bị dừng bánh vào sân ga tới nơi rồi, thế nên tôi vội vã đưa tay chọc chọc nhẹ qua loa vào người Hiro hãy còn đang ngủ say sưa bên cạnh để lay cậu ta tỉnh dậy.</p>
+        <p>Hai đứa lần lượt nối bước nhau xuống sân ga rồi đi ra khỏi cửa soát vé.</p>
+        <p>Sự ồn ào tấp nập trước cửa ga lúc này cũng khác hẳn ban ngày, chỉ còn đọng lại những âm thanh êm ả tĩnh lặng; hai chúng tôi rảo bước dọc theo con đường quen thuộc dẫn về khu ký túc xá Học viện Hatsuboshi.</p>
+        <p>Giữa hàng đèn đường thắp sáng nối dài đều đặn tăm tắp từng quãng bằng nhau, tôi và Hiro cũng sánh bước đều nhịp cạnh nhau đi về phía trước.</p>
+        <p class="dialogue">“? Sao thế Temari?”</p>
+        <p class="dialogue">“……Bầu trời.”</p>
+        <p>Bất chợt, tôi dừng hẳn bước chân lại rồi ngước mặt nhìn thẳng lên bầu trời đêm đầy sao.</p>
+        <p>Dẫu bị ánh đèn đô thị sáng rực che khuất lấn át phần nào, những vì tinh tú trên nền trời đêm vẫn đang kiên cường tỏa sáng lấp lánh.</p>
+        <p>Thật sự quá đỗi xa xăm. Một khung cảnh dẫu có vươn dài cánh tay tới đâu cũng chẳng tài nào chạm tới nổi — biết đâu chính vì lẽ đó nên loài người chúng ta mới cứ mãi khao khát vươn tay hướng về phía những vì sao trời nhỉ.</p>
+        <p class="dialogue">“……Đẹp thật đấy nhỉ.”</p>
+        <p class="dialogue">“……Hì hì, hóa ra Temari cũng lãng mạn mộng mơ phết cơ đấy?”</p>
+        <p>Vừa trao đổi mấy câu chuyện bâng quơ nhẹ bẫng ngỡ như sắp bị ngọn gió đêm thổi tan biến mất, hai đứa cuối cùng cũng đặt chân về tới cổng ký túc xá. Bởi vì hai khu ký túc xá khác nhau nên tôi và Hiro nói lời tạm biệt nhau tại đây rồi chia ngả quay trở về phòng sinh hoạt của riêng từng người.</p>
+        <p>Nơi cuối tầm mắt ngước nhìn vẫn là bầu trời đêm rải đầy tinh tú mỹ lệ.</p>
+        <p>Những vì sao chẳng hề đáp lại nửa lời, chỉ lặng lẽ tỏa sáng lấp lánh vĩnh cửu tại chính vị trí của mình.</p>
+        <p>Chính bản thân tôi cũng buộc phải giữ lấy ánh sáng rực rỡ xứng tầm với danh xưng Ngôi Sao Số Một.</p>
+        <p>Phải tỏa sáng chói lòa hơn nữa, phải tung cánh bay cao vút lên tận trời xanh hơn nữa.</p>
+        <p>Hơn nữa, hơn nữa, và hơn thế nữa──────</p>
+        <p>Dẫu cho bên cạnh tôi chẳng có lấy một tồn tại như Nhà sản xuất đứng kề vai sát cánh đi chăng nữa.</p>
+        <p class="dialogue">“…….”</p>
+        <p>Chẳng thốt lên bất kỳ lời tự trấn an nào thành tiếng, tôi chỉ lặng lẽ đứng ngẩng đầu nhìn thẳng vào những vì sao trời. Ánh sao trên bầu trời đêm dường như vẫn đang tỏa sáng rực rỡ một cách mông lung vô định ngay lúc này. Duy chỉ có ánh sáng nhạt nhòa ấy là đang khẽ soi rọi con đường mà tôi sắp sửa cất bước đi tới.</p>
+        <p>Đêm ấy tôi mơ thấy một giấc mộng — giấc mộng bị rơi tõm chìm nghỉm xuống lòng biển sâu tối đen như mực.</p>
+        <p>Vừa dốc hết sức bình sinh vùng vẫy giãy giụa giữa thân thể đang chìm lún dần xuống đáy, tôi vừa tuyệt vọng vươn tay hướng về tia nắng mặt trời xuyên thấu rọi xuống giữa lòng biển khơi.</p>
+        <p>Rằng Tsukimura Temari tuyệt đối chẳng phải cùng một tồn tại với ánh hào quang mà bản thân thuở xưa từng ngưỡng vọng. Dẫu trong đầu thấu hiểu rõ ràng chân lý ấy tới nhường nào, trái tim tôi vẫn cứ mãi khắc khoải hướng về khung cảnh nơi người ấy từng đứng.</p>
+        <p>Mặc cho bản thân biết thừa làm vậy chính là tự thiêu rụi làm tan chảy đôi cánh trên lưng chính mình đi chăng nữa.</p>
+
+        <div class="scene-break">＊</div>
+
+        <p>Nghe thấy tiếng chuông báo thức reo vang rộn rã từ chiếc điện thoại thông minh, tôi choàng tỉnh giấc. Việc đầu tiên tôi làm ngay khi mở mắt là liếc nhìn kim đồng hồ.</p>
+        <p>Thời điểm hiện tại đủ sớm để tới lớp không bị muộn, vẫn dư dả ra được đôi chút thời gian nhưng tôi vẫn lập tức bắt tay vào chuẩn bị ngay. Lấy phần bữa sáng Misuzu làm sẵn từ hôm qua ra khỏi tủ lạnh rồi ăn vội vã cho nhanh vào bụng. Tài nghệ nấu nướng của Misuzu vẫn cứ đỉnh cao như mọi ngày, hương vị chất lượng ngon lành khiến khóe môi tôi bất giác khẽ cong lên đôi chút.</p>
+        <p class="dialogue">“……Cảm ơn cậu nhé, tớ đi học đây.”</p>
+        <p>Thì thầm lời cảm ơn bằng âm lượng đủ nhỏ để không đánh thức Misuzu đang say giấc, tôi khẽ khàng đẩy cửa phòng ký túc xá bước ra ngoài.</p>
+        <p>Ánh nắng sáng sớm chói chang đến lóa mắt lập tức rọi thẳng vào tầm nhìn. Chỉ cần bước ra khỏi khu ký túc xá và đặt chân qua cổng chính Học viện Hatsuboshi thôi là ngay tức khắc tôi biến thành tâm điểm thu hút mọi ánh nhìn.</p>
+        <p>Chợt nghĩ không biết ngày trước mỗi lần Hội trưởng Juo Sena đi học ngang sân trường bị học sinh xung quanh dồn hết ánh mắt dõi theo có mang tâm trạng giống hệt thế này không nữa, tôi hơi tăng tốc bước chạy bước nhỏ lẩn vội vào trong lớp học. Không khí lớp học cũng chẳng mấy khác biệt so với hồi năm nhất, xét theo khía cạnh nào đó lại mang tới cảm giác an tâm lạ kỳ.</p>
+        <p class="dialogue">“………….”</p>
+        <p>Tôi bật sáng màn hình điện thoại.</p>
+        <p>Mục tin tức nổi bật nhất trên ứng dụng vẫn tràn ngập hàng loạt bài báo bàn tán xoay quanh chủ đề tân Ngôi Sao Số Một là chính tôi đây. Kỳ H.I.F năm ngoái chẳng rõ có phải chịu ảnh hưởng từ việc Hội trưởng Juo Sena bừng tỉnh bản sắc thần tượng đỉnh cao hay không mà đã nâng tầm thành một đấu trường rầm rộ thu hút sự chú ý cả trong nước lẫn tận hải ngoại. Tại một giải đấu cỡ đó mà lại sản sinh ra một Ngôi Sao Số Một mới toanh, việc giới truyền thông liên tục khai thác xào đi nấu lại chủ đề này vốn chẳng có gì lạ lùng hết. Nội dung bài viết cũng toàn xoay quanh buổi live của tôi từ hồi H.I.F tới tận hôm nay, đọc mãi tới mức hơi nhàm mắt rồi đấy.</p>
+        <p class="sns-feed">『Thời kỳ SyngUp! tuy cũng đỉnh thật đấy, nhưng bây giờ mới đúng chuẩn tuyệt đỉnh nhất luôn』<br/>『Tỉ lệ chọi săn vé live của Temari-chan cao ngất ngưởng không tưởng luôn đúng không?』<br/>『Nội lực thanh nhạc áp đảo tuyệt đối, quả đúng danh ca nữ thực thụ rồi nhỉ.』</p>
+        <p>Kế đó mở sang mạng xã hội gõ thử tên mình tìm kiếm thì cũng chỉ toàn những chủ đề bàn luận quen thuộc của người hâm mộ. Hết tán dương hết lời, xúc động nghẹn ngào tới đồng cảm sâu sắc.</p>
+        <p>Nghe toàn những lời khen ngợi nhường ấy mà dù lòng cũng vui thật đấy, sâu trong tâm trí tôi lại cứ lướt qua suy nghĩ rằng bản thân mình vẫn còn non nớt thiếu sót lắm.</p>
+        <p class="dialogue">“Chào buổi sáng nha~, Temari.”</p>
+        <p class="dialogue">“Ối…… Kotone, đừng có bất thình lình hù người ta kiểu thế chứ.”</p>
+        <p>Đúng lúc tôi vừa mở ứng dụng lên định rà soát lại lịch trình công việc thì có bàn tay đặt nhẹ lên vai đánh <em>bộp</em> một tiếng làm tôi giật bắn mình; thế nhưng ngay khoảnh khắc đôi bím tóc tết hai bên màu vàng kim lọt vào tầm mắt, tôi nhận ra ngay lập tức chủ nhân của bàn tay ấy.</p>
+        <p class="dialogue">“……Thế rồi? Có chuyện gì à?”</p>
+        <p class="dialogue">“Đâu có gì đâu~~? Bình thường thôi mà? Thấy Temari cứ cắm mặt tập trung căng thẳng suốt nên tớ định qua chọc cậu giải khuây chút xíu thôi nha~.”</p>
+        <p>Kotone nhìn thẳng vào mặt tôi rồi nhoẻn miệng cười toe toét kiểu “nhi xì xì” hệt như đang phát dịch vụ người hâm mộ (fan-service) vậy.</p>
+        <p>Trông cái bản mặt hớn hở chẳng khác gì mọi khi kia cứ chực được nước làm tới tới nơi, thành ra tôi đành tạm bày ra vẻ mặt ngán ngẩm mặc kệ trước đã.</p>
+        <p class="dialogue">“Ồ thế à.”</p>
+        <p class="dialogue">“Mà đang nhìn chằm chằm cái gì thế hả~? Cho Kotone-chan ngó ké với nào~~?”</p>
+        <p class="dialogue">“Này, trả lại đây mau lên.”</p>
+        <p>Bàn tay nhanh nhẹn thoăn thoắt giật phăng gọn lỏn chiếc điện thoại khỏi tay tôi; tôi vội vàng đứng bật dậy định giằng lại nhưng lại bị cậu ta né tránh dễ ợt nhẹ tênh, cuối cùng đành ấm ức chịu thua ngồi xuống.</p>
+        <p class="dialogue">“Ồ~, bảng lịch trình công việc cơ à.”</p>
+        <p class="dialogue">“……Này… Temari……”</p>
+        <p>Cổ của Kotone xoay chậm lại phát ra cảm giác cọt kẹt chẳng khác gì con búp bê hỏng hóc, ngước khuôn mặt hơi nhăn nhó méo xệch lên nhìn trân trối vào tôi.</p>
+        <p>Có thứ gì kỳ quặc quá đáng đâu cơ chứ.</p>
+        <p class="dialogue">“……Gì thế? Bộ có vấn đề gì to tát lắm à?”</p>
+        <p class="dialogue">“À thì~…… chẳng phải chuyện của bản thân tớ nên có nói cũng chẳng sao đâu cơ mà……”</p>
+        <p class="dialogue">“Cậu bị điên thật đấy à?”</p>
+        <p class="dialogue">“……Một khi đã trở thành Ngôi Sao Số Một rồi, những việc buộc phải làm thì tôi phải làm cho bằng hết thôi.”</p>
+        <p>Trên màn hình điện thoại mà Kotone đang chìa ngược ra trước mặt tôi hiển thị chật kín từng ô lịch trình phủ đặc kín suốt hai tuần tròn ròng rã tính từ hôm nay trở đi.</p>
+        <p>Các buổi tập đủ mọi hạng mục, ghi âm chương trình phát thanh, quay phim phỏng vấn truyền hình.</p>
+        <p>Lịch học trên lớp, sân khấu mini-live, cùng vô số lịch trình sự kiện thương mại.</p>
+        <p>Từ hồi cấp hai cho tới năm nhất cao trung tôi vốn cũng đã quen chạy show bên ngoài rồi thật đấy, nhưng nếu đem so với thời điểm ấy thì lịch trình kín mít nén chặt như lúc này chẳng thể nào đặt lên bàn cân so sánh nổi.</p>
+        <p class="dialogue">“Thì~…… tớ cũng chẳng có tư cách gì phán xét lên lớp cậu đâu cơ mà~”</p>
+        <p class="dialogue">“Đừng có ép bản thân làm việc quá sức đấy nhé~, Temari.”</p>
+        <p class="dialogue">“Nghe câu khuyên đó từ miệng một người hồi trước ngày nào cũng cày việc làm thêm bán mạng thì chẳng có chút sức thuyết phục nào đâu nhé.”</p>
+        <p class="dialogue">“Chuyện đó là Kotone-chan của ngày xưa cũ kỹ rồi nhá~~??”</p>
+        <p>Giữa cuộc đấu khẩu nhịp độ chẳng hề đổi khác so với hồi còn ngồi chung Lớp 1-1, trái tim căng như dây đàn của tôi bỗng dưng tìm lại được một chút bình tĩnh lắng dịu hiếm hoi.</p>
+        <p>Hiện tại tôi tạm thời vẫn đang xoay xở ổn thỏa theo hướng tự định hướng bản thân (self-produce) dưới sự cố vấn của thầy cô giáo cùng các tiền bối khóa trên năm ba đã tốt nghiệp năm ngoái. Thấy tôi gánh vác một mình như vậy, có lẽ Kotone thực tâm cũng đang lo lắng cho tôi nhiều lắm đây.</p>
+        <p class="dialogue">“Này Kotone.”</p>
+        <p class="dialogue">“? Tớ làm sao cơ?”</p>
+        <p class="dialogue">“Cậu đúng là chẳng thành thật chút nào hết nhỉ, lo lắng cho người ta thì cứ nói thẳng toẹt ra luôn đi xem nào?”</p>
+        <p class="dialogue">“……….”</p>
+        <p class="dialogue">“……Sao lại im thít thế kia? Nói trúng tim đen rồi chứ gì?”</p>
+        <p class="dialogue">“Không…… tại tớ đang bị sốc toàn tập vì vừa nghe chính miệng cậu thốt ra câu nói mà cả đời này tớ không bao giờ ngờ sẽ bị cậu chê trách ngược lại đấy……”</p>
+        <p>Rõ ràng tôi đã cất công nói chuyện thẳng thắn tử tế thế rồi mà cuối cùng lại nhận lấy cái phản ứng này đây.</p>
+        <p>Suýt chút nữa thì tôi buột miệng bật lại gắt gỏng cho bõ tức, nhưng chợt nhớ rằng “bây giờ mình là Ngôi Sao Số Một rồi” nên tôi đành cắn răng nuốt ngược câu nói xuống họng.</p>
+        <p class="dialogue">“……À thì dù sao đi nữa, chuyện tớ lo lắng cho cậu là thật lòng đấy nhé.”</p>
+        <p class="dialogue">“Từ hồi lên năm hai tới giờ ấy, thấy không khí quanh Temari thay đổi đột ngột quá mức khiến tớ lo sốt vó lên kinh khủng luôn đấy.”</p>
+        <p class="dialogue">“………Đâu có, tôi hoàn toàn chẳng thay đổi gì hết cả.”</p>
+        <p class="dialogue">“Kìa thấy chưa, thay đổi rành rành rồi còn gì.”</p>
+        <p class="dialogue">“Hả?”</p>
+        <p>Trước câu khẳng định chẳng chút chần chừ ấy, tôi bất giác vặn hỏi lại ngay lập tức.</p>
+        <p class="dialogue">“Bình thường ngày trước kiểu gì cậu cũng sẽ gắt lên kiểu 『Hơi sức đâu mà đi lo cho người khác, tự đi mà lo thân cậu trước đi』~ đại loại thế rồi.”</p>
+        <p class="dialogue">“Đằng này bây giờ lại chỉ toàn gượng gạo phủ nhận suông thôi.”</p>
+        <p class="dialogue">“………”</p>
+        <p>Đưa tay khẽ chạm lên môi, ngẫm nghĩ nhìn lại chính mình một thoáng thì quả thật đúng y như lời cậu ta nói không sai chút nào.</p>
+        <p class="dialogue">“Nói sao nhỉ~, Temari của hiện tại tuy cũng ổn đấy nhưng mà──”</p>
+        <p class="dialogue">“Tớ thích Temari của hồi năm nhất hơn nhiều cơ.”</p>
+        <p class="dialogue">“……H-hừm……….”</p>
+        <p class="dialogue">“Á à, ngại đỏ mặt rồi kia kìa?”</p>
+        <p class="dialogue">“Đâu có, chẳng mảy may ngại ngùng gì hết nhé?”</p>
+        <p>Trong số các học viên Khoa Thần Tượng, Kotone lúc nào cũng là người âm thầm dõi theo quan sát tất thảy mọi người kỹ nhất. Chắc hẳn không chỉ riêng tôi mà tất cả mọi người ở Lớp 1 ngày ấy cũng đều từng được cậu ta âm thầm giúp đỡ biết bao lần.</p>
+        <p class="dialogue">“Kotone này──”</p>
+        <p>Đúng lúc tôi vừa toan mở miệng đáp lại, tiếng chuông reo báo hiệu tiết học bắt đầu đã vang lên vang dội cắt ngang.</p>
+        <p class="dialogue">“Chết dở, chưa chuẩn bị sách vở gì ráo hết trơn! Vậy nhé, đừng có cố quá sức đấy nhé~ Temari!”</p>
+        <p class="dialogue">“Á, khoan đã.”</p>
+        <p>Chưa kịp cất lời gọi giữ lại thì Kotone đã chạy biến vọt thẳng về phía chỗ ngồi ở dãy bàn xa tít tắp rồi. Đang thầm nghĩ “vẫn cứ cái tật hậu đậu hấp tấp chẳng chừa chút nào”, ánh mắt tôi chợt bắt gặp một chai nước trái cây đóng chai đặt sẵn ngay ngắn trên góc bàn của mình.</p>
+        <p class="dialogue">“……Kotone.”</p>
+        <p>Tôi vặn mở nắp chai nước, ngửa cổ uống một hơi tiếp nước cho cơ thể. Tuy là hương vị bình thường tôi chẳng mấy khi chọn uống bao giờ, ấy thế nhưng chẳng hiểu sao hôm nay lại thấy ngon ngọt khác thường đến lạ.</p>
+
+        <div class="scene-break">＊</div>
+
+        <p>Sau khi ăn xong bữa trưa, lịch trình buổi chiều của tôi là tiết luyện thanh nhạc.</p>
+        <p>Xét về năng lực ca hát của Tsukimura Temari hiện tại vốn đã đứng ở nhóm đỉnh cao hàng đầu tại Học viện Hatsuboshi, nhưng vì bản thân tôi lúc nào cũng tâm niệm giọng hát của mình hoàn toàn có thể vươn cao hơn nữa nên hầu như ngày nào có lịch tập luyện tôi cũng đều xếp kín giờ luyện thanh nhạc cả.</p>
+        <p>Hôm nay là buổi tập chung phối hợp cùng hai cô bạn cùng lớp là Sumika và Lilja. Tôi nhờ hai cậu ấy bắt giùm những khuyết điểm nhỏ mà tự bản thân tôi không nhận ra, đồng thời tôi cũng chỉ ra những điểm cần khắc phục trong cách hát của Sumika và Lilja. Đó là một buổi tập cộng sinh đôi bên cùng có lợi quen thuộc.</p>
+        <p class="dialogue">“Temari-cchi ơi, hôm nay nhờ cậy cậu giúp đỡ nhiều nha~!”</p>
+        <p class="dialogue">“Temari-chan, hôm nay xin nhờ cậu chỉ giáo tận tình nhé!”</p>
+        <p class="dialogue">“Ừm, hai cậu cứ phát hiện thấy chỗ nào tôi hát chưa ổn thì cũng đừng ngại ngần góp ý thẳng luôn đấy nhé.”</p>
+        <p>Chẳng rõ có phải nhờ tán gẫu vài câu trong khoảng thời gian ngắn ngủi chờ huấn luyện viên tới hay không.</p>
+        <p>Đang lúc bầu không khí căng cứng trên người tôi tự động dịu lỏng ra một cách tự nhiên, cánh cửa phòng luyện thanh nhạc vừa khéo chậm rãi kéo mở.</p>
+        <p class="dialogue">“Mọi người có mặt đông đủ hết cả rồi nhỉ~, vậy chúng ta bắt đầu ngay thôi nào.”</p>
+        <p>Theo hiệu lệnh của huấn luyện viên, bọn tôi thuần thục bước vào phần luyện thanh phát âm khởi động. Nội dung vô cùng đơn giản, hệt như bài tập làm nóng cổ họng trước khi chính thức hát vậy.</p>
+        <p class="dialogue">“La~ La~ La~~~.”</p>
+        <p class="dialogue">“Aa~~~~.”</p>
+        <p>Giọng phát âm của cả Sumika lẫn Lilja đều đã vang xa mở rộng vượt bậc so với hồi năm nhất, chỉ cần đứng ngoài lắng nghe thôi cũng đủ cảm nhận được thanh âm trong trẻo dễ chịu lọt vào tai.</p>
+        <p>Sumika thì ổn định được cột hơi tốt hơn trước rất nhiều, còn Lilja thì âm vang đã có lực trụ vững chắc xuyên suốt từ bên trong. Cả hai người đều đã trưởng thành vượt trội tới mức chẳng thể so sánh với chính họ một năm trước.</p>
+        <p class="dialogue">“……Ừm, độ thoát hơi của cả hai cậu đều tiến bộ rõ rệt luôn đấy, âm vang nghe trong sáng đẹp hơn ngày trước nhiều lắm rồi.”</p>
+        <p class="dialogue">“Ồ, hiếm khi được nghe chính miệng Temari-cchi khen ngợi thế này luôn nha~!”</p>
+        <p class="dialogue">“Temari-chan, cảm ơn cậu rất nhiều!”</p>
+        <p>Những nụ cười tinh khôi rạng rỡ tựa đóa hoa trắng muốt kia khiến nét mặt hơi căng cứng của tôi cũng bất giác giãn dịu xuống.</p>
+        <p class="dialogue">“Nào, tiếp theo đến lượt Tsukimura-san nhé. Xin mời em.”</p>
+        <p class="dialogue">“Vâng ạ.”</p>
+        <p>Giọng gọi của huấn luyện viên như nhắc nhở kéo siết lại bầu không khí vừa mới thả lỏng của tôi. Tôi bước tới đứng trước chiếc micro dựng sẵn, hít sâu điều chỉnh nhịp thở. Rồi hớp một ngụm hơi thật nhẹ nhàng, cất lên giọng hát đã thuần thục tới tận xương tủy.</p>
+        <p>Đáng lẽ ra mọi chuyện phải diễn ra trôi chảy như thế.</p>
+        <p class="dialogue">“――――――A.”</p>
+        <p>Giọng hát bỗng dưng bị khựng mắc nghẹn lại.</p>
+        <p>Cảm giác như sâu trong cuống họng khô khốc cạn nước, tựa hồ có một sợi chỉ mảnh khảnh vừa siết nhẹ ngang cổ họng lướt qua trong đúng một tích tắc. Chỉ một thoáng cảm giác kỳ lạ ngắn ngủi thôi; tôi vội hít vào thêm một hơi nữa rồi cất giọng tiếp:</p>
+        <p class="dialogue">“La~ La~ La~~~~~.”</p>
+        <p>Âm vực còn vang vọng kéo dài mượt mà hơn cả ngày thường, độ ngân vang cũng hoàn hảo chẳng chê vào đâu được.</p>
+        <p>Chắc chắn chẳng sai đi đâu được — vẫn nguyên vẹn chất giọng chuẩn mực của Tsukimura Temari thường ngày mà. ……Chắc chắn chỉ là do mình đa nghi tưởng tượng thôi, nhỉ.</p>
+        <p>Kết thúc một lượt bài tập phát âm, tôi lén quan sát sắc mặt của huấn luyện viên cùng hai cô bạn. Sumika và Lilja vẫn giữ nguyên ánh nhìn ngưỡng mộ thán phục, đôi mắt lấp lánh sáng ngời. Huấn luyện viên cũng gật gù hài lòng mấy cái rồi lên tiếng:</p>
+        <p class="dialogue">“Quả không hổ danh là em, Tsukimura-san.”</p>
+        <p>Ngài ấy khen ngợi hết sức tự nhiên cứ như chẳng hề phát hiện ra chút gợn sóng nào hết.</p>
+        <p>Nếu là tôi của ngày thường thì chắc chắn đã thản nhiên đón nhận lời khen ấy chẳng chút băn khoăn rồi, thế nhưng duy nhất hôm nay tôi lại thoáng do dự chần chừ chẳng dám nhận lấy.</p>
+        <p class="thought-break">(Cái cảm giác vừa nãy, là thứ quái quỷ gì thế nhỉ?)</p>
+        <p>Tận sâu thẳm trong lồng ngực tôi, một thứ gì đó tối tăm đen kịt đang lặng lẽ cựa quậy ngọ nguậy.</p>
+        <p>Xong xuôi phần luyện thanh, đúng lúc tôi vừa khẽ đưa tay chạm nhẹ lên cổ xem thử có còn cảm giác bất thường nào sót lại hay không thì huấn luyện viên đã chỉ định bài hát thử thách tiếp theo. Ca khúc được chọn là bài hát chung của kỳ H.I.F mang tên <em>『Garakuta Road』</em> — bản nhạc đại diện hình ảnh của Hãng 100 Pro với ca từ dí dỏm tinh nghịch cùng tinh thần sải cánh bay cao. Đây vốn là bài tủ tôi từng hát đi hát lại biết bao lần nên thuộc làu làu từng nhịp phách. Bắt đầu từ khúc dạo đầu êm ái, vượt qua đoạn điệp nối nhịp nhàng sảng khoái ở giữa rồi tiến thẳng tới đoạn cao trào điệp khúc.</p>
+        <p>Tôi bắt đầu bung hết năng lượng cao trào hát vang đoạn giai điệu quen thuộc như mọi bận. Thế nhưng──</p>
+        <p class="dialogue">“………Khự……”</p>
+        <p>Ngay giữa đoạn dồn nhịp tiết tấu nhanh dồn dập dữ dội, hơi thở của tôi lại bị tắc nghẹn đi trong một nhịp ngắn.</p>
+        <p>Lỡ bị chậm mất đúng một phách nhạc, nhưng vẫn còn nằm trong thời khắc kịp thời gỡ gạc xoay xở lại.</p>
+        <p>Tôi tức tốc bắt nhịp kéo nhanh lại để tổng thể tiết tấu không bị đổ vỡ sụp đổ.</p>
+        <p>Một lỗi vấp và sự rối loạn nhỏ xíu tới mức tuyệt đối chẳng ai nhận ra nổi.</p>
+        <p>Huấn luyện viên và mọi người vẫn đang chăm chú dỏng tai lắng nghe tiếng hát của tôi.</p>
+        <p class="thought-break">(……Chỉ là hôm nay phong độ chưa đạt trăm phần trăm thôi, lên sân khấu chính thức chắc chắn sẽ ổn cả mà.)</p>
+        <p>Tự nhủ tin tưởng như vậy, tôi dốc sức hát liền một mạch tới tận nốt cuối cùng.</p>
+        <p class="dialogue">“Ôi chà~, quả nhiên giọng hát của Temari-cchi đỉnh cao thật sự luôn á~……”</p>
+        <p class="dialogue">“Giọng của Temari-chan nghe cảm giác như xuyên thẳng thấu sâu vào tận tim người nghe vậy đấy……”</p>
+        <p>Lời khen của hai cậu bạn nghe thật đáng mừng biết bao, ấy vậy mà đối với một người đang ôm nỗi bất an canh cánh trong lòng như tôi lúc này lại mang theo một dư vị đắng chát khó tả.</p>
+        <p class="dialogue">“Thôi, chúng ta giải lao một chút nhé.”</p>
+        <p>Sau khi hát trọn vẹn ca khúc chủ đề đâu vào đấy khoảng ba lượt, nghe hiệu lệnh nghỉ ngơi từ huấn luyện viên tôi liền vội vàng cầm chai nước khoáng lên đưa vào miệng uống.</p>
+        <p>Uống một ngụm lớn, rồi lại uống thêm một ngụm nữa. Cứ lặp đi lặp lại liên hồi như thế mãi, tới lúc giật mình nhìn lại thì nước trong chai đã vơi đi quá nửa rồi.</p>
+        <p class="thought-break">(Sao hôm nay cổ họng lại khô rát khát nước kinh khủng thế này………)</p>
+        <p>Cảm giác trống rỗng chẳng tài nào lấp đầy nổi, cứ như đang đổ nước liên tục vào một chiếc bình thủng đáy vậy.</p>
+        <p>Bất chợt liếc nhìn sang bên cạnh chỗ mình đang ngồi bệt nghỉ ngơi, tôi chợt phát hiện có một chai nước bù khoáng đặt sẵn tự lúc nào.</p>
+        <p class="dialogue">“Temari-chan ơi, tớ mua chai trúng thưởng được tặng thêm nên biếu cậu luôn đấy nhé.”</p>
+        <p class="dialogue">“……Cảm ơn cậu.”</p>
+        <p>Trước món quà bất ngờ ấm lòng ấy tôi thầm cảm ơn từ tận đáy lòng, lẳng lặng đưa tay cầm lấy chai nước. Đang lúc xoay vặn mở nắp chai thì liếc sang bên cạnh lại bắt gặp Lilja đang nhìn tôi chằm chằm với vẻ mặt đầy hiếu kỳ:</p>
+        <p class="dialogue">“Quả nhiên, việc cấp ẩm bù nước liên tục rất quan trọng đúng không cậu?”</p>
+        <p>Một câu hỏi ngây thơ chân thành. Quả thực bởi Lilja vốn thuộc tuýp ca sĩ đi lên bằng nỗ lực khổ luyện bền bỉ nên hẳn cậu ấy thầm nghĩ “Chắc mình cũng phải uống nước nhiều ngang ngửa như Temari-chan thì hát mới tiến bộ lên được phải không nhỉ?” rồi mới buột miệng hỏi thế đây mà.</p>
+        <p class="dialogue">“Quan trọng lắm đấy, Lilja cũng phải chịu khó uống nhiều ngang tớ mới được nhé.”</p>
+        <p>Mỉm cười đáp khẽ một tiếng xong, có lẽ do mệt nhoài rã rời nên tôi tựa hẳn lưng vào vách tường phòng tập, lặng lẽ lắng nghe giọng hát của Sumika đang tới lượt luyện tập.</p>
+        <p>Trong lúc lắng nghe ấy, bàn tay tôi vô thức lại đưa lên khẽ vuốt ve dọc cần cổ mình — tựa hồ như đang sờ soạng dò tìm một đáp án chính xác nào đó ẩn giấu bên dưới lớp da thịt.</p>
+        <p>Cảm giác bất thường từ cử động ấy chính tôi lại là người nhận ra nhanh hơn bất kỳ ai, vội rụt phắt tay rời khỏi cổ nhưng cảm giác nghẹn tắc khó chịu ấy vẫn chẳng hề tan biến đi.</p>
+        <p>Sau đó buổi tập vẫn tiếp tục diễn ra suôn sẻ trôi chảy và dễ dàng chạm tới giờ tan lớp mà chẳng gặp thêm trắc trở nào. Cùng hiệu lệnh giải tán của huấn luyện viên, tôi tiễn nhóm Sumika ra về xong rồi cũng cất bước quay trở về ký túc xá; đúng lúc đi ngang hành lang, ánh mắt tôi vô tình lướt chạm vào tấm gương lớn treo trên tường.</p>
+        <p>Hướng về cái bóng của chính mình nơi bức tường có gọi thế nào cũng chẳng thèm cất lời đáp lại, tôi buông khẽ một câu thì thầm:</p>
+        <p class="dialogue">“……Chẳng qua chỉ là thấm mệt một chút thôi mà, đúng không nào?”</p>
+        <p>……Dẫu có tự thuyết phục bản thân tới nhường ấy đi chăng nữa, tấm gương kia vẫn im lìm chẳng đáp nửa lời, chỉ lẳng lặng phản chiếu lại nguyên xi gương mặt với vài lọn tóc hơi rối bời của tôi.</p>
+        <p class="dialogue">“……Mà thôi kệ đi, bởi vì tôi vẫn còn phải…… tiến xa vươn cao hơn nữa cơ mà.”</p>
+        <p>Nói đoạn như vứt bỏ mọi tạp niệm, tôi giở cuốn sổ lịch trình trên một tay ra xem lại, vừa nhẩm tính tới buổi biểu diễn live sắp diễn ra ngay trong tuần này vừa rảo bước đi thẳng về ký túc xá.</p>
+
+        <div class="scene-break">✦</div>
+
+        <p class="section-label">Ngày diễn ra buổi biểu diễn</p>
+        <p>Giữa bầu không khí hối hả tất bật của phòng chờ hậu trường, tôi đeo tai nghe lên tai bật nghe danh sách các ca khúc của thần tượng Hatsuboshi, âm thầm tập trung tinh thần. Đây là phương pháp tập trung tôi đã duy trì từ rất lâu rồi — ổn cả thôi. Hôm nay tôi nhất định cũng sẽ kiến tạo nên một buổi live đỉnh cao nhất của Tsukimura Temari cho mọi người chiêm ngưỡng. Tựa như muốn gửi gắm toàn bộ lời cầu nguyện ấy vào trong tim, tôi siết chặt hai nắm tay ép sát lên trước ngực.</p>
+        <p>Giữa không gian căng thẳng ấy.</p>
+        <p>Sau khi tôi vừa hoàn tất xong khâu kiểm tra trang điểm và trang phục lần cuối cùng, một tiếng bước chân đơn độc chợt tiến lại gần.</p>
+        <p>Tiếng gót giày gõ nhịp <em>cộc, cộc</em> quen thuộc từng nghe nhiều lần. Và cả một luồng khí chất chẳng tài nào lãng quên nổi.</p>
+        <p class="dialogue">“Xin chào nhé, Tsukimura-san. ……Không, Temari.”</p>
+        <p class="dialogue">“Hội trưởng Sena……”</p>
+        <p class="dialogue">“Thôi nào…… Bây giờ chị là thần tượng Juo Sena rồi nhé.”</p>
+        <p class="dialogue">“Cứ thoải mái gọi thẳng là Sena thôi cũng được.”</p>
+        <p>Tiền bối Sena — cựu Ngôi Sao Số Một kiêm thần tượng hàng đầu ngay trước thế hệ của tôi đã cất công đích thân tới tận đây tìm gặp tôi. Rõ ràng người này hiện tại chắc hẳn cũng đang bận rộn tối mắt tối mũi chứ đâu có rảnh rỗi gì cơ mà……</p>
+        <p class="dialogue">“Phong độ hôm nay của em thế nào rồi?”</p>
+        <p class="dialogue">“Hoàn hảo trăm phần trăm rồi ạ, hôm nay em nhất định sẽ cống hiến một đêm diễn tuyệt vời nhất cho mà xem.”</p>
+        <p class="dialogue">“……Vậy sao. Chuyển chủ đề một chút nhé — ánh đèn spotlight rọi trên sân khấu chói chang lóa mắt lắm nhỉ?”</p>
+        <p class="dialogue">“……? Dạ không, em quen thuộc với ánh đèn đó lâu rồi ạ.”</p>
+        <p>Trong đầu tôi thoáng gợn lên một tia bối rối mù mờ.</p>
+        <p>Chẳng tài nào nắm bắt được ẩn ý thật sự đằng sau câu nói của tiền bối Sena, tôi cứ thế đáp lại ngay lập tức một cách trôi chảy như chuyện hiển nhiên.</p>
+        <p class="dialogue">“……Temari này, ‘đã quen rồi’ và ‘chẳng sao cả’ thực chất có hơi khác biệt nhau một chút đấy.”</p>
+        <p class="dialogue">“Đáp án cho câu hỏi đó, em hãy tự bản thân mình đi tìm lấy đi nhé.”</p>
+        <p class="dialogue">“……Em hiểu rồi ạ.”</p>
+        <p class="dialogue">“Tiền bối Sena, cảm ơn chị đã bỏ thời gian bận rộn tới thăm em ạ.”</p>
+        <p>Khéo léo né tránh để không bị cuốn trôi vào dòng người nhân viên tất bật đi qua đi lại, tiền bối Sena khẽ nở một nụ cười nhẹ, vẫy vẫy tay chào tôi rồi xoay gót rời đi.</p>
+        <p>Ý nghĩa ẩn chứa trong câu nói mà người ấy vừa để lại rốt cuộc muốn ám chỉ điều gì đây nhỉ?</p>
+        <p>Đứng chờ sẵn ngay bên cánh gà sân khấu, lúc này đồng hồ đếm ngược tới giờ khai màn chỉ còn chưa đầy 5 phút nữa thôi. Tiếng xì xào râm ran của khán giả hòa lẫn nhạc nền chờ đợi từ phía hội trường vọng lại rõ mồn một, lại càng làm nổi bật lên cảm giác cô độc của riêng mình tôi khi xung quanh chẳng có lấy một bóng người kề cận.</p>
+        <p>Hít thở thật sâu — hít vào, rồi thở ra.</p>
+        <p>Lại thêm một lần nữa, hít vào, rồi thở ra.</p>
+        <p>Hít vào, và thở ra.</p>
+        <p>Dù vẫn cảm nhận rõ miệng hơi khô đắng cùng cảm giác là lạ nơi cổ họng, tôi vẫn dốc sức kéo lại sự điềm tĩnh vững vàng. Chắc chỉ tại tiết trời giao mùa hanh khô chút xíu thôi.</p>
+        <p>Tôi cứ thế gượng ép tự nhủ thuyết phục chính bản thân mình như thế.</p>
+        <p>Giữ nguyên trái tim đang đập loạn nhịp thình thịch trong lồng ngực, tôi bước từng bước một leo lên dãy bậc thang dẫn thẳng ra sân khấu chính. Dãy cầu thang ngày trước vốn bước lên nhẹ tênh thoăn thoắt nhường nào, vậy mà hôm nay từng bậc chân nhấc lên lại thấy nặng trĩu lạ thường.</p>
+        <p>Bức màn nhung kéo mở ra — đêm diễn của Ngôi Sao Số Một chính thức bắt đầu.</p>
+
+        <div class="scene-break">＊</div>
+
+        <p>Buổi live lần này sử dụng sân khấu chính tại Đại giảng đường Học viện Hatsuboshi, quả đúng như dự đoán khi toàn bộ hàng ghế khán giả đều chật kín không còn lấy một chỗ trống. Đứng giữa sân khấu tối đen như mực, tôi nhẹ nhàng đặt tay lên giá đỡ micro, thu gọn toàn bộ tinh thần về một mối. Tsukimura Temari tuyệt đối không còn được phép mắc bất kỳ sai lầm nào nữa.</p>
+        <p>Khán đài vốn vừa mới náo nhiệt tiếng reo hò giờ đây đồng loạt chìm vào im lặng phăng phắc — tất thảy mọi người đều đang nín thở chờ đợi duy nhất khoảnh khắc tôi cất giọng hát lên.</p>
+        <p>Tôi hít vào một hơi nhẹ, phát ra tiếng lấy hơi thật khẽ; ngay lập tức luồng ánh sáng đèn spotlight chói lòa rọi thẳng xuống bao bọc lấy duy nhất một mình tôi.</p>
+        <p class="lyrics">“───Tới mức quên cả hít thở / Dây thường xuân quấn chặt lấy trái tim (*Ivy*)”</p>
+        <p>Thanh âm tĩnh lặng cất lên hòa quyện cùng đoạn nhạc dạo trầm lắng tựa hồ vén màn mở ra cả sân khấu đêm nay — ca khúc chủ đạo mang dấu ấn của riêng tôi, <em>『Ivy』</em>.</p>
+        <p class="lyrics">“───Quá khứ đan xen rối bòng chẳng sao gỡ nổi.”</p>
+        <p>Song hành cùng giọng hát của tôi, tiết tấu bản nhạc lập tức tăng tốc cuồn cuộn; tôi bùng nổ trọn vẹn nội lực giọng hát để tiếp tục cất tiếng ca ngay tại nơi đây, chứng minh cho cả thế giới biết rằng Tsukimura Temari vẫn hoàn toàn có thể vươn tới những đỉnh cao chói lọi hơn nữa. Từng giọt mồ hôi lấm tấm rịn trên vầng trán, giữa ánh đèn sân khấu nhấp nháy chớp giật dồn dập tôi cứ thế chạy băng băng qua giai điệu mà hát, hát mãi. Tiếp tục gào hát không ngừng nghỉ.</p>
+        <p class="lyrics">『Đừng bỏ mặc tôi một mình』</p>
+        <p>Cổ họng chợt có cảm giác như vừa bị bóp nghẹt khép chặt lại.</p>
+        <p>Thế nhưng, bản thân tôi lúc này—————————</p>
+        <p class="lyrics">“Ngôi sao ấy từ rất lâu về trước”</p>
+        <p>Bởi vì buộc phải bay cao hơn nữa nên chẳng thể dừng bước.</p>
+        <p class="lyrics">“Trên tàn tích đã tắt lịm vỡ tan kia”</p>
+        <p>Nhưng mà, con người đang hát kia có thật sự là tôi 《Tsukimura Temari》 hay chăng?</p>
+        <p class="lyrics">“Tôi sẽ vẽ nên điều gì”</p>
+        <p>Đừng chần chừ nữa, hãy ném chính bản thân mình làm củi lửa chất vào ngọn lửa ca từ này đi.</p>
+        <p class="lyrics">“Và muốn lưu lại điều gì cho tương lai——?”</p>
+        <p>Hãy gào vang lên bằng ngọn lửa giọng hát thiêu rụi cháy hết hoàn toàn chính bản thân mình đi nào!!</p>
+        <p class="lyrics">“Hãy quên cả—— hơi thở này đi!”</p>
+        <p>Tựa như hất tung văng cả thế giới ra ngoài, bản nhạc và tôi đồng loạt chuyển tông nâng cao vút lên tận trời xanh. Giật đứt phăng tận gốc rễ những sợi xiềng xích đang quấn chặt trói buộc lấy thân mình, tôi tự biến chính bản thân thành ánh sao thắp sáng rực rỡ cả bầu trời đêm mang tên hội trường này. Phải phô diễn cho toàn bộ người hâm mộ, đội ngũ nhân viên lẫn toàn thể các thần tượng khác chứng kiến tận mắt rằng chính tôi mới là Ngôi Sao Số Một đích thực.</p>
+        <p class="lyrics">“Ánh trăng bàng bạc chập chờn bất định, nỗi sầu muộn nơi vầng trăng tan chảy xuống phố phường / Tựa như đang tháo gỡ điều gì đó mà tôi cứ thế cất tiếng ca————…”</p>
+        <p>Chính giữa tâm điểm sân khấu, luồng spotlight chói lòa rọi thẳng xuống tựa hồ đổ dồn duy nhất lên thân hình tôi. Hội trường vốn dĩ vừa rồi còn ngập tràn tiếng cổ vũ hò reo đồng loạt tắt lịm chìm vào cõi tĩnh mịch ngay tích tắc giọng hát tôi dứt xuống, rồi ngay giây tiếp theo──</p>
+        <p>Một tràng reo hò vang dội tựa tiếng bom nổ tung bùng lên dữ dội; cơn mưa vỗ tay sấm rền vang vọng chúc phúc tán tụng tên tôi. Rõ ràng phần trình diễn của tôi đã chính thức khép lại rồi, ấy vậy mà không khí vẫn cuồng nhiệt tới mức ngỡ như dẫu tôi có tiếp tục đứng hát thêm nữa mọi người cũng vẫn say sưa lắng nghe không dứt.</p>
+        <p>Nhờ cơ chế kỹ thuật sân khấu tự động đóng khép hoàn toàn bức màn hạ màn, màn trình diễn kết thúc hoàn mỹ tới độ chắc chắn người hâm mộ đều phải thốt lên hôm nay là đêm diễn đỉnh cao nhất từ trước tới nay. Có khi trên mạng xã hội lúc này đang ngập tràn mấy dòng bình luận kiểu 『Huyền thoại nhất lịch sử』 rồi cũng nên — bản thân tôi cũng cảm thấy dư âm thành công trọn vẹn rực rỡ nơi đầu ngón tay.</p>
+        <p>Bước lui trở lại phía sau cánh gà, vòng sang khu vực hậu trường tôi liên tiếp nhận được vô vàn lời chúc mừng từ phía nhân viên đoàn đội cùng kỹ thuật viên âm thanh.</p>
+        <p>Toàn bộ đều là những lời ca tụng tán dương có cánh, cùng những ánh nhìn và tràng pháo tay mặc định rằng tôi tuyệt đối chẳng bao giờ biết tới hai chữ thất bại.</p>
+        <p class="dialogue">“Xin chân thành cảm ơn mọi người rất nhiều ạ.”</p>
+        <p>Tôi cũng lễ phép đáp lễ cảm ơn tất thảy mọi người, rồi lẳng lặng quay bước đi thẳng về phòng chờ với những bước chân bỗng nhiên nặng trĩu hơn hẳn mọi khi.</p>
+        <p>Bình thường lẽ ra bước chân hoàn toàn chẳng hề nặng nề tới mức này đâu cơ mà, ấy vậy mà lúc này cảm giác hệt như có hàng tầng xiềng xích đang quấn chặt vào cổ chân chẳng sao gỡ ra nổi vậy.</p>
+        <p>Về tới bên trong phòng chờ rồi vẫn còn nhận thêm lời khen ngợi động viên từ mấy nhân viên còn nán lại; tôi vừa gượng cười đáp lời cảm ơn vừa dốc ngược chai nước lọc lên uống cạn sạch chẳng khác nào đổ nước dập lửa nơi cổ họng đang khát cháy. Đợi tới khi toàn bộ nhân viên đều đã rời khỏi phòng hết sạch, trong lúc tôi vừa thay xong trang phục đời thường chuẩn bị thu dọn hành lý mang theo thì──</p>
+        <p class="dialogue">“——————Á.”</p>
+        <p><em>Keng</em> một tiếng thanh thúy vang lên khi sợi dây chuyền từ trong túi xách bỗng trượt rơi xuống sàn. Sợi dây chuyền ấy là món quà quý giá do chính Hiro tặng cho tôi — làm rơi thứ quan trọng tới nhường ấy xuống đất sao được; vừa nghĩ thế tôi vừa vội vàng cúi khom lưng xuống nhặt chặt lấy sợi dây chuyền vào lòng bàn tay.</p>
+        <p class="dialogue">“……Hiro.”</p>
+        <p>Vừa thốt gọn lên cái tên ấy xong, cả cơ thể tôi bỗng dưng chao đảo lắc lư dữ dội.</p>
+        <p class="dialogue">“───C-cái…… gì thế này───?”</p>
+        <p>Tầm nhìn trước mắt bỗng chốc méo mó vặn vẹo — một cơn choáng váng quay cuồng sâu hút chẳng thấy điểm dừng. Mất sạch thăng bằng khiến đồ đạc trên tay rơi loảng xoảng xuống sàn, tôi vội giơ tay chống đỡ bám vào vách tường thì ánh mắt chợt lọt thẳng vào tấm gương soi. Trước giờ tôi chưa từng để ý, hay đúng hơn là cố tình ngoảnh mặt né tránh nhìn thẳng.</p>
+        <p>Bóng dáng Tsukimura Temari phản chiếu trong tấm gương kia, trông chẳng khác gì con người──</p>
+        <p>U ám, tiều tụy và ngập tràn gương mặt hoảng loạn bất an hơn bất kỳ ai trên cõi đời này.</p>
+        <p>Và ngay khoảnh khắc đôi mắt tôi chạm thẳng vào hình bóng chính bản thân mình ấy, toàn bộ tầm nhìn trước mắt lập tức bị bóng tối đặc quánh nuốt chửng hoàn toàn.</p>
+
+        <div class="scene-break">＊</div>
+
+        <p>Một tia sáng chói chang chiếu rọi vào mi mắt. Hình ảnh đầu tiên hiện lên trong tầm nhìn là trần nhà trắng toát xa lạ, một khung cảnh chưa từng trông thấy bao giờ. Đây là đâu thế này?</p>
+        <p>Gượng chống người ngồi dậy, cầm chiếc gương soi cầm tay đặt ngay gần đó lên ngắm nhìn lại mặt mình — ngoại hình vẫn chẳng hề sứt mẻ đổi khác chút nào, xem ra chưa tới mức lăn ra chết thật đâu. Thử tự véo mạnh vào má mình một cái để kiểm tra lại ý thức xem sao nhưng thế giới xung quanh vẫn giữ nguyên vẹn, xem chừng đây đích xác là hiện thực sờ sờ rồi.</p>
+        <p>Ánh nắng lọt qua khung cửa sổ hắt lên ánh sáng phản chiếu từ hàng dãy cao ốc giữa thành phố; đúng lúc tôi thầm nghĩ ngó ra ngoài cửa sổ cũng chẳng nhìn thấy cảnh sắc gì đặc biệt lắm thì cánh cửa phòng bệnh bất chợt được đẩy mở ra một cách chậm rãi và cẩn thận.</p>
+        <p class="dialogue">“Saki…… với cả, tiền bối Sena nữa.”</p>
+        <p>Đứng ngay nơi ánh mắt tôi vừa dời tới là hai gương mặt quen thuộc tới chẳng thể quen hơn nữa, thế nhưng biểu cảm trên gương mặt hai người họ lúc này lại cách xa một trời một vực so với dáng vẻ thường ngày tôi từng biết.</p>
+        <p>Trong khi tiền bối Sena hơi cúi nhẹ đầu tránh ánh nhìn đi chỗ khác thì Saki lại mở to mắt trừng trừng nhìn thẳng trân trối vào tôi chẳng nói một lời nào.</p>
+        <p>Bất giác, khóe môi tôi dường như khẽ nhếch cong một đường gượng gạo méo xệch.</p>
+        <p class="dialogue">“………Temari.”</p>
+        <p>Saki từng bước tiến lại gần bên giường bệnh. Nhịp bước tuy chậm rãi thôi, nhưng mỗi bước dồn xuống lại nặng nề uy áp đến ngạt thở.</p>
+        <p>Xem chừng chẳng phải đến để thăm nom lo lắng chuyện tôi bị ngất xỉu đâu.</p>
+        <p>Đưa hai tay túm chặt lấy hai bên bờ vai tôi đang ngồi trên giường, cậu ta kéo ép tôi buộc phải đối diện trực tiếp với ánh mắt mình.</p>
+        <p class="dialogue">“……Nhân cơ hội này tôi nói thẳng toẹt hết một lượt luôn đấy nhé.”</p>
+        <p class="dialogue">“Những buổi diễn live của cậu kể từ sau khi giành ngôi vị Ngôi Sao Số Một tới nay, rốt cuộc là có ý quái gì hả?”</p>
+        <p>Chuyện quái gì là sao chứ, tôi hoàn toàn chẳng hiểu nổi cậu ta đang ám chỉ chuyện gì.</p>
+        <p class="dialogue">“……Tiếng reo hò cổ vũ của người hâm mộ từ dưới khán đài rõ ràng vang dội đàng hoàng thế cơ mà.”</p>
+        <p class="dialogue">“……Phải rồi, đánh giá chất lượng các buổi live ấy quả thực đỉnh cao nhất từ trước tới nay. Ngay cả với tư cách một người vẫn luôn dõi theo từng buổi diễn của cậu như tôi đây cũng buộc phải thừa nhận điều đó. Thế nhưng mà.”</p>
+        <p class="dialogue">“Thành công rực rỡ thì đã làm sao chứ?”</p>
+        <p>Cùng nhịp tích tắc của kim đồng hồ treo tường, hơi thở trong cổ họng tôi bỗng nghẹn ứ lại.</p>
+        <p class="dialogue">“Ý cậu nói thế là sao──”</p>
+        <p class="dialogue">“Trời đất ơi bực mình quá đi mất!! Phiền phức chết đi được ấy!! Temari này!! Tôi chỉ nói đúng một lần duy nhất này thôi đấy nhớ!!”</p>
+        <p>Cùng với tiếng gào thét tuy chưa tới mức gầm rú thịnh nộ nhưng đủ xé tan bầu không khí, toàn thân tôi bị lay lắc mạnh một cú khiến cả chiếc giường bệnh rung lên kẽo kẹt.</p>
+        <p class="dialogue">“Temari!! Cậu! Hát hò trên sân khấu mà chẳng thấy vui vẻ chút nào hay sao hả?!”</p>
+        <p class="dialogue">“Hả──”</p>
+        <p class="dialogue">“Đúng là chẳng vấp một lỗi nào, phân phối thể lực cũng hoàn hảo chẳng chê vào đâu được cả đấy! Khá khẩm hơn cái hồi năm nhất cậu cắm đầu chạy thục mạng một thân một mình như con ngốc nhiều lắm! Thế nhưng mà! Temari!! Cái buổi live của thần tượng mang tên Tsukimura Temari mà tôi từng biết ấy────!!”</p>
+        <p class="dialogue">“Em ấy đã biết cười rạng rỡ thật tâm cơ mà!!”</p>
+        <p class="dialogue">“Á.”</p>
+        <p>Những câu từ sắc bén tựa lưỡi dao đâm thẳng ngập sâu vào lồng ngực tôi. Không cười được ư? Chính bản thân tôi sao?</p>
+        <p>Làm gì có chuyện vô lý thế được — rõ ràng suốt cả buổi diễn tôi vẫn giao lưu nở nụ cười phục vụ khán giả và cất tiếng hát theo cách của riêng mình cơ mà, ấy vậy mà từng giọt mồ hôi lạnh bỗng nhiên túa ra chảy ròng ròng.</p>
+        <p class="dialogue">“Saki à, bình tĩnh lại một chút──”</p>
+        <p class="dialogue">“Ồn ào quá đi mất!! Bà chị cựu Ngôi Sao Số Một kia! Mà chị cũng mở miệng nói thẳng vào mặt cậu ta mấy câu cho tôi xem nào!! Cái đồ khán giả bàng quan đứng ngoài cuộc kia!!”</p>
+        <p class="dialogue">“Ủ-ủa, cả tôi nữa cơ à?!”</p>
+        <p>Căn phòng bệnh tĩnh mịch phút chốc lại biến thành chiến trường cãi vã ồn ào náo nhiệt y như thuở xưa.</p>
+        <p>Dẫu vậy, ngọn lửa rực cháy trong đôi mắt Saki tuyệt nhiên chẳng hề dịu tắt đi lấy nửa phân.</p>
+        <p class="dialogue">“Tsukimura Temari……! Cái kẻ đã thắng bọn tôi để đoạt lấy vị trí Ngôi Sao Số Một kia mà lại dám trưng ra cái bộ mặt thảm hại thế kia à!!”</p>
+        <p class="dialogue">“Chướng mắt thảm hại không chịu nổi! Nếu cậu vẫn định giữ nguyên cái thói bộ dạng bết bát ấy thì vị trí Ngôi Sao Số Một đó tôi sẽ đích thân giật lấy luôn đấy! Chuẩn bị sẵn tinh thần mà đón nhận đi!!”</p>
+        <p>Trút xả sạch sành sanh hết thảy mọi điều muốn nói xong xuôi, Saki quay ngoắt người sải bước rời khỏi phòng bệnh chẳng khác nào cơn gió lốc biến mất hút. Trong căn phòng bệnh còn lại duy nhất hai người tôi và tiền bối Sena, cả hai cùng dõi mắt nhìn theo cánh cửa vừa khép chặt lại.</p>
+        <p>Rồi ngay sau đó hai ánh mắt khẽ chạm vào nhau.</p>
+        <p class="dialogue">“……Temari này, để chị nói thêm một lời duy nhất nữa thôi nhé.”</p>
+        <p class="dialogue">“……Vâng ạ.”</p>
+        <p>Giữa phòng bệnh vắng lặng chỉ còn văng vẳng tiếng máy điều hòa chạy đều đều, tôi nín lặng chờ đợi câu nói từ chị ấy.</p>
+        <p class="dialogue">“……Ánh đèn spotlight kia, quả thực chói lóa lắm đúng không em.”</p>
+        <p class="dialogue">“……….”</p>
+        <p>Tôi chẳng thốt nổi lấy một lời đáp trả. Bởi lẽ đầu óc tôi lúc này đã hoàn toàn hiểu ra rằng thứ “spotlight” mà tiền bối Sena nhắc tới kia tuyệt nhiên chẳng chỉ đơn thuần là ánh đèn chiếu rọi trên sân khấu biểu diễn, mà chắc chắn còn gắn liền với biết bao thứ ánh mắt áp lực khác nữa.</p>
+        <p class="dialogue">“……Về phần lịch trình công việc của em, chị đã nhờ phía Hội đồng 100 Pro đứng ra điều chỉnh sắp xếp lại hết rồi đấy, coi như là kỳ nghỉ phép sớm một chút nhé.”</p>
+        <p class="dialogue">“……Temari à, chắc chắn Saki là vì nhìn thấy bóng dáng bản thân em ấy ngày trước phản chiếu trùng khớp lên chính bản thân em hiện tại nên mới buông ra những lời gay gắt thế đấy.”</p>
+        <p>Xoay gót bước đi, tiếng gót giày nhè nhẹ vang lên từng nhịp rồi nhỏ dần khuất xa hẳn. Còn lại trơ trọi một mình giữa căn phòng bệnh ngập tràn ánh nắng ban trưa, tôi chẳng thể làm gì khác ngoài lặng lẽ cúi gằm đầu xuống thật thấp.</p>
+
+        <div class="scene-break">＊</div>
+
+        <p>Mặt trời dần khuất bóng lặn xuống, nhường lại bầu trời cho khoảnh khắc vầng trăng lên.</p>
+        <p>Chính vào thời khắc tôi đang ngồi một mình giữa căn phòng bệnh chạng vạng tối mờ, lặng lẽ phóng tầm mắt nhìn xuống phố phường bên dưới qua khung cửa sổ.</p>
+        <p>Cô độc trơ trọi một mình trong căn phòng yên tĩnh không một bóng người — đáng lẽ ra tôi đã phải quá đỗi quen thuộc với cảnh ngộ này từ lâu rồi cơ mà, thế nhưng chẳng hiểu sao lúc này lồng ngực lại thắt chặt lại đau nhói đến nghẹt thở.</p>
+        <p class="dialogue">“……Hát thử xem nào.”</p>
+        <p>Tôi khẽ lẩm bẩm thành tiếng thật nhỏ — bởi lẽ tôi cảm thấy bản thân mình buộc phải cất tiếng hát ngay lúc này.</p>
+        <p>Lý do đằng sau giản đơn hơn bất kỳ ai hết: xưa nay sau mỗi đêm diễn live tôi vốn luôn tập khởi động thanh quản để kiểm tra lại trạng thái cổ họng, vả lại vì còn ngày mai phía trước nên tôi không thể không phát ra âm thanh được.</p>
+        <p>Thế nên, cứ thả lỏng đầu óc chẳng cần suy tư gì mà hát lên y hệt như hồi năm nhất thôi.</p>
+        <p class="dialogue">“La───”</p>
+        <p>Âm thanh vừa chạm môi bỗng dưng đứt phụt ngang chừng.</p>
+        <p>Chỉ còn tiếng hơi thở khàn đục vỡ vụn tan biến vào khoảng không tĩnh lặng.</p>
+        <p class="dialogue">“…………Hả.”</p>
+        <p>Tôi vội vã thử vận hơi phát âm cất tiếng lại thêm một lần nữa.</p>
+        <p>Cổ họng chẳng hề đau rát chút nào, cũng không hề khó thở ngạt khí hay có bất kỳ biểu hiện bệnh tật gì hết — ấy thế nhưng duy nhất giọng hát lại tuyệt nhiên không chịu thoát ra khỏi miệng.</p>
+        <p class="dialogue">“Tại sao chứ.”</p>
+        <p>Đưa bàn tay áp lên chạm vào cần cổ họng: giọng nói chuyện bình thường vẫn phát ra rành rọt ngon lành. Vậy tại sao cơ chứ.</p>
+        <p class="dialogue">“……Thêm, một lần nữa xem.”</p>
+        <p>Tôi hít vào một hơi đầy lồng ngực, cố gắng dồn sức đẩy ra thành giai điệu ca hát thêm lần nữa.</p>
+        <p>Thế nhưng──</p>
+        <p class="dialogue">“───.”</p>
+        <p>Tuyệt đối không một âm thanh nào vang lên.</p>
+        <p class="dialogue">“Tại sao, lại thế này chứ.”</p>
+        <p>Chỉ có tiếng luồng khí thở vô hồn chẳng thành nổi âm sắc ngân nga lặng lẽ tan biến vào giữa màn đêm tĩnh mịch; dẫu có thử lặp đi lặp lại bao nhiêu bận đi chăng nữa kết quả vẫn y hệt chẳng mảy may suy suyển.</p>
+        <p>Hít vào, rồi lại thở ra hết lần này tới lần khác. Những bài luyện thanh cơ bản nhập tâm suốt từ năm nhất, lặp đi lặp lại trước mọi buổi tập, trong mọi giờ rèn luyện, trước khi lên sân khấu lẫn ngay sau lúc hạ màn.</p>
+        <p>Đã tập đi tập lại hàng chục hàng trăm hàng nghìn vạn lần rồi cơ mà.</p>
+        <p>Ấy vậy mà tại sao.</p>
+        <p class="dialogue">“────”</p>
+        <p>Duy nhất giọng ca hát vẫn cứ nhất quyết chẳng chịu cất lên.</p>
+        <p>Cứ hễ cố gắng rặn tiếng hát ra là sâu tận bên trong cuống họng lại bị một thứ vô hình siết nghẹt mắc kẹt chặn đứng lại đầy tàn nhẫn phũ phàng.</p>
+        <p class="dialogue">“……Nói dối.”</p>
+        <p>Tôi thốt khẽ thành lời — thốt lên chỉ vì bản thân tuyệt đối không sao chấp nhận nổi sự thật đó.</p>
+        <p>Chẳng qua tại hôm nay vừa diễn xong liền ngất lịm đi, tại cơ thể mệt mỏi quá độ nên mới thế thôi. Chỉ cần nghỉ ngơi dưỡng sức qua đêm nay, tới sáng ngày mai chắc chắn mọi thứ sẽ trở lại nguyên vẹn như cũ ngay thôi mà.</p>
+        <p>Cứ tin vào điều đó là được — nghĩ như vậy thôi vốn dĩ đơn giản biết bao nhiêu. Thế nhưng khi dốc hết hơi thở run rẩy thốt ra thử lại lần nữa, kết quả thu về vẫn chỉ là khoảng không câm lặng tuyệt đối. Một cảm giác ghê tởm lạnh ngắt bỗng trùm kín lấy toàn bộ thân thể, sâu tận hai lá phổi buốt giá đóng băng dần từng hồi.</p>
+        <p class="dialogue">“『Không hát được nữa rồi』”</p>
+        <p>Câu chữ kinh hoàng ấy tự nhiên hiện rõ mồn một trong tâm trí rồi trượt thẳng rơi khỏi bờ môi khô khốc. Bản thân tôi lúc này đây đã vĩnh viễn đánh mất khả năng ca hát rồi. Duy chỉ có những ánh đèn đô thị lấp lánh bên ngoài khung cửa sổ là vẫn cứ trơ gan tỏa sáng chẳng mảy may biến đổi.</p>
+        <p>Ngay cả sân khấu rực rỡ ngập tràn người hâm mộ của Tsukimura Temari vừa mới khép màn hôm nay thôi, giờ đây trong ký ức tôi lại trỗi dậy nỗi khao khát cháy bỏng khôn nguôi.</p>
+        <p>Từ tiếng reo hò cuồng nhiệt, tràng pháo tay vang dội, ánh đèn spotlight rực rỡ, cho tới chính giọng hát kiêu hãnh thuở nào của tôi nữa.</p>
+        <p>Tất thảy mọi điều ấy lúc này đây bỗng hóa thành những câu chuyện xa xôi tít tắp cứ như thể bản thân đã lãng quên mất tự bao giờ.</p>
+        <p>Toàn thân cạn kiệt sức lực đổ sụp bệt xuống sàn phòng lạnh lẽo, tôi──</p>
+        <p>Cứ thế ngồi trơ trọi một mình nơi góc tối, hai tay ôm ghì chặt lấy cổ họng câm nín chẳng phát nổi thanh âm, ngây dại nhìn chằm chằm vào gương mặt chính bản thân mình đang phản chiếu trên ô kính cửa sổ tối đen. Trên môi hãy còn gượng nở nụ cười méo mó như mặt nạ dán chặt; và như để soi rọi riêng một mình tôi trong bộ dạng thảm hại ấy, vầng ánh trăng lạnh lẽo lơ lửng giữa bầu trời đêm kia rọi thẳng xuống hệt như một luồng spotlight đơn độc.</p>
+      </section>
+
+      <section class="chapter" id="phan-2">
+        <h2 class="chapter-heading">Phần II — Đứng Bên Cạnh Ánh Sao</h2>
+
+        <p class="opening">Mở mắt ra, đập vào tầm nhìn là một bầu trời xa lạ hoàn toàn.</p>
+        <p>Nền trời xanh thẳm quang đãng hòa cùng thứ ánh nắng gay gắt như nện thẳng xuống da thịt. Giữa khu rừng bê tông cốt thép chọc trời ấy, cuối cùng tôi cũng nhận ra hiện thực trước mắt.</p>
+        <p>Nơi đây chẳng phải Nhật Bản.</p>
+        <p>Để tiếp thu nổi sự thật rằng bản thân mình bỗng dưng lại lạc sang tận nước ngoài thế này cũng làm tôi mất một khoảng thời gian nho nhỏ mới định thần lại nổi. Chẳng biết có phải trò trêu chọc nghịch ngợm của Thượng đế hay không nữa.</p>
+        <p>Giữa âm thanh ngôn ngữ quen thuộc vang lên râm ran khắp phố xá xung quanh mình, tôi một lần nữa suy ngẫm lại xem rốt cuộc tại sao bản thân mình lại đang đứng tại chốn này.</p>
+        <p>Bên cạnh chẳng có lấy một bóng người quen nào; cũng chẳng phải chuyến đi du lịch nên trên tay hoàn toàn chẳng có hành lý gì hết. Nhẩm tính ngược lại từ con số ngày tháng hiển thị trên bảng điện tử ngoài phố, thì ngày hôm nay tại Nhật Bản chính xác là ngày kế tiếp ngay sau hôm tôi chia tay từ biệt Temari.</p>
+        <p>Đứng tắm dưới thứ ánh nắng rực rỡ tựa hồ làm phai nhòa mọi sắc màu kia, tôi quay cuồng xoay guồng suy nghĩ trong đầu. Sau ngày hôm ấy, đáng lẽ ra tôi đã quay thẳng về ký túc xá như thường lệ, ngủ một giấc thẳng cẳng tới tận hôm sau, thức dậy bình thường như mọi khi rồi đi dạo lòng vòng suy tư xem nên tận hưởng ngày nghỉ thế nào mới phải chứ. Ấy thế mà tại sao lại bỗng dưng xuất hiện tại nơi chốn này, lý trí tôi chẳng sao đuổi kịp lời giải đáp nổi.</p>
+        <p>Ngước mắt nhìn lại bảng điện tử thêm lần nữa, cái thành phố nơi tôi đang đứng lúc này thực chất lại là một chốn cũ kỹ quen thuộc đến xót xa.</p>
+        <p class="dialogue">“……Chuyện thế này, chắc cũng gọi là hồi hương thăm chốn cũ được nhỉ?”</p>
+        <p>Trước khi nhập học vào Học viện Hatsuboshi, tôi từng là sinh viên đại học.</p>
+        <p>Và ngay chính mảnh đất này đây chính là nơi tọa lạc ngôi trường đại học năm xưa tôi từng theo học. Nhưng mà, cớ sao tự dưng lại quay về đây?</p>
+        <p class="dialogue">“Á.”</p>
+        <p>Đáp án đơn giản hơn bao giờ hết. Chẳng qua bởi vì chính bản thân tôi đã vô tình nghĩ tới điều đó mà thôi.</p>
+        <p>Vào kỳ H.I.F mùa đông nơi Temari giành ngôi vô địch ấy, tuy bản thân tôi không hề tham chiến mà chỉ đứng làm khán giả ngoài cuộc, thế nhưng nhờ có chiến thắng rực rỡ của Temari mà tôi đã được chiêm ngưỡng tận mắt khung cảnh kỳ diệu đó. ……Chính vào ngày từ biệt Temari hôm nọ, chẳng hiểu sao tôi bỗng nhiên sực nhớ lại một câu hỏi bâng quơ:</p>
+        <p class="stark">『Không biết cô bạn cũ ngày xưa lúc này giờ ra sao rồi nhỉ』── đại loại thế.</p>
+        <p>Chẳng rõ mong muốn ấy là được thần linh chiều lòng đáp ứng, hay là bị ép phải thực hiện cho bằng được nữa — tôi cứ thế thong thả rảo bước dọc theo những con phố quen thuộc năm xưa.</p>
+        <p>Đang lúc bước giữa ánh nắng gay gắt thiêu đốt da thịt, từng bước một tiến gần sát lại cổng trường đại học thì bỗng──</p>
+        <p class="dialogue">“Hiro?”</p>
+        <p>Bằng thứ ngôn ngữ thân quen từng gắn bó bao năm, một giọng nói gọi thẳng tên tôi vang lên từ phía sau.</p>
+        <p class="dialogue">“Á.”</p>
+        <p>Ngoái đầu nhìn về phía cuối tầm mắt, hiện ra trước mắt tôi là mái tóc vàng óng khẽ lay động trong gió.</p>
+        <p>Đôi đồng tử màu xanh biếc đang rung lên dữ dội cứ như vừa chứng kiến một điều không tưởng trên đời.</p>
+        <p>Người đã cho tôi mượn chiếc máy tính bảng ngày hôm ấy, tạo nên bước ngoặt định mệnh giúp tôi lần đầu tiên được gặp gỡ nữ thần tượng <em>『owl』</em>.</p>
+        <p>Và ngay lúc này đây, tôi cùng cô bạn năm xưa ấy lại có một cuộc tái ngộ đầy định mệnh.</p>
+        <p class="dialogue">“Nếu chỉ dùng một câu ‘Lâu quá không gặp’ rẻ tiền thế thôi thì chẳng tài nào gói trọn nổi cảm xúc lúc này nhỉ.”</p>
+        <p class="dialogue">“Hì hì, chuyện đó thì biết thế nào được đây.”</p>
+        <p class="dialogue">“……Cùng đi bộ tới cổng trường đại học một đoạn không?”</p>
+        <p class="dialogue">“Được thôi, nhé.”</p>
+        <p>Cô ấy sánh vai đi ngay bên cạnh tôi, đồng hành cùng tôi nốt quãng đường dẫn tới khuôn viên đại học. Dẫu chẳng phải mối quan hệ sâu sắc tới mức có thể gọi là bạn thân chí cốt, nhưng chỉ riêng việc có một người quen biết bước đi kề bên thế này cũng đủ khiến lồng ngực tôi dịu nhẹ an tâm đi đôi chút.</p>
+        <p class="dialogue">“Hiro này, kể từ khi cậu trở thành thần tượng tới giờ, trông cậu thay đổi hẳn đi thật đấy nhé.”</p>
+        <p class="dialogue">“Vậy à?”</p>
+        <p class="dialogue">“Ừm, kể từ cái ngày hôm đó…… sau khi xem xong buổi live của cô nàng Cú Đêm <em>(owl)</em> yêu quý nhà tớ ấy, ánh mắt của cậu đã trở nên rực rỡ muôn màu muôn sắc hơn hẳn trước kia nhiều lắm.”</p>
+        <p>Nghe cô bạn nhận xét thẳng thắn như vậy, quả thực bản thân tôi cũng tự cảm nhận được phần nào.</p>
+        <p>Suốt quãng thời gian ngồi trên giảng đường đại học ngày ấy vốn chẳng hề đọng lại kỷ niệm vui vẻ nào cả; thậm chí tôi luôn đinh ninh mọi người xung quanh đều căm ghét ganh tị với tài năng của mình — thế nhưng buổi diễn live của tiền bối owl mà tôi được chứng kiến ngày hôm ấy……</p>
+        <p>Chính khoảnh khắc đó đã ban tặng những mảng màu rực rỡ đầu tiên cho thế giới u tối của riêng tôi.</p>
+        <p class="dialogue">“Có lẽ thế thật đấy.”</p>
+        <p class="dialogue">“Đúng quá đi chứ còn gì nữa…… Đã có lúc tớ lỡ quên bẵng mất sự hiện diện của cậu như thế, kể ra tớ thật chẳng xứng làm người hâm mộ chút nào nhỉ.”</p>
+        <p class="dialogue">“Không đâu, miễn sao bây giờ cậu nhớ lại và vẫn ghi nhớ về tớ là đủ rồi…… ơ khoan, người hâm mộ của tớ cơ á?”</p>
+        <p>Trước câu nói bất ngờ không lường trước ấy, tôi bất giác khựng lại vặn hỏi.</p>
+        <p class="dialogue">“Ừm, ngay từ hồi cậu vẫn còn học ở trường đại học này, thực chất tớ đã là một người hâm mộ thần tượng cuồng nhiệt rồi đấy. Chắc là trước giờ tớ chưa từng nói với cậu chuyện này bao giờ nhỉ.”</p>
+        <p class="dialogue">“Lần đầu tớ được nghe luôn đấy, hóa ra trước nay là thế à.”</p>
+        <p class="dialogue">“Nhờ cậu bước chân lên sân khấu làm thần tượng đấy mà vị thế của tớ trong cộng đồng bỗng dưng tăng vọt lên chóng mặt luôn đấy nhé.”</p>
+        <p class="dialogue">“Hihihi, nghe cứ như chuyện phi thường chẳng theo ý muốn chút nào ấy nhỉ.”</p>
+        <p>Một người vẫn luôn âm thầm dõi theo và ghi nhớ lấy sự tồn tại của bản thân tôi. Không đâu, chắc hẳn cô ấy thực sự là một người bạn thân quý giá đối với riêng tôi rồi.</p>
+        <p>Đúng lúc sâu trong lồng ngực vừa kịp lan tỏa chút hơi ấm dịu dàng, hai chúng tôi rốt cuộc cũng đã bước chân tới ngay trước cổng trường đại học.</p>
+        <p>Cô ấy tiến lên trước tôi đúng một bước, rồi nhẹ nhàng đưa tay ra về phía tôi:</p>
+        <p class="dialogue">“Hiro này, cuối cùng thì cậu vẫn sẽ quay trở về Nhật Bản chứ?”</p>
+        <p>Câu hỏi của cô bạn quả thực hợp tình hợp lý biết bao — bởi lẽ người bạn cũ vốn đang từ phương trời xa lặn lội trở về chốn cũ này vốn dĩ thuộc về nơi quê hương kia cơ mà.</p>
+        <p>Thế nhưng, câu trả lời trong tim tôi sớm đã định đoạt xong xuôi từ lâu rồi.</p>
+        <p class="dialogue">“Ừm, riêng bản thân tớ thì, chắc chắn rồi.”</p>
+        <p class="dialogue">“Bởi vì tớ vẫn còn có một nơi buộc phải quay trở về mà.”</p>
+        <p>Chẳng tài nào lý giải nổi nguyên do cặn kẽ. Nhưng Shinosawa Hiro ở sâu tận trong tim tôi đã cất tiếng nhắc nhở hết lần này tới lần khác rằng mình nhất định phải quay trở về Học viện Hatsuboshi.</p>
+        <p class="dialogue">“……Tớ biết thừa câu trả lời của cậu rồi mà.”</p>
+        <p class="dialogue">“Này, Hiro ơi. Lần tới ấy……”</p>
+        <p class="dialogue">“Không phải qua màn hình chiếc máy tính bảng bé tẹo nữa đâu, mà ngay chính tại hội trường nơi cậu đứng trên sân khấu biểu diễn ấy──”</p>
+        <p class="dialogue">“Tớ tới cổ vũ hết mình cho cậu được chứ hả?”</p>
+        <p>Đáp án sớm đã có sẵn từ lâu lắm rồi.</p>
+        <p class="dialogue">“……Ừm, hãy đón xem tớ tỏa sáng nhé, nhé.”</p>
+        <p>Sau khi để lộ nụ cười hân hoan rạng rỡ tận đáy lòng, bóng dáng cô bạn ấy cứ thế mờ dần tựa hồ bị hút ngược trở vào bên trong khuôn viên đại học rồi biến mất. Cùng lúc đó toàn bộ tầm nhìn trước mắt tôi chợt bừng sáng trắng xóa, kéo tôi trôi dạt lạc vào một thế giới trắng tinh không tì vết.</p>
+        <p>Giữa không gian hư vô trắng muốt chẳng nhìn thấy bất kỳ thứ gì ấy, hình ảnh đầu tiên trôi nổi hiện lên trong tâm trí tôi chính là vầng ánh trăng dịu sáng soi rọi khắp khuôn viên Học viện Hatsuboshi. Khoảnh khắc vừa nhớ tới cảnh sắc ấy chẳng rõ vì cớ gì mà──</p>
+        <p>Nơi sâu thẳm lồng ngực tôi bỗng dưng xao động cồn cào lên một hồi bất an kỳ lạ.</p>
+
+        <div class="scene-break">＊</div>
+
+        <p>Tôi mở bừng mắt ra.</p>
+        <p>Đập ngay vào tầm nhìn là trần nhà quen thuộc đến từng vết xước, ngoái đầu sang bên là chồng sách cao ngất ngưởng xếp chật kín trên mặt bàn. Không sai đi đâu được nữa rồi, đây đích xác là căn phòng ký túc xá của tôi.</p>
+        <p>Ngước mắt kiểm tra lại kim đồng hồ điện tử để bàn, thấy ngày tháng hiện lên đã nhảy lệch khác hẳn so với con số trông thấy trong giấc mơ vừa nãy — xem ra thực sự tôi đã xa rời khỏi Nhật Bản mất mấy ngày trời luôn rồi thì phải. Xem lại giờ giấc thì thấy vẫn còn hơi sớm một tẹo so với giờ vào lớp buổi sáng.</p>
+        <p class="dialogue">“Được rồi, đi học thôi.”</p>
+        <p>Thu xếp gọn ghẽ đồ đạc mang theo chỉ trong chớp mắt, tôi bước chân rời khỏi phòng ký túc xá.</p>
+        <p>Mở cửa ra đón chào là tiết trời sáng sớm ấm áp dễ chịu đầy ánh nắng rạng rỡ, khác hẳn cái nắng gắt gay gắt nơi xứ người — một nền nhiệt độ ôn hòa khiến bất kỳ ai sống tại Nhật Bản cũng phải thấy khoan khoái dễ chịu. Với thời tiết đẹp đẽ nhường này, chắc chắn Temari giờ này cũng đang chăm chỉ tập luyện cá nhân từ sáng tinh mơ rồi không trượt đi đâu được.</p>
+        <p>Vừa thong thả sải bước dọc đường đi vừa bước qua cổng trường chẳng gặp chuyện gì bất thường, tôi dễ dàng về tới phòng học lớp mình. Có lẽ tại hãy còn quá sớm nên chưa thấy ma nào trong lớp hết, tôi bèn kéo ghế đứng dậy sang thẳng phòng học lớp bên cạnh ngay lập tức.</p>
+        <p class="dialogue">“Không biết Temari có ở đây chưa nhỉ.”</p>
+        <p>Khẽ đẩy mở cánh cửa trượt phát ra âm thanh hơi trầm đục một chút rồi phóng tầm mắt bao quát khắp cả lớp học. Bên trong phòng tuy đã có lác đác vài học sinh ngồi sẵn từ sớm, thế nhưng bóng dáng Temari thì tuyệt nhiên chẳng thấy tăm hơi ở bất kỳ góc nào cả.</p>
+        <p class="dialogue">“? ……Chẳng lẽ hôm nay cậu ấy đi học muộn à.”</p>
+        <p>Nghiêng đầu thắc mắc một thoáng, đúng lúc tôi vừa xoay người tính quay về lớp mình trước khi chuông sinh hoạt đầu giờ reo lên thì đập ngay vào tầm mắt phía trước là bóng dáng quen thuộc của hai người nọ.</p>
+        <p class="dialogue">“Á, Saki kìa, với cả Kotone nữa.”</p>
+        <p class="dialogue">“Ồ, Shinosawa-san đấy à, tự dưng cảm giác lâu lắm mới gặp mặt cậu đấy nhỉ.”</p>
+        <p class="dialogue">“Shinosawa Hiro……”</p>
+        <p>Vì vừa khéo chạm trán đúng ngay bộ đôi bạn thân chí cốt quan trọng bậc nhất của Temari đang sải bước ngang qua nên tôi lập tức bước tới bắt chuyện ngay.</p>
+        <p class="dialogue">“Này, hai cậu có trông thấy Temari đâu không thế?”</p>
+        <p class="dialogue">“Shinosawa Hiro, thực ra Temari đang──”</p>
+        <p class="dialogue">“Á à vâng vâng rồi rồi!! Saki-chan trật tự giùm tôi nhờ cái đi~!!”</p>
+        <p>Mặc cho Saki vùng vẫy phát ra mấy tiếng ú ớ <em>『Ưm ư ửm ự!!』</em> trong cổ họng, cậu ta vẫn bị Kotone dùng bàn tay bịt chặt miệng lôi xềnh xệch ép phải im bặt tức thì.</p>
+        <p class="dialogue">“Temari ấy hả…… à ừm, dạo mấy hôm nay cậu ấy chưa đi học ở Hatsuboshi đâu nhé, đang trong thời gian xin nghỉ phép ấy mà.”</p>
+        <p class="dialogue">“………Liệu cậu ấy có sắp quay lại lớp không?”</p>
+        <p class="dialogue">“Lịch trình cụ thể chính xác thế nào ngay cả tớ cũng mù tịt chẳng rõ nữa cơ nha~……”</p>
+        <p>Thấy thái độ ấp úng né tránh quanh co bất thường cứ như thể đang cố tình che giấu chuyện gì động trời lắm vậy, tôi vừa toan gặng hỏi truy tới cùng thì đúng lúc đó tiếng chuông báo hiệu sắp vào tiết sinh hoạt đầu giờ reo vang cắt ngang chặn đứng.</p>
+        <p class="dialogue">“Chết dở, trễ giờ tới nơi rồi này!”</p>
+        <p>Kotone ra sức kìm giữ chặt lấy Saki lúc ấy vẫn còn mặt mày hậm hực chỉ chực tuôn ra bằng hết sự thật, nhanh như chớp lùa thẳng vào trong phòng học Lớp 1 biến mất dạng. Có chuyện bí mật liên quan tới Temari đang bị giấu giếm sao? Vừa sải bước đi về lớp tôi vừa xoay chuyển suy nghĩ trong đầu, để rồi chỉ một giây sau chợt nhớ ngay ra phương pháp đơn giản nhất để tìm được đáp án chính xác.</p>
+        <p class="dialogue">“Yahô~, Misuzu ơi.”</p>
+        <p class="dialogue">“Shinosawa-san đấy à, chào buổi sáng tốt lành nhé.”</p>
+        <p>Hataya Misuzu — bạn cùng lớp từ hồi năm nhất vô cùng thân thiết, và đồng thời…… chính là cô bạn thanh mai trúc mã quan trọng nhất đời của Temari. Chính bởi vì Misuzu là người nắm rõ mồn một mọi chuyện xoay quanh Temari nên tôi tin chắc cậu ấy nhất định biết rõ lý do vì sao Temari vắng mặt hôm nay, vậy nên tôi lập tức chạy tới tìm hỏi ngay.</p>
+        <p class="dialogue">“Misuzu ơi Misuzu à. Bây giờ Temari đang ở chỗ nào thế nhỉ?”</p>
+        <p>Gương mặt của Misuzu bỗng chốc biến sắc co rút nhăn nhó dữ dội.</p>
+        <p>Chỉ vừa trông thấy biểu cảm đó thôi là tôi đã khẳng định chắc nịch trăm phần trăm trong đầu rồi — chắc chắn Temari đã xảy ra chuyện chẳng lành gì đó mất rồi!</p>
+        <p class="dialogue">“……Shinosawa-san ơi, cậu giữ vững bình tĩnh để lắng nghe được chứ?”</p>
+        <p class="dialogue">“Ừm, tớ không sao hết đâu.”</p>
+        <p class="dialogue">“……Mari-chan hiện tại đang nằm trong bệnh viện rồi ạ.”</p>
+        <p class="dialogue">“……Sao lại thế được?”</p>
+        <p class="dialogue">“Nghe bảo là ngay sau buổi diễn live hôm kia, cậu ấy đột nhiên ngất xỉu gục ngã xuống……”</p>
+        <p class="dialogue">“……Nghĩa là hiện tại đang phải nhập viện điều trị luôn sao?”</p>
+        <p class="dialogue">“Vâng ạ, tuy kết quả khám thấy không có chấn thương thể chất nào nghiêm trọng nhưng mà……”</p>
+        <p>Cả thế giới sắc màu trước mắt tôi trong đúng khoảnh khắc ấy ngỡ như bị rút cạn sạch trơn chỉ còn lại hai mảng trắng đen lạnh lẽo. Theo những gì Misuzu kể lại, ngay ngày hôm sau khi vừa mới tạm biệt tôi xong, sau đêm diễn live Temari đã bị Sena phát hiện ngất lịm nằm gục giữa phòng chờ hậu trường, và tính tới tận lúc này vẫn đang phải nằm viện tĩnh dưỡng theo dõi.</p>
+        <p class="dialogue">“……Ra là vậy sao.”</p>
+        <p class="dialogue">“……Shinosawa-san à, hay là cậu thử ghé vào viện thăm Mari-chan một chuyến xem sao nhé?”</p>
+        <p class="dialogue">“Còn Misuzu không đi cùng tớ à?”</p>
+        <p class="dialogue">“……Tại hiện tại bản thân tớ vẫn còn cần một chút thời gian để sắp xếp ổn định lại tâm trạng của mình đã.”</p>
+        <p class="dialogue">“……Tớ hiểu rồi, Misuzu. Nhờ cậu báo lại giùm với thầy giáo là hôm nay tớ xin nghỉ phép nhé.”</p>
+        <p>Chứng kiến Misuzu khẽ gật đầu đồng ý thật nhỏ xong, tôi quay phắt người chạy bước nhỏ lao vút ra khỏi lớp học. Bệnh viện nơi Temari đang nằm cách đây vốn chẳng hề xa xôi gì. Dù hôm nay đang giữa tiết trời ấm áp nắng đẹp gió hiu hiu thổi dễ chịu là thế, vậy mà tâm can tôi cứ sôi sục bất an chẳng sao bình tĩnh nổi lấy một giây.</p>
+        <p>Sự thật rằng Temari đã gục ngã — khiến tôi tự căm ghét chính bản thân mình vì đã vô tâm chẳng hề phát hiện ra chuyện cậu ấy đang gồng mình quá sức suốt bấy lâu nay.</p>
+        <p>Bị ngọn lửa sốt ruột lo âu thúc giục sau lưng, chẳng mấy chốc tôi đã chạy tới tận cổng bệnh viện. Thủ tục xin vào thăm bệnh cũng trôi chảy thuận lợi hơn tôi tưởng rất nhiều; sau khi được quầy tiếp tân chỉ dẫn chính xác số phòng bệnh của Temari, tôi bước vội vào thang máy tiến thẳng tới trước cánh cửa căn phòng ấy.</p>
+        <p class="dialogue">“………Temari.”</p>
+        <p>Tôi khẽ khàng đẩy hé mở cánh cửa phòng bệnh. Nằm lọt thỏm giữa gian phòng sạch sẽ yên tĩnh là bóng hình Temari đang lặng lẽ phóng tầm mắt ngắm nhìn cảnh vật bên ngoài khung cửa sổ.</p>
+        <p>Dẫu biết vào lúc này chẳng nên buông ra mấy lời kiểu ấy đâu, thế nhưng trông dáng vẻ ấy của cậu ấy quả thực đẹp đến xót lòng.</p>
+        <p>Nghe thấy tiếng bước chân nhẹ nhàng tiến vào, Temari khẽ xoay ngoắt người ngoái lại, để rồi hai ánh mắt chạm thẳng vào nhau. Đôi đồng tử ấy cho tới tận sát khoảnh khắc vừa chạm nhìn thấy tôi vẫn hãy còn phủ một tầng u tối ảm đạm khôn nguôi.</p>
+        <p class="dialogue">“……Hiro, cậu chịu tới thăm tớ đấy à.”</p>
+        <p class="dialogue">“……Xin lỗi nhé, tớ tới thăm muộn quá mất rồi.”</p>
+        <p class="dialogue">“Đâu trách cậu được, tại lúc đó cậu đâu có ở đây.”</p>
+        <p>Temari ngồi gọn lại ngay bên mép giường bệnh.</p>
+        <p>Tôi cũng lặng lẽ kéo chiếc ghế dành cho khách thăm tới ngồi đối diện ngay trước mặt cậu ấy.</p>
+        <p class="dialogue">“……Tình trạng sức khỏe bây giờ xem ra ổn thỏa cả rồi chứ?”</p>
+        <p class="dialogue">“Bây giờ thì, bình thường không sao rồi.”</p>
+        <p class="dialogue">“Vậy à, nghe thế tớ cũng thấy nhẹ lòng yên tâm hơn một chút.”</p>
+        <p class="dialogue">“……Cảm ơn cậu.”</p>
+        <p>Chẳng rõ có phải vì cả hai đứa đều cảm thấy chút ngượng ngùng gượng gạo hay không mà câu chuyện hôm nay cứ rời rạc chẳng sao bắt nhịp rôm rả được như mọi khi. Thật lòng tôi muốn làm được điều gì đó có ích cho Temari ngay lúc này, ấy vậy mà vắt óc mãi chẳng nghĩ nổi thứ gì trong khi từng phút từng giây vẫn cứ lạnh lùng trôi qua mất.</p>
+        <p class="dialogue">“Hiro.”</p>
+        <p>Tựa hồ muốn đập tan bầu không khí im lặng nặng nề ấy, Temari bất chợt cất tiếng gọi tôi.</p>
+        <p>Âm điệu trong chất giọng ấy mang theo chút sắc thái kỳ vọng mong chờ điều gì đó thật mong manh.</p>
+        <p class="dialogue">“……Tôi có thể hào phóng hát cho cậu nghe một bài cũng được đấy nhé.”</p>
+        <p class="dialogue">“Tự dưng đề nghị đột ngột thế, lại còn giữ cái giọng điệu bề trên hách dịch đó nữa……”</p>
+        <p class="dialogue">“Nhưng đương nhiên rồi, tớ muốn nghe lắm.”</p>
+        <p class="dialogue">“……Vậy thì phiền cậu chỉ cần bật giúp tớ phần nhạc nền thôi là được.”</p>
+        <p>Tuy rằng trước nay bản thân tôi vẫn luôn cố gắng đi xem các buổi live của Temari khá nhiều lần, nhưng được nghe cậu ấy đứng ngay kề bên cất tiếng hát riêng thế này quả thực đã lâu lắm rồi chưa có dịp. Tôi lấy chiếc điện thoại thông minh ra khỏi túi, nhấn chọn phát bản video nhạc nền không lời đăng trên kênh chính thức.</p>
+        <p>Bài hát mà tôi lựa chọn bật lên để lắng nghe tiếng hát của cậu ấy là <em>『Ittai Itsukara (Tự Bao Giờ)』</em>. Bản nhạc quý giá chứa đựng biết bao ý nghĩa của riêng hai chúng tôi vào cái mùa đông khi Temari đã chạy băng qua tuyết giá để hát lên vì tôi.</p>
+        <p>Khi giai điệu nhạc nền ấy bắt đầu vang lên, đáng lẽ ra buổi mini-live dành riêng cho duy nhất một mình tôi đã phải chính thức bắt đầu.</p>
+        <p class="dialogue">“————Khự, á.”</p>
+        <p>Thế nhưng tuyệt nhiên chẳng hề nghe thấy giọng hát của Temari đâu cả.</p>
+        <p>Âm thanh duy nhất lọt vào màng nhĩ chỉ là tiếng luồng hơi thở khàn đục vỡ vụn hòa cùng tiếng nhạc nền không lời vẫn cứ vô tình chảy trôi đều đặn.</p>
+        <p>Sau đó Temari vẫn tiếp tục cắn răng cố gắng hát đi hát lại biết bao lần nữa, nhưng dẫu có thử lại bao nhiêu lượt đi chăng nữa thì thứ phát ra vẫn chỉ toàn tiếng thở hổn hển nặng nhọc đầy thống khổ mà thôi.</p>
+        <p class="dialogue">“……Temari.”</p>
+        <p>Hết mảnh dữ kiện này nối kết chặt chẽ với mảnh dữ kiện kia, đẩy suy nghĩ trong đầu tôi đi tới kết luận tàn khốc tồi tệ nhất trên đời.</p>
+        <p>Nữ thần tượng Tsukimura Temari của ngay lúc này đây đã vĩnh viễn mất đi khả năng ca hát rồi.</p>
+        <p class="dialogue">“……Xin lỗi nhé, Hiro……”</p>
+        <p class="dialogue">“Tôi cứ tưởng chỉ cần có Hiro đứng ở đây…… biết đâu tôi sẽ hát được lại bình thường cơ đấy, nhưng rốt cuộc vẫn hỏng bét hết rồi……”</p>
+        <p>Đưa tay bấm tắt bản nhạc nền đang phát ra từ chiếc điện thoại trên tay tôi, Temari vội ngoảnh mặt tránh ánh mắt đi chỗ khác. Gương mặt yếu đuối thoáng lộ ra trong đúng một khoảnh khắc ngắn ngủi kia, chính là gương mặt cô độc tuyệt vọng và đầy nỗi kinh hoàng sợ hãi nhất của Temari mà tôi từng chứng kiến suốt từ trước tới nay.</p>
+        <p class="dialogue">“……Temari ơi.”</p>
+        <p>Tôi chẳng thốt nổi ra lấy nửa lời an ủi. Phải chứng kiến bóng dáng cậu ấy sụp đổ tới nhường kia trước mắt, tôi hoàn toàn bối rối chẳng biết nên cất lời gì chạm tới cậu ấy nữa. Con người ấy khi xưa từng cất tiếng hát trên đấu trường H.I.F và vươn lên làm Ngôi Sao Số Một vì tôi, vậy mà giờ đây lại mang đầy thương tích rách nát tả tơi đến nông nỗi này.</p>
+        <p>Tất cả chỉ vì cậu ấy đã cố gắng bước lên đứng vào vị trí kề bên cạnh tôi.</p>
+        <p>Nguyên nhân đẩy Temari quý giá của tôi rơi xuống vũng lầy tan nát thảm hại như thế này chắc chắn──</p>
+        <p class="dialogue">“Phải chăng đều là tại lỗi của tớ hết rồi không?”</p>
+        <p>Câu tự vấn đắng chát ấy bất chợt trượt thẳng ra khỏi bờ môi tôi.</p>
+        <p>Thực tế vốn dĩ rành rành là thế chứ còn gì nữa. Dù biết thừa bản thân mình vào khoảnh khắc ấy sẽ đột ngột biến mất đi, vậy mà tôi vẫn cứ như buông lời nguyền rủa trói buộc bắt cậu ấy nhất định phải trở thành Ngôi Sao Số Một bằng mọi giá. Thế nên, kẻ sai trái hoàn toàn ở đây chính là tôi chứ còn ai nữa.</p>
+        <p>Giá như thuở ấy tôi đừng buông ra lời hứa hẹn áp đặt đó, thì chắc chắn giờ này Temari đã có thể sải cánh bay cao hơn nữa, tự do hơn nữa, mà chẳng bao giờ phải rơi vào cảnh tan vỡ như bây giờ.</p>
+        <p>Chợt giật mình sực tỉnh ngẩng mặt nhìn lên, ánh mắt tôi lập tức đụng thẳng vào đôi mắt của Temari.</p>
+        <p>Từ sâu trong đôi đồng tử ấy đang bùng cháy ngùn ngụt một ngọn lửa đỏ rực dữ dội…… hoàn toàn khác hẳn sức nóng rạng ngời trên sân khấu live, đó là ngọn lửa quen thuộc từng chứng kiến thuở xưa. Ngọn lửa ấy hẳn mang tên cơn thịnh nộ.</p>
+        <p class="dialogue">“Hiro, vừa rồi cậu mới thốt ra cái câu gì đấy hả?”</p>
+        <p class="dialogue">“……Chuyện Temari không còn hát được nữa thế này, chẳng phải là do lỗi của tớ gây ra hay sao, tớ nói thế đấy.”</p>
+        <p>Chẳng còn việc gì phải giấu giếm nữa — dẫu có giấu đi chăng nữa thì sự thật phũ phàng ấy cũng chẳng tài nào đổi khác nổi.</p>
+        <p class="dialogue">“……Đừng có ăn nói đùa giỡn nhảm nhí nữa đi.”</p>
+        <p class="dialogue">“……Nhưng mà──”</p>
+        <p>Còn chưa kịp buông hết câu giá như không có sự tồn tại của tớ thì tốt hơn, cả hai bàn tay của Temari đã lao vút tới túm chặt lấy cổ áo tôi rồi giật mạnh kéo sát lại buộc tôi phải nhìn thẳng vào mặt cậu ấy ngay tức khắc:</p>
+        <p class="dialogue">“Không phải do lỗi của cậu đâu đấy nhé!!”</p>
+        <p>Tiếng gào thét bật ra từ tận đáy lòng phẫn uất vang dội thẳng vào cơ thể tôi, làm nhịp tim đập dồn dập nhanh hơn hẳn một nhịp.</p>
+        <p class="dialogue">“Là tự tôi!! Tự chính bản thân tôi cắm đầu lao thẳng về phía trước đấy chứ!!”</p>
+        <p class="dialogue">“Vì tôi muốn hát lên vì cậu nên mới cất tiếng hát!!”</p>
+        <p class="dialogue">“Đâu phải vì cậu mở miệng van xin nhờ vả! Chỉ đơn thuần là vì chính bản thân tôi khao khát làm thế thôi mà!!”</p>
+        <p class="dialogue">“Đừng có tự tiện suy diễn áp đặt một chiều rồi định đoạt phán xét thay cho tôi thế chứ! Shinosawa Hiro!!”</p>
+        <p>Những câu từ dữ dội tựa cơn bão táp rít gào bên màng nhĩ cứ thế giáng thẳng xuống chẳng mảy may né tránh nương tay. Hóa ra suy nghĩ tự trách bản thân trong đầu tôi vừa rồi, lật ngược mặt trái lại chẳng khác nào tự tay phủ định sạch trơn mọi nỗ lực của Temari bằng câu kết luận 『Chuyện Temari lựa chọn bước về phía tôi vốn chẳng có ý nghĩa gì hết』.</p>
+        <p>Tôi ngơ ngác chết trân hoàn toàn không thốt nổi nửa lời. Còn Temari có lẽ vì vừa gào lên quá sức nên hai vai phập phồng thở dốc đầy mệt nhọc, rồi cứ thế trượt người ngồi bệt xuống ngay bên mép giường bệnh. Để đỡ lấy thân hình chao đảo chực ngã của cậu ấy, tôi cũng vội vã ngồi xuống sát ngay mép giường bên cạnh — để rồi cả hai đứa cùng lặng lẽ phóng tầm mắt ngắm nhìn bầu trời xanh thẳm bên ngoài.</p>
+        <p>Bầu trời cao rộng vẫn im lìm chẳng đáp nửa lời, chỉ có những áng mây trắng nhẹ nhàng trôi dạt lững lờ qua.</p>
+        <p class="dialogue">“……Xin lỗi nhé, vừa rồi tôi lỡ nặng lời quá đáng mất rồi.”</p>
+        <p>Lần này chẳng còn chút lửa giận dữ dội nào nữa, giọng nói hạ xuống thật trầm lắng đong đầy vẻ áy náy hối lỗi. Tôi chỉ im lặng khẽ gật đầu đáp lại lời ấy.</p>
+        <p class="dialogue">“……Ờm, này…… thực sự chẳng phải tại Hiro đâu đấy.”</p>
+        <p class="dialogue">“……Ừm, việc Temari nói cho tớ biết điều đó, tớ hiểu hết rồi mà.”</p>
+        <p>Ấy thế nhưng, chẳng hiểu vì sao nỗi đau nhói âm ỉ sâu trong lồng ngực vẫn cứ ngoan cố bám riết lấy chẳng chịu buông tha.</p>
+        <p>Sự thật hiển nhiên rằng chính cái tượng đài thần tượng mang tên tôi đã định hướng kéo theo con đường đầy gai góc của Temari vốn dĩ chẳng tài nào xóa nhòa biến mất được.</p>
+        <p class="dialogue">“……Nhưng mà, vẫn xin lỗi cậu nhé, nha.”</p>
+        <p class="dialogue">“……Đã bảo là chẳng phải chuyện để cậu phải mở miệng xin lỗi rồi cơ mà.”</p>
+        <p>Tôi chẳng thốt thêm nửa lời nào nữa, lẳng lặng nghiêng đầu tựa nhẹ lên bờ vai của Temari.</p>
+        <p>Tựa như cố tình lảng tránh che lấp đi sự bất lực vô dụng khi chẳng thể làm nổi bất kỳ điều gì giúp cậu ấy vậy.</p>
+        <p class="dialogue">“……Temari ơi.”</p>
+        <p class="dialogue">“……Được rồi, không cần nói gì hết đâu…… cậu cứ dựa thế đi tới bao giờ thấy thỏa mãn thì thôi.”</p>
+        <p class="dialogue">“……Ừm.”</p>
+        <p>Khẽ cọ nhẹ mái đầu lên vai cậu ấy, bất giác làm nũng hoàn toàn theo bản năng chẳng khác nào một chú thú nhỏ. Ấy vậy mà Temari chẳng hề cự tuyệt xua đuổi mà vẫn rộng lòng đón nhận bao dung để mặc tôi dựa dẫm tùy thích.</p>
+        <p>Đáng lẽ ra người cần được nũng nịu dựa vào ai đó để được vỗ về nâng đỡ lúc này phải là chính Temari mới đúng chứ. Giữ nguyên cảm giác chán ghét tự trách bản thân dâng trào như thế, tôi lặng lẽ trải qua khoảng thời gian yên bình ngắn ngủi ngay bên cạnh Temari.</p>
+        <p>Ôi trời ơi, cuộc đời này quả thật toàn những chuyện bất như ý xoay xở chẳng xuôi thế này đây.</p>
+
+        <div class="scene-break">＊</div>
+
+        <p>Cả hai đứa chẳng ai mở miệng nói thêm câu nào, cứ thế lặng lẽ để thời gian nhẹ nhàng trôi qua.</p>
+        <p>Bất chợt ngước mắt nhìn ra bầu trời qua khung cửa kính phòng bệnh, phát hiện nền trời sớm đã nhuộm rực một màu đỏ ráng chiều rực rỡ, thời gian thăm bệnh cũng sắp hết tới nơi rồi.</p>
+        <p class="dialogue">“……Hiro này, sắp tới giờ phải về rồi đấy, cậu không vội về à?”</p>
+        <p>Nhìn tôi lúc này chỉ biết ngồi nép dựa vào người chẳng làm nổi trò trống gì khác, Temari hướng ánh mắt đầy lo lắng âu yếm nhìn xuống.</p>
+        <p>Trong đôi mắt đẹp đẽ trong veo kia lúc này chỉ phản chiếu duy nhất một mình gương mặt tôi, khiến tôi bất giác say sưa nhìn sâu đáp lại ánh mắt ấy không rời.</p>
+        <p class="dialogue">“……Dẫu vẫn muốn được nán lại thế này thêm chút nữa, nhưng đành phải về thật rồi nhỉ.”</p>
+        <p class="dialogue">“……Ừm, về sớm vẫn tốt hơn đấy.”</p>
+        <p>Tôi chậm rãi nhấc đầu rời khỏi bờ vai êm ái đang tựa bấy lâu, rồi lẳng lặng đứng dậy khỏi mép giường.</p>
+        <p class="dialogue">“……Vậy tớ về đây nhé, Temari.”</p>
+        <p class="dialogue">“……Ừm.”</p>
+        <p>Xoay người né dời ánh nhìn khỏi bóng dáng Temari, tôi đặt tay lên nắm đấm cửa phòng bệnh rồi chậm rãi kéo mở cánh cửa ra. Kế đó bước ra một bước đầu tiên──</p>
+        <p>Đúng ngay khoảnh khắc đôi chân vừa đặt bước ra khỏi ngưỡng cửa──</p>
+        <p class="dialogue">“……Hiro!!”</p>
+        <p>Một tiếng gọi giữ giật vội vã vang dội vọng tới từ phía sau lưng.</p>
+        <p>Theo phản xạ quay phắt đầu ngoái lại nhìn, đập vào mắt tôi là dáng hình Temari đang nhìn thẳng trân trối về phía mình không chút chần chừ.</p>
+        <p class="dialogue">“……Sao thế Temari?”</p>
+        <p class="dialogue">“……À ừm, ……không, nhầm rồi ý tớ không phải nói kiểu thế……”</p>
+        <p>Đôi môi mấp máy ngập ngừng lúng túng tìm câu chữ của Temari lúc này trông đáng yêu lạ thường đến lạ.</p>
+        <p class="dialogue">“……Lần nữa, ấy.”</p>
+        <p class="dialogue">“Ừm.”</p>
+        <p class="dialogue">“……Cậu chịu đi…… hẹn hò cùng tớ…… thêm một lần nữa không……?”</p>
+        <p class="dialogue">“Hả.”</p>
+        <p>Trước lời đề nghị quá đỗi bất ngờ không lường trước ấy, đôi mắt tôi tròn xoe mở to hết cỡ.</p>
+        <p>Bởi lẽ xưa nay lúc nào cũng chỉ có mỗi mình tôi chủ động rủ rê hẹn hò, thế mà hôm nay lại được chính miệng Temari dẫu còn vụng về lúng túng mở lời rủ ngược lại cơ đấy.</p>
+        <p>Trước biến cố đáng gọi là cú sốc chấn động lòng người ấy, cả người tôi bất giác đông cứng sững sờ tại chỗ.</p>
+        <p class="dialogue">“………….”</p>
+        <p class="dialogue">“……N-nói gì một tiếng đi chứ hả?!”</p>
+        <p class="dialogue">“X-xin lỗi cậu nhé…… tại tớ giật mình sững sờ quá mức thôi mà……”</p>
+        <p class="dialogue">“Có chuyện gì đáng ngạc nhiên tới tận mức đó đâu cơ chứ……”</p>
+        <p>Đáng ngạc nhiên kinh khủng khiếp ấy chứ. Xét bình thường là chuyện chấn động trời đất luôn còn gì.</p>
+        <p class="dialogue">“……Được chính Temari mở lời mời đi hẹn hò thế này, tớ vui sướng muốn bay lên trời luôn đấy.”</p>
+        <p class="dialogue">“Đợi tới lúc cậu khỏe hẳn hoàn toàn lại nhé, chúng mình cùng dắt tay nhau đi thật nhiều thật nhiều nơi đi nào.”</p>
+        <p class="dialogue">“……Biết thế ngay từ đầu nói phứt ra thế luôn đi cho xong chuyện……”</p>
+        <p>Tuy trên mặt vẫn giữ nguyên nét phụng phịu hơi hờn dỗi một xíu xiu thế thôi, nhưng nhìn thấy dáng vẻ khẽ nhếch khóe môi vui mừng nho nhỏ của cậu ấy khiến lòng tôi quả thật nhẹ nhõm an tâm hẳn đi.</p>
+        <p class="dialogue">“……Vậy nhé, Temari.”</p>
+        <p class="dialogue">“Hẹn gặp lại cậu lần sau.”</p>
+        <p class="dialogue">“……Ừm, lần sau gặp lại nhé.”</p>
+        <p>Vừa vẫy nhẹ bàn tay chào tạm biệt, tôi vừa chậm rãi bước rời xa khỏi cánh cửa phòng bệnh.</p>
+        <p>Tuy cả hai đứa đều chẳng nỡ chia tay rời bước đi như vậy, nhưng có lẽ chẳng còn chút gì phải nuối tiếc hối hận nữa đâu.</p>
+        <p>Bởi vì câu nói “tạm biệt” hôm nay tuyệt nhiên chẳng phải lời từ biệt chia ly vĩnh viễn.</p>
+
+        <div class="scene-break">＊</div>
+
+        <p>Vừa bước chân ra khỏi cổng bệnh viện, khung cảnh bên ngoài sớm đã chìm đắm trong ánh hoàng hôn rực rỡ.</p>
+        <p>Bầu trời phía Tây nhuộm đỏ rực một màu ráng chiều rực lửa, chiếu sáng rạng ngời khắp cả khu phố. Ngọn gió thổi qua se lạnh hơn ban trưa đôi chút khiến tôi bất giác dừng sững bước chân lại ngay tại chỗ.</p>
+        <p>Rõ ràng mới chỉ vừa bước ra khỏi căn phòng bệnh kia vỏn vẹn có vài phút đồng hồ ngắn ngủi thôi.</p>
+        <p>Ấy thế mà tôi lại cứ có cảm giác bản thân mình đã trôi dạt đi xa tới một nơi xa xôi vạn dặm nào đó mất rồi.</p>
+        <p>Giọng nói đầy quyết liệt của Temari khoảnh khắc vừa nãy vẫn còn vang vọng âm ỉ mãi không nguôi sâu trong tâm trí tôi:</p>
+        <p class="sns-feed">『Đâu phải vì cậu mở miệng van xin nhờ vả! Chỉ đơn thuần là vì chính bản thân tôi khao khát làm thế thôi mà!』<br/>『Đừng có tự tiện suy diễn áp đặt một chiều rồi định đoạt phán xét thay cho tôi thế chứ! Shinosawa Hiro!』<br/>『……Thực sự chẳng phải tại Hiro đâu đấy.』<br/>『Bởi vì đây chẳng phải chuyện để cậu phải mở miệng xin lỗi mà.』</p>
+        <p>Hết lần này tới lần khác những lời nói ấy cứ xoay vòng cuồn cuộn không ngừng nghỉ trong đầu óc tôi tựa như cả thế giới đang quay cuồng đảo điên.</p>
+        <p>Đây là lần đầu tiên trong đời tôi tận mắt chứng kiến một Temari nổi trận lôi đình giận dữ với một ai đó tới nhường ấy.</p>
+        <p>Tôi ngẩng đầu nhìn dọc theo bức tường bệnh viện cao vút, hướng tầm mắt lên vị trí căn phòng bệnh nơi có Temari đang nằm. Ngay tại nơi kia vẫn còn sự hiện diện của Tsukimura Temari. Ngồi lặng lẽ bên mép giường bệnh với khuôn mặt hơi phờ phạc thiếu sức sống đôi chút, ấy vậy mà cậu ấy vẫn luôn hướng ánh mắt dõi nhìn lấy tôi như mọi khi. Thậm chí còn khẽ mỉm cười với tôi nữa — thậm chí còn nhiều hơn cả bình thường một chút xíu cơ đấy.</p>
+        <p>Thế nhưng, Temari lúc này đã chẳng thể cất tiếng hát được nữa rồi.</p>
+        <p>Tôi siết chặt lại bàn tay đang nắm chiếc điện thoại thông minh trong tay.</p>
+        <p>Siết mạnh hơn hẳn thường ngày gấp bội phần, dốc hết chút sức lực còm cõi cứ như thể toan bóp nát vụn khối kim loại cứng rắn chẳng tài nào bóp vỡ nổi ấy ra thành trăm mảnh vậy.</p>
+        <p>Đoạn nhạc nền từng vang vọng giữa căn phòng bệnh ban nãy cứ bám riết lấy tâm trí chẳng chịu rời đi.</p>
+        <p>Khúc nhạc mà cậu ấy từng cố sức dốc lòng hát cho riêng tôi nghe lại tự động phát vang lên lặp đi lặp lại trong ký ức.</p>
+        <p>Bản nhạc ngày hôm ấy, tại chính chốn ấy, mà Temari đã cất lên tặng cho tôi.</p>
+        <p>Bản nhạc cậu ấy đã hát lên vì duy nhất một mình tôi.</p>
+        <p>Ngày hôm ấy, rõ ràng ngay cả khi tồn tại mang tên Shinosawa Hiro đã từng tạm thời biến mất khỏi thế giới này một lần, ấy thế mà duy chỉ có Temari là vẫn kiên cường cất tiếng ca vang. Cảnh tượng rực rỡ ngày ấy, dẫu có hồi tưởng lại bao nhiêu lần đi nữa cũng chẳng bao giờ phai màu nhạt nhòa, tuyệt chẳng thể nào lãng quên nổi — bởi lẽ đó là khoảnh khắc đặc biệt thiêng liêng nhường kia cơ mà.</p>
+        <p>Giây phút Temari trở thành Ngôi Sao Số Một, cả thế giới của riêng tôi đã bừng sáng lấp lánh rạng ngời.</p>
+        <p>Một Temari mà trước nay tôi vốn luôn ngỡ ở mãi tận phương trời xa xôi tít tắp chẳng với tới nổi, vậy mà đã nỗ lực chạy tới ngay sát gần bên tôi như thế. Chính vì lẽ đó nên bấy lâu nay tôi vẫn luôn thầm tin tưởng đinh ninh một điều:</p>
+        <p>Rằng rồi một ngày nào đó, chính bản thân tôi cũng sẽ đủ sức bước tới đứng ngang hàng ngay bên cạnh Temari.</p>
+        <p>Thế nhưng mà.</p>
+        <p class="dialogue">“──Sai bét rồi.”</p>
+        <p>Tôi khẽ thì thầm thành tiếng nhỏ xíu tới mức tuyệt đối chẳng một ai xung quanh nghe thấy được.</p>
+        <p>Chỉ cốt đủ để duy nhất bản thân tôi tự nghe rõ mồn một mà thôi.</p>
+        <p>Sai rồi, hoàn toàn không phải thế, tuyệt đối chẳng phải chuyện đơn giản như vậy.</p>
+        <p>Lý do vì sao ngay trong phòng bệnh vừa nãy Temari lại nổi giận dữ dội với tôi tới mức đó, dẫu có suy ngẫm lại bao nhiêu lần tôi cũng đều hiểu rõ thấu đáo cả rồi.</p>
+        <p>Kể từ ngày hôm ấy, Temari đã cất tiếng ca bằng chính ý chí tự do của bản thân mình.</p>
+        <p>Và bằng chính đôi chân ý chí của mình, cậu ấy đã dốc sức chạy thẳng một mạch tới tận nơi đứng của Ngôi Sao Số Một.</p>
+        <p>Nếu tôi dám thốt ra hai chữ “lỗi tại tôi”, điều đó chẳng khác nào phủ nhận sạch trơn toàn bộ cuộc đời và khát vọng của Temari — bị cậu ấy mắng cho một trận tơi bời như thế hoàn toàn là cái giá đích đáng. Bởi thế nên từng lời nói lẫn hành động của Temari tuyệt nhiên chẳng sai mảy may nửa ly.</p>
+        <p>Ấy thế nhưng, sâu tận bên trong lồng ngực tôi lúc này vẫn còn đọng lại một sự thật khác hoàn toàn.</p>
+        <p>Rằng Temari đang phải chịu đựng nỗi thống khổ giày vò. Suốt một khoảng thời gian dài đằng đẵng từ rất lâu rồi.</p>
+        <p>Ở một nơi khuất tầm mắt tôi hoàn toàn chẳng hay biết, một mình âm thầm chịu đựng suốt bao lâu nay.</p>
+        <p>Khi bước lên ngôi vị Ngôi Sao Số Một, phải gánh vác trên vai sự kỳ vọng khổng lồ của biết bao nhiêu người.</p>
+        <p>Ôm nặng trên lưng biết bao trách nhiệm đè trĩu đến nghẹt thở nhường kia.</p>
+        <p>Ấy vậy mà mỗi khi đối diện trước mặt tôi, cậu ấy vẫn luôn gượng nở nụ cười rạng rỡ ấm áp.</p>
+        <p>Tại sao chứ? Tại sao một người như tôi lại mù quáng chẳng hề hay biết lấy bất kỳ điều gì như thế hả?</p>
+        <p>Temari vốn luôn luôn đứng ngay cạnh bên tôi suốt bấy lâu nay cơ mà.</p>
+        <p>Trong mọi khung cảnh mà đôi mắt tôi từng được chiêm ngưỡng từ trước tới nay, chưa từng bao giờ vắng bóng Temari hết.</p>
+        <p>Cất tiếng hát trên sân khấu, phô diễn vũ đạo điêu luyện, trao gửi nụ cười rạng ngời tới hàng ngàn người hâm mộ. Dốc hết toàn bộ sinh mệnh cắm đầu chạy băng băng về phía trước. Bóng lưng kiên cường ấy, tôi vẫn luôn dõi theo mãi không rời mắt từ đằng sau.</p>
+        <p>Không phải — hóa ra bấy lâu nay tôi chỉ đơn thuần đứng trơ ra nhìn ngắm mà thôi.</p>
+        <p class="dialogue">“…….”</p>
+        <p>Tới lúc sực nhận ra thì đôi chân tôi đã tự động cất bước tiến lên từ bao giờ.</p>
+        <p>Trên quãng đường quay trở về ký túc xá, tôi hòa theo dòng người tấp nập đổ về phía Ga Tenkawa, lặng lẽ rảo bước di chuyển. Ngước mắt nhìn lên màn hình quảng cáo khổng lồ dựng giữa phố lớn, trên đó vừa khéo đang phát sóng hình ảnh quen thuộc đầy rạng rỡ của Temari.</p>
+        <p>Bây giờ cậu ấy đã trở thành nữ thần tượng hàng đầu mà trên đời này chẳng một ai là không biết mặt đặt tên.</p>
+        <p>Giữa khung hình rộng lớn sáng choang kia, Temari đang nở nụ cười tỏa nắng rực rỡ vô cùng.</p>
+        <p>Rực rỡ chói lòa tới mức tưởng chừng làm lu mờ phai nhạt đi hết thảy mọi người xung quanh dõi nhìn theo — ấy thế nhưng, Temari bằng xương bằng thịt lúc này đây lại đang……</p>
+        <p>Nằm cô độc một mình trơ trọi trên chiếc giường bệnh trắng toát không một bóng người.</p>
+        <p>Trong khi cô gái bên trong màn hình đang vỗ cánh tung bay tới tận những phương trời xa xăm cao vút kia, thì Temari thật sự ngoài đời thực lại đang nằm cách tôi vỏn vẹn chỉ một bức tường lạnh lẽo.</p>
+        <p>Vậy mà, một kẻ như tôi lại hoàn toàn bất lực chẳng làm được tích sự gì. Chẳng thể làm giúp nổi cho cậu ấy dù chỉ một điều nhỏ nhoi nhất.</p>
+        <p class="dialogue">“……Ghét thật đấy.”</p>
+        <p>Một tiếng thì thầm bé xíu khẽ tan biến lạc trôi giữa phố xá Tenkawa đông đúc.</p>
+        <p>Ghét à? Rốt cuộc bản thân mình đang ghét điều gì cơ chứ?</p>
+        <p>Chẳng hiểu nổi nữa — rõ ràng xưa nay mình vốn rất thích những chuyện chẳng theo ý muốn cơ mà.</p>
+        <p>Là ghét việc nhìn thấy Temari phải đau khổ dằn vặt ư? Hay là ghét chính bản thân mình chỉ biết khoanh tay đứng nhìn chẳng làm được gì?</p>
+        <p>Hay là── ghét cay ghét đắng cái bản thân chỉ biết mãi mãi đứng phía sau ngắm nhìn bóng lưng Temari từ đằng xa nữa───?</p>
+        <p>Không đúng, có lẽ đáp án chính là tất cả những điều đó gộp lại mất rồi.</p>
+        <p>Đèn tín hiệu giao thông trước mặt chuyển sang sắc đỏ. Tôi dừng bước đứng lại chờ đèn.</p>
+        <p>Ở phía bên kia vạch qua đường, có biết bao nhiêu dòng người đông đúc đang đứng chờ. Học sinh, người đi làm, các bà nội trợ xách túi đi mua sắm trở về.</p>
+        <p>Ai ai cũng bước đi một cách tự nhiên hiển nhiên như lẽ thường tình của cuộc sống.</p>
+        <p>Ấy thế mà chỉ có duy nhất một mình tôi cứ có cảm giác bị bỏ rơi tụt lại đằng sau tất cả.</p>
+        <p>Trong khi Temari vẫn đang đơn độc đứng chờ ở tận tít phía trước xa xôi.</p>
+        <p class="dialogue">“À──.”</p>
+        <p>Một đáp án đơn giản tới mức chẳng thể giản đơn hơn được nữa.</p>
+        <p>Nếu đã thế rồi, thì chỉ cần chính bản thân tôi đuổi kịp lên sánh bước cùng là xong chuyện chứ còn gì nữa.</p>
+        <p>Đúng khoảnh khắc đáp án ấy lóe sáng lên trong đầu, tôi mở to đôi mắt ngỡ ngàng nhìn thẳng ra khắp thế giới xung quanh. Dù cho thế giới ngoài kia vẫn chưa bỗng chốc nhuộm đầy sắc màu rực rỡ, thế nhưng tôi cảm nhận rõ ràng một luồng ánh sáng rọi đường vừa hiện ra trước mắt.</p>
+        <p>Nếu như Temari đang phải chịu đựng nỗi đau đớn nhọc nhằn.</p>
+        <p>Nếu như lúc này tôi chưa có đủ bản lĩnh để làm giúp cậu ấy điều gì.</p>
+        <p>Đơn giản thôi — chỉ cần tự mình rèn giũa bồi đắp cho đủ đầy thêm là được chứ gì.</p>
+        <p>Nếu chưa đủ thể lực để hát trọn vẹn hết một bài ca, thì chỉ cần rèn luyện tạo dựng nên thứ thể lực bù đắp đủ khoảng thiếu hụt ấy thôi. Nếu vũ đạo bị chệch nhịp giữa chừng, thì cứ tập đi tập lại tới tận khi nào không còn sai lệch nửa phân mới thôi. Nếu gặp phải điều chưa biết, thì cứ dốc sức giải mã khám phá ra bằng hết là được.</p>
+        <p>Còn thiếu bất kỳ mảnh ghép nào, tôi sẽ tự tay nhặt nhạnh lắp ghép lấp đầy trọn vẹn lại hệt như đang xếp trò chơi ghép hình vậy.</p>
+        <p>Dẫu có vấp ngã biết bao nhiêu bận. Dẫu cho trước mắt toàn là những chông gai bất như ý tới nhường nào đi chăng nữa.</p>
+        <p>Nhất định một ngày nào đó, tôi sẽ bước tới──</p>
+        <p class="dialogue">“Đứng ngay bên cạnh cậu.”</p>
+        <p>Bàn tay khẽ giơ lên chạm nhẹ bên môi như muốn giữ trọn lại câu chữ vừa vô thức bật khỏi đầu lưỡi.</p>
+        <p>Đứng ngay bên cạnh cậu ấy.</p>
+        <p>Ước nguyện ấy có lẽ vốn dĩ đã là khát vọng cháy bỏng nhất của tôi từ thuở xa xưa lắm rồi cũng nên. Thế nhưng cho tới tận giây phút trước, tôi lại luôn hiểu lầm bản chất thật sự của ước muốn đó.</p>
+        <p>Rằng chỉ cần mình chạy tới đúng nơi có Temari đang đứng sẵn là xong chuyện.</p>
+        <p>Chỉ cần giơ tay ra là thế nào Temari cũng sẽ nắm tay kéo mình đứng dậy tiến lên cùng.</p>
+        <p>Bản thân tôi thuở trước đã từng ngây thơ suy nghĩ ỷ lại nhường ấy đấy.</p>
+        <p>Nhưng không, tuyệt đối không được phép như thế nữa.</p>
+        <p>Bởi vì vào những lúc Temari kiệt sức mệt nhoài, những lúc Temari chới với chẳng đứng vững nổi trên đôi chân mình nữa──</p>
+        <p>Vào giây phút Temari…… suýt buông xuôi bỏ cuộc.</p>
+        <p>Nếu ngay tại khoảnh khắc sinh tử ấy mà chính bản thân tôi cũng chẳng tự đứng vững nổi, chẳng tự bước tiến lên nổi──</p>
+        <p>Thì tuyệt đối chẳng bao giờ xứng đáng gọi là “đứng ở bên cạnh” cậu ấy được đâu.</p>
+        <p class="dialogue">“……Chính tớ.”</p>
+        <p>Tôi siết chặt nắm tay nhỏ nhắn, dẫu đôi bàn tay mảnh khảnh yếu ớt này thậm chí đến nắm chặt lấy thứ gì cũng chẳng như ý nổi.</p>
+        <p class="dialogue">“Chính tớ nhất định phải đứng vững vàng ngay bên cạnh Temari mới được.”</p>
+        <p>Đèn giao thông bật chuyển sang màu xanh.</p>
+        <p>Đám đông đứng chờ xung quanh tôi đồng loạt nhấc chân sải bước băng qua đường.</p>
+        <p>Bản thân tôi cũng dứt khoát bước lên một bước đầu tiên.</p>
+        <p>Bước chân ấy thoạt nhìn chẳng khác gì mọi ngày, một bước chân bình thường dung dị chẳng có gì đặc biệt.</p>
+        <p>Chỉ thuần túy bước đi, chưa hề chạy nhanh chút nào. Ấy vậy mà──</p>
+        <p>Sâu thẳm bên trong lồng ngực tôi, có một bánh răng vĩ đại nào đó đã bắt đầu chuyển mình xoay vần mạnh mẽ.</p>
+        <p>Đáng lẽ ra lộ trình vốn định chỉ là đi thẳng tới nhà ga, bắt chuyến tàu điện quen thuộc quay về bến ga gần ký túc xá nhất.</p>
+        <p>Thế nhưng bản thân tôi, chính bản thân tôi tới khi kịp sực nhận ra thì đã guồng chân lao đi chạy thục mạng mất rồi.</p>
+        <p class="dialogue">“Hộc…… hộc…… khự……!”</p>
+        <p>Thoạt đầu chỉ là bước đi sải nhanh, chắc chỉ tầm tốc độ ấy thôi.</p>
+        <p>Rồi tôi tăng tốc bước đi dần lên tới mức sải bước vội vàng ngang bằng với người bình thường. Nhưng mà──</p>
+        <p>Chừng ấy tốc độ vẫn chưa thấm vào đâu hết.</p>
+        <p>Phải chạy nhanh hơn nữa, nhanh hơn nữa mới kịp được.</p>
+        <p>Ngọn gió chiều tạt mạnh mơn man qua gò má, làm mái tóc dài tung bay rối tung trong gió. Người qua đường lướt ngang qua chẳng ai buông lời dòm ngó gì. Những ánh nhìn ấy bây giờ có sao đâu chẳng còn nghĩa lý gì hết.</p>
+        <p>Chạy mãi, chạy mãi, dốc cạn buồng phổi hít thở từng ngụm không khí gắt gỏng. Cứ thế cắm đầu chạy như thể đang chống chọi lại nhịp tim đang đập điên cuồng muốn vỡ tung lồng ngực.</p>
+        <p>Dẫu rằng lý do đằng sau hãy còn chưa tài nào gói gọn lại thành câu chữ rành mạch nổi──</p>
+        <p>Tôi muốn cứu giúp Temari. Điều đó chắc chắn tuyệt đối không bao giờ sai lầm.</p>
+        <p>Nhưng không chỉ dừng lại ở bấy nhiêu thôi đâu.</p>
+        <p>Ngày hôm ấy, Temari đã dốc hết toàn lực chạy băng về phía trước vì tôi.</p>
+        <p>Vậy nên lần này, chính thức đến lượt tôi chạy về phía cậu ấy rồi.</p>
+        <p>Tôi sẽ đuổi theo bóng lưng kiên cường của Temari. Dẫu có phải tiêu tốn bao nhiêu thời gian đi chăng nữa, nhất định, chắc chắn một ngày nào đó tôi sẽ đặt chân tới cùng một đỉnh cao đứng ngang hàng cùng cậu ấy.</p>
+        <p>Và rồi, hiên ngang đứng vững ngay bên cạnh cậu.</p>
+        <p class="dialogue">“……Hãy chờ tớ nhé, nhé.”</p>
+        <p>Trên con đường vắng lặng không một bóng người, tôi khẽ thì thầm một mình câu hứa hẹn ấy.</p>
+        <p>Chưa phải ai lừng lẫy hết, ngay cả một bài hát hoàn chỉnh cũng chưa từng hát trọn vẹn nổi.</p>
+        <p>Vũ đạo lại càng chẳng có lấy một chút năng khiếu vượt trội nào.</p>
+        <p>Danh xưng thần tượng hàng đầu đối với hiện tại quả thật là chuyện viển vông không tưởng.</p>
+        <p>Thế nhưng, ngay lúc này đây chỉ cần xuất phát từ vạch mức thế này là quá tốt đẹp rồi.</p>
+        <p>Bởi vì từ giây phút này trở đi, chỉ còn việc từng bước vươn mình tiến hóa trở thành hình mẫu ấy mà thôi.</p>
+        <p>Trở thành phiên bản của chính tôi đủ sức sánh vai đứng ngay bên cạnh Temari.</p>
+        <p>Chính vì thế, tôi lại tiếp tục sải bước chạy về phía trước.</p>
+        <p>Giữa khu phố nhuộm đẫm ánh hoàng hôn đỏ rực, cô gái trẻ cứ thế cắm đầu chạy hết tốc lực dọc theo con đường dẫn thẳng về Học viện Hatsuboshi.</p>
+        <p>Tựa như đang──</p>
+        <p>Cố gắng đuổi kịp cho bằng được ánh sao rực rỡ trên bầu trời cao kia vậy.</p>
+      </section>
+    </article>
+
+    <div class="end-ornament" aria-hidden="true">❖ ❖ ❖</div>
+
+    <footer class="colophon">
+      <div>Nguyên tác: <a href="https://www.pixiv.net/novel/show.php?id=29596342" target="_blank" rel="noopener noreferrer">「コントラスト」の隣へ</a> — Tác giả: <a href="https://www.pixiv.net/en/users/69461377" target="_blank" rel="noopener noreferrer">きゅうりの麦茶</a></div>
+      <div>Bản dịch tiếng Việt hoàn chỉnh, không cắt lược.</div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const body = document.body;
+      const bar = document.getElementById("progressBar");
+      const themeBtn = document.getElementById("themeToggle");
+      const fontInc = document.getElementById("fontInc");
+      const fontDec = document.getElementById("fontDec");
+      const tocToggle = document.getElementById("tocToggle");
+      const tocDrawer = document.getElementById("tocDrawer");
+
+      let fontSize = parseInt(localStorage.getItem("bunko_font_size") || "17", 10);
+      fontSize = Math.min(24, Math.max(14, fontSize));
+      root.style.setProperty("--font-size", fontSize + "px");
+      body.style.fontSize = fontSize + "px";
+
+      const savedTheme = localStorage.getItem("bunko_theme") || "light";
+      if (savedTheme === "dark") {
+        root.setAttribute("data-theme", "dark");
+        themeBtn.textContent = "Sáng";
+      }
+
+      fontInc.addEventListener("click", function () {
+        if (fontSize < 24) {
+          fontSize += 1;
+          root.style.setProperty("--font-size", fontSize + "px");
+          body.style.fontSize = fontSize + "px";
+          localStorage.setItem("bunko_font_size", String(fontSize));
+        }
+      });
+
+      fontDec.addEventListener("click", function () {
+        if (fontSize > 14) {
+          fontSize -= 1;
+          root.style.setProperty("--font-size", fontSize + "px");
+          body.style.fontSize = fontSize + "px";
+          localStorage.setItem("bunko_font_size", String(fontSize));
+        }
+      });
+
+      themeBtn.addEventListener("click", function () {
+        const isDark = root.getAttribute("data-theme") === "dark";
+        if (isDark) {
+          root.removeAttribute("data-theme");
+          themeBtn.textContent = "Đêm";
+          localStorage.setItem("bunko_theme", "light");
+        } else {
+          root.setAttribute("data-theme", "dark");
+          themeBtn.textContent = "Sáng";
+          localStorage.setItem("bunko_theme", "dark");
+        }
+      });
+
+      tocToggle.addEventListener("click", function (e) {
+        e.stopPropagation();
+        tocDrawer.classList.toggle("open");
+      });
+
+      tocDrawer.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          tocDrawer.classList.remove("open");
+        });
+      });
+
+      document.addEventListener("click", function (e) {
+        if (tocDrawer.classList.contains("open") && !tocDrawer.contains(e.target) && e.target !== tocToggle) {
+          tocDrawer.classList.remove("open");
+        }
+      });
+
+      function updateProgress() {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - doc.clientHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        bar.style.width = pct.toFixed(2) + "%";
+      }
+
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      window.addEventListener("resize", updateProgress);
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>

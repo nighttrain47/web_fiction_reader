@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="vi" data-vibe="obsidian-emerald-witch">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đạo Tác · Thiếu Nữ Phép Thuật Magical Karin (Quyển Thượng) — ノッシーゾ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer: #f1f2ee;
+      --bg-paper: #fdfdf9;
+      --ink: #1d201c;
+      --ink-soft: #3d423b;
+      --muted: #6c7369;
+      --accent: #3d6e35;
+      --accent-witch: #b85b28;
+      --accent-crimson: #96294b;
+      --accent-soft: rgba(61, 110, 53, 0.08);
+      --border: #dfe2da;
+      --shadow: 0 18px 50px rgba(24, 30, 22, 0.08);
+      --font-size: 17px;
+    }
+
+    html[data-theme="dark"] {
+      --bg-outer: #0d0f0d;
+      --bg-paper: #151815;
+      --ink: #e5e8e1;
+      --ink-soft: #bfc5bb;
+      --muted: #8a9186;
+      --accent: #82c276;
+      --accent-witch: #e38852;
+      --accent-crimson: #d97393;
+      --accent-soft: rgba(130, 194, 118, 0.11);
+      --border: #262c25;
+      --shadow: 0 22px 60px rgba(0, 0, 0, 0.58);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      padding: 48px 16px 88px;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(61, 110, 53, 0.07), transparent 44%),
+        radial-gradient(circle at 82% 88%, rgba(184, 91, 40, 0.06), transparent 46%),
+        var(--bg-outer);
+      color: var(--ink);
+      font-family: "Noto Serif", "Shippori Mincho", Georgia, serif;
+      font-size: var(--font-size);
+      line-height: 1.92;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-witch), var(--accent-crimson));
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    .controls {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(18, 22, 16, 0.12);
+      z-index: 90;
+      font-family: "Cormorant Garamond", "Noto Serif", serif;
+    }
+
+    .controls button {
+      background: transparent;
+      border: none;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .controls button:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .controls .sep {
+      width: 1px;
+      height: 14px;
+      background: var(--border);
+    }
+
+    .toc-drawer {
+      position: fixed;
+      top: 64px;
+      right: 18px;
+      width: 245px;
+      padding: 14px 16px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      box-shadow: var(--shadow);
+      z-index: 88;
+      display: none;
+      font-size: 0.88rem;
+    }
+
+    .toc-drawer.open { display: block; }
+
+    .toc-drawer .toc-title {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toc-drawer a {
+      display: block;
+      padding: 6px 4px;
+      color: var(--ink-soft);
+      text-decoration: none;
+      border-radius: 3px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .toc-drawer a:hover {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .book-sheet {
+      position: relative;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 64px 58px 56px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      box-shadow: var(--shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .book-sheet::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--accent-witch), var(--accent-crimson), transparent);
+      border-radius: 4px 4px 0 0;
+    }
+
+    header.book-header {
+      text-align: center;
+      padding-bottom: 32px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ornament-top {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+      color: var(--accent);
+      opacity: 0.9;
+    }
+
+    .jp-title {
+      font-family: "Shippori Mincho", "Cormorant Garamond", serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    h1.vi-title {
+      font-family: "Cormorant Garamond", "Noto Serif", serif;
+      font-size: 2.02rem;
+      font-weight: 600;
+      line-height: 1.28;
+      margin: 0 0 14px;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+
+    .meta-line {
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .meta-line .dot {
+      margin: 0 9px;
+      color: var(--accent-witch);
+    }
+
+    aside.author-note {
+      margin: 0 0 24px;
+      padding: 18px 24px;
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 4px 4px 0;
+      font-size: 0.91em;
+      line-height: 1.78;
+      color: var(--ink-soft);
+    }
+
+    aside.author-note strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    nav.inline-toc {
+      margin: 0 0 36px;
+      padding: 14px 20px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 20px;
+      font-size: 0.87rem;
+    }
+
+    nav.inline-toc a {
+      color: var(--accent-witch);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+
+    nav.inline-toc a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    section.chapter {
+      margin-bottom: 2.4em;
+    }
+
+    h2.chapter-heading {
+      font-family: "Cormorant Garamond", "Noto Serif", serif;
+      font-size: 1.42rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-align: center;
+      margin: 2.4em 0 1.4em;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.03em;
+    }
+
+    section.chapter:first-of-type h2.chapter-heading {
+      margin-top: 0.4em;
+    }
+
+    article.story p {
+      margin: 0 0 1.08em;
+      text-indent: 1.8em;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    article.story p.opening {
+      text-indent: 0;
+    }
+
+    article.story p.opening::first-letter {
+      float: left;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 3.3em;
+      line-height: 0.86;
+      padding: 4px 10px 0 0;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    article.story p.dialogue {
+      text-indent: 0;
+      padding-left: 0.2em;
+    }
+
+    article.story p.thought-break,
+    article.story p.stark {
+      text-indent: 0;
+      margin: 1.45em 0;
+      padding: 0 1.2em;
+      text-align: center;
+      font-style: italic;
+      color: var(--accent-witch);
+    }
+
+    article.story p.bookstore-pop {
+      text-indent: 0;
+      margin: 1.2em 0.6em;
+      padding: 13px 18px;
+      border: 1px dashed var(--accent-witch);
+      background: rgba(184, 91, 40, 0.06);
+      border-radius: 4px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    article.story p.interview-q {
+      text-indent: 0;
+      margin: 1.6em 0 0.8em;
+      padding: 10px 14px;
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    article.story p.interview-note {
+      text-indent: 0;
+      margin: 1.2em 0;
+      text-align: center;
+      font-style: italic;
+      font-size: 0.92em;
+      color: var(--muted);
+    }
+
+    article.story blockquote.epigraph {
+      margin: 1.5em 0.8em;
+      padding: 16px 22px;
+      border-left: 3px solid var(--accent-crimson);
+      background: rgba(150, 41, 75, 0.06);
+      font-style: italic;
+      color: var(--ink-soft);
+    }
+
+    article.story blockquote.epigraph p {
+      margin: 0 0 0.55em;
+      text-indent: 0;
+      text-align: left;
+    }
+
+    article.story blockquote.epigraph p:last-child {
+      margin-bottom: 0;
+    }
+
+    .scene-break {
+      margin: 2.3em auto;
+      text-align: center;
+      color: var(--accent-witch);
+      letter-spacing: 0.55em;
+      font-size: 0.95rem;
+      opacity: 0.8;
+      user-select: none;
+    }
+
+    .end-ornament {
+      margin: 44px auto 12px;
+      text-align: center;
+      color: var(--accent);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.35em;
+    }
+
+    footer.colophon {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    footer.colophon a {
+      color: var(--accent-witch);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    footer.colophon a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 20px 10px 64px; }
+      .book-sheet { padding: 42px 22px 36px; }
+      h1.vi-title { font-size: 1.56rem; }
+      .controls { top: 10px; right: 10px; }
+      .toc-drawer { right: 10px; width: 215px; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; color: #000; }
+      .controls, .progress-bar, .toc-drawer, nav.inline-toc { display: none !important; }
+      .book-sheet { box-shadow: none; border: none; max-width: none; padding: 20mm; }
+      .book-sheet::before { display: none; }
+      aside.author-note { background: #f6f6f6; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <nav class="controls" aria-label="Tùy chỉnh hiển thị">
+    <button type="button" id="tocToggle" title="Mục lục">Mục lục</button>
+    <span class="sep"></span>
+    <button type="button" id="fontDec" title="Thu nhỏ chữ">A−</button>
+    <button type="button" id="fontInc" title="Phóng to chữ">A+</button>
+    <span class="sep"></span>
+    <button type="button" id="themeToggle" title="Chuyển chế độ sáng/tối">Đêm</button>
+  </nav>
+
+  <aside class="toc-drawer" id="tocDrawer" aria-label="Mục lục">
+    <div class="toc-title">Mục lục</div>
+    <a href="#phan-1">Phần 1</a>
+    <a href="#phan-2">Phần 2</a>
+    <a href="#phan-3">Phần 3</a>
+    <a href="#phan-4">Phần 4</a>
+  </aside>
+
+  <main class="book-sheet">
+    <header class="book-header">
+      <div class="ornament-top" aria-hidden="true">
+        <svg width="88" height="32" viewBox="0 0 88 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="35" y="7" width="18" height="18" transform="rotate(45 44 16)" stroke="currentColor" stroke-width="1.25"/>
+          <path d="M12 24 C28 12, 60 12, 76 24" stroke="var(--accent-witch)" stroke-width="1.15" stroke-linecap="round"/>
+          <circle cx="44" cy="16" r="2.2" fill="var(--accent-crimson)"/>
+        </svg>
+      </div>
+      <div class="jp-title">盗作・魔法少女マジカルかりん　上</div>
+      <h1 class="vi-title">Đạo Tác · Thiếu Nữ Phép Thuật Magical Karin (Quyển Thượng)</h1>
+      <div class="meta-line">
+        Nguyên tác: ノッシーゾ<span class="dot">·</span>Magia Record<span class="dot">·</span>Alina Gray × Misono Karin
+      </div>
+    </header>
+
+    <aside class="author-note">
+      <strong>Lời tác giả:</strong> Cặp Alina × Karin (AliKari) mạnh nhất trong suy nghĩ của bổn đại gia đây.
+    </aside>
+
+    <nav class="inline-toc" aria-label="Điều hướng các phần">
+      <a href="#phan-1">Phần 1</a>
+      <a href="#phan-2">Phần 2</a>
+      <a href="#phan-3">Phần 3</a>
+      <a href="#phan-4">Phần 4</a>
+    </nav>
+
+    <article class="story">
+      <section class="chapter" id="phan-1">
+        <h2 class="chapter-heading">Phần 1</h2>
+
+        <p class="thought-break opening">(Lần đầu tiên mình nảy ra ý nghĩ muốn chết, là vào lúc nào vậy nhỉ?)</p>
+        <p>Trên đường từ trường trở về nhà.</p>
+        <p>Đang lúc rảo bước dọc theo con đường đi học nhuộm sắc hoàng hôn buổi chiều tà, bất chợt cô gái ấy thoáng nghĩ như thế.</p>
+        <p>Hồi còn cắp sách tới trường tiểu học, chắc chắn không phải lúc đó.</p>
+        <p>Ở quãng đời ấy, vạn vật thu trọn vào trong đáy mắt cô đều sáng bừng rực rỡ.</p>
+        <p>Chẳng rõ có phải vì thế hay không mà ngay cả chính bản thân mình cô cũng thấy đang tỏa sáng rạng ngời, thậm chí chưa từng lấy một lần nghi ngờ chuyện tương lai của mình sẽ rạng rỡ sắc cầu vồng.</p>
+        <p>Vậy thì, có phải là lúc vừa mới bước chân vào ngưỡng cửa sơ trung chăng?</p>
+        <p>Không đâu…… cô tự mình phủ nhận ngay tức khắc.</p>
+        <p>Khi ấy bản thân mình vẫn chưa hề thoát khỏi “Hội chứng Tương lai Bảy sắc Cầu vồng”.</p>
+        <p>Vẫn còn mang theo dư âm tâm thế của đứa trẻ tiểu học, ngây thơ tin tưởng vào một tương lai rực rỡ sắc cầu vồng chẳng cần lấy một căn cứ nào.</p>
+        <p>Thế thì, liệu có phải là khoảnh khắc bước chân gia nhập Câu lạc bộ Nghiên cứu Truyện tranh như bước đi đầu tiên hướng tới ước mơ hay không?</p>
+        <p>Cũng chẳng phải luôn.</p>
+        <p>Hồi mới vừa gia nhập câu lạc bộ, tương lai phía trước vẫn cứ rạng ngời ánh sáng chói chang.</p>
+        <p>Các anh chị khóa trên đều hiền lành tốt bụng, đám bạn cùng lớp vào chung đợt thì toàn những người bạn vui tính hòa đồng.</p>
+        <p>Cô hoàn toàn chẳng thể tìm ra lấy nổi một phần triệu milimet bất kỳ yếu tố nào đe dọa tước mất tương lai bảy sắc cầu vồng trong môi trường ấy.</p>
+        <p>Không chỉ thế, cô thậm chí còn cảm thấy luồng ánh sáng cầu vồng vọng từ tương lai về rực rỡ lấp lánh nhất chính vào quãng thời gian này nữa cơ.</p>
+        <p>Nếu nói thế thì, chẳng lẽ là lúc tại đây mình tình cờ chạm trán “một kẻ sở hữu thiên phú tài năng” sao?</p>
+        <p>Biết đâu chừng là thế thật, cô thoáng nghĩ.</p>
+        <p>Nhưng rồi lại cảm thấy chẳng đúng chút nào.</p>
+        <p>Hồi ấy cô vẫn còn đinh ninh tin rằng thứ như tài năng thiên bẩm hoàn toàn có thể dùng nỗ lực mà lật ngược thế cờ được hết.</p>
+        <p>Nếu đối phương chỉ làm một mà gặt hái thành quả một trăm, thì bản thân mình dốc sức làm gấp trăm gấp nghìn lần là cân bằng ngay chứ gì.</p>
+        <p>Nói thế xong, ngược lại cô lại càng bùng cháy nhiệt huyết hừng hực hơn bao giờ hết.</p>
+        <p>Vậy thứ duy nhất còn có thể nghĩ ra được nữa, là khoảnh khắc nỗ lực, nỗ lực, rồi lại nỗ lực đến kiệt cùng, để rồi vẫn phải tận mắt chứng kiến khoảng cách thực lực không ngừng nới rộng mênh mông ấy sao?</p>
+        <p>Không, ngay cả lúc ấy cũng vẫn chưa phải.</p>
+        <p>Dù rằng cô bắt đầu thấm thía thế nào là hiện thực phũ phàng, song cái Hội chứng Tương lai Bảy sắc Cầu vồng trong cô vẫn bám rễ quá đỗi sâu dày.</p>
+        <p class="stark">『Nếu lập khế ước với một nàng tiên màu trắng để trở thành Thiếu nữ Phép thuật, thì bất kỳ điều ước nào cũng sẽ được ban cho thành hiện thực hết đấy』</p>
+        <p>Sâu dày tới mức hễ nghe phong phanh truyền thuyết đô thị kiểu ấy thôi là cô liền lập tức lao theo bám víu lấy ngay không chút do dự.</p>
+        <p>Tương lai rực rỡ cầu vồng mà cô từng nhìn thấy thuở thơ ấu ấy, theo lời cô nói thì bằng bất cứ giá nào nhất định phải giáng lâm tới nơi này.</p>
+        <p>Nếu để thực hiện được điều đó cần phải có phép màu và ma pháp, thì bất luận là phép màu hay ma pháp đi chăng nữa, chúng buộc phải tồn tại thực sự trên cõi đời này.</p>
+        <p>Chính vì lẽ đó, suốt một năm trời ròng rã, bất kể ngày đêm cô đã sục sạo tìm kiếm thứ được gọi là nàng tiên màu trắng ấy không ngừng nghỉ.</p>
+        <p>Chẳng dư lấy một khe hở tâm trí nào để mà ước mình chết đi hết, cứ thế mải miết tìm kiếm mãi.</p>
+        <p>Và tới lúc đó cô mới bừng tỉnh ngộ ra câu trả lời.</p>
+        <p>Rằng bản thân mình rốt cuộc bắt đầu muốn chết từ khi nào.</p>
+        <p>Đó chính là khoảnh khắc cô hoàn toàn hiểu ra rằng nàng tiên màu trắng kia tuyệt chẳng bao giờ tìm thấy nổi, toàn bộ chuyện đó chẳng qua chỉ là lời dối trá bịa đặt.</p>
+        <p>Khoảnh khắc thấm thía tận xương tủy cái sự thật hiển nhiên trần trụi rằng trên thế gian này vốn dĩ chẳng hề có phép màu hay ma pháp nào hết thảy.</p>
+        <p>Ngay giây phút nhận ra chân lý ấy, vầng ánh sáng cầu vồng từng rực rỡ chói chang nhường kia, dẫu cô có căng mắt trừng nhìn cố gắng tới đâu đi nữa cũng đã biến mất tăm hơi chẳng còn thấy bóng dáng nào.</p>
+        <p>Mình sẽ chẳng thể nào trở thành họa sĩ truyện tranh được đâu.</p>
+        <p>Đúng ngay thời khắc ý nghĩ ấy ập xuống──</p>
+        <p class="thought-break">(Àà, tự dưng thấy muốn chết quá đi mất……)</p>
+        <p>Cô đã nghĩ như vậy đấy.</p>
+        <p class="thought-break">(Hay là quách đi cho rồi, ngay bây giờ mình chết quách đi luôn nhé?)</p>
+        <p>Nhìn xuống mặt đường dưới chân lúc này đã chìm dần vào bóng tối, cô thầm nghĩ.</p>
+        <p>Ngay trước mắt vừa khéo sừng sững một tòa nhà cao tầng hợp ý đến lạ kỳ.</p>
+        <p>Đó cũng chính là tòa cao ốc có mở hiệu sách mà ngày xưa suốt thời tương lai còn nhuộm sắc cầu vồng cô vẫn hay ghé lui tới.</p>
+        <p>Nhớ mang máng sân thượng tòa nhà này hoàn toàn tự do ra vào không khóa cửa, nếu nhảy thẳng từ trên ấy lao xuống chắc chắn sẽ gọn nhẹ dễ dàng lắm đây.</p>
+        <p class="thought-break">(Quyết định thế đi, đi thôi nào.)</p>
+        <p>Chính bản thân cô cũng ngạc nhiên khi thấy mình đưa ra quyết định nhẹ tênh gọn lỏn đến thế.</p>
+        <p>Trước khi đi nốt chặng cuối, ghé đứng đọc ké một quyển truyện tranh yêu thích xem sao.</p>
+        <p>Đọc xong xuôi rồi thì lên đường sang thế giới bên kia luôn vậy.</p>
+        <p>Bước chân cô trở nên nhẹ bẫng thanh thoát lạ thường.</p>
+        <p>Lựa chọn “quyển sách cuối cùng của cuộc đời” cũng chẳng tốn lấy một giây đắn đo.</p>
+        <p>Bước chân vào trong hiệu sách, ngay khoảnh khắc bìa một cuốn truyện tranh vô tình lướt ngang qua khóe mắt, trực giác mách bảo ngay với cô rằng nhất định phải đọc cuốn này cho bằng được.</p>
+        <p class="thought-break">Nhan đề là 『Đạo Tác · Thiếu Nữ Phép Thuật Magical Karin』.<br/>Tên tác giả là 『Alina Gray』.</p>
+        <p>Cái tên tác giả này, hình như từng nghe qua ở đâu đó rồi thì phải……</p>
+        <p>Vừa mang theo một gợn băn khoăn mơ hồ như thế trong lòng, cô lật mở trang sách đầu tiên ra.</p>
+        <p class="stark">Và rồi, cả cuộc đời cô đã hoàn toàn thay đổi.</p>
+      </section>
+
+      <section class="chapter" id="phan-2">
+        <h2 class="chapter-heading">Phần 2</h2>
+
+        <p class="opening">Lễ hội Halloween vừa trôi qua, thấm thoắt gần ba tháng trời cũng sắp sửa khép lại.</p>
+        <p>Mùa thu đã cạn, Giáng Sinh cũng qua rồi, đón xong thềm năm mới và giờ đây chẳng mấy chốc nữa là đã sắp bước sang tiết Lập Xuân rồi đây.</p>
+        <p>Ngày hôm nay cũng vậy, có một cô thiếu nữ lại ghé bước tới hiệu sách quen thuộc hôm nào.</p>
+        <p>Cô đảo mắt nhìn quanh quất một vòng khắp gian hàng, rồi nhanh chóng phát hiện ra một tấm biển quảng cáo nổi bật nhất giữa cả cửa hàng:</p>
+        <p class="bookstore-pop">“Tác phẩm truyện tranh thiếu nữ do nữ nghệ sĩ thiên tài trẻ tuổi Alina Gray sáng tác 『Đạo Tác · Thiếu Nữ Phép Thuật Magical Karin』 Tập 2 đang được bày bán rầm rộ!!!”<br/>“Kỷ lục vô tiền khoáng hậu! 『Đạo Tác · Thiếu Nữ Phép Thuật Magical Karin』 phát hành ngày 31/10 chính thức chiếm lĩnh ngôi vị quán quân doanh số bán chạy nhất năm!!”</p>
+        <p>Vừa trông thấy tấm bảng ấy một cái, cô liền cắm đầu chạy vọt thẳng tới.</p>
+        <p>Chộp nhanh lấy một quyển từ chồng sách chất cao như núi ngay tại chỗ, rồi lại chạy băng băng như bay thẳng tới quầy thu ngân tính tiền.</p>
+        <p>Cô bé ấy chẳng phải ai xa lạ mà chính là cô thiếu nữ năm xưa từng khao khát muốn chết kia.</p>
+        <p>Bước chân sải đi sau khi bước ra khỏi hiệu sách của cô lúc này nhanh vượt trội chẳng sao so sánh nổi với bộ dạng ba tháng trước đây.</p>
+        <p>Gần như đang chạy nước rút tới nơi.</p>
+        <p>Tốc độ lao đi vùn vụt cùng gương mặt ửng hồng hừng hực nhiệt huyết và nhịp thở gấp gáp kia dễ khiến người ngoài nhìn nhầm sang vận động viên đi bộ chuyên nghiệp đang chạy giáo án tập luyện mất thôi.</p>
+        <p>Thực tế là đúng là có người nhìn nhầm thật luôn rồi đấy.</p>
+        <p>Một đứa nhóc đi lướt ngang qua còn phải ngoái đầu lại, nhìn theo bóng lưng khuất dần của cô bằng ánh mắt đầy vẻ tò mò ngơ ngác.</p>
+        <p class="dialogue">“Con về rồi đây mẹ ơi ăn cơm trước đi tắm luôn đi đừng vào phòng con đấy nhé!”</p>
+        <p>Vừa bước chân về tới nhà, cô sổ một tràng dài dằng dặc như súng liên thanh về phía người mẹ ra cửa đón mừng, rồi phi thẳng vào trong phòng riêng xé rách phăng lớp màng bọc cuốn <em>MajiKari</em> mới mua.</p>
+        <p>Trên trang bìa cuốn sách vẽ một cô thiếu nữ đơn độc.</p>
+        <p>Thay vì giống Thiếu nữ Phép thuật thông thường, bộ trang phục ấy gọi là phong cách Phù thủy nhí có lẽ hợp lý hơn nhiều.</p>
+        <p>Trên đầu đội chiếc mũ nhọn đen tuyền, trong tay vác cây lưỡi hái khổng lồ cao ngang tầm vóc người.</p>
+        <p>Nở một nụ cười tinh nghịch ranh mãnh, thè nhẹ đầu lưỡi lém lỉnh trông dễ thương hết phần thiên hạ.</p>
+        <p>Cô bé ấy chính là nữ nhân vật chính của bộ truyện tranh này — bé Karin-chan.</p>
+        <p>Ôm trái tim hồi hộp đập rộn ràng trong ngực, cô khẽ lật mở từng trang sách.</p>
+        <p>Nói thật lòng thì toàn bộ nội dung chính truyện tập này cô vốn đã nắm hết sạch từ lâu rồi.</p>
+        <p>Đó chính là phần truyện được giới hâm mộ gọi tên là:</p>
+        <p class="stark">“Chương Nhà Hát Phép Thuật Đêm Halloween”</p>
+        <p>Kể về chuyện bé Karin-chan chiêu mộ tập hợp bạn bè cùng nhau dàn dựng một vở kịch trên sân khấu. Là một “Majikari-st” (fan cuồng MajiKari) tự phong đứng số một toàn trường, dĩ nhiên cô đã đọc ngấu nghiến hết sạch trên tạp chí tuần san ngay từ lúc phát hành rồi.</p>
+        <p>Thế nhưng cảm giác hồi hộp khi theo dõi từng chương lẻ trên tạp chí tuần san so với việc được ôm trọn cuốn truyện tranh đóng tập đọc một mạch từ đầu chí cuối lại mang một thứ thú vị hoàn toàn khác biệt.</p>
+        <p>Hơn hết thảy mọi điều khác, trong ấn bản đóng tập lần này còn đính kèm phần phụ lục đặc biệt đăng tải trọn vẹn bài phỏng vấn vị biên tập viên phụ trách bộ truyện nữa cơ.</p>
+        <p>Nghe thông tin tiết lộ từ tạp chí tuần san thì bài phỏng vấn ấy hé lộ cả câu chuyện hậu trường hồi Alina Gray đích thân mang bản thảo <em>『MajiKari』</em> tới tòa soạn chào hàng, lẫn vô số bí mật thú vị suốt quá trình sáng tác.</p>
+        <p>Thân là một tín đồ Majikari-st chân chính thì dĩ nhiên làm sao có chuyện cưỡng nổi sức hấp dẫn nhường ấy được chứ.</p>
+        <p>Cô tạm thời gác phần chính truyện vốn đã thuộc làu qua một bên trước, lật thẳng tới phần trang nửa sau cuốn sách nơi in mục phụ lục phỏng vấn đặc biệt.</p>
+
+        <p class="interview-q">――――Vào thẳng vấn đề chính luôn nhé: anh Satou có thể kể lại cơ duyên nào đã đưa đẩy anh trở thành biên tập viên phụ trách của “MajiKari” được không ạ?</p>
+        <p>Vâng, tất nhiên rồi. À thì nói thật là cuộc gặp gỡ ấy cũng chẳng có gì kịch tính lâm ly bi đát lắm đâu nên hơi ngại, nhưng đúng hôm chị Alina mang bản thảo tới chào hàng, tình cờ cả tòa soạn ngoại trừ tôi với anh Tổng biên tập ra thì mọi người đều đi công tác vắng sạch cả.</p>
+        <p>Thế rồi đưa đẩy thuận thế làm luôn chân biên tập phụ trách cho chị ấy tới tận giờ luôn đấy.</p>
+
+        <p class="interview-q">――――Ồ hô, hóa ra là mang bản thảo tới tự chào hàng luôn cơ đấy à. Ngoài kia có một số lời đồn đại rằng chính Nhà xuất bản Kadoumi Bunko vốn để mắt tới tên tuổi “Nữ nghệ sĩ Alina Gray” từ lâu rồi mới chủ động ngỏ lời đặt hàng chị ấy sáng tác cơ mà?</p>
+        <p>Đó toàn là tin đồn thất thiệt hoàn toàn không có lấy một chút căn cứ nào hết ạ.</p>
+        <p>Đúng y như tôi vừa mới kể thôi: chị Alina tự mình ôm bản thảo ghé tới chào hàng, tôi trực tiếp đọc thử, thấy bộ này chắc chắn bán chạy nổ trời nên lập tức trình lên cuộc họp duyệt dự án ngay — trình tự chỉ đơn giản vậy thôi.</p>
+        <p>Nếu cần chứng minh thì tôi vẫn còn giữ nguyên quyển nhật ký trực ban của đúng ngày hôm ấy đây, anh có muốn đọc thử xem qua luôn không?</p>
+
+        <p class="interview-q">――――Á không không, tôi đâu có ý nghi ngờ anh đâu nên khỏi cần phiền vậy nhé (cười). Nhưng chà, tự mang bản thảo tới chào hàng sao……. Cái hình ảnh một nghệ sĩ lẫy lừng như Alina Gray lại đi cầm tập truyện tranh tới gõ cửa tòa soạn, thú thực tôi chẳng tài nào tưởng tượng nổi ra cảnh đó luôn ấy (cười). Nếu tiện, anh có thể miêu tả kỹ lại khung cảnh hôm ấy cho độc giả nghe cùng được không?</p>
+        <p>Sẵn lòng luôn chứ ạ. À khoan, để hồi tưởng lại từng chi tiết cho chính xác nhất thì cho phép tôi liếc qua cuốn nhật ký công tác một tẹo được không?</p>
+
+        <p class="interview-q">――――Cái gì thế này (cười). Anh nôn nóng muốn khoe quyển nhật ký đó tới nhường ấy luôn hả (cười)?</p>
+        <p>Chuyện xảy ra vào giờ nghỉ trưa hồi đầu tháng Tám năm ngoái.</p>
+        <p>Vị Tổng biên tập hồi ấy tự dưng bất thình lình gọi giật tôi lại bảo:</p>
+        <p class="dialogue">“Satou-chan này, vừa có tác giả mang bản thảo truyện tranh tới nộp đấy, cậu ra xem thử giùm người ta đi.”</p>
+        <p>Thế là tôi cứ thế tuân lệnh rảo bước tiến vào căn phòng họp nơi người kia đang ngồi chờ sẵn.</p>
+        <p>Chà, đúng như mọi người đều biết đấy — cô bé đó quả thực xinh đẹp tuyệt trần.</p>
+        <p>Người ta thường có tính từ ví von “xinh đẹp tựa búp bê Tây dương”, thì chính xác không lệch một ly để miêu tả cô nàng ấy đấy.</p>
+        <p>Thoáng chốc tôi suýt nữa đã đứng ngây ra ngắm nhìn mê mẩn mất rồi.</p>
+        <p>Tất nhiên cuối cùng tôi không hề ngắm mê mẩn đâu nhé.</p>
+        <p>Lý do là bởi vì, ừm thì, thái độ của cô nàng lúc đó tệ hại tới mức kinh hoàng luôn.</p>
+        <p>Một con búp bê Tây dương hàng thật thì ít ra hai chân cũng phải khép nép đặt ngay ngắn gọn gàng dưới gầm bàn đúng không nào?</p>
+        <p>Ấy thế mà riêng con búp bê Tây dương bằng xương bằng thịt kia lại dám gác thẳng cả hai chân lên…… nằm vắt vẻo chỏng chơ ngay trên mặt bàn họp thế này đây.</p>
+        <p>Chẳng còn gọi là ngồi nữa rồi, mà là nằm ườn xoài người thẳng đuột trên mặt ghế luôn ấy.</p>
+        <p>Lại còn nhàn rỗi xoay bút vèo vèo giữa mấy ngón tay cho đỡ buồn tay nữa chứ.</p>
+        <p>Rồi đúng khoảnh khắc tôi vừa đẩy cửa bước vào phòng họp, vẫn giữ nguyên cái tư thế bá đạo đó, cô nàng chỉ ngoẹo mỗi cái đầu nhìn sang rồi phán đúng một câu:</p>
+        <p class="dialogue">“Này, tôi muốn anh đọc thử giùm tập truyện tranh này ĐẤY.”</p>
+
+        <p class="interview-q">――――Chà, màn chào sân ấn tượng đến choáng váng thật sự……</p>
+        <p>Tôi thầm kêu trời “Đùa nhau à trời” trong bụng luôn ấy.</p>
+        <p>Bụng bảo dạ thôi thì liếc qua loa vài trang cho xong chuyện rồi kiếm cớ từ chối khéo tống tiễn về cho rảnh nợ vậy.</p>
+        <p>Cơ mà hóa ra lúc ấy tôi kêu “Đùa nhau à” hơi bị sớm quá thể rồi.</p>
+        <p>Ngay khoảnh khắc nhìn xuống trang bản thảo đầu tiên, tôi lại một lần nữa phải thốt lên câu “Đùa nhau thật à trời?!”.</p>
+        <p>Nét vẽ đẹp kinh khủng khiếp luôn đấy anh ạ.</p>
+        <p>Mà chẳng phải cái kiểu đẹp thường thường bậc trung đâu nhé.</p>
+        <p>Tới mức ngay cả những họa sĩ lão làng kỳ cựu trên <em>Tuần san Skip</em> e rằng cũng chưa chắc vẽ ra được những khung hình đẹp mê hồn tới nhường ấy đâu.</p>
+        <p>Nói sâu hơn nữa thì chẳng chỉ dừng lại ở kỹ thuật vẽ điêu luyện không thôi, mà còn mang đậm dấu ấn phong cách cá nhân cực kỳ rõ rệt.</p>
+        <p>Cái thứ gọi là “dấu ấn cá nhân” ấy hiểu nôm na là sức mạnh khiến bất kỳ ai mới liếc mắt thoáng qua cũng nhận diện được ngay tắp lự “À, đây đích thị là nét vẽ của người này”.</p>
+        <p>Nói chung là tỏa ra một sức hút ma mị tới nhường đó đấy.</p>
+        <p>Tôi quên sạch bách luôn cái ấn tượng ban đầu tồi tệ kia, cứ thế dán mắt đọc ngấu nghiến hết trang thứ hai rồi lại sang trang thứ ba.</p>
+        <p>Và tới lúc lật qua đọc xong trang thứ năm thì tôi khẳng định chắc nịch trăm phần trăm luôn rồi — ngay cả tài kể chuyện dựng kịch bản của cô bé này cũng xuất sắc đến điên rồ luôn đấy.</p>
+
+        <p class="interview-q">――――Nếu tính năm trang đầu tiên trong bản truyện chính thức đã xuất bản thì chẳng phải chính là khúc đó sao ạ: đoạn Karin ăn trộm Hạt Giống Đau Thương (Grief Seed) từ chỗ nữ Thiếu nữ Phép thuật kỳ cựu Yachiyo Nanami để mang sang đưa cho cô nàng Thiếu nữ Phép thuật hậu đậu Kaede Akino ấy.</p>
+        <p>Đúng chính xác từng ly từng tý luôn ạ!</p>
+        <p>Toàn bộ phần mà quý độc giả đã đọc trên bản in chính thức, y xì đúc từng khung tranh tôi đọc trong xấp bản thảo hôm ấy luôn.</p>
+        <p>Hầu như chẳng phải chỉnh sửa can thiệp lấy một nét nào từ bản gốc hết.</p>
+        <p>Thử xét hành động của Karin ngay phân đoạn ấy xem: nhìn dưới góc độ khách quan hoàn toàn chẳng khác nào một tên trộm cướp giữa ban ngày, ấy thế nhưng tác giả lại khắc họa sao mà thu hút cuốn hút lòng người tới lạ.</p>
+        <p>Karin vốn hơi ngốc nghếch khù khờ một chút, tính tình lại có phần bộp chộp thiếu suy nghĩ thấu đáo.</p>
+        <p>Nhưng cô bé lại mang trong mình khát vọng muốn làm việc nghĩa tốt đẹp, muốn trở thành một người ngầu lòi đáng ngưỡng mộ.</p>
+        <p>Chính điểm đó khiến người đọc nhìn vào thấy đáng yêu tới mức không sao kìm lòng được.</p>
+        <p>Và tác giả rõ ràng đã tính toán bố cục nét vẽ cực kỳ tỉ mỉ chỉ cốt để người đọc phát cuồng vì sự đáng yêu ấy đấy.</p>
+
+        <p class="interview-q">――――Tôi cũng cảm nhận rõ rệt tài năng xây dựng cốt truyện bậc thầy ở chỗ đó đấy. Ngay cả diễn biến ngay sau khúc đó nữa cũng tuyệt vời vô cùng: Karin bị Yachiyo Nanami răn dạy cho một trận nên mới chịu tỉnh ngộ hối lỗi. Thế nhưng bản thân cô bé lại quá yếu đuối. Một mình thì chẳng thể nào thắng nổi Ma nữ. Đang lúc vắt óc trăn trở không biết làm thế nào cho phải, Kaede Akino lại giang tay mời cô bé gia nhập đội nhóm của mình. Nhờ đó Karin mới hiểu ra cái hay cái đẹp của việc kết giao đồng đội. Người đọc tới đoạn này ai cũng nghĩ “À, hóa ra kết thúc êm đẹp thế này là trọn vẹn rồi”. Nhưng cái tuyệt đỉnh xuất sắc nhất lại chính là đoạn bẻ lái ngay sau đó kia!!</p>
+        <p>Đúng rồi đấy anh ơi!!</p>
+        <p>Nếu là một bộ manga thông thường thì tới đoạn có bạn bè kề vai sát cánh là vỗ tay tán thưởng viên mãn rồi hạ màn chuyển chương đúng không nào! Nhưng riêng <em>MajiKari</em> tuyệt đối chẳng chịu dừng lại ở đó đâu.</p>
+        <p>Bởi vì lẽ sao — vốn dĩ Karin quyết tâm trở thành Thiếu nữ Phép thuật ngay từ đầu là vì ngưỡng mộ chị gái khóa trên ở câu lạc bộ, cô nàng Thiếu nữ Phép thuật cô độc mang tên “Kirin” cơ mà.</p>
+        <p>Một khi gia nhập hội nhóm đông người, chẳng phải cô bé sẽ dần bước xa rời khỏi hình tượng “Thiếu nữ Phép thuật cô độc Kirin” mà mình hằng tôn thờ hay sao.</p>
+        <p>Và ngay trong lúc tiếp xúc cùng “Kirin” ở câu lạc bộ, chính Karin đã tự mình nhận ra sự thật phũ phàng ấy.</p>
+
+        <p class="interview-q">――――Chính xác luôn! Từ khoảnh khắc ấy Karin mới đưa ra quyết định chấn động lòng người: dẫu bản thân mình còn yếu ớt thật đấy; dẫu chiến đấu đơn độc một mình đầy rẫy hiểm nguy thật đấy; dẫu kề vai chiến đấu cùng đồng đội mang lại cảm giác an tâm ấm áp thật đấy — nhưng vì muốn tiến gần thêm tới hình bóng mình hằng ngưỡng mộ, cô bé vẫn chọn bước tiếp con đường Thiếu nữ Phép thuật cô độc!</p>
+        <p>Không chỉ có thế đâu nhé! Điều tối quan trọng làm nên kiệt tác tại phân cảnh này là tác giả hoàn toàn KHÔNG hề phủ nhận giá trị của tình bạn đồng đội chút nào cả.</p>
+        <p>Đồng đội vô cùng quý giá, là một điều tuyệt mỹ trên đời — Karin thừa hiểu sâu sắc chuyện ấy.</p>
+        <p>Thế nhưng so với thứ quý giá nhường kia, nỗi khát khao ngưỡng mộ hướng về Kirin trong tim cô bé lại còn quý giá trọng đại hơn gấp bội phần nữa — đấy mới chính là linh hồn đằng sau lựa chọn ở chương này.</p>
+
+        <p class="interview-q">――――Đúng đúng đúng chuẩn không cần chỉnh luôn!! Tuyệt vời!! Bé Karin-chan đúng là đỉnh cao số một thiên hạ!!</p>
+
+        <p class="interview-note">(Do cả hai bên cùng phấn khích quá độ làm câu chuyện đứng bánh không tiến triển thêm được, xin phép lược bớt một đoạn.)</p>
+
+        <p class="interview-q">――――À ừm, thật xin lỗi quý vị độc giả. Chúng ta quay trở lại chủ đề chính ngay thôi nào.</p>
+        <p>Vâng, quay lại chuyện chính thôi ạ.</p>
+      </section>
+
+      <section class="chapter" id="phan-3">
+        <h2 class="chapter-heading">Phần 3</h2>
+
+        <p class="interview-q">――――Cơ mà quỹ thời gian cũng chẳng còn dư nhiều nữa rồi nhỉ……. À vâng, vậy thì thế này đi nhé: xin phép chỉ nhờ anh Satou trả lời nốt ba câu hỏi cuối cùng này thôi. Anh đồng ý chứ ạ?</p>
+        <p>Hoàn toàn nhất trí luôn ạ.</p>
+        <p>Thú thật cũng thấy hơi ngại quá khi tự dưng hai anh em lại sa đà hào hứng lạc đề mất một khúc dài thế kia.</p>
+
+        <p class="interview-q">――――Không không, bên tự phấn khích trước phải là tôi đây mới đúng……. À mà nói chuyện dài dòng nữa khéo lại hết sạch giờ mất nên xin đi thẳng vào câu hỏi tiếp theo ngay nhé. Về nhân vật tiền bối “Kirin” của Karin vừa mới nhắc tới ban nãy ấy — nhân vật “Kirin” này so với cô nàng “Kirin” trong bộ truyện <em>『Siêu Đạo Chích Thiếu Nữ Phép Thuật Magical Kirin』</em> đang đăng dài kỳ trên cùng tạp chí, trên mạng xã hội hiện đang lan truyền đủ mọi giả thuyết suy đoán xôn xao, vậy nói thẳng thắn ra giữa hai nhân vật này thực sự có mối liên hệ nào hay không ạ? Bởi nhìn từ thiết kế ngoại hình cho tới cách ăn nói thì trông y xì đúc “Kirin của Siêu Đạo Chích” luôn không lệch đi đâu được?</p>
+        <p>À vâng, đây đúng là thắc mắc lớn nhất của rất đông độc giả hiện tại đây mà.</p>
+        <p>Tôi xin trả lời rành rọt luôn nhé.</p>
+        <p>Trước hết, tuyệt đối không hề có bất kỳ mối liên hệ kiểu chung vũ trụ hay chung thế giới quan nào hết.</p>
+        <p>Xin quý vị cứ hoàn toàn coi “nữ Thiếu nữ Phép thuật tiền bối Kirin trong MajiKari” và “nữ chính Kirin trong MajiKiri” là hai nhân vật hoàn toàn tách biệt chẳng liên can gì tới nhau.</p>
+        <p>Tuy nhiên……</p>
+
+        <p class="interview-q">――――Tuy nhiên sao ạ?</p>
+        <p>Nhân vật “tiền bối Kirin trong MajiKari” thực chất được đưa vào truyện chính theo nguyện vọng tha thiết vô cùng mạnh mẽ của chị Alina khi muốn cho “Kirin của Siêu Đạo Chích Thiếu Nữ Phép Thuật Magical Kirin” góp mặt xuất hiện đấy.</p>
+        <p>Nói trắng ra thì duy chỉ riêng nhân vật “Kirin” là thuộc diện nhân vật đồng nhân phái sinh (fan-fiction) bước ra từ bộ <em>『Siêu Đạo Chích Thiếu Nữ Phép Thuật Magical Kirin』</em> đấy ạ.</p>
+        <p>Tất nhiên phía chúng tôi đã trực tiếp xin phép đàng hoàng và nhận được sự đồng ý chính thức từ chính tác giả nguyên tác rồi.</p>
+
+        <p class="interview-q">――――Hồ hồ, theo nguyện vọng đích thân của Alina Gray cơ à! Dù hình ảnh bề ngoài của chị ấy vốn chẳng mấy gắn liền với giới manga thật đấy, nhưng hóa ra ngay từ xưa chị ấy đã là người yêu thích đọc truyện tranh lắm sao anh?</p>
+        <p>Vì nguyên tắc làm việc của tôi là tuyệt đối tránh soi mói đời tư riêng của tác giả nên chẳng dám khẳng định chắc nịch trăm phần trăm đâu, nhưng xem chừng hoàn toàn chẳng hề ghét bỏ gì đâu ạ.</p>
+        <p>Chỉ cần liếc nhìn cách phân khung chia ô trong <em>MajiKari</em> thôi cũng thừa thấy thứ bố cục điêu luyện ấy tuyệt đối chẳng phải thứ một kẻ chưa từng đọc manga viết vẽ ra nổi.</p>
+        <p>Vả lại ngay từ gốc thì làm gì có kẻ nào ghét truyện tranh mà lại tự thân ôm bản thảo truyện tranh tới tòa soạn chào hàng bao giờ cơ chứ.</p>
+        <p>Mà dù thế nào đi nữa, riêng với bộ <em>『Siêu Đạo Chích Thiếu Nữ Phép Thuật Magical Kirin』</em> thì đúng là chị ấy cuồng say mê thật sự luôn đấy.</p>
+        <p>Mỗi lần ngồi họp bàn ý tưởng là chị ấy lại nhắc tên bộ đó suốt không ngớt.</p>
+        <p>Chẳng phải cách đây ít lâu bộ <em>『Siêu Đạo Chích Thiếu Nữ Phép Thuật Magical Kirin』</em> từng phải tạm dừng đăng tải một quãng thời gian vì lý do sức khỏe của tác giả hay sao?</p>
+        <p>Suốt dạo đó cứ mỗi bận bước vào cuộc họp là chị ấy lại hậm hực hỏi tôi ngay:</p>
+        <p class="dialogue">“Này, bộ MajiKiri vẫn chưa chịu đăng tiếp trở lại ĐẤY À?”</p>
+
+        <p class="interview-q">――――Alina Gray lại chính là một “Majikirer” (fan cứng MajiKiri) giấu mặt sao trời ơi!! Tiếc thật, tự dưng lại đào trúng một giai thoại thú vị bất ngờ tới mức muốn khai thác sâu thêm ghê gớm, nhưng quỹ thời gian không cho phép rồi nên đành chuyển sang câu hỏi kế tiếp vậy nhé. Nhắc tới danh tiếng của Alina Gray xưa nay nổi tiếng là một nghệ sĩ khó tính gai góc bậc nhất, vậy trong quá trình làm việc anh Satou có từng gặp nhiều phen lao đao khổ sở vì tính khí ấy không?</p>
+        <p>Quả nhiên đối với những ai từng biết tiếng Alina-san từ trước thì ấn tượng chung đều đóng khung đúng như thế cả nhỉ.</p>
+        <p>Ấy thế nhưng đứng dưới góc độ một người làm biên tập viên, đối với tôi chị Alina thực sự là một họa sĩ dễ tính nhàn hạ bậc nhất trên đời đấy ạ.</p>
+        <p>Đầu tiên phải kể tới chuyện chị ấy TUYỆT ĐỐI không bao giờ trễ hạn nộp bài.</p>
+        <p>Mà vẽ tỉ mỉ chi tiết kinh hoàng tới tận mức ấy đấy nhé.</p>
+        <p>Ấy vậy mà từ trước tới giờ chưa từng xảy ra lấy một lần lỡ hẹn quá hạn dù chỉ một phút.</p>
+        <p>Trong nghề biên tập bọn tôi vốn có mánh nhỏ truyền tai nhau là luôn báo lùi lịch hẹn sớm hơn hạn chót thực tế vài hôm cho an toàn, nhưng riêng đối với chị Alina thì thậm chí chẳng cần giở mánh đó ra luôn — chị ấy giữ giờ giấc chính xác chuẩn chỉnh tới từng milimet.</p>
+        <p>Ngoài ra chuyện vướng mắc bản quyền pháp lý cũng nhàn tênh chẳng kém.</p>
+        <p>Mỗi khi phát sinh vấn đề dính líu tới bản quyền, nhãn hiệu thương mại hay quy chuẩn đạo đức xuất bản khiến chi tiết nào đó không thể đưa lên mặt giấy được, thân làm biên tập buộc phải mở miệng từ chối “Chỗ này không được phép dùng đâu ạ”.</p>
+        <p>Gặp mấy vị họa sĩ khó tính kiêu ngạo bình thường là kiểu gì cũng gân cổ cãi chày cãi cối “Không được, nhất định phải thể hiện đúng cái đó mới ra chất nghệ thuật được” hành hạ mình lên bờ xuống ruộng ngay, nhưng chị Alina thì tuyệt nhiên không bao giờ thế.</p>
+        <p class="dialogue">“Hừm, vậy À.”</p>
+        <p>Chị ấy chỉ buông gọn đúng một câu thế thôi rồi ngoan ngoãn cầm bút vẽ sửa lại nhanh thoăn thoắt trong chớp mắt.</p>
+        <p>À…… duy chỉ có hồi trước lúc ký hợp đồng xuất bản, việc chị ấy đột nhiên đưa ra mấy điều kiện tiên quyết hơi bị gắt gao chút xíu thôi ạ.</p>
+
+        <p class="interview-q">――――Điều kiện tiên quyết cơ ạ? Cụ thể là những điều kiện gì thế?</p>
+        <p>Gồm tất cả ba điều kiện bắt buộc.</p>
+        <p>Thứ nhất: sách bắt buộc phải phát hành đúng ngày 31 tháng 10.</p>
+        <p>Thứ hai: bắt buộc phải cho nhân vật “Kirin” xuất hiện trong truyện.</p>
+        <p>Và thứ ba: nhan đề bộ truyện nhất định phải giữ nguyên chữ “Đạo Tác · Thiếu Nữ Phép Thuật Magical Karin”.</p>
+        <p>Đặc biệt là đối với hai chữ “Đạo Tác” (đạo nhái) kia, chị ấy tỏ ra chấp nhất cố chấp tới mức kỳ lạ luôn đấy.</p>
+        <p>Trong cuộc họp duyệt dự án hôm ấy, ban biên tập từng bàn luận gay gắt rằng đặt chữ “Đạo Tác” ngay ngoài bìa nghe hơi nhạy cảm rắc rối quá.</p>
+        <p>Nếu chỉ muốn bày tỏ lòng kính trọng mến mộ dành cho bộ <em>『Siêu Đạo Chích Thiếu Nữ Phép Thuật Magical Kirin』</em> thì đặt tên đơn giản là “Thiếu Nữ Phép Thuật Magical Karin” là quá đẹp đủ ý rồi còn gì.</p>
+        <p>Thế nhưng chị Alina lại cứng rắn khăng khăng tuyên bố tới mức:</p>
+        <p class="dialogue">“Nhất định phải giữ nguyên y xì cái tên này ĐẤY.”</p>
+        <p class="dialogue">“Nếu bắt buộc phải đổi tên thì thà coi như chưa từng có vụ bàn bạc xuất bản nào hết cho rảnh nợ NHA.”</p>
+
+        <p class="interview-q">――――Hai chữ “Đạo Tác”, à. Quả thực ấn tượng thị giác lẫn sức nặng gợi tò mò của từ đó mạnh mẽ kinh khủng khiếp thật đấy nhỉ. Nhắc mới nhớ trên mạng dạo gần đây cũng tranh luận rôm rả chuyện đó suốt ấy: người thì đoán vì cho “Kirin” góp mặt — tức đạo nhái một nửa từ <em>『Siêu Đạo Chích Thiếu Nữ Phép Thuật Magical Kirin』</em> — nên mới đặt tên là “Đạo Tác”; kẻ lại suy đoán tên đó lấy cảm hứng từ chính năng lực “ăn trộm” của bé Karin. Anh Satou từng thử gặng hỏi xem nguồn gốc thật sự đằng sau nhan đề ấy là gì chưa?</p>
+        <p>Khổ nỗi ngay cả tôi đây hỏi mãi cũng có moi được nửa chữ nào đâu ạ.</p>
+        <p>Chị ấy tuyệt nhiên giữ kín chẳng chịu tiết lộ cho biết chút nào hết.</p>
+        <p>Nhưng mà bản thân tôi cũng cho rằng hai giả thuyết anh vừa nêu ít nhiều chắc hẳn đều nằm trong một phần lý do thực sự cả.</p>
+        <p>Ngoài ra biết đâu nó còn đóng vai trò làm chi tiết phục bút tối quan trọng cho mạch truyện về sau này…… cũng nên lắm đấy chứ.</p>
+
+        <p class="interview-q">――――Tò mò muốn điên lên mất thôi. Cơ mà cứ tiếp tục gặng hỏi ép cung nữa chắc anh Satou cũng khó xử kẹt giữa lắm nhỉ, thôi tạm dừng chủ đề đó ở đây vậy nhé.</p>
+        <p>Cảm ơn anh đã thông cảm cho tôi. Còn ngoài điểm đó ra thì Alina-san đúng chuẩn một vị họa sĩ chẳng khiến người ta phải bận tâm phiền lòng chút nào hết đâu ạ.</p>
+
+        <p class="interview-q">――――Chi tiết ấy thực sự bất ngờ ngoài sức tưởng tượng quá trời luôn đấy. Cá nhân tôi từ lâu vốn đã dõi theo sự nghiệp của nữ nghệ sĩ Alina Gray rồi; nhưng dưới góc nhìn của tôi thì con người Alina Gray thực sự mang ấn tượng…… nói câu này hơi thất lễ thật, nhưng cảm giác như một khối cái tôi vị kỷ khổng lồ di động vậy. Kiểu như chỉ cần để tạo nên một kiệt tác hoàn mỹ thì ngay cả giết người chị ta cũng dám làm không chừng ấy.</p>
+        <p>Nghe bất ngờ đến tận mức đó luôn à anh (cười).</p>
+        <p>Chà, làm gì có chuyện kinh khủng thế được chứ. Nhưng mà quả thật ngay cả nội bộ trong công ty tôi người ta cũng kháo nhau y hệt lời anh nói luôn đấy nhé.</p>
+
+        <p class="interview-q">――――Ồ hô, câu chuyện nội bộ đó nghe cũng hấp dẫn kích thích lắm nha. Anh có thể kể tường tận chi tiết hơn chút nữa được không?</p>
+        <p>Tất nhiên là sẵn lòng rồi, cơ mà nên kể bắt đầu từ khúc nào bây giờ nhỉ……</p>
+        <p>……À ừm, vâng rồi.</p>
+        <p>Trước tiên thú thật với anh một chuyện bí mật động trời: mãi tới khi tiến độ bàn bạc xuất bản bộ <em>MajiKari</em> đã đi sâu lắm rồi mà bản thân tôi vẫn hoàn toàn chẳng hề hay biết Alina-san thực chất là một nữ nghệ sĩ đương đại lừng danh thiên hạ đâu đấy.</p>
+        <p>Hồi đầu khi tôi hỏi chị ấy dự định lấy bút danh là gì cho tiện, chị ấy chỉ thản nhiên đáp gọn:</p>
+        <p class="dialogue">“Thì cứ lấy thẳng tên Alina Gray là được rồi ĐẤY.”</p>
+        <p>Cũng chịu khai báo tên họ rõ ràng đàng hoàng đấy chứ, mỗi tội tôi lúc đó chỉ mang máng nghĩ thầm trong bụng “Cái tên này nghe quen quen hình như từng nghe qua ở đâu đó rồi nhỉ”, tuyệt nhiên chẳng mảy may nghĩ tới chuyện bà chị ấy chính là đại nghệ sĩ Alina Gray ngoài đời thực luôn.</p>
+
+        <p class="interview-q">――――Anh không hề biết thật luôn đấy hả trời?!</p>
+        <p>Không biết thật sự luôn ạ!</p>
+        <p>Thế nhưng đứng từ góc nhìn của đám đàn em cấp dưới vốn biết rõ tên tuổi nghệ sĩ Alina Gray thì chắc chúng mặc định sếp phụ trách trực tiếp như tôi đương nhiên phải biết rõ rành rành rồi chứ sao.</p>
+        <p>Thành ra hễ mỗi lần tôi chuẩn bị xách cặp đi gặp Alina-san họp bản thảo là lũ đàn em lại vây quanh dặn dò bằng cái giọng điệu bi tráng hệt như đang tiễn người chiến sĩ lên đường xông pha ra mặt trận sinh tử vậy:</p>
+        <p class="dialogue">“Tiền bối ơi, anh đi chuyến này có thật sự ổn không đấy ạ?”</p>
+        <p>kiểu kiểu thế đấy.</p>
+
+        <p class="interview-q">――――Hiểu thấu tâm trạng mấy cậu đàn em kia quá trời luôn. Chứ lỡ mở miệng bảo “Vì vướng mắc bản quyền nên nội dung này không dùng được đâu, phiền chị vẽ sửa lại giúp nhé” khéo bị chị ấy tiễn đi gặp Diêm Vương tại chỗ mất chứ đùa.</p>
+        <p>Nhưng thực tế tiếp xúc với Alina-san ngoài đời thì làm gì có chuyện đáng sợ thế đâu ạ (cười).</p>
+        <p>Đúng y như tôi vừa mới kể ban nãy ấy — cứ hễ truyền đạt rõ ràng “Phần thể hiện này phạm quy bản quyền rồi không qua kiểm duyệt được đâu” là chị ấy liền gật gù “Hừm, vậy À” rồi ngồi sửa lại liền tù tì thôi.</p>
+        <p>Mà thôi dù sao lúc ấy tôi vốn hoàn toàn mù tịt chẳng biết Alina-san là đại nghệ sĩ nổi tiếng gì hết.</p>
+        <p>Bởi thế nên trong đầu tôi cứ ngơ ngác mãi chẳng hiểu quái gì khiến cả phòng ban lại lo lắng cuống quýt cho số phận mình tới nhường kia.</p>
+        <p>Đợt đó công việc lại ngập đầu ngập cổ bận tối mắt tối mũi nên tôi cũng chẳng rảnh rỗi đâu mà lên mạng tra tên tuổi làm gì.</p>
+        <p>Để rồi tới đúng giai đoạn chuyện đăng tải trên tạp chí chính thức gần như đã chốt hạ xong xuôi thì sóng gió kinh thiên động địa mới bất ngờ ập tới.</p>
+        <p>Ngay giữa cuộc họp ban biên tập, mọi người bất chợt soi ra trong bản thảo do Alina-san vẽ có một phân đoạn vướng mắc bản quyền cực kỳ rắc rối phức tạp.</p>
+        <p>Tình thế căng thẳng tới mức nếu không chịu sửa lại khúc đó thì cửa xuất bản coi như đóng sập luôn.</p>
+        <p>Theo đúng quy trình lẽ thường tình thì gặp ca thế này buộc phải nhờ chính tác giả sửa lại bản vẽ, mà bình thường tôi vẫn nhờ thế suốt có sao đâu.</p>
+        <p>Đương nhiên lần này tôi cũng hồn nhiên định làm y hệt mọi khi thế thôi.</p>
+        <p class="dialogue">“À vâng, thế để tôi quay về bảo chị ấy vẽ sửa lại luôn nhé.”</p>
+        <p>Tôi vừa mới buông gọn câu ấy xong cái là toàn thể các thành viên ngồi trong phòng họp đồng loạt giật bắn mình quay sang nhìn tôi trợn mắt trân trối, rồi xúm xít nhào tới dốc hết sức ngăn cản lại điên cuồng:</p>
+        <p><em>“Cậu chán sống muốn đi tự sát đấy à?!”</em><br/><em>“Đừng có đùa kiểu gây án mạng thảm sát ngay giữa tòa soạn thế chứ hả?!”</em><br/><em>“Cậu bị Alina Gray bỏ bùa đầu độc tới mức mất sạch trí khôn rồi hay sao?!”</em><br/><em>“Hay định tự tiện giấu tác giả lén sửa chui sau lưng? Làm thế kiểu gì sau này cũng nổ ra đại họa ngập trời cho xem……!”</em></p>
+        <p>Chưa hết đâu, tới phút cuối cùng một cô bé đàn em khóa dưới do chính tay tôi dìu dắt đào tạo từ đầu thậm chí còn lao tới níu tay tôi mếu máo khóc nức nở van nài thảm thiết:</p>
+        <p class="dialogue">“Làm ơn xin anh đừng đi mà tiền bối ơiiii……!!”</p>
+
+        <p class="interview-q">――――Đúng chuẩn từng lời tiễn biệt dặn dò chiến sĩ xung phong ra tiền tuyến thật sự luôn rồi đấy nhé (cười).</p>
+        <p>Tới tận bây giờ nghĩ lại tôi vẫn thấy hoang mang khó hiểu hết sức luôn ấy chứ.</p>
+        <p>À phải rồi, nhân tiện hiếm có dịp thế này, cho phép tôi hỏi ngược lại anh một điều chút xíu được không ạ?</p>
+
+        <p class="interview-q">――――Vâng, anh cứ tự nhiên hỏi ạ?</p>
+        <p>Thú thật thì tôi khá mù mờ về giới hội họa nghệ thuật, tác phẩm của Alina-san tôi cũng mới chỉ xem lướt qua hai ba bức thôi; cơ mà chị ấy thực sự đáng sợ tới mức ấy luôn sao anh? Đúng là có mấy tác phẩm trông hơi rùng rợn ma mị thật đấy, nhưng bảo dị thường quái gở tới mức như mọi người đồn thổi thì cá nhân tôi lại thấy chẳng tới nỗi đó đâu nhỉ.</p>
+
+        <p class="interview-q">――――Tiện đây cho hỏi mấy tác phẩm anh từng xem là tác phẩm nào thế ạ?</p>
+        <p>À ừm, nhớ không nhầm thì là bức tranh mang tên <em>『La Hán Gào Thét』</em> với tác phẩm nghệ thuật sắp đặt mang tên <em>『Bầy Đàn Cô Độc』</em>. Nghe bảo chị ấy sáng tác hồi mới mười hai với mười ba tuổi nên tôi thực sự bái phục tài năng thiên bẩm kinh người ấy lắm. Cơ mà bảo tới mức khiến ai nấy phát khiếp như lời người ta truyền miệng thì tôi vẫn thấy hơi nghi hoặc.</p>
+
+        <p class="interview-q">――――À, ra là vậy……. Thế thì nghĩa là anh vẫn chưa từng xem qua bức <em>『Khúc Tán Ca Thanh Xuân Ảo Giác』</em> với bộ <em>『Cửu Tướng Đồ Của Alina』</em> rồi đúng không?</p>
+        <p>Chưa từng xem qua bao giờ luôn ạ. Tôi có nghe phong phanh rằng hai tác phẩm ấy đặc biệt lừng danh nhất trong sự nghiệp của chị ấy. Nhưng chẳng hiểu sao tôi tìm kiếm khắp nơi mãi mà chẳng tài nào thấy tăm hơi để xem được. Bảo tàng mỹ thuật nào cũng không hề trưng bày; cứ nghĩ nổi tiếng cỡ đó chắc trên mạng internet thế nào cũng có ảnh chụp lưu hành chứ, ai dè tìm nát cả mạng cũng chẳng rớt lại lấy một mẩu ảnh nào hết.</p>
+
+        <p class="interview-q">――――À vâng, quả thực bây giờ chắc chắn chẳng tài nào xem được nữa đâu anh ạ. Bởi vì chúng đã tạo nên cú chấn động quá sức khủng khiếp rồi. Không, phải nói là dư chấn quá mức kinh hoàng mất rồi.</p>
+        <p>Dư chấn quá mức kinh hoàng cơ ạ?</p>
+
+        <p class="interview-q">――――À, không, ừm thì, nói sao cho phải nhỉ……. Tóm lại là thứ đó chẳng thể nào dùng ngôn từ mà diễn tả truyền đạt nổi đâu ạ……. Nếu anh thật sự khao khát muốn xem thử cho bằng được, chắc chính chủ vẫn còn lưu giữ băng tư liệu quay lại đấy, anh cứ thử hỏi thẳng chị ấy xem sao nhé? Dù cá nhân tôi thì chẳng khuyến khích tẹo nào đâu.</p>
+        <p>Hừm~? Bị anh nói úp mở thế tôi lại càng tò mò đứng ngồi không yên rồi đấy, nhưng mà thôi tôi hiểu rồi.</p>
+
+        <p class="interview-q">――――Vậy thì xin phép chuyển sang câu hỏi cuối cùng của buổi phỏng vấn hôm nay nhé. Phần nào trong tác phẩm là nơi Alina-san đặt nhiều tâm huyết câu nệ khắt khe nhất ạ? Vừa nãy nghe anh kể chuyện chị ấy giữ đúng hạn chót tuyệt đối lại còn sẵn sàng sửa bản vẽ ngay tắp lự không cãi lời, thú thực tôi thoáng suy đoán hay là chị ấy làm việc rạch ròi theo kiểu thuần túy công việc kinh doanh sòng phẳng nhỉ?</p>
+        <p>Không đâu ạ, nghe tưởng chừng mâu thuẫn trái ngược lắm đấy nhưng kỳ thực chị ấy câu nệ cực kỳ khắt khe luôn đấy.</p>
+        <p>Hễ ai hỏi “Đâu là chỗ tác giả tâm huyết chi li nhất” thì tôi chỉ còn biết đáp gọn là “Toàn bộ mọi ngóc ngách ạ”.</p>
+        <p>Thậm chí chi li từng gốc cây ven đường trên nền ảnh, từng chiếc lá li ti một chị ấy cũng chăm chút đến tận cùng.</p>
+        <p>Ví dụ điển hình là trước đây có lần Alina-san tự nguyện mang trang vẽ tới chỉnh sửa lại, bảo tôi:</p>
+        <p class="dialogue">“Khung tranh này, tôi mới vừa sửa lại rồi ĐẤY.”</p>
+        <p>Ấy thế mà tôi căng mắt nhìn mãi vẫn chẳng phát hiện ra nổi chị ấy mới sửa đúng chỗ quái nào. Tới lúc mở miệng hỏi thử mới biết hóa ra chị ấy sửa lại hàng cây trồng bên lề đường phía nền sau.</p>
+        <p>Nghe chỉ điểm xong nhìn kỹ lại một hồi mới thấy đúng thật — tận góc khuất nền sau có mấy chiếc lá cây vẽ bé ti ti bằng đúng con bọ chét hơi khác đi đôi chút thật. Hỏi kỹ hơn mới hay chị ấy vừa đổi từ cây bạch quả sang thành cây phong đấy ạ.</p>
+        <p>Thử hỏi ai đời lại đi bận tâm sửa tới từng chi tiết tí hon nhường kia cơ chứ? Chỗ đó đích thị là thứ gọi là “chấp niệm nghệ sĩ” rồi đấy nhỉ.</p>
+
+        <p class="interview-q">――――Hồi nãy anh bảo chị ấy chẳng bao giờ trễ hạn nộp bài cơ mà, sửa kỹ tới tận ngóc ngách ấy mà vẫn kịp giờ in ấn luôn sao anh?</p>
+        <p>Người bình thường thì tuyệt đối không thể nào kịp nổi. Thế nhưng Alina-san lại xoay xở kịp sạch trơn mới tài chứ. Chẳng những tốc độ vẽ nhanh kinh hoàng khác người thường, chị ấy còn thản nhiên thức trắng hai ba đêm liền không chớp mắt.</p>
+        <p>Trong cuộc đời làm biên tập của tôi đây là lần đầu tiên phải thốt lên với họa sĩ câu: “Này, hạn chót đâu nhất thiết phải liều mạng giữ đến thế đâu hả chị?” đấy ạ.</p>
+
+        <p class="interview-q">――――Rõ ràng chức trách của biên tập viên là phải đốc thúc người ta chạy đúng hạn mới phải chứ (cười).</p>
+        <p>Ấy vậy mà dẫu biên tập như tôi có khuyên can tới nhường nào đi chăng nữa, chị ấy vẫn nhất quyết giữ hạn nộp. Tuyệt đối chẳng chịu trễ dù chỉ một lần. Nếu nói tới sự cố chấp thì có lẽ chính việc phải hoàn thành đúng hạn định mới là chấp niệm lớn nhất của chị ấy mất rồi.</p>
+        <p>À phải rồi, nhắc tới chuyện suýt không kịp tiến độ mới nhớ, thực ra từng có đúng một khung tranh ngốn mất cực kỳ nhiều thời gian chỉnh sửa của chị ấy đấy.</p>
+
+        <p class="interview-q">――――Là khung tranh nào thế anh?</p>
+        <p>Chính là khung tranh đầu chương 1, bức vẽ chân dung các Thiếu nữ Phép thuật do bé Karin tự tay phác họa đấy ạ.</p>
+        <p>Riêng duy nhất khung tranh đó tốn thời gian kinh khủng khiếp luôn. Ngay từ lúc mới ôm bản thảo tới chào hàng chị ấy đã dặn trước “Chỗ này sau này tôi sẽ sửa lại ĐẤY”, thế mà rốt cuộc mãi tận sát nút ngày mang đi nhà in công đoạn chỉnh sửa khung ấy mới hoàn tất xong xuôi đấy.</p>
+
+        <p class="interview-q">――――Khoan đã, nhắc tới khung vẽ chân dung ở đầu chương 1 thì chẳng phải là bức tranh trông y hệt như do một đứa bé tiểu học có chút năng khiếu vẽ vời cố nắn nót vẽ lên hay sao ạ? Khung tranh đó cũng phải chỉnh sửa luôn cơ à? Khoan đã…… tức là ngay cả bức vẽ trẻ con ấy cũng là do tự tay Alina Gray vẽ luôn đấy ư?</p>
+        <p>Chính xác bức chân dung đó luôn đấy ạ, và chính chỗ đó đã được sửa đi sửa lại biết bao lần. Hoàn toàn một trăm phần trăm nét bút trực tiếp của Alina Gray luôn.</p>
+        <p>Ôi chà, nghĩ lại vẫn thấy tài tình quá mức sức tưởng tượng luôn anh ạ. Nhìn thế nào đi nữa cũng chỉ thấy y chang tác phẩm do một cô nhóc tiểu học vẽ khéo dồn hết tâm tư nắn nót tô vẽ ra mà thôi.</p>
+        <p>Chỗ này hẳn phải giải thích kỹ một chút độc giả mới thấm được: một họa sĩ đại tài mà muốn cố tình vẽ thành một bức tranh xấu non nớt thực chất cực kỳ khó khăn đấy nhé.</p>
+        <p>Nếu chỉ vẽ nguệch ngoạc bừa bãi thì trông nó thành cẩu thả luộm thuộm ngay, còn cứ hễ đặt bút nghiêm túc là nền tảng kỹ thuật điêu luyện tự động lòi hết cả ra. Rõ ràng cố ý định vẽ cho vụng về non tay, thế nhưng vô thức bố cục khung hình lại đẹp xuất sắc mất tiêu, luật phối cảnh xa gần vẫn chuẩn xác mượt mà quá mức, hoặc cách điệu nhân vật lại trót hóa thành đáng yêu chuẩn mực mất rồi.</p>
+        <p>Ở bản nháp đầu tiên ngay cả đại thiên tài như Alina-san cũng chẳng tránh khỏi quy luật đó. Người ta nhìn vào thừa hiểu chị ấy đang cố vẽ sao cho vụng về, thậm chí đủ độ non nớt để độc giả nhận ra ngay “À, bức này là nét vẽ của bé Karin-chan đây mà”, thế nhưng chung quy vẫn chẳng tài nào giấu tiệt đi nổi cái trình độ bậc thầy ẩn sau từng đường nét được.</p>
+
+        <p class="interview-q">――――Chị ấy lại chấp nhất dốc hết công sức chỉ để vẽ cho ra một bức tranh vụng về tới tận mức đó luôn cơ ạ?</p>
+        <p>Chỗ này chị ấy cố chấp điên cuồng thật sự luôn đấy anh. Chị ấy vẽ đi vẽ lại cùng một khung hình ấy hàng trăm bức liên tiếp, hết lẩm bẩm bức này không đúng rồi lại gạt phăng bức kia sai bét.</p>
+        <p>Cả chương một ngoại trừ duy nhất mỗi ô tranh ấy đều đã hoàn chỉnh mười phân vẹn mười hết rồi, thế mà chị ấy vẫn cứ ngồi cặm cụi sửa đi sửa lại triền miên duy nhất bức chân dung đó không ngừng.</p>
+        <p>Ôm đầu vò tóc, thi thoảng còn bật ra mấy tiếng hét kỳ quái giữa phòng làm việc nữa cơ. Đứng ngoài ngắm nhìn cảnh ấy thú thật trông vừa buồn cười lại vừa ấn tượng lắm.</p>
+        <p>Đang yên đang lành tự dưng lại gào rống lên một tràng:</p>
+        <p class="dialogue">“VAAAAAAHHHHHH!!”</p>
+        <p>rồi lại lẩm nhẩm tự thôi miên ám thị chính bản thân mình y như đọc thần chú:</p>
+        <p class="dialogue">“Alina là đồ ngốc…… Alina là đồ ngốc……!”</p>
+        <p>rồi còn sổ ra cả tràng kiểu:</p>
+        <p class="dialogue">“――――（Đã lược bỏ vì phát ngôn vi phạm chuẩn mực đạo đức xuất bản）――――! ――――（Đã lược bỏ vì phát ngôn vi phạm chuẩn mực đạo đức xuất bản）――――!”</p>
+        <p>nghe mà cười chảy nước mắt luôn đấy.</p>
+        <p>Với lại, sau ba đêm thức trắng liên tiếp chẳng ngủ lấy một phút, câu nói cuối cùng chị ấy vắt kiệt sức thốt ra qua kẽ răng:</p>
+        <p class="dialogue">“Thế này, chẳng giống nét vẽ của con bé đó chút nào CẢ……!!”</p>
+        <p>Câu nói ấy chẳng hiểu sao khắc sâu in đậm vào tâm trí tôi tới tận bây giờ vẫn chẳng quên nổi.</p>
+
+        <p class="interview-q">――――“Alina là đồ ngốc” cơ đấy (cười). Nghe kể cứ cảm giác như lúc đó chị ấy thực sự bị dồn tới bước đường cùng rồi luôn ấy nhỉ (cười).</p>
+        <p>Với chính chủ thì chắc chắn lúc đó đang ở trong tâm thế bị dồn ép tới chân tường thật sự rồi đấy (cười). Riêng tôi đứng ngoài lại thấy tâm lý cực kỳ thảnh thơi thoải mái. Bởi lẽ ngay cả nếu bức chân dung ấy có lỡ vẽ đẹp xuất sắc quá mức đi chăng nữa, tôi vẫn tin chắc trăm phần trăm bộ này hễ xuất bản ra là bán đắt như tôm tươi ngay thôi mà.</p>
+        <p>Dù sao đi nữa, sau hàng loạt những trắc trở vòng vèo nhường ấy, bức chân dung mà nhìn ở góc độ nào cũng chẳng khác gì nét vẽ nắn nót của một cô nhóc tiểu học cuối cùng cũng được ra đời.</p>
+        <p>Độc giả nào đọc xong câu chuyện này mà thấy kinh ngạc thì tôi chân thành khuyên hãy giở lại Tập 1 xem lại bức tranh ấy thêm một lần nữa đi nhé. Đúng chuẩn một tác phẩm hoàn thiện mà chỉ có thể thốt lên là nét vẽ của trẻ tiểu học chứ không lệch đi đâu được đâu.</p>
+
+        <p class="interview-q">――――Xin chân thành cảm ơn anh rất nhiều. Càng nghe anh kể lại càng nảy sinh ra thêm hàng tá điều muốn hỏi thêm nữa mất thôi (cười). Cơ mà thời lượng cũng đã lố qua khung giờ dự kiến từ lúc nào rồi nên đành phải tạm dừng buổi phỏng vấn tại đây thôi vậy. Xin một lần nữa trân trọng cảm ơn anh Satou hôm nay dù đang giữa đợt cao điểm bận rộn vẫn vui lòng nhận lời trò chuyện cùng chúng tôi ạ.</p>
+        <p>Chính tôi mới là người phải cảm ơn anh rất nhiều ạ.</p>
+      </section>
+
+      <section class="chapter" id="phan-4">
+        <h2 class="chapter-heading">Phần 4</h2>
+
+        <blockquote class="epigraph">
+          <p>『Có lẽ cậu sở hữu khả năng tạo ra những tác phẩm tuyệt mỹ nhưng thâm sâu khó hiểu tới mức khiến người chiêm ngưỡng phải suy ngẫm suốt tới tận lúc lìa đời.』</p>
+          <p>『Thế nhưng thứ tác phẩm thiếu vắng chủ đề hướng ra thế giới bên ngoài của cậu lại chẳng khác gì liều kịch độc có thể đẩy con người ta hóa điên loạn.』</p>
+          <p>『Nếu bước qua tuổi mười lăm mà cậu vẫn chưa tự thức tỉnh nhận ra điều đó, thì ánh hào quang của cậu ắt hẳn sẽ tắt lịm ngay tại điểm mốc ấy.』</p>
+          <p>『Nếu không mang trong tim ý chí muốn thay đổi cả thế giới này, vậy thì thà ngừng sáng tác đi còn hơn.』</p>
+        </blockquote>
+
+        <p>Ông đang trầm ngâm suy nghĩ về cái “thứ gì đó” cứ vướng víu gờn gợn đầy kỳ lạ mà bản thân luôn cảm nhận thấy mỗi khi đọc cuốn <em>MajiKari</em>.</p>
+        <p>Làm thế cũng chỉ vì tính chất công việc thôi.</p>
+        <p>Trước cơn sốt mang tên <em>MajiKari</em> đang càn quét khắp chốn, ông nhận được lời đặt hàng viết một bài tiểu luận phân tích dưới tư cách một nhân vật vốn đã quen biết rõ các tác phẩm của nữ nguyên tác giả Alina Gray từ lâu.</p>
+        <p>Nội dung bài viết yêu cầu làm rõ chủ đề tư tưởng cốt lõi của bộ truyện <em>MajiKari</em>.</p>
+        <p>Nói cách khác, tạp chí đặt hàng ông viết rõ xem rốt cuộc Alina Gray đang muốn truyền tải thông điệp gì thông qua bộ truyện tranh <em>MajiKari</em> này.</p>
+        <p>Khi lời mời cộng tác được gửi tới, ông chẳng chút ngần ngại mà gật đầu nhận lời ngay tức khắc.</p>
+        <p>Tuy lúc đó bản thân vẫn chưa hề đọc qua một trang <em>MajiKari</em> nào, song ông vốn dĩ rất tò mò muốn biết một bộ truyện tranh do Alina Gray vẽ trông sẽ ra sao.</p>
+        <p>Phần nữa ông cũng thầm tính toán chắc mẩm rằng xét theo tính nhất quán xuyên suốt trong hệ thống chủ đề sáng tác xưa nay của cô ta, công việc này hẳn chẳng đến nỗi quá khó nhằn gì đâu.</p>
+        <p>Ấy thế nhưng, ngay sau đó không lâu ông liền sớm nhận ra nhận định ấy thật quá đỗi ngây thơ chủ quan.</p>
+        <p>Bởi lẽ chủ đề ẩn chứa trong từng trang truyện <em>MajiKari</em> hiện lên trước mắt ông hoàn toàn trái ngược, chẳng ăn nhập gì với chủ đề nghệ thuật của Alina Gray mà ông từng chứng kiến suốt bao năm qua hết thảy.</p>
+        <p>Công việc vừa mới khởi sự đã lập tức đâm sầm vào bãi đá ngầm.</p>
+        <p>Chuỗi ngày ngồi lì trước bàn làm việc lật đi lật lại những trang giấy <em>MajiKari</em> một cách vô vọng cứ thế kéo dài ròng rã trọn một tuần lễ.</p>
+        <p>Đúng vào khoảnh khắc bế tắc ấy──</p>
+        <p>Ông chợt nhận ra cái “thứ gì đó” đang ngày một trỗi dậy mạnh mẽ hơn sâu bên trong lòng mình mỗi bận đưa mắt đọc lướt qua các trang truyện <em>MajiKari</em>.</p>
+        <p>Chính cảm giác ấy trở thành đầu mối manh mối đầu tiên.</p>
+        <p>Nếu giải mã được cái “thứ gì đó” này, chắc chắn bài viết sẽ hanh thông tiến triển lên ngay.</p>
+        <p>Mang theo niềm tin chắc chắn ấy, ông bắt đầu đào sâu bới kỹ từng lớp ngóc ngách quanh cái “thứ gì đó” trong tâm trí mình — để rồi dần dà cảm nhận rõ ràng rằng dường như “thứ gì đó” ấy có mối liên hệ sâu sắc mật thiết với lá thư ông từng gửi trao cho Alina Gray hồi cô bé đoạt Giải thưởng Nghệ thuật Đương đại Kamihama cách đây chừng hai năm.</p>
+        <p>Chính vì thế từ nãy tới giờ ông cứ cố rà soát nhớ lại từng câu chữ trong lá thư thuở nào.</p>
+        <blockquote class="epigraph">
+          <p>『Có lẽ cậu sở hữu khả năng tạo ra những tác phẩm tuyệt mỹ nhưng thâm sâu khó hiểu tới mức khiến người chiêm ngưỡng phải suy ngẫm suốt tới tận lúc lìa đời.』</p>
+          <p>『Thế nhưng thứ tác phẩm thiếu vắng chủ đề hướng ra thế giới bên ngoài của cậu lại chẳng khác gì liều kịch độc có thể đẩy con người ta hóa điên loạn.』</p>
+          <p>『Nếu bước qua tuổi mười lăm mà cậu vẫn chưa tự thức tỉnh nhận ra điều đó, thì ánh hào quang của cậu ắt hẳn sẽ tắt lịm ngay tại điểm mốc ấy.』</p>
+        </blockquote>
+        <p class="dialogue">“……Nếu không mang trong tim ý chí muốn thay đổi cả thế giới này, vậy thì thà ngừng sáng tác đi còn hơn.”</p>
+        <p>Thế nhưng dẫu có vắt kiệt trí nhớ hồi tưởng lại toàn văn lá thư kia bao nhiêu bận đi nữa, cái “thứ gì đó” nọ vẫn nhất quyết ẩn hình chẳng chịu lộ diện.</p>
+        <p>Ngay cả khi mở xem lại toàn bộ các tác phẩm nghệ thuật trước đây của Alina Gray cũng vẫn mù tịt không manh mối.</p>
+        <p>Cứ mỗi lần lật đọc <em>MajiKari</em>, cái “thứ gì đó” mang cảm giác quen thuộc đến rợn người cứ dâng cao cuồn cuộn mãi trong lồng ngực, ấy vậy nhưng rốt cuộc cái “thứ gì đó” vẫn cứ chỉ dừng lại ở mức một thứ cảm giác mơ hồ chẳng thể gọi tên.</p>
+        <p class="dialogue">“……”</p>
+        <p>Đang lúc vẫn cố chấp dồn tâm trí truy tìm ký ức về “thứ gì đó”, bên tai bỗng vang lên những thanh âm nhạc nền rộn ràng náo nhiệt.</p>
+        <p>Âm thanh phát ra từ chiếc tivi đặt trong phòng.</p>
+        <p>À ừ, đúng rồi nhỉ.</p>
+        <p>Bấy giờ ông mới sực hoàn hồn quay ánh mắt hướng về phía màn hình tivi. Thực ra chính ông đã bật sẵn tivi từ trước để chờ theo dõi chương trình này cơ mà.</p>
+        <p>Tạm thời dứt đầu óc ra khỏi cái “thứ gì đó” một chút xíu vậy — suy cho cùng chương trình sắp phát sóng hẳn cũng sẽ giúp ích không nhỏ cho công việc nghiên cứu của ông đây.</p>
+        <p>Chẳng bao lâu sau đoạn nhạc hiệu rộn rã dứt xuống, trên màn ảnh lập tức hiện lên gương mặt quen thuộc của một nam nghệ sĩ hài kỳ cựu hoạt động lâu năm trong giới giải trí.</p>
+        <p>Tên chương trình phát sóng hôm nay là <em>『Manga-tari (Chuyện Truyện Tranh)』</em>.</p>
+        <p>Đúng như từng mặt chữ cấu thành nhan đề, đây là chương trình chuyên “đàm luận” về “truyện tranh”, và nhân vật chính được mang lên bàn mổ xẻ số hôm nay chính là <em>『Đạo Tác · Thiếu Nữ Phép Thuật Magical Karin』</em>.</p>
+
+        <div class="scene-break">＊</div>
+
+        <p>Cấu trúc của chương trình <em>Manga-tari</em> vốn cực kỳ đơn giản súc tích.</p>
+        <p>Quy tụ những nhân vật am hiểu sâu sắc về tác phẩm được chọn làm chủ đề; từng người sẽ lần lượt thuyết trình điều mà bản thân họ cho là sức hút lớn nhất của bộ truyện rồi cùng các thành viên khác ngồi tranh luận phân tích sôi nổi.</p>
+        <p>Thành phần khách mời cố định thường gồm ba người, và số phát sóng lần này cũng chẳng ngoại lệ.</p>
+        <p>Đầu tiên là người dẫn chương trình kiêm thành viên cố định duy nhất của show — nam diễn viên hài công khai tự nhận mình là một tín đồ cuồng nhiệt của văn hóa truyện tranh. Đây vốn là người dẫn dắt nổi tiếng khéo léo trong việc nâng đỡ giữ nhịp và tung hứng giúp các khách mời không chuyên truyền hình tỏa sáng tự nhiên.</p>
+        <p>Tiếp theo là khách mời đại diện cho đội ngũ sản xuất — anh Satou, biên tập viên phụ trách trực tiếp của <em>MajiKari</em>.</p>
+        <p>Anh ấy đóng vai trò đại diện tiếng nói từ phía nhà xuất bản. Ở chương trình này vốn chẳng hiếm trường hợp đích thân tác giả nguyên tác lộ diện trực tiếp trên sóng truyền hình, thế nhưng việc chỉ cử biên tập viên đại diện thế này hẳn có nghĩa là Alina Gray đã thẳng thừng từ chối lời mời xuất hiện rồi.</p>
+        <p>Và vị khách mời cuối cùng, một nhân vật gắn bó sâu sắc với <em>MajiKari</em> trên đủ mọi phương diện — chính là tác giả của bộ truyện <em>『Siêu Đạo Chích Thiếu Nữ Phép Thuật Magical Kirin』</em>. Người được kỳ vọng sẽ mang lại góc nhìn chuyên môn sắc bén của một họa sĩ manga chuyên nghiệp thực thụ.</p>
+        <p>Quả thật là một dàn khách mời được tuyển chọn khéo léo gãi đúng chỗ ngứa đến từng chân tơ kẽ tóc, ông thầm tấm tắc.</p>
+        <p>Nhờ cuộc đối thoại này, biết đâu sẽ lóe lên tia lửa châm ngòi giúp ông sực nhớ ra cái “thứ gì đó” kia cũng nên.</p>
+        <p class="dialogue">“Nào không để quý vị chờ lâu nữa, ngay sau đây với tư cách người dẫn chương trình tôi xin phép xung phong công bố đầu tiên nhé!”</p>
+        <p class="dialogue">“Điểm hấp dẫn làm nên linh hồn của <em>MajiKari</em>…… chính là chỗ này đây!!”</p>
+        <p>Người nổ phát súng khai màn cuộc trò chuyện đúng như lệ thường chính là anh MC hài hước. Anh vung mạnh tấm bảng trên tay giơ thẳng ra trước ống kính máy quay:</p>
+        <p class="dialogue">“Chính là bé Karin-chan dễ thương vô đối!!”</p>
+        <p class="dialogue">“Này quý vị khán giả đang ngồi trước màn ảnh nhỏ ơi, đặc biệt là những ai vẫn chưa đọc <em>MajiKari</em> ấy nhé!”</p>
+        <p class="dialogue">“Chắc bụng nghĩ ‘Cảm nhận gì mà nông cạn thế hả trời!’ đúng không nào?”</p>
+        <p class="dialogue">“Ấy khoan đã mọi người ơi, cứ coi như bị tôi lừa một vố đi mà thử cầm đọc một tập xem sao đi ạ!”</p>
+        <p class="dialogue">“Dễ thương chân thật từ xương tủy luôn đấy!”</p>
+        <p class="dialogue">“Một phần đương nhiên là do nét vẽ của chị Alina đẹp mê mẩn đáng yêu sẵn rồi, nhưng hơn hết thảy mọi thứ chính là cái tính cách con người của bé Karin mới đáng yêu muốn rụng tim! Đáng yêu tới mức tôi chỉ muốn nhận về nuôi làm con gái ruột luôn ấy!!”</p>
+        <p>Lắng nghe tràng diễn thuyết đầy nhiệt huyết của anh MC, ông liền cúi mắt nhìn xuống cuốn <em>MajiKari</em> ban nãy vẫn đang đặt trên bàn.</p>
+        <p>Ra vậy, quả thật nhìn kỹ lại thì đáng yêu không thể chối cãi được.</p>
+        <p>Tạo hình nhân vật có nét ngây thơ non nớt đáng mến, từng nhất cử nhất động được phác họa qua mỗi khung tranh lớn nhỏ đều toát lên sức hấp dẫn đáng yêu kỳ lạ.</p>
+        <p>Đúng như lời MC nói, ngay cả nhân phẩm tính cách bên trong cũng đáng yêu khôn xiết.</p>
+        <p>Từ những nét ngây ngô non dại khờ khạo cho tới dáng vẻ kiên cường nỗ lực muốn hoàn thiện bản thân vươn lên đều khiến người đọc thấy thương mến lạ kỳ. Tới mức hễ nhớ lại đây là tác phẩm do chính tay Alina Gray chấp bút là người ta lại phải thoáng giật mình vì sự tương phản quá đỗi bất ngờ.</p>
+        <p>Thứ sự đáng yêu đậm đặc nữ tính thiếu nữ được đẩy lên tận tiền cảnh nhường ấy xưa nay tuyệt đối chưa từng tồn tại trong bất kỳ tác phẩm nào của Alina Gray cả.</p>
+        <p>Ngay từ gốc rễ thì đối với hệ thống đề tài “Sự sống và Cái chết” mà cô nàng luôn theo đuổi đào sâu bấy lâu nay, thứ đáng yêu hồn nhiên kiểu này vốn chẳng hề ăn nhập gì hết.</p>
+        <p>Hơn ai hết chính bản thân tác giả phải thấu hiểu chuyện đó rõ nhất.</p>
+        <p>Ấy thế mà bất chấp tất cả, cô ta vẫn cố tình đưa nó ra ánh sáng bằng mọi giá.</p>
+        <p>Nếu đã vậy, hẳn phía sau bắt buộc phải ẩn chứa một dụng ý sâu xa nào đó chứ.</p>
+        <p>Nhưng rốt cuộc, cái dụng ý bí ẩn ấy là cái quái gì mới được đây?</p>
+        <p class="dialogue">“……”</p>
+        <p>Dẫu có vắt óc suy tính trăm phương nghìn kế đi nữa cũng chẳng tài nào lần ra nổi câu trả lời.</p>
+        <p>Giữa sự dễ thương mang tính thiếu nữ trong trẻo kia với hết thảy những gì Alina Gray từng dồn sức biểu đạt từ trước tới nay — giữa hai thái cực đó hoàn toàn chẳng tìm nổi lấy một sợi dây liên kết nào hết.</p>
+        <p>Tới mức so với hàng loạt suy luận logic vừa mới vạch ra trong đầu, ngay cả cái giả thuyết hoang đường kỳ quặc mới thoáng xẹt qua tâm trí ông mấy hôm trước nghe ra dường như còn tiệm cận chân lý hơn cả bội phần.</p>
+        <p>Nói trắng ra là cái giả thuyết rằng: thực chất Alina Gray đã chết mất rồi, còn kẻ đang vẽ bộ <em>MajiKari</em> ngay lúc này chỉ là một kẻ mạo danh giả mạo mà thôi.</p>
+        <p>Chỉ có duy nhất một điều chắc chắn: hễ ánh mắt nhìn vào nhân vật “Karin”, cái “thứ gì đó” mơ hồ kia lập tức trỗi dậy rõ rệt hơn bao giờ hết.</p>
+        <p>Liệu trên chương trình còn hé lộ thêm gợi ý nào nữa không đây?</p>
+        <p>Ông lại hướng ánh nhìn chăm chú quay trở về màn hình tivi.</p>
+        <p class="dialogue">“Vâng, tiếp theo xin đến lượt phần trình bày của tôi nhé.”</p>
+        <p class="dialogue">“Điểm hấp dẫn đặc sắc nhất của <em>MajiKari</em> do biên tập viên phụ trách bình chọn…… chính là chỗ này đây!”</p>
+        <p class="dialogue">“Bối cảnh không gian nền!”</p>
+        <p>À đúng thế thật — ông lại thầm gật gù đồng tình thêm lần nữa.</p>
+        <p>Đặc biệt là cách miêu tả “Không gian Ma nữ” — nơi sinh sống của lũ “Ma nữ” kẻ thù mà Karin buộc phải tiêu diệt — quả thực đạt tới tầm vóc áp đảo choáng ngợp thị giác.</p>
+        <p>Và đồng thời, chính chi tiết này lại lập tức trở thành bằng chứng thép đập tan tành giả thuyết kẻ giả mạo kia.</p>
+        <p>Cái không khí quỷ dị ma quái lẩn khuất rờn rợn khắp Không gian Ma nữ kia.</p>
+        <p>Thứ hiện hữu rõ rệt trong từng nét mực ấy chính là “Cái Chết”.</p>
+        <p>Đó đích xác là phạm trù nghệ thuật mà suốt bao năm nay Alina Gray luôn miệt mài kiếm tìm, và cũng chính là thứ từng khiến biết bao người thưởng lãm vừa say mê đắm đuối lại vừa kinh tởm ghê sợ tới tận xương tủy.</p>
+        <p>Hoàn toàn có thể khẳng định chắc nịch không chút nghi ngờ nào hết:</p>
+        <p>Không gian rợn người nhường kia trên cõi đời này chỉ có duy nhất một mình Alina Gray mới đủ sức vẽ ra nổi thôi.</p>
+        <p>Ngay khoảnh khắc đó, trong đầu ông chợt lóe lên một giả thiết mới mẻ:</p>
+        <p>Phải chăng rốt cuộc tác phẩm này vẫn cứ là một công trình nghệ thuật khai thác cặp chủ đề “Sự Sống” và “Cái Chết” đó sao?</p>
+        <p>Một cô bé Karin tươi vui căng tràn nhựa sống đại diện cho “Sự Sống”, đối đầu trực diện cùng những con Ma nữ kinh dị gieo rắc “Cái Chết”.</p>
+        <p>Liệu có phải thông qua việc khắc họa cuộc chiến giao tranh giữa hai thực thể đối lập ấy, cô ta đang toan tính biểu đạt triết lý về “Sự Sống và Cái Chết” chăng?</p>
+        <p>Thế nhưng, ngay cả hướng suy luận đó vẫn để lộ ra một kẽ hở nghi vấn quá lớn.</p>
+        <p>Bởi vì xét xuyên suốt nội dung bộ truyện <em>MajiKari</em>, lũ Ma nữ dường như chẳng hề đóng vai trò là nhân tố cốt lõi trọng tâm nào cả.</p>
+        <p>Đành rằng theo thiết lập bối cảnh thế giới thì thân là Thiếu nữ Phép thuật, bé Karin buộc phải chiến đấu tiêu diệt Ma nữ để thu thập Hạt Giống Đau Thương (Grief Seed).</p>
+        <p>Ấy thế nhưng thực tế trên trang truyện, các phân cảnh giao chiến với Ma nữ hầu như bị lược bỏ không thương tiếc.</p>
+        <p>Chỉ khắc họa chi tiết vài trận đấu làm mẫu ở mấy chương đầu tiên thôi, rồi ngay sau đó gần như toàn bộ các màn đụng độ Ma nữ đều bị cắt cái rụp một mạch, chỉ còn tường thuật ngắn gọn duy nhất kết quả thắng thua sau trận.</p>
+        <p>Rành rành là Alina Gray tuyệt nhiên chẳng hề đặt trọng tâm bút lực vào việc miêu tả cuộc chiến đối đầu với Ma nữ chút nào hết.</p>
+        <p class="stark">“Thiếu nữ Phép thuật đấu với Ma nữ” ＝ “Sự Sống đấu với Cái Chết”</p>
+        <p>Xem chừng câu chuyện đằng sau tuyệt đối chẳng hề đơn giản một chiều nhường thế.</p>
+        <p>Cần thêm nhiều manh mối gợi ý hơn nữa.</p>
+        <p>Ông đưa mắt dõi theo màn hình tivi, vừa khéo đúng lúc chuyển sang lượt phát biểu của tác giả bộ <em>MajiKiri</em>.</p>
+        <p class="dialogue">“Điểm hấp dẫn làm nên sức hút của <em>MajiKari</em> theo góc nhìn từ tác giả <em>『Siêu Đạo Chích Thiếu Nữ Phép Thuật Magical Kirin』</em>…… chính là thứ này đây!”</p>
+        <p class="dialogue">“Diễn biến mạch truyện!”</p>
+        <p>Hồ hồ — ông bất giác dỏng tai chăm chú lắng nghe kỹ từng chữ. Trước giờ quả thực ông chưa từng nghe bất kỳ đồng nghiệp nào phân tích chuyên sâu về cấu trúc kịch bản của bộ truyện <em>MajiKari</em> cả.</p>
+        <p class="dialogue">“Cấu trúc cốt truyện của <em>MajiKari</em> thoạt nhìn qua thì ngỡ theo đúng lối mòn chính thống kinh điển, nhưng kỳ thực lại cực kỳ dị biệt độc đáo đấy nhé.”</p>
+        <p class="dialogue">“Chuyện nảy sinh một biến cố nào đó rồi nhân vật chính Karin nhúng tay can dự giải quyết ổn thỏa mọi chuyện thoạt nghe qua thì đúng chuẩn mô-típ vương đạo kinh điển rồi còn gì phải không nào?”</p>
+        <p class="dialogue">“Ấy thế nhưng riêng trong trường hợp của <em>MajiKari</em>, bé Karin-chan lại hoàn toàn mù tịt chẳng hề hay biết gì tới biến cố nghiêm trọng bậc nhất đang diễn ra ngay xung quanh mình cả.”</p>
+        <p class="dialogue">“Lấy ví dụ cụ thể ngay ở Phần Một thôi nhé.”</p>
+        <p class="dialogue">“Nếu chịu khó lật giở đọc lại thật tỉ mỉ từng trang ở phần này, quý vị sẽ giật mình phát hiện ra rằng toàn bộ các Thiếu nữ Phép thuật khác kỳ thực đều đang bị cuốn sâu vào một âm mưu biến cố khổng lồ kinh thiên động địa đấy ạ.”</p>
+        <p>Biến cố nghiêm trọng bậc nhất ư?</p>
+        <p>Chuyện động trời mà các Thiếu nữ Phép thuật khác đang bị cuốn vào là sao chứ?</p>
+        <p>Làm đúng theo lời gợi ý trên tivi, ông vội vàng lật giở từng trang Tập 1 đọc rà soát lại cẩn thận.</p>
+        <p>Và ngay tích tắc sau đó ông thốt lên khẽ “Á” một tiếng bừng tỉnh.</p>
+        <p class="dialogue">“Quý vị nhận ra rồi đúng không ạ?”</p>
+        <p class="dialogue">“Nào là 『Sự Cứu Rỗi Của Thiếu Nữ Phép Thuật』 rồi tới 『Đôi Cánh Magius』 nữa.”</p>
+        <p class="dialogue">“Tất thảy những từ khóa then chốt mà tận tới hồi cao trào cuối Phần Một cô bé Karin mới miễn cưỡng đụng độ dính líu tới ấy, thực chất ngay từ giai đoạn Tập 1 thôi đã được các Thiếu nữ Phép thuật khác râm ran bàn tán xôn xao hết cả rồi đấy nhé.”</p>
+        <p class="dialogue">“Chứng tỏ ngay từ khâu phác thảo kịch bản khởi đầu, sự tồn tại của tổ chức mang tên Magius vốn dĩ đã được xây dựng sẵn hoàn chỉnh rồi.”</p>
+        <p>Đúng thế thật rồi.</p>
+        <p>Bây giờ có người chỉ điểm vạch rõ ra mới giật mình thấy sai sai kỳ lạ quá thể.</p>
+        <p>Khoảnh khắc khiến một câu chuyện trở nên kịch tính hấp dẫn bậc nhất xưa nay chẳng phải chính là phân cảnh nhân vật chính đối đầu với thế lực tà ác hay sao.</p>
+        <p>Đã là nhân vật chính thì bắt buộc phải đứng lên chiến đấu chống lại cái ác chứ còn gì nữa.</p>
+        <p>Nhất là khi đã cất công dựng nên hẳn một tổ chức phản diện quy mô hoành tráng như Đôi Cánh Magius rồi, thì lại càng phải đưa nhân vật chính lao vào chiến trường đối đầu trực diện hơn bao giờ hết.</p>
+        <p>Ấy thế mà bé Karin lại hoàn toàn chẳng mảy may biết tới lấy một chút bụi bặm nào về sự tồn tại của Magius, cứ thế vô tư trải qua nhịp sống đời thường êm ả hết ngày này qua ngày khác.</p>
+        <p>Hết chạy tới câu lạc bộ mỹ thuật nhờ tiền bối Kirin chỉ dạy vẽ tranh, lại xoay sang làm quân sư truyền bí kíp hầu bàn chuyên nghiệp cho cô nàng Kanagi Izumi — thủ lĩnh Thiếu nữ Phép thuật phương Đông kiêm nhân viên làm thêm tại tiệm cà phê hầu gái.</p>
+        <p>Trong suốt khoảng thời gian đó, người ngày đêm đổ máu chiến đấu sống mái với tổ chức Magius lại là hai cô gái chỉ đóng vai trò nhân vật phụ là Iroha Tamaki và Yachiyo Nanami mới tài chứ.</p>
+        <p>Xét dưới góc độ cấu trúc kịch bản ấy, đặt vị trí của bé Karin xuống hàng vai phụ qua đường kể ra cũng chẳng sai tẹo nào luôn.</p>
+        <p>Thậm chí mãi tới cao trào trận chiến cuối cùng của Phần Một, khi hàng loạt Thiếu nữ Phép thuật khác đang dốc hết sinh mệnh tử chiến khốc liệt với Magius, bé Karin vẫn chẳng biết nổi đến chữ “M” trong chữ Magius viết thế nào nữa cơ.</p>
+        <p>Mãi tới đúng phút chót trận quyết chiến gần hạ màn cô bé mới vô tình bị vạ lây cuốn vào cuộc hỗn chiến một cách tình cờ, và chỉ tới khi chiến trận kết thúc êm xuôi rồi thì Karin mới được Iroha Tamaki kể lại đầu đuôi sự tình để biết tường tận chân tướng về vấn đề tổ chức Magius nữa chứ.</p>
+        <p>Nếu xét ai mới xứng đáng làm nhân vật trung tâm gánh vác cốt truyện, rõ ràng Iroha Tamaki phù hợp gấp vạn lần so với Karin.</p>
+        <p>Mà chọn hướng khai thác ấy chắc chắn mạch truyện sẽ kịch tính lôi cuốn hơn hẳn nhiều lắm luôn chứ bộ.</p>
+        <p>Chẳng lẽ một bộ óc sắc sảo như Alina Gray lại ngây thơ tới mức không nhận ra chân lý sơ đẳng đó sao?</p>
+        <p>Không đời nào có chuyện ngớ ngẩn ấy được.</p>
+        <p>Đối với Alina Gray mà nói, việc nhất quyết đặt Karin làm nhân vật chính duy nhất còn trọng đại hơn nhiều so với việc làm cho cốt truyện trở nên hấp dẫn ly kỳ.</p>
+        <p>Thứ duy nhất đứng cao hơn cả độ hấp dẫn giải trí trong một bộ truyện tranh──</p>
+        <p>Đó chính là Chủ Đề Tư Tưởng (Theme) cốt lõi.</p>
+        <p>Những mảnh ghép rời rạc vương vãi hỗn loạn trong tâm trí ông bắt đầu tự động xoay chuyển khớp nối khít lại với nhau từng mảnh một.</p>
+        <p>Chủ đề duy nhất của toàn bộ tác phẩm này chính là bản thân nhân vật mang tên Karin chứ chẳng phải bất kỳ triết lý xa xôi nào khác.</p>
+        <p>Nếu lấy một phép so sánh gần gũi nhất trong hội họa, thì đó đích thị là một bức Tranh Chân Dung.</p>
+        <p>Khi người họa sĩ đặt bút vẽ một bức chân dung, mục đích tối thượng từ đầu chí cuối vĩnh viễn chỉ có duy nhất một:</p>
+        <p>Khắc họa trọn vẹn duy nhất một cá nhân cụ thể.</p>
+        <p>Và trong trường hợp của bộ <em>MajiKari</em>, đối tượng độc tôn ấy chính là Karin.</p>
+        <p>Chính vì lẽ đó nên thay vì dồn mực vào cuộc đại chiến chống Magius, tác giả chỉ miệt mài khắc họa nhịp sống đời thường dung dị của Karin.</p>
+        <p>Dẫu biết thừa chọn Iroha Tamaki làm nhân vật chính sẽ đẩy kịch bản trở nên gay cấn cuốn hút hơn bội phần, nhưng bởi lẽ mục đích khởi thủy là để vẽ nên duy nhất một mình Karin nên tác giả bằng mọi giá chỉ chọn mình Karin làm trung tâm vũ trụ.</p>
+        <p>Ngay cả mối liên hệ với chủ đề nghệ thuật quen thuộc trước nay của Alina Gray là “Sự sống và Cái chết” cũng tuân theo đúng quy luật đó luôn.</p>
+        <p>Trong tác phẩm này, cặp đối lập “Sự sống và Cái chết” được đem ra làm công cụ nền để tôn vinh làm nổi bật hình tượng Karin.</p>
+        <p>Thiếu nữ Phép thuật Karin rạng rỡ đáng yêu ＝ Sự sống; lũ Ma nữ quái dị gieo rắc lời nguyền lên tha nhân ＝ Cái chết.</p>
+        <p>Sử dụng thủ pháp tương phản gay gắt giữa hai thái cực sáng tối nhường kia không vì mục đích nào khác ngoài việc tôn bật lên từng nét quyến rũ rạng ngời của Karin.</p>
+        <p>Một khi đã thông suốt tới tận bước này, chuyện Karin được vẽ đáng yêu hết phần thiên hạ bỗng trở nên hiển nhiên hơn bao giờ hết.</p>
+        <p>Đối với Alina Gray mà nói, bé Karin thực sự đáng yêu tới tận xương tủy.</p>
+        <p>Đáng yêu tới mức ngay cả cái chủ đề “Sự sống và Cái chết” mà bản thân cô ta đã dốc cả tâm huyết thanh xuân mài giũa theo đuổi suốt ngần ấy năm trời, nay có đem ra trải thảm làm bệ phóng nâng bước cho cô bé ấy cũng tuyệt nhiên chẳng thấy tiếc nuối chút nào.</p>
+        <p>Bởi vì thấy đáng yêu, cho nên dồn hết tâm can vẽ cho thật đáng yêu.</p>
+        <p>Đơn giản vẹn tròn chỉ có đúng bấy nhiêu thôi đấy.</p>
+
+        <div class="scene-break">＊</div>
+
+        <p>Tới lúc ông sực giật mình ngẩng mặt lên, chương trình <em>Manga-tari</em> sớm đã phát sóng kết thúc từ bao giờ.</p>
+        <p>Chẳng chỉ riêng thế, ngay cả bài tiểu luận đang dở dang của ông cũng chỉ còn cách vạch đích vỏn vẹn có một đoạn ngắn xíu nữa thôi.</p>
+        <p>Công việc từng ngỡ như có đốt sạch quỹ thời gian vĩnh hằng cũng chẳng tài nào gặm nhấm nổi kia, nay đã chuẩn bị hoàn tất gọn gàng tới nơi rồi.</p>
+        <p>Phần việc còn sót lại lúc này chỉ còn viết nốt chừng một trang giấy bản thảo cuối cùng, đọc rà soát lại câu chữ rồi gửi thẳng tới tòa soạn tạp chí đã đặt bài nữa là xong xuôi.</p>
+        <p>Xét theo cảm giác mượt mà trơn tru hiện tại, khâu biên tập rà soát chắc cũng chẳng mất công gì hơn việc nhặt nhạnh mấy lỗi chính tả lặt vặt, tính ra chỉ tốn thêm giỏi lắm một tiếng đồng hồ nữa là chốt hạ mỹ mãn hoàn toàn.</p>
+        <p>Nhận thức được điều đó, sợi dây thần kinh căng cứng suốt cả tuần bỗng chốc chùng xuống nhẹ bẫng.</p>
+        <p>Nảy ra ý định nghỉ tay xả hơi uống chút gì đó giải khát một tẹo, ông rời khỏi bàn làm việc, bước tới đặt tay kéo mở cánh cửa tủ lạnh.</p>
+        <p>Ngay khoảnh khắc đó──</p>
+        <p class="dialogue">“Hửm?”</p>
+        <p>Ông bất ngờ cảm nhận thấy một cú va đập chấn động dữ dội từ chính cái “thứ gì đó” giống hệt cảm giác gờn gợn mỗi lần lật đọc từng trang <em>MajiKari</em>.</p>
+        <p>Đảo mắt tìm kiếm nguồn phát ra luồng cảm giác kỳ lạ kia, ánh mắt ông dừng phắt lại nơi hộp sữa dâu dường như do bà xã mới mua cất sẵn trong ngăn mát tủ lạnh.</p>
+        <p>Đúng ngay tích tắc nhìn thấy hộp sữa dâu kia, một bài phỏng vấn cũ kỹ của Alina Gray mà ông từng vô tình đọc qua năm nào bất thình lình hiện lên rõ mồn một như thước phim quay chậm trong đầu ông:</p>
+        <blockquote class="epigraph">
+          <p>『Hỏi thứ trên tay này là gì À?』</p>
+          <p>『Như anh thấy rành rành rồi đấy, chẳng qua chỉ là sữa dâu thôi MÀ.』</p>
+          <p>『Hỏi tôi thích uống món này sao?』</p>
+          <p>『Thích thì có tội tình gì ĐÂU?』</p>
+          <p>『Chẳng qua thấy đứa đàn em cùng lớp học vẽ hay mua uống mãi nên Alina cũng tiện tay uống thử theo thôi ĐẤY CHỨ.』</p>
+        </blockquote>
+        <p>Cảm giác chấn động kinh hoàng như vừa bị tia sét đánh thẳng ngang tai, chắc hẳn chính là trạng thái như ngay lúc này đây.</p>
+        <p>Đúng rồi.</p>
+        <p>Cái người “đàn em” được nhắc đến trong bài phỏng vấn năm xưa ấy — chẳng phải chính bản thân ông cũng từng gặp mặt quen biết hay sao?</p>
+        <p>Lá thư ấy.</p>
+        <p>Người thiếu nữ năm xưa từng nhận lời gửi trao tận tay lá thư ông viết gửi cho Alina Gray nhân dịp đoạt Giải thưởng Nghệ thuật Đương đại Kamihama — chẳng phải chính là cô bé “đàn em” ấy chứ còn ai nữa vào đây?</p>
+        <p>Tên của cô bé đàn em ấy, dẫu trí nhớ có hơi mơ hồ phai nhạt đôi chút vì thời gian trôi xa, nhưng tuyệt đối chẳng sai đi đâu được: chẳng phải đích xác là <strong>Misono Karin</strong> hay sao?</p>
+        <p>Nếu thật sự đúng là thế…… chẳng phải trùng khớp từng chữ từng âm y hệt tên nữ chính trong <em>『Đạo Tác · Thiếu Nữ Phép Thuật Magical Karin』</em> rồi hay sao?</p>
+        <p><em>Rịn……</em> một giọt mồ hôi lạnh ngắt bất giác chảy trượt dọc theo sống cổ lạnh buốt.</p>
+        <p>Giả sử những gì ông vừa mới xâu chuỗi suy luận ra đây là sự thật một trăm phần trăm, thì rốt cuộc mọi chuyện sẽ kinh khủng khiếp tới mức độ nào nữa đây.</p>
+        <p>Bộ truyện tranh mang tên <em>『Đạo Tác · Thiếu Nữ Phép Thuật Magical Karin』</em> kia e rằng còn là một kiệt tác mang tầng ý nghĩa chấn động kinh hãi vượt xa gấp ngàn lần những dòng phân tích nông cạn mà ông vừa hí hoáy viết ra bấy lâu nay nữa mất rồi.</p>
+        <p>Chưa hết đâu, nghiêm trọng hơn cả còn nảy sinh ra một vấn đề nhức nhối tới mức có khi ông buộc phải gọi điện hủy bỏ từ chối thẳng công việc viết bài lần này luôn cũng nên.</p>
+        <p>Không — lúc này đâu còn là lúc ngồi tính toán cân nhắc chuyện công việc viết lách vặt vãnh gì nữa chứ.</p>
+        <p>Ngay lúc này đây, một vấn đề tối hệ trọng buộc ông phải đối diện giải quyết với tư cách một con người bằng xương bằng thịt thực sự vừa lộ diện mất rồi.</p>
+        <p>Bàn tay hơi run, ông lập tức bấm tìm lại số điện thoại của người thầy cố vấn Câu lạc bộ Nghiên cứu Truyện tranh thuộc Học viện Tổng hợp Sakae mà trước kia mình từng có dịp trao đổi danh thiếp.</p>
+        <p>Tiếng chuông chờ đổ dài lặp đi lặp lại tròn tám hồi liên tiếp.</p>
+        <p>Cuối cùng đầu dây bên kia mới nhấc máy, cất giọng trả lời thận trọng đầy vẻ cảnh giác tựa như đang đề phòng điều gì đó bất trắc:</p>
+        <p class="dialogue">“……Xin hỏi hôm nay anh gọi điện tới có việc gì thế ạ?”</p>
+        <p>Ông chẳng vòng vo rào đón mà hỏi thẳng tuột vào ngay trọng tâm vấn đề:</p>
+        <p class="dialogue">“Trong Câu lạc bộ Nghiên cứu Truyện tranh bên trường mình, hiện tại em Misono Karin vẫn còn tên sinh hoạt trong câu lạc bộ đúng không anh?”</p>
+        <p>Đầu dây bên kia chợt chìm vào im lặng đặc quánh.</p>
+        <p>Kéo dài đằng đẵng trọn vẹn suốt ba nhịp thở không một tiếng động chen ngang, mãi tới lúc đó thầy cố vấn mới chậm rãi cất lên giọng nói trầm đục:</p>
+        <p class="dialogue">“Về mặt danh nghĩa thì…… vẫn còn giữ lại mỗi cái ghế trống ghi tên trên danh sách thôi anh ạ.”</p>
+        <p>Ông lập tức gặng hỏi dồn ngay không bỏ lỡ nửa giây:</p>
+        <p class="dialogue">“Chỉ còn giữ lại mỗi cái ghế trống là sao cơ chứ?”</p>
+        <p>Khoảng lặng nặng nề lần này ngắn hơn hẳn so với vừa nãy.</p>
+        <p class="dialogue">“……Em ấy đã mất tích bặt vô âm tín rồi anh ạ. Kể từ mùa xuân năm ngoái.”</p>
+      </section>
+    </article>
+
+    <div class="end-ornament" aria-hidden="true">❖ ❖ ❖</div>
+
+    <footer class="colophon">
+      <div>Nguyên tác: <a href="https://www.pixiv.net/novel/show.php?id=17374110" target="_blank" rel="noopener noreferrer">盗作・魔法少女マジカルかりん　上</a> — Tác giả: <a href="https://www.pixiv.net/en/users/38381917" target="_blank" rel="noopener noreferrer">ノッシーゾ</a></div>
+      <div>Thuộc series: <a href="https://www.pixiv.net/novel/series/8778531" target="_blank" rel="noopener noreferrer">盗作・魔法少女マジカルかりん (#1)</a></div>
+      <div>Bản dịch tiếng Việt hoàn chỉnh, không cắt lược.</div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const body = document.body;
+      const bar = document.getElementById("progressBar");
+      const themeBtn = document.getElementById("themeToggle");
+      const fontInc = document.getElementById("fontInc");
+      const fontDec = document.getElementById("fontDec");
+      const tocToggle = document.getElementById("tocToggle");
+      const tocDrawer = document.getElementById("tocDrawer");
+
+      let fontSize = parseInt(localStorage.getItem("bunko_font_size") || "17", 10);
+      fontSize = Math.min(24, Math.max(14, fontSize));
+      root.style.setProperty("--font-size", fontSize + "px");
+      body.style.fontSize = fontSize + "px";
+
+      const savedTheme = localStorage.getItem("bunko_theme") || "light";
+      if (savedTheme === "dark") {
+        root.setAttribute("data-theme", "dark");
+        themeBtn.textContent = "Sáng";
+      }
+
+      fontInc.addEventListener("click", function () {
+        if (fontSize < 24) {
+          fontSize += 1;
+          root.style.setProperty("--font-size", fontSize + "px");
+          body.style.fontSize = fontSize + "px";
+          localStorage.setItem("bunko_font_size", String(fontSize));
+        }
+      });
+
+      fontDec.addEventListener("click", function () {
+        if (fontSize > 14) {
+          fontSize -= 1;
+          root.style.setProperty("--font-size", fontSize + "px");
+          body.style.fontSize = fontSize + "px";
+          localStorage.setItem("bunko_font_size", String(fontSize));
+        }
+      });
+
+      themeBtn.addEventListener("click", function () {
+        const isDark = root.getAttribute("data-theme") === "dark";
+        if (isDark) {
+          root.removeAttribute("data-theme");
+          themeBtn.textContent = "Đêm";
+          localStorage.setItem("bunko_theme", "light");
+        } else {
+          root.setAttribute("data-theme", "dark");
+          themeBtn.textContent = "Sáng";
+          localStorage.setItem("bunko_theme", "dark");
+        }
+      });
+
+      tocToggle.addEventListener("click", function (e) {
+        e.stopPropagation();
+        tocDrawer.classList.toggle("open");
+      });
+
+      tocDrawer.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          tocDrawer.classList.remove("open");
+        });
+      });
+
+      document.addEventListener("click", function (e) {
+        if (tocDrawer.classList.contains("open") && !tocDrawer.contains(e.target) && e.target !== tocToggle) {
+          tocDrawer.classList.remove("open");
+        }
+      });
+
+      function updateProgress() {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - doc.clientHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        bar.style.width = pct.toFixed(2) + "%";
+      }
+
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      window.addEventListener("resize", updateProgress);
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>

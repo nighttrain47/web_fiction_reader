@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="vi" data-vibe="obsidian-emerald-witch">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đạo Tác · Thiếu Nữ Phép Thuật Magical Karin (Quyển Trung) — ノッシーゾ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer: #f1f2ee;
+      --bg-paper: #fdfdf9;
+      --ink: #1d201c;
+      --ink-soft: #3d423b;
+      --muted: #6c7369;
+      --accent: #3d6e35;
+      --accent-witch: #b85b28;
+      --accent-crimson: #96294b;
+      --accent-soft: rgba(61, 110, 53, 0.08);
+      --border: #dfe2da;
+      --shadow: 0 18px 50px rgba(24, 30, 22, 0.08);
+      --font-size: 17px;
+    }
+
+    html[data-theme="dark"] {
+      --bg-outer: #0d0f0d;
+      --bg-paper: #151815;
+      --ink: #e5e8e1;
+      --ink-soft: #bfc5bb;
+      --muted: #8a9186;
+      --accent: #82c276;
+      --accent-witch: #e38852;
+      --accent-crimson: #d97393;
+      --accent-soft: rgba(130, 194, 118, 0.11);
+      --border: #262c25;
+      --shadow: 0 22px 60px rgba(0, 0, 0, 0.58);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      padding: 48px 16px 88px;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(61, 110, 53, 0.07), transparent 44%),
+        radial-gradient(circle at 82% 88%, rgba(184, 91, 40, 0.06), transparent 46%),
+        var(--bg-outer);
+      color: var(--ink);
+      font-family: "Noto Serif", "Shippori Mincho", Georgia, serif;
+      font-size: var(--font-size);
+      line-height: 1.92;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-witch), var(--accent-crimson));
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    .controls {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(18, 22, 16, 0.12);
+      z-index: 90;
+      font-family: "Cormorant Garamond", "Noto Serif", serif;
+    }
+
+    .controls button {
+      background: transparent;
+      border: none;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .controls button:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .controls .sep {
+      width: 1px;
+      height: 14px;
+      background: var(--border);
+    }
+
+    .toc-drawer {
+      position: fixed;
+      top: 64px;
+      right: 18px;
+      width: 245px;
+      padding: 14px 16px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      box-shadow: var(--shadow);
+      z-index: 88;
+      display: none;
+      font-size: 0.88rem;
+    }
+
+    .toc-drawer.open { display: block; }
+
+    .toc-drawer .toc-title {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toc-drawer a {
+      display: block;
+      padding: 6px 4px;
+      color: var(--ink-soft);
+      text-decoration: none;
+      border-radius: 3px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .toc-drawer a:hover {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .book-sheet {
+      position: relative;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 64px 58px 56px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      box-shadow: var(--shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .book-sheet::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--accent-witch), var(--accent-crimson), transparent);
+      border-radius: 4px 4px 0 0;
+    }
+
+    header.book-header {
+      text-align: center;
+      padding-bottom: 32px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ornament-top {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+      color: var(--accent);
+      opacity: 0.9;
+    }
+
+    .jp-title {
+      font-family: "Shippori Mincho", "Cormorant Garamond", serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    h1.vi-title {
+      font-family: "Cormorant Garamond", "Noto Serif", serif;
+      font-size: 2.02rem;
+      font-weight: 600;
+      line-height: 1.28;
+      margin: 0 0 14px;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+
+    .meta-line {
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .meta-line .dot {
+      margin: 0 9px;
+      color: var(--accent-witch);
+    }
+
+    aside.author-note {
+      margin: 0 0 24px;
+      padding: 18px 24px;
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 4px 4px 0;
+      font-size: 0.91em;
+      line-height: 1.78;
+      color: var(--ink-soft);
+    }
+
+    aside.author-note strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    nav.inline-toc {
+      margin: 0 0 36px;
+      padding: 14px 20px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 22px;
+      font-size: 0.88rem;
+    }
+
+    nav.inline-toc a {
+      color: var(--ink-soft);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    nav.inline-toc a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    article.story {
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    section.chapter + section.chapter {
+      margin-top: 52px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+
+    h2.chapter-heading {
+      font-family: "Cormorant Garamond", "Noto Serif", serif;
+      font-size: 1.42rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-align: center;
+      margin: 0 0 28px;
+      letter-spacing: 0.05em;
+    }
+
+    article.story p {
+      margin: 0 0 1.02em;
+      text-indent: 1.5em;
+    }
+
+    article.story p.dialogue,
+    article.story p.thought-break,
+    article.story p.stark,
+    article.story p.opening {
+      text-indent: 0;
+    }
+
+    article.story p.thought-break {
+      margin-top: 1.35em;
+      color: var(--ink-soft);
+    }
+
+    article.story p.stark {
+      text-align: center;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      margin: 1.45em 0;
+      color: var(--accent-crimson);
+    }
+
+    blockquote.fan-note {
+      margin: 1.5em 0;
+      padding: 16px 24px;
+      border-left: 3px solid var(--accent-witch);
+      background: rgba(184, 91, 40, 0.05);
+      border-radius: 0 4px 4px 0;
+      font-size: 0.94em;
+      line-height: 1.85;
+      color: var(--ink-soft);
+    }
+
+    blockquote.fan-note p {
+      margin: 0;
+      text-indent: 0 !important;
+    }
+
+    .scene-break {
+      text-align: center;
+      margin: 2.1em 0;
+      color: var(--accent-witch);
+      font-size: 0.95rem;
+      letter-spacing: 0.65em;
+      opacity: 0.85;
+    }
+
+    .end-ornament {
+      text-align: center;
+      margin: 48px 0 8px;
+      color: var(--accent);
+      font-size: 1.1rem;
+      letter-spacing: 0.45em;
+      opacity: 0.8;
+    }
+
+    footer.colophon {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    footer.colophon a {
+      color: var(--accent-witch);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    footer.colophon a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 20px 10px 64px; }
+      .book-sheet { padding: 42px 22px 36px; }
+      h1.vi-title { font-size: 1.56rem; }
+      .controls { top: 10px; right: 10px; }
+      .toc-drawer { right: 10px; width: 215px; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; color: #000; }
+      .controls, .progress-bar, .toc-drawer, nav.inline-toc { display: none !important; }
+      .book-sheet { box-shadow: none; border: none; max-width: none; padding: 20mm; }
+      .book-sheet::before { display: none; }
+      aside.author-note { background: #f6f6f6; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <nav class="controls" aria-label="Tùy chỉnh hiển thị">
+    <button type="button" id="tocToggle" title="Mục lục">Mục lục</button>
+    <span class="sep"></span>
+    <button type="button" id="fontDec" title="Thu nhỏ chữ">A−</button>
+    <button type="button" id="fontInc" title="Phóng to chữ">A+</button>
+    <span class="sep"></span>
+    <button type="button" id="themeToggle" title="Chuyển chế độ sáng/tối">Đêm</button>
+  </nav>
+
+  <aside class="toc-drawer" id="tocDrawer" aria-label="Mục lục">
+    <div class="toc-title">Mục lục</div>
+    <a href="#phan-1">Phần 1</a>
+    <a href="#phan-2">Phần 2</a>
+    <a href="#phan-3">Phần 3</a>
+    <a href="#phan-4">Phần 4</a>
+  </aside>
+
+  <main class="book-sheet">
+    <header class="book-header">
+      <div class="ornament-top" aria-hidden="true">
+        <svg width="88" height="32" viewBox="0 0 88 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="35" y="7" width="18" height="18" transform="rotate(45 44 16)" stroke="currentColor" stroke-width="1.25"/>
+          <path d="M12 24 C28 12, 60 12, 76 24" stroke="var(--accent-witch)" stroke-width="1.15" stroke-linecap="round"/>
+          <circle cx="44" cy="16" r="2.2" fill="var(--accent-crimson)"/>
+        </svg>
+      </div>
+      <div class="jp-title">盗作・魔法少女マジカルかりん　中</div>
+      <h1 class="vi-title">Đạo Tác · Thiếu Nữ Phép Thuật Magical Karin (Quyển Trung)</h1>
+      <div class="meta-line">
+        Nguyên tác: ノッシーゾ<span class="dot">·</span>Magia Record<span class="dot">·</span>Alina Gray × Misono Karin
+      </div>
+    </header>
+
+    <aside class="author-note">
+      <strong>Lời tác giả:</strong> Ngày 31 tháng 10. Một bộ manga được phát hành và trong chớp mắt đã làm khuynh đảo cả một thời đại. Nhan đề là <em>“Đạo Tác · Thiếu Nữ Phép Thuật Magical Karin”</em> — một bộ manga thiếu nữ ấm áp tình người do tác giả Alina Gray chấp bút.
+    </aside>
+
+    <nav class="inline-toc" aria-label="Điều hướng các phần">
+      <a href="#phan-1">Phần 1</a>
+      <a href="#phan-2">Phần 2</a>
+      <a href="#phan-3">Phần 3</a>
+      <a href="#phan-4">Phần 4</a>
+    </nav>
+
+    <article class="story">
+      <section class="chapter" id="phan-1">
+        <h2 class="chapter-heading">Phần 1</h2>
+
+        <p class="opening">Vào quãng thời gian này, các Thiếu nữ Phép thuật ở Kamihama quả thực đã lơi lỏng cảnh giác.</p>
+        <p>Nguyên nhân chủ yếu có hai điều.</p>
+        <p>Một là cuộc xung đột với các nhóm Thiếu nữ Phép thuật khác như Promised Blood cuối cùng cũng đã chấm dứt.</p>
+        <p>Hai là tuy mục tiêu nhân rộng Hệ thống Thanh tẩy Tự động ra toàn thế giới vẫn chưa thể đạt thành, nhưng việc mở rộng được phạm vi ảnh hưởng cũng như có thể tự do di chuyển hệ thống đã là một thành quả nhất định, khiến ai nấy đều khấp khởi vui mừng.</p>
+        <p>Cuộc chiến chẳng biết bao giờ mới dứt, cùng nỗi kinh hoàng cận kề cái chết — nay đã được giải thoát.</p>
+        <p>Thành tựu vĩ đại đáng được ngợi ca: giải phóng Thiếu nữ Phép thuật khỏi số phận hóa thành Ma nữ.</p>
+        <p>Cả hai điều ấy ập đến cùng một lúc.</p>
+        <p>Bảo rằng đừng lơi lỏng cảnh giác, có lẽ mới là điều bất khả thi.</p>
+        <p>Thế nhưng, trên cõi đời này thường xuyên tồn tại những chuyện không thể chỉ lấy câu “bất khả thi” ra để cho qua được.</p>
+        <p>Mà ví dụ điển hình nhất trong số đó chính là cái chết.</p>
+        <p>Nếu xét trong trường hợp lần này, đó là cái chết của Misono Karin.</p>
+
+        <div class="scene-break">＊</div>
+
+        <p>Ngày hôm ấy, Misono Karin cũng đi tuần tra một mình như thường lệ.</p>
+        <p>Dù nhờ có Hệ thống Thanh tẩy Tự động mà số lượng Ma nữ đã giảm đi rõ rệt, vẫn còn đó những Ma nữ trưởng thành từ lũ sứ ma.</p>
+        <p>Với tư cách một Thiếu nữ Phép thuật.</p>
+        <p>Với tư cách một người đang sinh sống tại thành phố Kamihama.</p>
+        <p>Cô bé vốn là người ngày thường vẫn hay cằn nhằn nhắc nhở đàn chị lười biếng việc đi tuần rằng không thể mặc kệ những Ma nữ như thế hoành hành tự do được.</p>
+        <p>Sau một hồi miệt mài đi tuần, cô bé dò ra được phản ứng của một Ma nữ.</p>
+        <p>Đúng khoảnh khắc ấy, trong tâm trí cô bé hẳn đã thoáng qua ý nghĩ này:</p>
+        <p class="thought-break">(Phải mau chóng tiêu diệt mới được…… ơ, nhưng hôm nay Hệ thống Thanh tẩy Tự động hình như chuyển sang thành phố Futatsuki rồi cơ mà. Hạt Giống Đau Thương (Grief Seed) lại còn ít nữa, hay là nhờ người tới giúp một tay nhỉ)</p>
+        <p>Thế nhưng, cô bé vẫn quyết định một mình xông vào chiến đấu.</p>
+        <p class="thought-break">(Ư-ưm, không được đâu. Trong lúc đi gọi người tới giúp, nhỡ đâu có ai đó đi lạc vào kết giới thì sao. Với lại có khi nó trốn mất nữa chứ…… Quả nhiên lúc này, Thiếu nữ Phép thuật Magical Karin đây phải ra tay trừ khử thôi!)</p>
+        <p>Sự nguy hiểm khi giao chiến với Ma nữ, lẽ ra cô bé phải hiểu quá rõ mới phải.</p>
+        <p>Dù là một Ma nữ yếu ớt đến đâu đi nữa, năng lực của chúng cũng muôn hình vạn trạng.</p>
+        <p>Chỉ một chút sơ sẩy lơ là thôi cũng đủ trả giá bằng cả mạng sống.</p>
+        <p>Những câu chuyện như thế, cô bé hẳn đã nghe nhiều tới mức phát ngán lên rồi.</p>
+        <p>Vậy mà vào khoảnh khắc ấy, cô bé chẳng mảy may nghĩ tới điều đó lấy một chút nào.</p>
+        <p>Trong đầu chỉ nghĩ vẩn vơ rằng tiêu diệt xong con Ma nữ này là kết thúc buổi tuần tra hôm nay thôi.</p>
+        <p>Chỉ có thể gọi đó là sự lơi lỏng cảnh giác.</p>
+        <p>Karin bước chân vào kết giới mà thậm chí còn chẳng dùng tới Grief Seed.</p>
+
+        <div class="scene-break">＊</div>
+
+        <p>Xét về chuyện hóa thành Ma nữ, thành phố Kamihama có một điểm khác biệt rõ rệt so với những thành phố khác.</p>
+        <p>Không phải là chuyện Doppel thức tỉnh.</p>
+        <p>Bởi nhờ việc di chuyển Hệ thống Thanh tẩy Tự động, Doppel giờ đây đã chẳng còn là hiện tượng đặc hữu của riêng Kamihama nữa.</p>
+        <p>Vậy thì điểm khác biệt ấy là gì?</p>
+        <p>Đó là các Thiếu nữ Phép thuật ở Kamihama đều biết rõ dáng vẻ của đồng đội khi hóa thành Ma nữ.</p>
+        <p>Vốn đã quen mắt với Doppel — thứ có thể gọi là trạng thái bán Ma nữ hóa của đồng đội — nên chỉ cần nhìn thấy một con Ma nữ, họ lập tức có thể nhận ra đó là tàn tích bi thảm của ai.</p>
+        <p>Huống hồ lại là những người từng sát cánh chung một đội.</p>
+
+        <div class="scene-break">＊</div>
+
+        <p>Vài tiếng đồng hồ sau khi Karin bước chân vào kết giới, một nhóm khác đã phát hiện ra kết giới của con Ma nữ ấy.</p>
+        <p>Đó là bộ ba Momoko Togame, Rena Minami và Kaede Akino.</p>
+        <p>Ngay cả trong số các Thiếu nữ Phép thuật trình độ cao ở Kamihama, bộ ba này vẫn đặc biệt nổi tiếng nhờ khả năng phối hợp ăn ý. Chẳng màng tới sự cản trở của đám sứ ma, họ tiến thẳng vào tận nơi sâu nhất của kết giới chỉ trong khoảnh khắc ngắn ngủi.</p>
+        <p>Và tại đó, họ đã nhìn thấy.</p>
+        <p class="dialogue">“Này, con Ma nữ kia chẳng lẽ……”</p>
+        <p class="dialogue">“Đùa nhau chắc……”</p>
+        <p class="dialogue">“…………Karin, chan?”</p>
+        <p>Sau đó, cả ba người bàng hoàng tột độ đành nghe theo phán đoán của đội trưởng Momoko Togame mà quyết định rút lui.</p>
+        <p>Khi thoát ra khỏi kết giới, họ xác nhận lại và thấy không thể nào liên lạc được với Karin.</p>
+        <p>Sang đến ngày hôm sau nữa, họ biết được cô bé cũng không hề tới trường và chẳng hề trở về nhà.</p>
+        <p>Misono Karin đã hóa thành Ma nữ.</p>
+        <p>Tin tức ấy thông qua Magia Union đã được truyền đạt tới toàn thể các Thiếu nữ Phép thuật đang sinh sống tại thành phố Kamihama.</p>
+      </section>
+
+      <section class="chapter" id="phan-2">
+        <h2 class="chapter-heading">Phần 2</h2>
+
+        <p class="dialogue">“Thầy ơi!”</p>
+        <p>Chuyện xảy ra ngay sau khi tiết Lịch sử Thế giới vừa kết thúc.</p>
+        <p>Thầy giáo — người kiêm nhiệm chức cố vấn cho Câu lạc bộ Mỹ thuật lẫn Câu lạc bộ Nghiên cứu Truyện tranh — vừa bước ra khỏi cửa lớp thì bị gọi giật lại.</p>
+        <p>Quay đầu nhìn sang, đứng ở đó là một nữ sinh vừa mới ngồi nghe giảng trong tiết của thầy ban nãy.</p>
+        <p>Một cô học trò tính tình nghiêm túc và học lực xuất sắc.</p>
+        <p>Và cũng thật xui xẻo thay khi lại bị xếp học chung lớp với Alina Gray.</p>
+        <p class="dialogue">“Có chuyện gì thế?”</p>
+        <p>Kỳ thực trong lòng thầy đã thừa hiểu đầu đuôi câu chuyện.</p>
+        <p>Ấy vậy mà thầy vẫn không muốn tự mình khơi ra trước, nên đành vờ hỏi ngược lại như thế.</p>
+        <p class="dialogue">“Là chuyện về bạn Alina ạ.”</p>
+        <p class="dialogue">“À, Gray hả……”</p>
+        <p>Thầy giả vờ làm ra điệu bộ như vừa nghe nhắc tới mới sực nhớ ra.</p>
+        <p>Thế nhưng, tâm tư ấy của thầy dường như cũng bị cô học trò nhìn thấu hoàn toàn.</p>
+        <p>Cô bé liền lên giọng gay gắt chất vấn thẳng thừng:</p>
+        <p class="dialogue">“Xin thầy đừng giả ngơ nữa ạ! Là chuyện của bạn Alina đấy! Em chẳng cần biết bạn ấy là nghệ sĩ thiên tài hay họa sĩ manga gì hết, nhưng trường học là nơi để học tập! Vậy mà ngay trong giờ học lại cứ ngồi vẽ manga là sao cơ chứ!? Thầy cũng lạ thật đấy ạ! Tại sao thầy lại không hề nhắc nhở bạn Alina lấy một câu nào hả thầy!”</p>
+        <p>Cô học trò nói quá đúng, bản thân thầy cũng tự thấy thế.</p>
+        <p>Trường học là nơi để học tập.</p>
+        <p>Đặc biệt là trong giờ học thì càng phải dành trọn thời gian cho việc học.</p>
+        <p>Chứ đâu phải thời gian để ngồi vẽ manga.</p>
+        <p>Thế nên nếu muốn vẽ manga, lẽ ra phải đợi đến giờ giải lao hoặc sau giờ tan học mới phải.</p>
+        <p>Đó hoàn toàn là lẽ phải không thể chối cãi.</p>
+        <p>Thầy chẳng còn lời nào để phản bác lại.</p>
+        <p>Vậy nên thầy đành bịa đại ra một thứ lý lẽ nghe cho xuôi tai để đưa ra đối phó trước mặt cô bé:</p>
+        <p class="dialogue">“Trường học là nơi trang bị năng lực để sau này trưởng thành có thể tự lập mưu sinh. Xét ở điểm đó, Gray đã có đủ bản lĩnh vững vàng trên con đường nghệ thuật rồi. Vậy thì phần còn lại cứ giao phó cho tính tự chủ của em ấy thôi — đó là quan điểm của thầy.”</p>
+        <p>Một thứ lý sự gượng ép đến thảm hại.</p>
+        <p>Chính bản thân thầy cũng chẳng hề đủ can đảm để vác thứ lý lẽ này đi trình bày trước mặt cấp trên, chẳng hạn như thầy hiệu trưởng hay hội đồng giáo dục.</p>
+        <p>Ngay lúc này đây, chỉ mới bị một cô học trò đơn độc ném cho ánh nhìn phê phán thôi mà thầy đã phải chột dạ né tránh với cái ngụy biện này rồi.</p>
+        <p class="dialogue">“……Em hiểu rồi ạ.”</p>
+        <p>Cô học trò quay trở vào lớp với vẻ mặt lộ rõ sự bất mãn.</p>
+        <p>Thôi xong, mất sạch lòng tin của học trò rồi, thầy thầm nghĩ.</p>
+        <p>Cô học trò kia từ nay về sau hẳn sẽ chẳng bao giờ chịu mở lòng với mình nữa đâu.</p>
+        <p>Thầy tin chắc điều đó với xác suất một trăm phần trăm.</p>
+        <p class="dialogue">“……”</p>
+        <p>Ấy vậy mà, dù biết rõ như thế, thầy vẫn chẳng thể nào mở miệng nói với Alina câu:</p>
+        <p class="dialogue">“Dừng ngay việc vẽ manga lại.”</p>
+        <p>Thầy lặng lẽ đưa mắt nhìn theo bóng lưng cô học trò bước khuất vào trong lớp học, lòng bất giác hồi tưởng lại cái ngày Karin mất tích năm nào.</p>
+
+        <div class="scene-break">＊</div>
+
+        <p class="thought-break">(Hôm nay Gray cũng không đến à?)</p>
+        <p>Chuyện xảy ra vào ngày hôm sau khi Karin mất tích.</p>
+        <p>Vừa bước chân vào phòng sinh hoạt Câu lạc bộ Nghiên cứu Truyện tranh, ý nghĩ đầu tiên thoáng qua trong đầu thầy là như thế.</p>
+        <p>Ngay sau đó, hai luồng cảm xúc trái ngược nhau cùng lúc trào dâng trong lồng ngực thầy.</p>
+        <p>Một bên là sự sốt ruột lo âu.</p>
+        <p>Ở trong trường này, người thân thiết với Karin nhất chính là Alina.</p>
+        <p>Với tư cách cố vấn của cả Câu lạc bộ Mỹ thuật lẫn Câu lạc bộ Nghiên cứu Truyện tranh, thầy buộc phải hỏi chuyện Alina — người gần gũi nhất với cô học trò mất tích.</p>
+        <p>Biết đâu Karin lại sang nhà Alina ngủ nhờ, và Alina biết được tung tích hiện tại của cô bé cũng nên.</p>
+        <p>Nỗi sốt ruột vì chưa thể hỏi han gì được cô học trò ấy.</p>
+        <p>Bên còn lại là cảm giác nhẹ nhõm.</p>
+        <p>Ngay cả với con mắt của một người đã làm nghề giáo lâu năm như thầy, Alina vẫn quá đỗi khó hiểu.</p>
+        <p>Mới thoắt cái đã nổi cơn thịnh nộ bùng nổ, vậy mà ngay sau đó lại trở nên vô hồn đờ đẫn như kẻ mất trí, rồi bất thình lình bật cười lanh lảnh như một đứa trẻ thơ.</p>
+        <p>Chẳng ai đoán nổi Alina Gray sẽ làm ra trò gì.</p>
+        <p>Nếu nghe ai nhận xét như vậy, thầy sẵn sàng gật đầu đồng tình cả vạn lần không do dự.</p>
+        <p>Thế nhưng, duy chỉ có một điểm ở Alina mà thầy có thể đọc vị được rõ ràng.</p>
+        <p>Đó là việc Alina rất quý mến Karin.</p>
+        <p>Alina cực kỳ ghét sự tồn tại của bất kỳ thứ gì làm gián đoạn sự tập trung xung quanh mình.</p>
+        <p>Hễ đang lúc tập trung mà điện thoại đổ chuông, cô nàng sẵn sàng đập nát bét thành từng mảnh vụn cho đến khi không còn phát ra nổi tiếng động nào nữa mới thôi.</p>
+        <p>Nếu có ai dại dột bắt chuyện, cô nàng sẽ lườm cho một cái khiến đối phương phải cảm thấy mạng sống đang bị đe dọa thực sự.</p>
+        <p>Một Alina như thế, vậy mà lại tỏ ra dịu dàng đến lạ trước Karin.</p>
+        <p>Đành rằng thái độ với Karin đôi lúc vẫn gai góc cộc cằn, nhưng tuyệt nhiên không hề gay gắt như khi đối xử với người khác.</p>
+        <p>Ngay cả khi đang mải mê vẽ tranh, hễ Karin ngỏ lời nhờ chỉ dạy cách vẽ, Alina vẫn nhăn nhó tỏ vẻ phiền phức nhưng rốt cuộc lại chịu khó chỉ bảo tận tình từng ly từng tí.</p>
+        <p>Nếu đổi lại là một học sinh khác, chắc chắn cô nàng đã gắt lên:</p>
+        <p class="dialogue">“Tại sao Alina lại phải mất công đi dạy cho anh/chị cơ chứ?”</p>
+        <p>rồi thẳng tay đuổi cổ đi cho khuất mắt rồi.</p>
+        <p>Nói tóm lại, chính là quý mến.</p>
+        <p>Nếu báo cho cô nàng biết rằng cô bé Karin mà cô nàng cưng như thế vừa mất tích, chẳng ai lường trước được con người dễ kích động ấy sẽ gây ra chuyện tày đình gì.</p>
+        <p>Cảm giác nhẹ nhõm vì chí ít lúc này mối nguy hiểm đó tạm thời chưa ập đến.</p>
+        <p>Thầy không hề có ý định chủ động liên lạc với Alina.</p>
+        <p>Có gọi vào di động thì cũng mười mươi bị phớt lờ thôi, hơn nữa bản thân thầy cũng chẳng lấy gì làm hăng hái cho cam.</p>
+        <p class="dialogue">“Phù……”</p>
+        <p>Thở hắt ra một hơi pha trộn giữa nhẹ nhõm, sốt ruột và mệt mỏi, thầy kéo đại một chiếc ghế trong phòng câu lạc bộ rồi ngồi xuống.</p>
+        <p>Cứ ngồi đây chờ Alina xem sao.</p>
+        <p>Biết đâu cô nàng chỉ bận việc gì đó nên đến muộn chút thôi, còn nếu không đến thì đành chịu vậy.</p>
+        <p>Dù sao thầy cũng chẳng có việc gì khác quá gấp gáp.</p>
+        <p class="dialogue">“Nào……”</p>
+        <p>Trong lúc chờ đợi, hay là soạn tạm giáo án cho tiết học ngày mai nhỉ.</p>
+        <p>Đúng lúc thầy vừa nghĩ tới đó.</p>
+        <p>Một luồng gió thoảng bất chợt lùa vào từ khung cửa sổ.</p>
+        <p>Hửm?</p>
+        <p>Thầy thoáng khựng lại.</p>
+        <p>Ngay khoảnh khắc cơn gió lùa vào, nơi khóe mắt thầy dường như thoáng thấy một mảng màu xanh ngọc lục bảo quen thuộc vừa khẽ lay động.</p>
+        <p>Thầy lập tức quay đầu hướng ánh nhìn về phía ấy.</p>
+        <p>Ngay tức khắc, toàn thân thầy giật bắn lên một cái.</p>
+        <p>Bởi ở nơi ánh mắt thầy vừa hướng tới, chính xác là nhân vật thầy đang tìm kiếm.</p>
+        <p>Học sinh của Học viện Tổng hợp Sakae, đồng thời là nữ nghệ sĩ nắm trọn danh xưng thiên tài trong lòng bàn tay.</p>
+        <p>Học sinh cá biệt số một toàn trường khiến ai nấy đều khiếp sợ bởi hành vi và ngôn từ quái đản.</p>
+        <p>Và cũng là nhân vật nổi tiếng nhất trường, luôn tỏa ra khí chất áp đảo tuyệt đối ở bất cứ đâu.</p>
+        <p>Một Alina như thế đang ở ngay đây.</p>
+        <p>Không, để diễn đạt chính xác cảm giác thực tế lúc ấy của thầy, có lẽ phải đổi cách nói đi một chút.</p>
+        <p>Một nhân vật lẽ ra phải như thế, lúc này lại đang ngồi thu lu nơi góc phòng học.</p>
+        <p class="dialogue">“Gray, đó hả?”</p>
+        <p>Thầy bất giác thốt lên hỏi vậy.</p>
+        <p>Dáng vẻ của Alina khác thường tới mức thầy buộc phải cất tiếng xác nhận xem có đúng là cô nàng không.</p>
+        <p>Đôi bàn tay vốn luôn vùi đầu miệt mài thao tác trong căn phòng này, giờ đây buông thõng vô lực chẳng làm lấy một việc gì.</p>
+        <p>Khóe miệng vốn hay mím chặt đầy cáu kỉnh bực dọc, nay lại há hốc buông lơi ngây dại như một kẻ mất trí.</p>
+        <p>Đôi mắt vốn luôn ánh lên vẻ sắc lạnh rợn người khi đối diện cùng khung tranh, lúc này lại vô hồn nhìn trân trân vào khoảng không trống rỗng.</p>
+        <p class="stark">Thi thể.</p>
+        <p>Hai chữ ấy chợt lướt qua tâm trí thầy.</p>
+        <p>Tới mức ở Alina vào khoảnh khắc ấy, thầy gần như không thể cảm nhận nổi bất kỳ chút hơi thở sự sống nào.</p>
+        <p class="dialogue">“Này, Gray!”</p>
+        <p>Thầy cất giọng gọi lớn hơn ban nãy một bậc.</p>
+        <p>Lúc này, đôi con ngươi màu xanh ngọc lục bảo mới từ từ chuyển động, chậm chạp hướng thẳng về phía thầy.</p>
+        <p>Xem ra vẫn còn sống thật.</p>
+        <p>Trong lúc thầy đang thở phào nhẹ nhõm, Alina buông một câu hỏi cộc lốc:</p>
+        <p class="dialogue">“Có việc gì thế?”</p>
+        <p>Một giọng nói phẳng lặng không chút ngữ điệu.</p>
+        <p>Sau nhiều năm làm cố vấn cho thành viên Câu lạc bộ Mỹ thuật Alina Gray, ngay cả một người vốn đã quá quen với việc cô nàng bất thình lình gào thét ầm ĩ như thầy cũng phải thấy lạnh sống lưng trước thứ giọng nói trống rỗng hoàn toàn này.</p>
+        <p>Thầy bất giác chùn bước lùi lại nửa nhịp.</p>
+        <p>Dẫu vậy, việc thầy vẫn gắng gượng nặn ra lời nhờ tinh thần trách nhiệm của một nhà giáo quả thực rất đáng được khen ngợi.</p>
+        <p class="dialogue">“À, không, thực ra từ hôm qua tới giờ hình như Misono không thấy về nhà. Thầy định hỏi xem em có biết chuyện gì không……”</p>
+        <p>Thế nhưng, ngay cả khi nghe câu hỏi đó, gương mặt Alina vẫn chẳng hề gợn lên lấy một tia cảm xúc nào.</p>
+        <p>Đáp lại thầy vẫn chỉ là câu trả lời đều đều vô cảm:</p>
+        <p class="dialogue">“Biết đâu đấy? Alina không biết đâu nhé.”</p>
+        <p>Giọng nói như thể mọi cảm xúc bên trong đều đã chết lịm hoàn toàn.</p>
+        <p>Ánh mắt như thể chỉ cần rời mắt một giây là sẽ lập tức lao thẳng ra ngoài cửa sổ.</p>
+        <p>Thầy chẳng còn đủ can đảm để gặng hỏi thêm điều gì nữa.</p>
+        <p class="dialogue">“Gray, em……”</p>
+        <p class="dialogue">“Nếu không có việc gì nữa thì mau đi chỗ khác dùm đi nhé. Alina không rảnh tới mức ngồi đây tán gẫu với thầy đâu.”</p>
+        <p>Kể từ ngày hôm đó, Alina không còn sáng tác thêm bất kỳ tác phẩm nào nữa.</p>
+        <p>Cô nàng chỉ đều đặn tới phòng câu lạc bộ, ngồi phịch xuống ghế nhìn trân trân vào khoảng không, rồi hễ đến giờ tan trường lại lẳng lặng ra về.</p>
+        <p>Những ngày tháng như thế cứ thế kéo dài triền miên.</p>
+        <p>Hết mùa đông, sang tới cả mùa xuân mà vẫn chẳng hề thay đổi.</p>
+
+        <div class="scene-break">＊</div>
+
+        <p class="thought-break">(Hồi ấy cứ tưởng chẳng biết rồi sẽ ra nông nỗi nào nữa cơ……)</p>
+        <p>Sau khi tiễn cô học trò nghiêm túc kia đi khuất, thầy sải bước tới phòng câu lạc bộ của nhóm Alina.</p>
+        <p>Là để dọn dẹp lại căn phòng sinh hoạt.</p>
+        <p>Nếu cứ phó mặc chuyện thu dọn cho Alina, chỉ cần ba ngày thôi là căn phòng này sẽ biến thành cái bãi rác không dám để ai nhìn thấy mặt mũi nữa.</p>
+        <p>Có nhắc nhở bảo cô nàng tự dọn dẹp đi nữa, tính cách của Alina vốn chẳng phải kiểu chịu nghe lời giáo viên.</p>
+        <p>Vì lẽ đó trước kia toàn là Karin xung phong đứng ra dọn dẹp từ đầu tới cuối, nhưng bây giờ cô bé không còn ở đây nữa rồi.</p>
+        <p>Suy cho cùng, cố vấn là thầy đành phải tự thân vận động thôi.</p>
+        <p>Đầu tiên là quét dọn sàn nhà trước.</p>
+        <p>Trước đây, có lần Karin lo dọn mặt bàn trước tiên nên vô tình giẫm thẳng vào đống đinh ghim rơi vãi trên sàn mà hét toáng lên.</p>
+        <p>Thầy làm vậy là để tránh đi vào vết xe đổ ấy.</p>
+        <p>Xong xuôi sàn nhà thì chuyển sang lau chùi tường.</p>
+        <p>Alina vẽ vời chẳng bao giờ thèm bận tâm tới việc màu vẽ hay mực tàu văng bắn tung tóe khắp nơi.</p>
+        <p>Thành thử cứ mỗi lần sinh hoạt câu lạc bộ xong là kiểu gì cũng có chỗ bị lem luốc bẩn thỉu.</p>
+        <p>Có những hôm chẳng hiểu cô nàng thao tác kiểu gì mà vết bẩn bắn lên tận cả trần nhà.</p>
+        <p>Mới hôm kia đây thôi còn có nguyên một cây bút vẽ manga — thứ thường gọi là bút G-pen — cắm phập thẳng đứng trên trần nhà nữa kia.</p>
+        <p>Cuối cùng mới là khâu sắp xếp lại mặt bàn.</p>
+        <p>Đây chính là công đoạn đòi hỏi sự cẩn trọng cao độ nhất.</p>
+        <p>Bởi thầy phải phân biệt rạch ròi đâu là thứ cần thiết đối với Alina và đâu là thứ bỏ đi.</p>
+        <p>Nếu lỡ tay vứt nhầm thứ quan trọng thì e rằng chẳng chỉ dừng lại ở mức bị cô nàng lườm cháy mặt đâu.</p>
+        <p>Ngược lại, nếu để mặc chín phần mười đống đồ thừa thãi chất đầy mặt bàn ở nguyên đó thì thầy lại bị thầy hiệu phó gọi lên phê bình nhắc nhở.</p>
+        <p>Tuy nhiên, so với trước đây thì dạo này việc phân loại đã nhàn hơn hẳn.</p>
+        <p>Bởi việc phân định giữa đồ cần thiết và đồ bỏ đi giờ đây dễ dàng hơn trước rất nhiều.</p>
+        <p>Hồi chưa vẽ manga, trên bàn bày la liệt đủ mọi thứ trên đời, món nào cũng khiến thầy đau đầu cân não không biết nên giữ hay bỏ.</p>
+        <p>Còn hiện tại, khi đã dồn toàn tâm toàn ý vào vẽ manga, những thứ thực sự cần thiết chỉ quanh quẩn vài món như tài liệu tham khảo vẽ, thước kẻ và bút mực mà thôi.</p>
+        <p class="thought-break">(Mà ngoài tài liệu vẽ ra thì cả bút lẫn thước kẻ đều là đồ của Misono dùng trước kia cả đấy chứ……)</p>
+        <p>Karin vốn là đứa biết giữ gìn đồ đạc.</p>
+        <p>Họa cụ cô bé dùng từ lúc mới nhập hội tới tận sau này vẫn chẳng hề thay đổi.</p>
+        <p>Chính vì vậy thầy mới lập tức nhận ra ngay việc Alina đang dùng lại đúng bộ đồ ấy.</p>
+        <p class="thought-break">(Chẳng biết tại sao lại cất công dùng lại đồ của Karin làm gì…… nhưng thôi, chắc hẳn phải có ý nghĩa riêng nào đó bên trong.)</p>
+        <p>Công việc thu dọn mặt bàn cũng đã hoàn tất gọn ghẽ.</p>
+        <p>Sắp sửa tới giờ vào tiết học kế tiếp rồi.</p>
+        <p>Thầy bước ra khỏi phòng câu lạc bộ, toan tra chìa khóa, khóa cửa lại.</p>
+        <p>Đúng khoảnh khắc ấy, ánh mắt thầy chợt lướt qua tập bản thảo của <em>MajiKari</em> đặt ngay trên mặt bàn.</p>
+        <p class="dialogue">“……”</p>
+        <p>Mạch truyện của <em>MajiKari</em> hiện đã bước sang Phần 3.</p>
+        <p>Phần 1 kể về những tháng ngày Karin giao lưu với mọi người xung quanh và trưởng thành: “Phần 1 · Chương Karin”.</p>
+        <p>Phần 2 khắc họa cuộc xung đột với các Thiếu nữ Phép thuật ở thành phố khác: “Phần 2 · Chương Trưởng Thành”.</p>
+        <p>Và tiếp nối ngay sau hai phần ấy chính là màn quyết đấu đối đầu với đàn chị Thiếu nữ Phép thuật Kirin — người đã trở thành kẻ địch vào cuối Chương Trưởng Thành: “Phần 3 · Chương Kirin”.</p>
+        <p>Nếu tin vào lời Alina từng phát biểu trong bài phỏng vấn đăng hồi mới bắt đầu đăng tải dài kỳ rằng:</p>
+        <p class="dialogue">“Bộ này chắc sẽ dài tầm khoảng 10 tập đấy”</p>
+        <p>thì Phần 3 này chính xác là chương cuối cùng rồi.</p>
+        <p>Trong cộng đồng người hâm mộ, hay nói đúng hơn là trên khắp cả nước Nhật lúc này, dân tình đang sục sôi bàn tán xem tác phẩm này sẽ khép lại bằng một cái kết như thế nào.</p>
+        <p>Doanh số phát hành thậm chí còn tăng vọt vượt xa cả thời điểm lập kỷ lục trước kia, vẫn đang lao vun vút không có dấu hiệu dừng lại.</p>
+        <p>Chỉ có điều, thầy đã nhận ra trạng thái tinh thần của Alina đang trượt dài theo hướng hoàn toàn trái ngược với cơn sốt cuồng nhiệt ngoài xã hội kia.</p>
+        <p class="dialogue">“……”</p>
+        <p>Kể từ khoảng thời gian bước vào Chương Kirin, tình trạng của Alina trở nên bất thường một cách rõ rệt ngay trước mắt.</p>
+        <p>Không phải theo kiểu lập dị, dữ dội mà vẫn ẩn chứa một thứ ánh sáng rực rỡ nào đó như trước kia.</p>
+        <p>Mà chỉ đơn thuần trượt thẳng về phía tối tăm, trống rỗng và hư vô tuyệt đối.</p>
+        <p class="dialogue">“……Kể cả là vì Misono đi nữa, mong sao em ấy cũng ráng hoàn thành trọn vẹn được bộ truyện này.”</p>
+        <p>Thầy dứt ánh nhìn khỏi xấp bản thảo <em>MajiKari</em>, rồi lần này mới thực sự quay bước rời khỏi phòng câu lạc bộ.</p>
+      </section>
+
+      <section class="chapter" id="phan-3">
+        <h2 class="chapter-heading">Phần 3</h2>
+
+        <p class="opening">Kamihama Magia Union là một tổ chức tương trợ lẫn nhau của các Thiếu nữ Phép thuật.</p>
+        <p>Nội dung hoạt động của tổ chức trải rộng trên rất nhiều phương diện.</p>
+        <p>Quản lý Hệ thống Thanh tẩy.</p>
+        <p>Tổ chức các cuộc họp định kỳ.</p>
+        <p>Ứng phó mỗi khi xuất hiện Ma nữ hùng mạnh.</p>
+        <p>Làm cầu nối điều phối trao đổi Grief Seed qua lại lẫn nhau.</p>
+        <p>Ngoài ra, nếu tính gộp cả hàng tá công việc lặt vặt không tên khác nữa thì nhiều tới mức chẳng tài nào đếm xuể.</p>
+        <p>Dẫu vậy, bản thân tôn chỉ hoạt động cốt lõi lại vô cùng giản dị.</p>
+        <p>Nói gọn lại chính là:</p>
+        <p class="stark">“Bảo vệ tính mạng của đồng đội”</p>
+        <p>Tất cả chỉ gói gọn trong đúng một câu ấy thôi.</p>
+        <p>Và dạo gần đây, có một nhân vật đang chiếm trọn toàn bộ chương trình nghị sự của Magia Union như thế.</p>
+        <p>Đó chính là Alina Gray.</p>
+
+        <div class="scene-break">＊</div>
+
+        <p>Lần đầu tiên cái tên Alina được đưa ra bàn bạc nghiêm túc trong cuộc họp là vào khoảng một tuần sau ngày Karin hóa thành Ma nữ.</p>
+        <p>Khởi nguồn từ việc Moka Megumi — cô bé cũng đang theo học tại Học viện Tổng hợp Sakae — tìm tới nhờ tư vấn:</p>
+        <p class="dialogue">“Dạo gần đây, tình trạng của chị Alina trông lạ lắm ạ.”</p>
+        <p>Vào thời điểm đó, ban lãnh đạo Union vốn đang cảm thấy chuyện của Karin cũng đã dần ổn định lắng xuống, nghe tin ấy liền không khỏi sửng sốt.</p>
+        <p>Bởi cái tên Alina hoàn toàn nằm ngoài danh sách cần theo dõi đặc biệt của họ.</p>
+        <p>Đành rằng người thân thiết với Karin nhất đúng là Alina thật.</p>
+        <p>Nếu xét theo lẽ thông thường, khi Karin hóa thành Ma nữ, Alina lẽ ra phải là người đứng ở vị trí cần được quan tâm chăm sóc đầu tiên mới phải.</p>
+        <p>Ấy vậy mà thông tin này vẫn giáng xuống Union như một cú sốc bất ngờ.</p>
+        <p>Bởi bầu không khí chung trong toàn thể Union khi ấy đều ngầm mặc định rằng “Làm gì có chuyện Alina lại……”</p>
+        <p>Một Alina vốn dĩ lạnh nhạt vô cảm với tất thảy người đời như thế.</p>
+        <p>Một Alina chẳng màng bận tâm tới bất cứ thứ gì ngoài tác phẩm của chính mình như thế.</p>
+        <p>Chẳng đời nào lại chịu phải tổn thương tinh thần nặng nề tới mức ấy được đâu.</p>
+        <p>Ai nấy đều từng đinh ninh như thế cả.</p>
+        <p>Dù sao đi nữa, một khi vấn đề đã phát sinh thì bắt buộc phải có biện pháp ứng phó.</p>
+        <p>Xét theo đúng lý tưởng tồn tại của Union, tuyệt đối không thể dung thứ cho viễn cảnh tiếp sau Karin lại tới lượt Alina cũng hóa thành Ma nữ được.</p>
+        <p>Ban lãnh đạo Union bèn tạm thời cử Mifuyu Azusa ra mặt tìm cách bắt chuyện giao tiếp với Alina trước tiên.</p>
+        <p>Tính cách ôn hòa dịu dàng của Mifuyu từ hồi còn ở tổ chức Magius vốn dĩ khá hợp rơ với Alina.</p>
+        <p>Cả ban lãnh đạo Union lẫn bản thân Mifuyu đều tin rằng dẫu chưa thể giải quyết triệt để vấn đề ngay, ít nhất cũng sẽ nắm được manh mối để tháo gỡ nút thắt.</p>
+        <p>Thế nhưng, kết quả lại hoàn toàn trái ngược.</p>
+        <p class="dialogue">“Không ăn thua rồi. Có nói gì đi nữa thì em ấy cũng chỉ ngơ ngác để hồn treo ngược cành cây thôi……”</p>
+        <p>Bó tay toàn tập.</p>
+        <p>Đó là báo cáo từ phía Mifuyu gửi về.</p>
+        <p>Chưa hết, báo cáo còn kèm thêm một thông tin đáng báo động nữa: tốc độ vẩn đục của Soul Gem rất nhanh, nếu cứ để mặc ở một mình thì e rằng sẽ dễ dàng hóa thành Ma nữ bất cứ lúc nào.</p>
+        <p>Những Thiếu nữ Phép thuật khác thay phiên nhau tới gặp cũng chẳng thu được kết quả gì khá khẩm hơn.</p>
+        <p>Nói gì cũng chỉ đáp lại bằng những phản ứng hờ hững nhạt nhẽo.</p>
+        <p>Ngay cả khi có người nắm vai lay mạnh, cô nàng cũng chẳng buồn gạt tay ra.</p>
+        <p>Duy chỉ có độ vẩn đục của Soul Gem là cứ thế tăng vọt nhanh dần đều.</p>
+        <p>Bất đắc dĩ, Union đành phải sắp xếp lịch cử người định kỳ tới thăm nom Alina.</p>
+        <p>Chắc hẳn phía Học viện Tổng hợp Sakae cũng đang hết sức lo lắng trước tình trạng hiện tại của Alina. Thế nên dù là học sinh từ trường khác tự xưng là bạn bè tới thăm, nhà trường cũng chẳng hề nghi ngờ mà đều mở cổng cho phép vào trường.</p>
+        <p>Kể từ đó, cứ đều đặn hai ngày một lần, các thành viên của Union lại thay phiên nhau bước qua cánh cổng trường Sakae để vào thăm chừng Alina.</p>
+
+        <div class="scene-break">＊</div>
+
+        <p>Tình hình chỉ thực sự chuyển biến vào quãng một tháng sau đó nữa.</p>
+        <p>Người được phân công tới thăm xem tình hình Alina ngày hôm ấy là Kaede Akino.</p>
+        <p>Cô bé đã ôm sẵn một quyết tâm sắt đá trong lòng.</p>
+        <p>Quyết tâm sẽ đứng thẳng trước mặt Alina mà nói rõ ràng một câu: “Xin chị hãy vực dậy tinh thần đi ạ.”</p>
+        <p>Kaede là bạn của Karin.</p>
+        <p>Hơn nữa còn nằm trong nhóm những người bạn thân thiết nhất trong các mối quan hệ của Karin.</p>
+        <p>Kaede tin chắc rằng nếu ở trên trời nhìn thấy bộ dạng hiện giờ của Alina, Karin nhất định sẽ đau lòng lắm.</p>
+        <p>Dẫu trong lòng vốn có chút e dè — thậm chí phải nói thẳng là sợ hãi — đối với Alina, cô bé vẫn hạ quyết tâm bằng mọi giá phải nói ra cho bằng được.</p>
+        <p>Kaede phồng má lấy hết dũng khí, hiên ngang bước qua cổng Học viện Tổng hợp Sakae.</p>
+        <p>Thế nhưng, quyết tâm ấy của cô bé rốt cuộc lại trở nên thừa thãi.</p>
+        <p>Bởi chính Alina là người đã chủ động mở lời bắt chuyện trước.</p>
+        <p class="dialogue">“Này cô, trước kia cô hay nói chuyện với nhỏ Fool Girl lắm đúng không?”</p>
+        <p class="dialogue">“Ách!? Ơ, ờm…… vâng……!”</p>
+        <p class="dialogue">“Hai người hay nói những chuyện gì thế?”</p>
+        <p>Kaede không tài nào hiểu nổi trong nội tâm Alina vừa mới diễn ra biến chuyển gì.</p>
+        <p>Thế nhưng trực giác mách bảo cô bé rằng đây chính là một cơ hội vàng.</p>
+        <p>Cô bé vội lần tìm từng sợi chỉ ký ức, bắt đầu kể lại những kỷ niệm giữa mình với Karin.</p>
+        <p>Vốn dĩ Kaede chẳng phải người có tài ăn nói khéo léo cho lắm.</p>
+        <p>Câu chuyện lúc thì rối rắm khó hiểu, lúc lại kể đi kể lại trùng lặp.</p>
+        <p>Nếu gặp người khác nghe, có khi mới nghe nửa chừng đã chán ngấy bỏ đi mất rồi.</p>
+        <p>Vậy mà Alina vẫn lặng lẽ ngồi lắng nghe suốt từ đầu đến cuối.</p>
+        <p class="dialogue">“E-Em xin lỗi, lỡ nói dài dòng nhiều quá mất rồi……!”</p>
+        <p>Kaede chỉ sực tỉnh dừng lời khi tiếng chuông báo giờ tan học vang lên.</p>
+        <p>Tính từ lúc bắt đầu câu chuyện tới giờ, tròn trĩnh hơn một tiếng đồng hồ đã trôi qua.</p>
+        <p>Kaede thầm nghĩ thôi chết dở rồi, mình làm hỏng bét chuyện rồi.</p>
+        <p>Cô bé từng nghe đồn nhiều về tính khí nóng nảy thất thường của Alina.</p>
+        <p>Chắc hẳn ban nãy chị ấy khó chịu bực mình lắm đây.</p>
+        <p>Thế nhưng, phản ứng của Alina lại tích cực hơn sức tưởng tượng rất nhiều.</p>
+        <p class="dialogue">“Có sao đâu chứ. Mà khoan, giờ cô còn thời gian không?”</p>
+        <p class="dialogue">“Ơ…… à, vâng, nếu tầm một tiếng nữa thì vẫn được ạ……”</p>
+        <p class="dialogue">“Vậy thì tới lúc đó, kể nốt cho tôi nghe phần tiếp theo đi.”</p>
+        <p>Từ đó, cả hai cùng nhau rảo bước đi thăm lại từng địa điểm lưu giữ kỷ niệm giữa Kaede và Karin, vừa đi vừa trò chuyện.</p>
+        <p>Nơi lần đầu gặp gỡ và bị Karin dúi thẳng vào tay viên Grief Seed.</p>
+        <p>Nơi cô bé mời Karin gia nhập nhóm khi thấy đối phương đang ủ rũ suy sụp.</p>
+        <p>Nơi từng diễn ra trận chiến kề vai sát cánh trong kết giới Ma nữ.</p>
+        <p>Vì đang sống cùng gia đình nên Kaede bị giới hạn giờ giới nghiêm về nhà.</p>
+        <p>Do đó tuy chẳng thể đi hết trọn vẹn mọi nơi, nhưng những chốn gắn bó sâu đậm nhất thì cả hai đều đã ghé qua một lượt.</p>
+        <p>Suốt dọc đường đi, Kaede vẫn cứ thấp thỏm lo không biết mình kể chuyện có ra hồn không.</p>
+        <p>Nhưng quả nhiên thái độ của Alina vẫn hết sức ôn hòa dễ chịu.</p>
+        <p class="dialogue">“Hôm nay cảm ơn cô đã đi cùng nhé, Thank you.”</p>
+        <p>Cô nàng thậm chí còn buột miệng thốt ra cả câu cảm ơn vốn chẳng giống phong cách thường ngày chút nào như thế nữa.</p>
+        <p>Thậm chí chưa dừng lại ở đó:</p>
+        <p class="dialogue">“Nhà cô ở đâu thế?”</p>
+        <p class="dialogue">“Dạ? Ở, ở khu Shin-Nishi ạ……”</p>
+        <p class="dialogue">“Vậy để tôi đưa về, dẫn đường đi nhé.”</p>
+        <p class="dialogue">“Ách!? Kh-không sao đâu ạ! Em cũng là Thiếu nữ Phép thuật mà, ngần này đường em tự đi về được……”</p>
+        <p class="dialogue">“Tôi từng biết một nhỏ Fool Girl cũng nói y như thế rồi vừa rời mắt ra một cái đã biến thành Ma nữ luôn rồi đấy nhé. Cứ nghe lời đi, hurry up.”</p>
+        <p>Giữa hai người còn diễn ra cả đoạn đối thoại khó tin đến nhường ấy nữa cơ.</p>
+        <p>Ở con người Alina trước kia, chuyện này nằm mơ cũng chẳng bao giờ có thật.</p>
+        <p>Tới mức Kaede phải đâm nghi hoặc lo lắng không biết có phải chị ấy đang bị Ma nữ điều khiển tâm trí hay không.</p>
+        <p>Suốt dọc đường về, Kaede đã lén liếc nhìn mấy lần lên phần cổ của Alina — vị trí thường dễ bị in dấu nụ hôn của Ma nữ nhất. Tất nhiên là chẳng hề thấy dấu vết nào hết.</p>
+        <p>Nếu vậy thì hẳn là vì chuyện của Karin nên trong lòng chị ấy mới nảy sinh biến chuyển tâm lý nào đó chăng — Kaede thầm tự kết luận như vậy.</p>
+        <p class="dialogue">“Này, ngoài cô ra thì cô có biết còn đứa nào hay nói chuyện với nhỏ Fool Girl nữa không?”</p>
+        <p>Khi bước chân tới trước cổng nhà Akino, Alina lên tiếng hỏi vậy.</p>
+        <p>Kaede thoáng ngẫm nghĩ trong giây lát.</p>
+        <p>Nghĩ xong liền lờ mờ hiểu ra: “À, thì ra chị ấy đang cố gắng đối diện thẳng thắn với sự ra đi của bé Karin đây mà.”</p>
+        <p>Chắc chắn đây là một tín hiệu đáng mừng rồi.</p>
+        <p>Cô bé bèn thật thà trả lời:</p>
+        <p class="dialogue">“Nếu tính những người ngoài trường Sakae thì…… chắc là chị Kanagi đấy ạ. À, vì từng diễn kịch chung với nhau, lại còn kể là được chỉ dạy cho đủ thứ nữa, nên biết đâu cũng hay nói chuyện với cả chị Yachiyo nữa ạ. Ngoài ra thì……”</p>
+        <p>Nghe kể xong xuôi hết lượt, Alina khẽ buông một tiếng:</p>
+        <p class="dialogue">“Hừm, Thank you.”</p>
+
+        <div class="scene-break">＊</div>
+
+        <p>Kể từ ngày hôm ấy, Alina bắt đầu tìm gặp hết Thiếu nữ Phép thuật này tới Thiếu nữ Phép thuật khác để hỏi nghe về những kỷ niệm liên quan đến Karin.</p>
+        <p>Ban đầu, những Thiếu nữ Phép thuật được tìm tới đều không giấu nổi vẻ ngỡ ngàng lúng túng.</p>
+        <p>Họ chẳng tài nào bắt kịp được sự thay đổi quá đỗi đột ngột ấy.</p>
+        <p>Thế nhưng, vì nhận thấy Alina trong những lúc như vậy tuyệt nhiên chẳng hề cư xử quái đản điên rồ như trước nữa, dần dà mọi người cũng quen với chuyện đó.</p>
+        <p>Bản thân diện mạo của Alina cũng dần có sự chuyển biến rõ rệt.</p>
+        <p>Sắc mặt trở nên hồng hào có sức sống hơn, cũng chẳng còn cái bộ dạng ngẩn ngơ thất thần bất kể người ta nói gì như trước kia nữa.</p>
+        <p>Độ vẩn đục của Soul Gem cũng trở về mức bình thường ngang bằng với một Thiếu nữ Phép thuật thông thường.</p>
+        <p>Xác nhận được điều đó, cả tổ chức Union cũng trút được gánh nặng mà thở phào nhẹ nhõm.</p>
+        <p>Và quãng thời gian Alina đặt bút vẽ những trang đầu tiên của <em>“Đạo Tác · Thiếu Nữ Phép Thuật Magical Karin”</em> chính là đúng vào thời điểm ấy.</p>
+      </section>
+
+      <section class="chapter" id="phan-4">
+        <h2 class="chapter-heading">Phần 4</h2>
+
+        <p class="dialogue">“Lần đầu tiên Alina tới đây là vào mùa xuân năm ngoái nhỉ.”</p>
+        <p>Địa điểm là trang viên Mikazuki.</p>
+        <p>Yachiyo Nanami vừa rót ca cao nóng chia đều ra cốc cho từng người vừa cất tiếng.</p>
+        <p class="dialogue">“Hồi đó không khí quanh chị ấy cũng dịu lại hẳn, em cứ đinh ninh thế là ổn thỏa cả rồi cơ đấy……”</p>
+        <p>Người tiếp lời là Tsuruno Yui.</p>
+        <p>Cô nàng đang thoăn thoắt thu dọn gọn gàng mặt bàn ăn.</p>
+        <p class="dialogue">“Hồi đó chị ấy đã hỏi những chuyện gì vậy ạ? Hình như hỏi cả chuyện của chị Karin, chuyện về Kimochi, rồi cả chuyện xung đột giữa Promised Blood với Neo-Magius nữa phải không ạ?”</p>
+        <p>Trong lúc phụ giúp Yachiyo một tay, Sana Futaba cũng góp lời vào cuộc trò chuyện.</p>
+        <p class="dialogue">“Còn cả chuyện hồi thành lập Union nữa thì phải ạ?”</p>
+        <p>Ui Tamaki bổ sung thêm.</p>
+        <p class="dialogue">“Xong rồi kéo tới làm phiền suốt cả một tuần liền luôn chứ gì! Phiền phức muốn chết đi được!”</p>
+        <p>Felicia Mitsuki càu nhàu xen vào.</p>
+        <p class="dialogue">“……”</p>
+        <p>Duy chỉ có Iroha Tamaki là vẫn giữ nguyên nét mặt đăm chiêu nặng trĩu, lặng lẽ nhìn chằm chằm xuống mặt bàn.</p>
+        <p>Lúc này đây, cô đang mải suy tư nghiền ngẫm một điều gì đó.</p>
+
+        <div class="scene-break">＊</div>
+
+        <p>Hình như Alina bắt đầu đặt bút vẽ <em>Magical Karin</em> ngay sau khi vừa nghe hết chuyện từ tất cả mọi người ở trang viên Mikazuki thì phải.</p>
+        <p>Ban đầu, ai nấy đều coi đó là một dấu hiệu tích cực.</p>
+        <p class="dialogue">“Đỉnh thật đấy, giống hệt bé Karin luôn này.”</p>
+        <p class="dialogue">“Còn ra dáng Misono hơn cả chính bản thân Misono ngoài đời nữa ấy chứ.”</p>
+        <p>Cả nhà trang viên Mikazuki thậm chí còn truyền tay nhau đọc từng tập <em>MajiKari</em>, lòng ngập tràn cảm giác ấm áp mỉm cười.</p>
+        <p>Duy chỉ có mỗi mình Sana là khẽ nói:</p>
+        <p class="dialogue">“Tác phẩm này…… sao em cứ thấy sợ sợ thế nào ấy. Em không biết phải diễn tả sao cho đúng, nhưng cảm giác còn đáng sợ hơn cả những tác phẩm trước kia của Alina nữa.”</p>
+        <p>Thế nhưng lúc ấy, Iroha hoàn toàn chẳng thể cảm nhận được thứ cảm giác tương tự.</p>
+        <p>Sau này nghĩ lại mới thấy có lẽ Sana đã nhạy cảm bắt được một điều gì đó mà chỉ những người cùng làm công việc sáng tác mới có thể thấu cảm nổi, nhưng vào thời điểm ấy thì Iroha chẳng tài nào hiểu được.</p>
+        <p>Nếu nói về <em>MajiKari</em> có điểm gì khiến Iroha thấy khác biệt so với độc giả bình thường, thì chẳng qua chỉ có đúng một chuyện.</p>
+        <p>Đó là ở trường học cứ bị bạn bè trêu chọc bảo “trông giống hệt Iroha Tamaki trong <em>MajiKari</em>” nên hơi thấy khó xử chút thôi.</p>
+        <p>Mà như thế so với Yachiyo — người cũng góp mặt trong <em>MajiKari</em> dưới cái tên “Yachiyo Nanami” giống hệt Iroha — thì vẫn còn nhẹ nhàng chán.</p>
+        <p>Yachiyo là người mẫu nổi tiếng.</p>
+        <p>Nói cách khác cũng gần như một người của công chúng.</p>
+        <p>Một nhân vật giống hệt con người như thế lại xuất hiện sờ sờ trong bộ manga ăn khách hàng đầu.</p>
+        <p>Đã vậy còn sống cùng chung một thành phố Kamihama với tác giả nữa.</p>
+        <p>Làm sao mà không gây bão dư luận cho được.</p>
+        <p>Yachiyo bị cánh truyền thông săn đuổi bám riết không tha.</p>
+        <p>Bị truy hỏi dai dẳng quá mức, cô đành lỡ miệng tiết lộ chuyện mình có quen biết với Alina.</p>
+        <p>Thậm chí còn lỡ thừa nhận chuyện đã đồng ý làm nguyên mẫu cho nhân vật trong truyện.</p>
+        <p>Hậu quả là suốt một thời gian dài, cánh phóng viên và biên tập viên cứ thế dội bom điện thoại tới tấp chẳng khác nào phương châm:</p>
+        <p class="dialogue">“Muốn biết chuyện về <em>MajiKari</em> thì cứ đi hỏi Yachiyo Nanami.”</p>
+        <p>Sau cùng, nhờ tung ra thông tin về quán cà phê hầu gái nơi Kanagi Izumi — nguyên mẫu của nhân vật cực kỳ được yêu thích “Kanagi Izumi” trong <em>MajiKari</em> — đang làm thêm, Yachiyo mới thành công đánh lạc hướng được sự chú ý của giới báo chí.</p>
+        <p>Ấy thế mà hai ngày một lần điện thoại vẫn cứ réo đều đặn không ngớt.</p>
+        <p>So với cảnh ngộ đó của Yachiyo thì mấy lời bàn tán nhắm vào mình vẫn còn dễ thương chán.</p>
+        <p>Kanagi thì hớn hở khoe “nhờ vậy mà được tăng lương theo giờ luôn đấy”, còn Alina thì vẫn đang vẽ truyện thuận buồm xuôi gió.</p>
+        <p>Thế nên chắc chắn không sao đâu.</p>
+        <p>Iroha từng đinh ninh như thế.</p>
+
+        <div class="scene-break">＊</div>
+
+        <p>Lần đầu tiên cô thoáng cảm thấy có gì đó không ổn là vào khoảng thời gian Phần 2 · Chương Trưởng Thành vừa mới khởi đầu.</p>
+        <p>Vào một ngày nghỉ không phải đi học, cô tình cờ chạm mặt Alina ngoài đường.</p>
+        <p class="dialogue">“Ơ, chị Alina!”</p>
+        <p class="dialogue">“Iroha Tamaki, có việc gì đấy?”</p>
+        <p class="dialogue">“Dạ không, tại em vô tình nhìn thấy chị nên chào thôi ạ……”</p>
+        <p class="dialogue">“Ừm, vậy Alina đang có việc bận nhé. Bye bye.”</p>
+        <p>Lúc đó hai người chỉ trao đổi vỏn vẹn mấy câu ngắn ngủi rồi đường ai nấy đi.</p>
+        <p>Nhưng quả thực trong lòng cô đã thoáng dấy lên suy nghĩ:</p>
+        <p class="thought-break">(Chị Alina…… sao trông sắc mặt có vẻ kém thế nhỉ……)</p>
+        <p>Kể từ đó suốt một dạo dài, bản thân Iroha không có cơ hội gặp lại Alina nữa, nhưng lại rất hay nghe người khác kể lại chuyện “tình cờ trông thấy”.</p>
+        <p>Mà lời kể nào cũng đều chung một nhận xét:</p>
+        <p class="dialogue">“Trông bộ dạng chị ấy cứ là lạ thế nào ấy.”</p>
+        <p class="dialogue">“Gì nhỉ, cái bộ manga mà Karin hồi trước thích đọc ấy…… <em>MajiKiri</em> phải không? Chị ta mua cuốn đó về rồi cứ ngồi lẩm bẩm lầm bầm cái gì một mình suốt ấy.”</p>
+        <p>Người mang chuyện đó tới kể với cô là Felicia.</p>
+        <p>Hay là lại ghé qua thăm xem tình hình chị ấy thế nào một chuyến nhỉ.</p>
+        <p>Cuối cùng, Iroha cũng bắt đầu nảy ra suy nghĩ ấy.</p>
+        <p>Tuy nhiên, cũng mới chỉ dừng lại ở mức nghĩ thôi.</p>
+        <p>Chuyện Alina hành xử quái gở xưa nay vốn đâu phải chuyện mới mẻ gì.</p>
+        <p>Trong nội bộ Union cũng có ý kiến cho rằng việc vẽ manga đăng tuần san vốn vô cùng khắc nghiệt, biết đâu chỉ là do làm việc quá sức mệt mỏi thôi.</p>
+        <p>Mọi thứ mới chỉ dừng ở mức cảm giác thấy hơi lạ, chứ tuyệt nhiên chưa hề xảy ra sự cố nghiêm trọng mang tính quyết định nào.</p>
+        <p>Hơn nữa xét về tình cảm cá nhân, Iroha cũng không muốn làm gián đoạn công việc sáng tác <em>MajiKari</em> của Alina.</p>
+        <p>Thế là kế hoạch xử lý cứ lần lữa bị đẩy lùi hết ngày này sang ngày khác.</p>
+
+        <div class="scene-break">＊</div>
+
+        <p>Thế nhưng, đến khi <em>MajiKari</em> bước sang Phần 3 thì mọi chuyện đã không thể cứ thế ngồi yên mặc kệ được nữa.</p>
+        <p>Lần này, các học sinh theo học tại Học viện Tổng hợp Sakae một lần nữa gửi tín hiệu cầu cứu:</p>
+        <p class="dialogue">“Tình trạng của chị Alina lại trở nên bất thường nữa rồi.”</p>
+        <p>Lần này không chỉ còn mỗi mình Moka Megumi.</p>
+        <p>Từ Hotaru Yura, Akari Mai cho đến toàn bộ thành viên Union đang theo học tại ngôi trường này đều đồng loạt gửi về cùng một nội dung báo cáo.</p>
+        <p>Thậm chí đến cả Ranka Chizu bên Promised Blood cũng không ngoại lệ. Cô bé còn cất công đi hỏi xin bằng được số di động của Iroha từ thủ lĩnh Yuna Kureha để gọi điện thẳng cho cô.</p>
+        <p class="dialogue">“Đến mức này thì đúng là nguy cấp thật sự rồi còn gì nữa?”</p>
+        <p>Iroha tức tốc lao thẳng tới Học viện Tổng hợp Sakae.</p>
+        <p class="dialogue">“Chị Alina…… ơi!?”</p>
+        <p>Và thứ đang chờ đón Iroha khi vừa đặt chân tới phòng sinh hoạt Câu lạc bộ Mỹ thuật chính là một xác sống đúng nghĩa.</p>
+        <p>Sắc mặt tái nhợt xanh xao, dưới hốc mắt hằn sâu quầng thâm bầm tím.</p>
+        <p>Đôi mắt dại đi vô hồn chẳng còn lấy một tiêu cự.</p>
+        <p>Một cái xác sống như thế đang ngồi gục bên bàn miệt mài vẽ manga.</p>
+        <p class="dialogue">“Chị Alina!”</p>
+        <p>Iroha bất giác toan chạy sà tới bên cạnh.</p>
+        <p>Thế nhưng, đôi chân cô vừa mới bước qua ngưỡng cửa phòng câu lạc bộ liền khựng đứng sững lại như trời trồng.</p>
+        <p>Bởi đôi mắt trợn trừng ẩn chứa cả sự điên cuồng kia vừa quay ngoắt lại lườm thẳng về phía cô.</p>
+        <p>Ngay cả một người bản lĩnh như Iroha cũng phải rùng mình ớn lạnh cảm nhận thấy một luồng khí buốt giá chạy dọc sống lưng.</p>
+        <p>Cô thoáng có ảo giác như mùi vị của cái chết đang đặc quánh bao trùm kín cả căn phòng câu lạc bộ.</p>
+        <p class="dialogue">“……Ực.”</p>
+        <p>Nuốt khan một ngụm nước bọt, cô lén liếc mắt nhìn sang viên Soul Gem của Alina.</p>
+        <p>Trái với tưởng tượng, nó chẳng hề bị vẩn đục chút nào, thậm chí còn sáng lấp lánh rực rỡ như thể vừa mới được thanh tẩy bằng Grief Seed xong.</p>
+        <p>Nếu vậy thì tạm thời vẫn ổn rồi chăng.</p>
+        <p>Trong tích tắc cô suýt chút nữa đã vội vàng kết luận như thế.</p>
+        <p>Nhưng ngay lập tức cô nhận ra mình đã mừng hụt quá sớm.</p>
+        <p>Ngay trước mắt cô lúc này, viên Soul Gem của Alina đang sẫm đen lại với tốc độ kinh hoàng có thể nhìn thấy rõ mồn một.</p>
+        <p>Vậy thì tại sao ban nãy nó lại có thể trong suốt rực rỡ đến thế?</p>
+        <p>Lời giải đáp cho thắc mắc tất yếu vừa nảy sinh ấy nằm ngay ở khoảng cách gang tấc bên cạnh.</p>
+        <p>Ngay phía trước viên Soul Gem đặt một chiếc giỏ nhỏ.</p>
+        <p>Bên trong chiếc giỏ ấy chất đầy tới hàng chục viên Grief Seed.</p>
+        <p>Chỉ cần liếc qua một cái là hiểu ngay: hễ Soul Gem vừa mới vẩn đục, Alina lại bốc ngay một viên trong số đó để thanh tẩy tức thì.</p>
+        <p>Phải hỏi cho ra nhẽ chuyện này mới được.</p>
+        <p>Iroha vừa nghĩ thầm trong bụng.</p>
+        <p>Đúng khoảnh khắc ấy, Alina cất tiếng trước:</p>
+        <p class="dialogue">“Nói trước cho biết nhé, chẳng phải thứ kiếm được bằng thủ đoạn bất chính gì đâu nhé.”</p>
+        <p>Bị đối phương trả lời chặn họng đúng điều mình đang định hỏi, Iroha hơi sững người ngơ ngác trước khi mở lời:</p>
+        <p class="dialogue">“……Vậy làm sao mà chị có nhiều tới mức này được ạ?”</p>
+        <p>Khuôn mặt Alina nhăn nhó méo xệch đầy vẻ phiền toái.</p>
+        <p>Iroha thoáng nghĩ chắc sắp bị quát ầm lên rồi đây.</p>
+        <p>Thế nhưng, lúc này tuyệt đối không được phép chùn bước.</p>
+        <p>Cô gồng cứng tinh thần, kiên định nhìn thẳng đáp trả ánh mắt của Alina.</p>
+        <p>Alina khẽ thở hắt ra một hơi rồi buông lời:</p>
+        <p class="dialogue">“Mấy đứa Magical Girl hâm mộ ấy. Chúng bảo ‘Grief Seed tụi em sẽ đi thu thập cho, nên chị Alina cứ tập trung hết sức vào vẽ manga đi ạ’ rồi gửi tới cho đấy nhé. Tôi chỉ việc lấy ra dùng thôi. Understand?”</p>
+        <p>Nhìn kỹ lại chiếc giỏ đựng Grief Seed, quả thực thấy có đính kèm một mẩu nhắn viết chữ nắn nót.</p>
+        <p>Iroha nheo mắt chăm chú đọc từng chữ trên đó:</p>
+        <blockquote class="fan-note">
+          <p>『Chị Alina ơi, bộ manga của chị lúc nào cũng tiếp thêm rất nhiều dũng khí cho tụi em. Chị nhớ giữ gìn sức khỏe trong lúc sáng tác và cố gắng lên nhé ạ.』</p>
+        </blockquote>
+        <p>Ở dưới đáy giỏ cũng lót bừa bãi vô số phong bì thư trông hệt như thư tay của người hâm mộ gửi tặng.</p>
+        <p>Xem ra không phải là lời nói dối.</p>
+        <p class="dialogue">“Hiểu rồi thì mau biến đi chỗ khác cho khỏi vướng mắt gây phân tâm……”</p>
+        <p>Đúng tích tắc ấy, tiếng chuông báo giờ tan học vang lên lanh lảnh.</p>
+        <p>Alina thoáng làm ra vẻ suy tư trong chớp mắt, rồi thẳng tay gom nhét hết đống họa cụ vào trong chiếc cặp học sinh của mình, toan đứng dậy bước ra khỏi phòng.</p>
+        <p>Iroha vội vàng cuống quýt hỏi với theo:</p>
+        <p class="dialogue">“Chị Alina ơi! Ờm, sức khỏe của chị hiện giờ…… có thật sự ổn không ạ?”</p>
+        <p>Câu trả lời của Alina cộc lốc lạnh nhạt hơn bao giờ hết:</p>
+        <p class="dialogue">“No problem.”</p>
+        <p class="dialogue">“Nhưng mà……”</p>
+        <p class="dialogue">“Đã bảo mặc kệ đừng xía vào rồi mà.”</p>
+        <p>Miệng nói cứng như vậy, nhưng bước chân dưới đất lại xiêu vẹo loạng choạng không vững.</p>
+        <p>Iroha bước tới định đưa tay ra đỡ lấy, nhưng Alina chỉ lạnh lùng liếc mắt từ chối thẳng thừng rồi quay phắt lưng bỏ đi.</p>
+        <p>Tấm lưng khuất dần ấy cứ lảo đảo nghiêng ngả, trông như thể sắp ngã quỵ xuống bất cứ giây phút nào.</p>
+        <p>Thi thoảng cô nàng lại ôm chặt lấy đầu như thể đang phải gồng mình chịu đựng những cơn đau nhức buốt óc.</p>
+        <p>Dường như còn lên cả cơn buồn nôn dữ dội, tới mức vài lần phải ngồi thụp xuống bên đường nôn thốc nôn tháo.</p>
+        <p>Iroha chỉ còn biết bất lực đứng lặng nhìn theo bóng lưng ấy.</p>
+        <p>Sang ngày hôm sau, rồi ngày hôm sau nữa, Iroha vẫn đều đặn tới Học viện Tổng hợp Sakae, nhưng tình trạng ấy chẳng hề thuyên giảm đi chút nào.</p>
+        <p>Đến tháng kế tiếp, dáng vẻ của Alina thậm chí đã vượt quá ranh giới của một xác chết mà toát lên cả khí chất hệt như ngạ quỷ, cô hồn hay ác ma chốn địa ngục.</p>
+        <p>Ấy vậy mà, đúng như danh tiếng vẽ thần tốc bấy lâu nay, Alina vẫn hoàn thành các chương <em>MajiKari</em> với một tiến độ kinh hoàng không tưởng.</p>
+        <p>Thậm chí còn lập luôn kỳ tích phi thường khi đăng liền 3 chương mới chỉ trong 2 kỳ tạp chí liên tiếp.</p>
+        <p>Và rồi một Alina như thế đã phải nhập viện cấp cứu khẩn cấp vào đúng ngày hôm sau khi tập 9 vừa chính thức phát hành.</p>
+      </section>
+    </article>
+
+    <div class="end-ornament" aria-hidden="true">❖ ❖ ❖</div>
+
+    <footer class="colophon">
+      <div>Nguyên tác: <a href="https://www.pixiv.net/novel/show.php?id=17539807" target="_blank" rel="noopener noreferrer">盗作・魔法少女マジカルかりん　中</a> — Tác giả: <a href="https://www.pixiv.net/en/users/38381917" target="_blank" rel="noopener noreferrer">ノッシーゾ</a></div>
+      <div>Thuộc series: <a href="https://www.pixiv.net/novel/series/8778531" target="_blank" rel="noopener noreferrer">盗作・魔法少女マジカルかりん (#2)</a></div>
+      <div>Bản dịch tiếng Việt hoàn chỉnh, không cắt lược.</div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const body = document.body;
+      const bar = document.getElementById("progressBar");
+      const themeBtn = document.getElementById("themeToggle");
+      const fontInc = document.getElementById("fontInc");
+      const fontDec = document.getElementById("fontDec");
+      const tocToggle = document.getElementById("tocToggle");
+      const tocDrawer = document.getElementById("tocDrawer");
+
+      let fontSize = parseInt(localStorage.getItem("bunko_font_size") || "17", 10);
+      fontSize = Math.min(24, Math.max(14, fontSize));
+      root.style.setProperty("--font-size", fontSize + "px");
+      body.style.fontSize = fontSize + "px";
+
+      const savedTheme = localStorage.getItem("bunko_theme") || "light";
+      if (savedTheme === "dark") {
+        root.setAttribute("data-theme", "dark");
+        themeBtn.textContent = "Sáng";
+      }
+
+      fontInc.addEventListener("click", function () {
+        if (fontSize < 24) {
+          fontSize += 1;
+          root.style.setProperty("--font-size", fontSize + "px");
+          body.style.fontSize = fontSize + "px";
+          localStorage.setItem("bunko_font_size", String(fontSize));
+        }
+      });
+
+      fontDec.addEventListener("click", function () {
+        if (fontSize > 14) {
+          fontSize -= 1;
+          root.style.setProperty("--font-size", fontSize + "px");
+          body.style.fontSize = fontSize + "px";
+          localStorage.setItem("bunko_font_size", String(fontSize));
+        }
+      });
+
+      themeBtn.addEventListener("click", function () {
+        const isDark = root.getAttribute("data-theme") === "dark";
+        if (isDark) {
+          root.removeAttribute("data-theme");
+          themeBtn.textContent = "Đêm";
+          localStorage.setItem("bunko_theme", "light");
+        } else {
+          root.setAttribute("data-theme", "dark");
+          themeBtn.textContent = "Sáng";
+          localStorage.setItem("bunko_theme", "dark");
+        }
+      });
+
+      tocToggle.addEventListener("click", function (e) {
+        e.stopPropagation();
+        tocDrawer.classList.toggle("open");
+      });
+
+      tocDrawer.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          tocDrawer.classList.remove("open");
+        });
+      });
+
+      document.addEventListener("click", function (e) {
+        if (tocDrawer.classList.contains("open") && !tocDrawer.contains(e.target) && e.target !== tocToggle) {
+          tocDrawer.classList.remove("open");
+        }
+      });
+
+      function updateProgress() {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - doc.clientHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        bar.style.width = pct.toFixed(2) + "%";
+      }
+
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      window.addEventListener("resize", updateProgress);
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>

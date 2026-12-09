@@ -20,6 +20,20 @@
                         "excerpt":  "Hôm nay Kiếm Kỳ của ta vẫn đẹp nhường ấy."
                     },
                     {
+                        "id":  "nhung-ngay-ruc-ro",
+                        "title":  "Những Ngày Rực Rỡ",
+                        "originalTitle":  "かがやかしきひび",
+                        "author":  "ＬＳＳ",
+                        "fandom":  "Minh họa bìa: satom",
+                        "pairing":  "Magia Record",
+                        "path":  "stories/ＬＳＳ/Nhung_Ngay_Ruc_Ro_VI.html",
+                        "vibe":  "kintsugi-emerald",
+                        "accent":  "#3d6e35",
+                        "accentDark":  "#82c276",
+                        "words":  8833,
+                        "excerpt":  "Trong mắt Alina lúc này chỉ phản chiếu duy nhất ánh hào quang của ngày mai. Không phải cái “quá khứ” nhạt nhẽo tẻ nhạt, mà là một “tương lai” tuyệt mỹ rực rỡ."
+                    },
+                    {
                         "id":  "ca-chet-bi-nuoc-day-troi",
                         "title":  "Cá Chết Bị Nước Đẩy Trôi",
                         "originalTitle":  "死鱼被水推着走",
@@ -214,6 +228,20 @@
                         "excerpt":  "Misuzu có hai chiếc đồng hồ."
                     },
                     {
+                        "id":  "nguyen-uoc-khoanh-khac-nay-mai-keo-dai",
+                        "title":  "Nguyện Ước Khoảnh Khắc Này Mãi Kéo Dài",
+                        "originalTitle":  "【願わくはこの刹那が続かん事を】",
+                        "author":  "あき",
+                        "fandom":  "Magia Record",
+                        "pairing":  "Momoko Togame / Alina × Karin",
+                        "path":  "stories/あき/Nguyen_Uoc_Khoanh_Khac_Nay_Mai_Keo_Dai_VI.html",
+                        "vibe":  "twilight-hospital",
+                        "accent":  "#42537a",
+                        "accentDark":  "#8ca4db",
+                        "words":  2801,
+                        "excerpt":  "Sau ba tiếng gõ cửa, từ bên trong vọng ra tiếng đáp “Vâ—âng”, rồi cánh cửa mở ra."
+                    },
+                    {
                         "id":  "nhung-ngay-lam-mama-chang-nhu-y",
                         "title":  "Những Ngày Làm “Mama” Chẳng Như Ý",
                         "originalTitle":  "「まま」ならない日々",
@@ -296,6 +324,34 @@
                         "accentDark":  "#e48374",
                         "words":  1748,
                         "excerpt":  "“Saki!!! Rốt cuộc cậu đang làm cái trò quái gì thế hả??”"
+                    },
+                    {
+                        "id":  "dao-tac-thieu-nu-phep-thuat-magical-karin-quyen-thuong",
+                        "title":  "Đạo Tác · Thiếu Nữ Phép Thuật Magical Karin (Quyển Thượng)",
+                        "originalTitle":  "盗作・魔法少女マジカルかりん 上",
+                        "author":  "ノッシーゾ",
+                        "fandom":  "Magia Record",
+                        "pairing":  "Alina Gray × Misono Karin",
+                        "path":  "stories/ノッシーゾ/Dao_Tac_Magical_Karin_Thuong_VI.html",
+                        "vibe":  "obsidian-emerald-witch",
+                        "accent":  "#3d6e35",
+                        "accentDark":  "#82c276",
+                        "words":  14010,
+                        "excerpt":  "Lễ hội Halloween vừa trôi qua, thấm thoắt gần ba tháng trời cũng sắp sửa khép lại."
+                    },
+                    {
+                        "id":  "dao-tac-thieu-nu-phep-thuat-magical-karin-quyen-trung",
+                        "title":  "Đạo Tác · Thiếu Nữ Phép Thuật Magical Karin (Quyển Trung)",
+                        "originalTitle":  "盗作・魔法少女マジカルかりん 中",
+                        "author":  "ノッシーゾ",
+                        "fandom":  "Magia Record",
+                        "pairing":  "Alina Gray × Misono Karin",
+                        "path":  "stories/ノッシーゾ/Dao_Tac_Magical_Karin_Trung_VI.html",
+                        "vibe":  "obsidian-emerald-witch",
+                        "accent":  "#3d6e35",
+                        "accentDark":  "#82c276",
+                        "words":  8522,
+                        "excerpt":  "Vào quãng thời gian này, các Thiếu nữ Phép thuật ở Kamihama quả thực đã lơi lỏng cảnh giác."
                     },
                     {
                         "id":  "temari-duoc-hiro-ru-ngam-trang-ngay-sau-khi-vua-tu-choi",

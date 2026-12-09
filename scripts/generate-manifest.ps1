@@ -51,12 +51,12 @@ foreach ($file in $htmlFiles) {
   $prev = $existingByPath[$relPath]
 
   $viTitle = if ($c -match '<h1[^>]*class="vi-title"[^>]*>([\s\S]*?)</h1>') {
-    ($matches[1] -replace '<[^>]+>', '' -replace '\s+', ' ').Trim()
+    [System.Net.WebUtility]::HtmlDecode(($matches[1] -replace '<[^>]+>', '' -replace '\s+', ' ').Trim())
   } else {
     $file.BaseName
   }
   $jpTitle = if ($c -match '<div[^>]*class="jp-title"[^>]*>([\s\S]*?)</div>') {
-    ($matches[1] -replace '<[^>]+>', '' -replace '\s+', ' ').Trim()
+    [System.Net.WebUtility]::HtmlDecode(($matches[1] -replace '<[^>]+>', '' -replace '\s+', ' ').Trim())
   } else { '' }
 
   $metaRaw = if ($c -match '<div class="meta-line">([\s\S]*?)</div>') {
@@ -66,12 +66,12 @@ foreach ($file in $htmlFiles) {
 
   $author = if ($metaParts.Count -ge 1) { ($metaParts[0] -replace '^Nguyên tác:\s*', '').Trim() } else { $file.Directory.Name }
   $fandom = if ($prev -and $prev.fandom) {
-    $prev.fandom
+    [System.Net.WebUtility]::HtmlDecode($prev.fandom)
   } elseif ($metaParts.Count -ge 2 -and $metaParts[1] -notmatch 'Bản dịch') {
     $metaParts[1]
   } else { 'Khác' }
   $pairing = if ($prev -and $prev.pairing) {
-    $prev.pairing
+    [System.Net.WebUtility]::HtmlDecode($prev.pairing)
   } elseif ($metaParts.Count -ge 3) {
     $metaParts[2]
   } else { '' }
@@ -80,9 +80,9 @@ foreach ($file in $htmlFiles) {
   $accent = if ($c -match '--accent(?:-bell)?:\s*(#[0-9a-fA-F]+)') { $matches[1] } else { '#7d93ad' }
   $accentDark = if ($c -match '\[data-theme="dark"\][\s\S]*?--accent(?:-bell)?:\s*(#[0-9a-fA-F]+)') { $matches[1] } else { $accent }
   $opening = if ($c -match '<p class="opening">([\s\S]*?)</p>') {
-    ($matches[1] -replace '<[^>]+>', '' -replace '\s+', ' ').Trim()
+    [System.Net.WebUtility]::HtmlDecode(($matches[1] -replace '<[^>]+>', '' -replace '\s+', ' ').Trim())
   } elseif ($c -match '<article[^>]*class="story"[^>]*>[\s\S]*?<p[^>]*>([\s\S]*?)</p>') {
-    ($matches[1] -replace '<[^>]+>', '' -replace '\s+', ' ').Trim()
+    [System.Net.WebUtility]::HtmlDecode(($matches[1] -replace '<[^>]+>', '' -replace '\s+', ' ').Trim())
   } else { '' }
   if ($opening.Length -gt 190) { $opening = $opening.Substring(0, 187).TrimEnd() + '...' }
 

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đêm Giao Thừa Của Suzumi Và Reisa: 3 — ゆっきー</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3f1ec;
+      --paper: #fbf9f4;
+      --ink: #262930;
+      --ink-soft: #5c6370;
+      --accent: #5b7694;
+      --accent-soft: rgba(91, 118, 148, 0.12);
+      --border: #e2ddd2;
+      --shadow: 0 12px 38px rgba(28, 34, 44, 0.08);
+      --font-size: 18px;
+    }
+    [data-theme="dark"] {
+      --bg: #14171c;
+      --paper: #1b1f26;
+      --ink: #e2e0da;
+      --ink-soft: #9aa2b1;
+      --accent: #8aa8c7;
+      --accent-soft: rgba(138, 168, 199, 0.14);
+      --border: #2c323d;
+      --shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Serif", "Shippori Mincho", Georgia, serif;
+      line-height: 1.9;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 1000;
+      transition: width 0.08s linear;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 20px;
+      background: color-mix(in srgb, var(--paper) 88%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      font-family: "Cormorant Garamond", "Noto Serif", serif;
+    }
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-btn, .ctrl-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
+    }
+    .nav-btn:hover, .ctrl-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .toc-wrap { position: relative; }
+    .toc-panel {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 240px;
+      padding: 12px 14px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      z-index: 950;
+    }
+    .toc-panel.open { display: block; }
+    .toc-panel h3 {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .toc-panel ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .toc-panel li + li { margin-top: 6px; }
+    .toc-panel a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.96rem;
+    }
+    .toc-panel a:hover { color: var(--accent); }
+
+    .page-wrap {
+      max-width: 760px;
+      margin: 34px auto 64px;
+      padding: 0 16px;
+    }
+    .book-sheet {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      box-shadow: var(--shadow);
+      padding: 56px 54px 48px;
+    }
+    .book-header {
+      text-align: center;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 34px;
+    }
+    .ornament {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 14px;
+      color: var(--accent);
+      display: block;
+    }
+    .vi-title {
+      font-family: "Cormorant Garamond", "Noto Serif", serif;
+      font-size: 2.15rem;
+      font-weight: 600;
+      line-height: 1.25;
+      margin: 0 0 8px;
+      letter-spacing: 0.01em;
+    }
+    .jp-title {
+      font-family: "Shippori Mincho", serif;
+      font-size: 1rem;
+      color: var(--ink-soft);
+      margin-bottom: 14px;
+    }
+    .meta-line {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+    .meta-line .dot {
+      margin: 0 8px;
+      color: var(--accent);
+    }
+    .story {
+      font-size: var(--font-size);
+    }
+    .story p {
+      margin: 0 0 1.25em;
+      text-align: justify;
+      text-indent: 1.5em;
+    }
+    .story p.dialogue {
+      text-indent: 0;
+      padding-left: 0.4em;
+    }
+    .story p.opening {
+      text-indent: 0;
+    }
+    .story p.opening::first-letter {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2.7em;
+      float: left;
+      line-height: 0.88;
+      padding-right: 8px;
+      padding-top: 4px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .author-note {
+      margin-top: 34px;
+      padding: 18px 20px;
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 6px 6px 0;
+      font-size: 0.94rem;
+    }
+    .author-note h2 {
+      margin: 0 0 8px;
+      font-family: "Cormorant Garamond", "Noto Serif", serif;
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+    .author-note p { margin: 0 0 0.6em; }
+    .author-note p:last-child { margin-bottom: 0; }
+
+    .series-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 38px;
+      padding-top: 22px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.94rem;
+    }
+    .series-nav a {
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 6px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .series-nav a:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .colophon {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      line-height: 1.7;
+    }
+    .colophon a { color: var(--accent); }
+
+    @media (max-width: 640px) {
+      .book-sheet { padding: 34px 22px 32px; }
+      .vi-title { font-size: 1.75rem; }
+      .toolbar { padding: 8px 12px; }
+    }
+    @media print {
+      #progress-bar, .toolbar, .series-nav { display: none !important; }
+      body { background: #fff; color: #000; }
+      .page-wrap { margin: 0; padding: 0; max-width: 100%; }
+      .book-sheet { border: none; box-shadow: none; padding: 12mm; }
+    }
+  </style>
+</head>
+<body data-vibe="bell-mist">
+  <div id="progress-bar"></div>
+  <nav class="toolbar" aria-label="Điều hướng đọc truyện">
+    <div class="toolbar-left">
+      <a class="nav-btn" href="../../index.html">← Thư viện</a>
+      <div class="toc-wrap">
+        <button class="ctrl-btn" id="toc-toggle" type="button">Mục lục ▾</button>
+        <div class="toc-panel" id="toc-panel">
+          <h3>Mục lục</h3>
+          <ul>
+            <li><a href="#dau-truyen">Mở đầu</a></li>
+            <li><a href="#noi-dung">Nội dung truyện</a></li>
+            <li><a href="#loi-tac-gia">Lời tác giả</a></li>
+            <li><a href="#colophon">Colophon</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="toolbar-right">
+      <button class="ctrl-btn" id="font-dec" type="button" title="Giảm cỡ chữ">A−</button>
+      <button class="ctrl-btn" id="font-inc" type="button" title="Tăng cỡ chữ">A+</button>
+      <button class="ctrl-btn" id="theme-toggle" type="button" title="Chuyển chế độ Sáng / Đêm">☾ Đêm</button>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    <section class="book-sheet" id="dau-truyen">
+      <header class="book-header">
+        <svg class="ornament" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M24 4v40M4 24h40M10 10l28 28M38 10L10 38"/>
+          <circle cx="24" cy="24" r="7" fill="var(--paper)"/>
+          <circle cx="24" cy="24" r="3"/>
+        </svg>
+        <h1 class="vi-title">Đêm Giao Thừa Của Suzumi Và Reisa: 3</h1>
+        <div class="jp-title">スズミとレイサの年越し:3</div>
+        <div class="meta-line">
+          Nguyên tác: ゆっきー <span class="dot">·</span> Blue Archive <span class="dot">·</span> Suzumi × Reisa
+        </div>
+      </header>
+
+      <article class="story" id="noi-dung">
+        <p class="opening">“Suzumi-saaan, chào chị ạ!”</p>
+        <p class="dialogue">“Chào buổi tối, Reisa-san…… xin lỗi vì để em phải đợi nhé.”</p>
+        <p class="dialogue">“Không sao chút nào đâu ạ! Là do em đến sớm thôi mà, Suzumi-san đừng bận tâm nhé!”</p>
+
+        <p>Ngày hôm sau, tức là trước 17 giờ ngày 31 tháng 12 một chút. Khi tôi ra ga đón Reisa-san, dù chưa tới 17 giờ nhưng hình như em ấy đã có mặt từ trước, đang ngồi trên băng ghế đọc sách. Reisa-san bảo: “Những dịp có sự kiện háo hức mong chờ là em toàn đến sớm thôi ấy!”, nhưng dẫu vậy tôi vẫn thấy áy náy. Lần tới hẹn gặp Reisa-san, tôi sẽ cố gắng ra sớm hơn một chút mới được.</p>
+
+        <p class="dialogue">“Vậy mình đi thôi nhé. Đi bộ một đoạn ngắn là tới ngay ấy mà.”</p>
+        <p class="dialogue">“Vâng ạ! Đây là lần đầu em được đến nhà Suzumi-san nên háo hức lắm luôn!”</p>
+        <p class="dialogue">“Chắc không thú vị như Reisa-san tưởng tượng đâu……”</p>
+        <p class="dialogue">“Không có chuyện đó đâu ạ! Ở cạnh Suzumi-san lúc nào cũng vui hết mà!”</p>
+
+        <p>Vốn dĩ chuyện nhà tôi có thú vị hay không với chuyện ở bên tôi lúc nào cũng vui đâu có liên quan gì lắm đến nhau đâu nhỉ—tôi bất giác nghĩ thầm như thế, nhưng chỉ một câu “ở cạnh Suzumi-san lúc nào cũng vui” của Reisa-san thôi cũng đủ khiến lòng tôi khẽ dâng lên niềm vui nho nhỏ. Khả năng này hẳn cũng là một trong những nét cuốn hút của Reisa-san đấy nhỉ.</p>
+
+        <p class="dialogue">“Là khu chung cư này đấy.”</p>
+        <p class="dialogue">“Ồ~, đây là khu chung cư nơi Suzumi-san ở sao ạ……! Ra là thế……”</p>
+
+        <p>Nói chuyện qua lại một lúc thì chúng tôi đã tới trước khu chung cư. Nó chỉ là một tòa chung cư bình thường không có gì đặc biệt, thậm chí là hết sức tầm thường, vậy mà Reisa-san lại ngước nhìn đầy vẻ hiếu kỳ. Dù nhà Reisa-san có khá giả đến đâu thì hẳn em ấy cũng từng thấy chung cư rồi, và ở Kivotos này chung cư tất nhiên chẳng phải thứ gì hiếm lạ, nên chắc chắn Reisa-san đang nhìn “tòa nhà nơi tôi sinh sống” với ánh mắt tò mò ấy. ……Hiểu là hiểu thế, nhưng tại sao em ấy lại nhìn khu chung cư tôi ở với vẻ lạ lẫm như vậy chứ? Tất nhiên nơi tôi ở chỉ có duy nhất một tòa này thôi, nhưng lý do đó cũng khó mà giải thích cho việc em ấy ngắm nghía tòa nhà thế này được.</p>
+
+        <p class="dialogue">“Suzumi-san, phòng của chị ở chỗ nào thế ạ?”</p>
+        <p class="dialogue">“À, là căn thứ hai từ bên phải của dãy kia đấy.”</p>
+        <p class="dialogue">“Ở đằng kia ạ…… ra là vậy……”</p>
+        <p class="dialogue">“Em thấy có gì lạ à?”</p>
+        <p class="dialogue">“À, không, chẳng có gì đâu ạ!”</p>
+        <p class="dialogue">“? Nếu không có gì thì tốt rồi……”</p>
+
+        <p>Thấy Reisa-san cứ nhìn chằm chằm vào phòng mình, tôi thoáng nghĩ hay em ấy đang nhìn vào bên trong, nhưng đằng nào lát nữa cũng vào rồi nên chắc không phải đâu…… Càng lúc tôi càng chẳng hiểu nổi lý do Reisa-san lại hứng thú với tòa nhà này đến thế.</p>
+
+        <p class="dialogue">“Là phòng này đúng không ạ, Suzumi-san!”</p>
+        <p class="dialogue">“Ừ, đúng rồi. Chờ tôi một chút, để tôi mở khóa đã…… rồi, mời em vào.”</p>
+        <p class="dialogue">“Vậy em xin phép làm phiền ạ! ……Oa, nói sao nhỉ, đúng là căn phòng rất có phong cách của Suzumi-san luôn!”</p>
+        <p class="dialogue">“Xin lỗi vì chẳng có gì cả…… cũng không có mấy thứ khiến Reisa-san thấy thú vị đâu……”</p>
+        <p class="dialogue">“Đâu có ạ! Em thấy đây là căn phòng gói trọn sự ngầu lòi của Suzumi-san đấy chứ! Chị xem này, từ tấm rèm cửa này cho đến giấy dán tường nữa!”</p>
+        <p class="dialogue">“……Reisa-san thấy vui là tốt rồi, nhưng mấy thứ đó đều là đồ phổ thông cả đấy?”</p>
+
+        <p>Tôi vừa pha ca cao nóng vừa trò chuyện với Reisa-san. Chắc hẳn Reisa-san nhìn thấy căn phòng trống trải đến mức đơn điệu của tôi nên đang cố gắng nói đỡ cho tôi vui, nhưng tự bản thân nhìn lại, tôi vẫn phải công nhận đây đúng là một căn phòng chẳng có gì thật……</p>
+
+        <p class="dialogue">“Đây, Reisa-san thích uống ca cao đúng không?”</p>
+        <p class="dialogue">“Em cảm ơn Suzumi-san ạ!”</p>
+
+        <p>Tôi đặt cốc ca cao của mình xuống bàn cùng lúc, rồi ngồi vào ghế, nhấp một ngụm ca cao nóng.</p>
+        <p class="dialogue">“Xì xụp…… Giờ mình làm gì tiếp đây nhỉ. Reisa-san có muốn đi đâu chơi không?”</p>
+        <p class="dialogue">“À…… không phải là chỗ muốn đi đâu, nhưng thế này có được không ạ?”</p>
+        <p class="dialogue">“Ừ, tôi sao cũng được.”</p>
+        <p class="dialogue">“Thật ra tối nay, bản điện ảnh của MahoRiba (Thiếu nữ Phép thuật Heavy Caliber) sẽ được chiếu đặc biệt trên TV nhân dịp chương trình cuối năm đấy ạ…… em muốn được xem cùng với Suzumi-san……”</p>
+        <p class="dialogue">“Xem cùng với tôi sao? Tất nhiên là tôi sẵn lòng rồi.”</p>
+
+        <p>Từ đây tới Học viện Tổng hợp Trinity cũng gần, xung quanh lại có rất nhiều địa điểm đón Giao thừa nổi tiếng, nên liệu chỉ ở lì trong nhà tôi thôi có ổn không nhỉ? Nhưng nghĩ kỹ lại, Reisa-san vốn không quen chốn đông người hơn vẻ bề ngoài, nên có lẽ em ấy cũng không thích bầu không khí ồn ào bên ngoài lắm đâu.</p>
+      </article>
+
+      <aside class="author-note" id="loi-tac-gia">
+        <h2>Lời tác giả</h2>
+        <p>Kẻ ngốc từng tuyên bố sẽ viết xong trong ba ngày đầu năm mà rốt cuộc vẫn chưa xong chính là tôi đây.</p>
+        <p>Phần trước: <a href="Dem_Giao_Thua_Cua_Suzumi_Va_Reisa_2.html">Đêm Giao Thừa Của Suzumi Và Reisa: 2 (novel/26883380)</a></p>
+      </aside>
+
+      <nav class="series-nav" aria-label="Chuyển phần">
+        <a href="Dem_Giao_Thua_Cua_Suzumi_Va_Reisa_2.html">← Phần 2</a>
+        <span>Phần 3 / 4</span>
+        <a href="Dem_Giao_Thua_Cua_Suzumi_Va_Reisa_4.html">Phần 4 →</a>
+      </nav>
+
+      <footer class="colophon" id="colophon">
+        <strong>Colophon</strong><br>
+        Nguyên tác: <em>スズミとレイサの年越し:3</em> — Tác giả: ゆっきー.<br>
+        Liên kết gốc: <a href="https://www.pixiv.net/novel/show.php?id=26903902" target="_blank" rel="noopener noreferrer">Pixiv Novel #26903902</a>.<br>
+        Bản dịch tiếng Việt hoàn chỉnh, giữ nguyên cấu trúc văn bản gốc.
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const bar = document.getElementById('progress-bar');
+      const tocToggle = document.getElementById('toc-toggle');
+      const tocPanel = document.getElementById('toc-panel');
+      const themeBtn = document.getElementById('theme-toggle');
+      const decBtn = document.getElementById('font-dec');
+      const incBtn = document.getElementById('font-inc');
+
+      let fontSize = parseInt(localStorage.getItem('bunko-font') || '18', 10);
+      const applyFont = (sz) => {
+        fontSize = Math.min(24, Math.max(14, sz));
+        root.style.setProperty('--font-size', fontSize + 'px');
+        localStorage.setItem('bunko-font', String(fontSize));
+      };
+      applyFont(fontSize);
+
+      const savedTheme = localStorage.getItem('bunko-theme') || 'light';
+      const applyTheme = (t) => {
+        root.setAttribute('data-theme', t);
+        themeBtn.textContent = t === 'dark' ? '☀ Sáng' : '☾ Đêm';
+        localStorage.setItem('bunko-theme', t);
+      };
+      applyTheme(savedTheme);
+
+      themeBtn.addEventListener('click', () => {
+        applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+      decBtn.addEventListener('click', () => applyFont(fontSize - 1));
+      incBtn.addEventListener('click', () => applyFont(fontSize + 1));
+
+      tocToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        tocPanel.classList.toggle('open');
+      });
+      document.addEventListener('click', (e) => {
+        if (!tocPanel.contains(e.target) && e.target !== tocToggle) {
+          tocPanel.classList.remove('open');
+        }
+      });
+      tocPanel.querySelectorAll('a').forEach((a) => {
+        a.addEventListener('click', () => tocPanel.classList.remove('open'));
+      });
+
+      const updateProgress = () => {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        bar.style.width = pct.toFixed(1) + '%';
+      };
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>

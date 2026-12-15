@@ -1,5 +1,5 @@
 /* =========================================================
-   Văn Khố — Library Homepage Controller
+   Văn Khố — Library Homepage Controller (Blogpost / Note Archive)
    ========================================================= */
 (function () {
   'use strict';
@@ -10,8 +10,10 @@
     query: '',
     fandom: 'all',
     author: 'all',
-    status: 'all',
-    sort: 'default'
+    pairing: 'all',
+    length: 'all',
+    sort: 'default',
+    grouped: false
   };
 
   var els = {
@@ -19,13 +21,15 @@
     siteTitle: document.getElementById('siteTitle'),
     siteSubtitle: document.getElementById('siteSubtitle'),
     siteStats: document.getElementById('siteStats'),
-    continueSection: document.getElementById('continueSection'),
-    continueCard: document.getElementById('continueCard'),
     searchInput: document.getElementById('searchInput'),
+    searchClearBtn: document.getElementById('searchClearBtn'),
     fandomPills: document.getElementById('fandomPills'),
     authorFilter: document.getElementById('authorFilter'),
-    statusFilter: document.getElementById('statusFilter'),
+    pairingFilter: document.getElementById('pairingFilter'),
+    lengthFilter: document.getElementById('lengthFilter'),
     sortSelect: document.getElementById('sortSelect'),
+    seriesToggleBtn: document.getElementById('seriesToggleBtn'),
+    randomStoryBtn: document.getElementById('randomStoryBtn'),
     resultsMeta: document.getElementById('resultsMeta'),
     storyGrid: document.getElementById('storyGrid'),
     emptyState: document.getElementById('emptyState'),
@@ -65,73 +69,128 @@
     return isDark ? (story.accentDark || story.accent) : story.accent;
   }
 
-  function getStoryStatus(storyId) {
-    var prog = VKStorage.getStoryProgress(storyId);
-    if (!prog) return { key: 'unread', percent: 0, label: '' };
-    if (prog.finished) return { key: 'finished', percent: 100, label: 'Đã đọc' };
-    if (prog.percent > 2) return { key: 'reading', percent: prog.percent, label: 'Đang đọc · ' + prog.percent + '%' };
-    return { key: 'unread', percent: 0, label: '' };
-  }
+  var MOON_SVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />';
+  var SUN_SVG =
+    '<circle cx="12" cy="12" r="4" />' +
+    '<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />';
 
   function updateThemeButton() {
     var isDark = VKStorage.getTheme() === 'dark';
-    els.themeToggle.querySelector('.ctrl-icon').textContent = isDark ? '☀' : '☾';
+    var iconEl = els.themeToggle.querySelector('.ctrl-icon');
+    if (iconEl) iconEl.innerHTML = isDark ? SUN_SVG : MOON_SVG;
     els.themeToggle.querySelector('.ctrl-label').textContent = isDark ? 'Sáng' : 'Đêm';
+  }
+
+  function getSeriesBaseTitle(title) {
+    return String(title || '')
+      .replace(/:\s*\d+$/i, '')
+      .replace(/\s*\(\d+\)$/i, '')
+      .replace(/\s*\(Quyển\s+[^)]+\)$/i, '')
+      .trim();
+  }
+
+  function computeSeriesMap(stories) {
+    var groups = {};
+    stories.forEach(function (s) {
+      var key = [s.author || '', s.fandom || '', getSeriesBaseTitle(s.title)].join('::');
+      if (!groups[key]) groups[key] = [];
+      groups[key].push(s);
+    });
+    var map = {};
+    Object.keys(groups).forEach(function (key) {
+      var arr = groups[key];
+      if (arr.length > 1) {
+        arr.forEach(function (s, idx) {
+          map[s.id] = { key: key, part: idx + 1, total: arr.length, items: arr, baseTitle: getSeriesBaseTitle(s.title) };
+        });
+      }
+    });
+    return map;
+  }
+
+  function updateSeriesToggleUI() {
+    if (!els.seriesToggleBtn) return;
+    els.seriesToggleBtn.classList.toggle('is-active', state.grouped);
+    els.seriesToggleBtn.setAttribute('aria-pressed', String(state.grouped));
+  }
+
+  function syncUrlState() {
+    if (!window.history || !window.history.replaceState) return;
+    var params = new URLSearchParams();
+    if (state.query.trim()) params.set('q', state.query.trim());
+    if (state.fandom !== 'all') params.set('fandom', state.fandom);
+    if (state.author !== 'all') params.set('author', state.author);
+    if (state.pairing !== 'all') params.set('pairing', state.pairing);
+    if (state.length !== 'all') params.set('length', state.length);
+    if (state.sort !== 'default') params.set('sort', state.sort);
+    if (state.grouped) params.set('grouped', '1');
+    var qs = params.toString();
+    var nextUrl = window.location.pathname + (qs ? '?' + qs : '');
+    window.history.replaceState(null, '', nextUrl);
+  }
+
+  function applyUrlState() {
+    var params = new URLSearchParams(window.location.search);
+    var q = params.get('q');
+    var fandom = params.get('fandom');
+    var author = params.get('author');
+    var pairing = params.get('pairing');
+    var length = params.get('length');
+    var sort = params.get('sort');
+    var grouped = params.get('grouped');
+
+    if (q) {
+      state.query = q;
+      els.searchInput.value = q;
+    }
+    if (fandom && state.stories.some(function (s) { return s.fandom === fandom; })) {
+      state.fandom = fandom;
+    }
+    if (author && state.stories.some(function (s) { return s.author === author; })) {
+      state.author = author;
+      els.authorFilter.value = author;
+    }
+    if (pairing && state.stories.some(function (s) { return s.pairing === pairing; })) {
+      state.pairing = pairing;
+    }
+    if (length && ['short', 'medium', 'long'].indexOf(length) !== -1 && els.lengthFilter) {
+      state.length = length;
+      els.lengthFilter.value = length;
+    }
+    if (sort && ['short', 'long', 'title'].indexOf(sort) !== -1) {
+      state.sort = sort;
+      els.sortSelect.value = sort;
+    }
+    if (grouped === '1') {
+      state.grouped = true;
+    }
+    updateSeriesToggleUI();
+    if (els.searchClearBtn) {
+      els.searchClearBtn.hidden = !state.query;
+    }
   }
 
   function renderHeaderStats() {
     var totalStories = state.stories.length;
     var totalWords = state.stories.reduce(function (sum, s) { return sum + (s.words || 0); }, 0);
-    var finishedCount = state.stories.filter(function (s) {
-      var p = VKStorage.getStoryProgress(s.id);
-      return p && p.finished;
-    }).length;
+    var fandomCount = [];
+    state.stories.forEach(function (s) {
+      if (s.fandom && fandomCount.indexOf(s.fandom) === -1) fandomCount.push(s.fandom);
+    });
 
     els.siteTitle.textContent = state.site.title || 'Văn Khố';
     els.siteSubtitle.textContent = state.site.subtitle || '';
     document.title = (state.site.title || 'Văn Khố') + ' — Tủ Truyện Chữ';
 
     els.siteStats.innerHTML =
-      '<span>' + totalStories + ' tác phẩm</span>' +
+      '<span>' + totalStories + ' bài viết</span>' +
       '<span class="stat-dot">·</span>' +
-      '<span>' + formatNumber(totalWords) + ' từ</span>' +
+      '<span>' + fandomCount.length + ' fandom</span>' +
       '<span class="stat-dot">·</span>' +
-      '<span>Đã đọc ' + finishedCount + '/' + totalStories + '</span>';
-  }
-
-  function renderContinueReading() {
-    var lastId = VKStorage.getLastReadId();
-    if (!lastId) {
-      els.continueSection.hidden = true;
-      return;
-    }
-    var story = state.stories.find(function (s) { return s.id === lastId; });
-    var prog = story ? VKStorage.getStoryProgress(story.id) : null;
-    if (!story || !prog || prog.percent <= 0) {
-      els.continueSection.hidden = true;
-      return;
-    }
-
-    var accent = getStoryAccent(story);
-    var statusText = prog.finished ? 'Đã đọc xong' : ('Đã đọc ' + prog.percent + '%');
-    var ctaText = prog.finished ? 'Đọc lại →' : 'Đọc tiếp →';
-
-    els.continueSection.hidden = false;
-    els.continueCard.innerHTML = '';
-    els.continueCard.outerHTML =
-      '<a id="continueCard" class="continue-card" href="reader.html?id=' + encodeURIComponent(story.id) + '" style="--card-accent:' + escapeHtml(accent) + '">' +
-        '<div class="continue-info">' +
-          '<div class="continue-title">' + escapeHtml(story.title) + '</div>' +
-          '<div class="continue-meta">' + escapeHtml(story.author) + ' · ' + escapeHtml(story.fandom) + ' · ' + statusText + '</div>' +
-          '<div class="continue-bar-wrap"><div class="continue-bar-fill" style="width:' + prog.percent + '%"></div></div>' +
-        '</div>' +
-        '<span class="continue-cta">' + ctaText + '</span>' +
-      '</a>';
-    els.continueCard = document.getElementById('continueCard');
+      '<span>' + formatNumber(totalWords) + ' từ</span>';
   }
 
   function populateFilters() {
-    // Fandom pills
     var fandoms = ['all'];
     state.stories.forEach(function (s) {
       if (s.fandom && fandoms.indexOf(s.fandom) === -1) fandoms.push(s.fandom);
@@ -143,7 +202,6 @@
       return '<button type="button" class="pill-btn' + active + '" data-fandom="' + escapeHtml(f) + '" role="tab" aria-selected="' + (state.fandom === f) + '">' + escapeHtml(label) + '</button>';
     }).join('');
 
-    // Author options
     var authors = [];
     state.stories.forEach(function (s) {
       if (s.author && authors.indexOf(s.author) === -1) authors.push(s.author);
@@ -154,6 +212,29 @@
       authors.map(function (a) {
         return '<option value="' + escapeHtml(a) + '">' + escapeHtml(a) + '</option>';
       }).join('');
+    if (state.author !== 'all') els.authorFilter.value = state.author;
+
+    populatePairingFilter();
+  }
+
+  function populatePairingFilter() {
+    if (!els.pairingFilter) return;
+    var pairings = [];
+    state.stories.forEach(function (s) {
+      if (state.fandom !== 'all' && s.fandom !== state.fandom) return;
+      if (s.pairing && pairings.indexOf(s.pairing) === -1) pairings.push(s.pairing);
+    });
+    pairings.sort(function (a, b) { return a.localeCompare(b, 'vi'); });
+
+    if (state.pairing !== 'all' && pairings.indexOf(state.pairing) === -1) {
+      state.pairing = 'all';
+    }
+
+    els.pairingFilter.innerHTML = '<option value="all">Mọi pairing</option>' +
+      pairings.map(function (p) {
+        return '<option value="' + escapeHtml(p) + '">' + escapeHtml(p) + '</option>';
+      }).join('');
+    els.pairingFilter.value = state.pairing;
   }
 
   function getFilteredStories() {
@@ -162,10 +243,13 @@
     var list = state.stories.filter(function (s) {
       if (state.fandom !== 'all' && s.fandom !== state.fandom) return false;
       if (state.author !== 'all' && s.author !== state.author) return false;
+      if (state.pairing !== 'all' && s.pairing !== state.pairing) return false;
 
-      if (state.status !== 'all') {
-        var st = getStoryStatus(s.id).key;
-        if (st !== state.status) return false;
+      if (state.length !== 'all') {
+        var mins = estimateMinutes(s.words);
+        if (state.length === 'short' && mins >= 10) return false;
+        if (state.length === 'medium' && (mins < 10 || mins > 25)) return false;
+        if (state.length === 'long' && mins <= 25) return false;
       }
 
       if (q) {
@@ -188,59 +272,101 @@
     return list;
   }
 
+  function buildDisplayEntries(list, seriesMap) {
+    if (!state.grouped) {
+      return list.map(function (s) {
+        return { story: s, series: seriesMap[s.id] || null, isGroupedCard: false };
+      });
+    }
+    var seenKeys = {};
+    var entries = [];
+    list.forEach(function (s) {
+      var ser = seriesMap[s.id];
+      if (!ser) {
+        entries.push({ story: s, series: null, isGroupedCard: false });
+        return;
+      }
+      if (seenKeys[ser.key]) return;
+      seenKeys[ser.key] = true;
+      entries.push({ story: ser.items[0], series: ser, isGroupedCard: true });
+    });
+    return entries;
+  }
+
   function renderGrid() {
     var list = getFilteredStories();
+    var seriesMap = computeSeriesMap(state.stories);
+    var entries = buildDisplayEntries(list, seriesMap);
 
     if (list.length === state.stories.length) {
-      els.resultsMeta.textContent = 'Hiển thị tất cả ' + list.length + ' tác phẩm';
+      els.resultsMeta.textContent = state.grouped
+        ? 'Hiển thị ' + entries.length + ' bộ / bài viết (' + list.length + ' phần)'
+        : 'Hiển thị tất cả ' + list.length + ' bài viết';
     } else {
-      els.resultsMeta.textContent = 'Tìm thấy ' + list.length + ' / ' + state.stories.length + ' tác phẩm';
+      els.resultsMeta.textContent = state.grouped
+        ? 'Tìm thấy ' + entries.length + ' bộ / bài viết (' + list.length + ' phần)'
+        : 'Tìm thấy ' + list.length + ' / ' + state.stories.length + ' bài viết';
     }
 
-    if (list.length === 0) {
+    if (entries.length === 0) {
       els.storyGrid.innerHTML = '';
       els.emptyState.hidden = false;
       return;
     }
 
     els.emptyState.hidden = true;
-    els.storyGrid.innerHTML = list.map(function (story) {
+    els.storyGrid.innerHTML = entries.map(function (entry) {
+      var story = entry.story;
+      var ser = entry.series;
       var accent = getStoryAccent(story);
-      var status = getStoryStatus(story.id);
-      var mins = estimateMinutes(story.words);
-      var statusBadge = status.label
-        ? '<span class="card-status is-' + status.key + '">' + escapeHtml(status.label) + '</span>'
-        : '';
+      var displayWords = entry.isGroupedCard
+        ? ser.items.reduce(function (sum, item) { return sum + (item.words || 0); }, 0)
+        : story.words;
+      var mins = estimateMinutes(displayWords);
 
       var extras = [];
+      if (ser) {
+        extras.push('<span class="extra-tag">' + (entry.isGroupedCard ? ('Bộ ' + ser.total + ' phần') : ('Phần ' + ser.part + '/' + ser.total)) + '</span>');
+      }
       if (story.originalPath) extras.push('<span class="extra-tag">Bản gốc</span>');
       if (story.originalImages && story.originalImages.length) {
         extras.push('<span class="extra-tag">' + story.originalImages.length + ' ảnh gốc</span>');
       }
 
-      var progressTrack = status.percent > 0
-        ? '<div class="card-progress-track"><div class="card-progress-fill" style="width:' + status.percent + '%"></div></div>'
+      var displayTitle = entry.isGroupedCard ? ser.baseTitle : story.title;
+      var displayOrig = entry.isGroupedCard && story.originalTitle
+        ? getSeriesBaseTitle(story.originalTitle)
+        : story.originalTitle;
+
+      var seriesLinksHtml = entry.isGroupedCard
+        ? '<div class="series-parts" aria-label="Chọn phần">' +
+            ser.items.map(function (partStory, idx) {
+              return '<a class="series-part-link" href="reader.html?id=' + encodeURIComponent(partStory.id) + '">Phần ' + (idx + 1) + '</a>';
+            }).join('') +
+          '</div>'
         : '';
 
       return (
-        '<a class="story-card" href="reader.html?id=' + encodeURIComponent(story.id) + '" style="--card-accent:' + escapeHtml(accent) + '">' +
-          '<div class="card-top">' +
-            '<span class="card-fandom">' + escapeHtml(story.fandom) + '</span>' +
-            statusBadge +
-          '</div>' +
-          (story.originalTitle ? '<div class="card-orig-title">' + escapeHtml(story.originalTitle) + '</div>' : '') +
-          '<h2 class="card-title">' + escapeHtml(story.title) + '</h2>' +
-          '<div class="card-meta">' +
-            '<span>' + escapeHtml(story.author) + '</span>' +
-            (story.pairing ? '<span class="dot">·</span><span>' + escapeHtml(story.pairing) + '</span>' : '') +
-          '</div>' +
-          (story.excerpt ? '<p class="card-excerpt">“' + escapeHtml(story.excerpt) + '”</p>' : '') +
-          '<div class="card-footer">' +
-            '<span>' + formatNumber(story.words) + ' từ · ~' + mins + ' phút đọc</span>' +
-            (extras.length ? '<div class="card-extras">' + extras.join('') + '</div>' : '') +
-          '</div>' +
-          progressTrack +
-        '</a>'
+        '<article class="story-card" style="--card-accent:' + escapeHtml(accent) + '">' +
+          '<a class="story-card-main" href="reader.html?id=' + encodeURIComponent(story.id) + '">' +
+            '<div class="card-top">' +
+              '<span class="card-fandom">' + escapeHtml(story.fandom) + '</span>' +
+              '<span class="card-read-time">~' + mins + ' phút</span>' +
+            '</div>' +
+            (displayOrig ? '<div class="card-orig-title">' + escapeHtml(displayOrig) + '</div>' : '') +
+            '<h2 class="card-title">' + escapeHtml(displayTitle) + '</h2>' +
+            '<div class="card-meta">' +
+              '<span>' + escapeHtml(story.author) + '</span>' +
+              (story.pairing ? '<span class="dot">·</span><span>' + escapeHtml(story.pairing) + '</span>' : '') +
+            '</div>' +
+            (story.excerpt ? '<p class="card-excerpt">“' + escapeHtml(story.excerpt) + '”</p>' : '') +
+            '<div class="card-footer">' +
+              '<span>' + formatNumber(displayWords) + ' từ</span>' +
+              (extras.length ? '<div class="card-extras">' + extras.join('') + '</div>' : '') +
+            '</div>' +
+          '</a>' +
+          seriesLinksHtml +
+        '</article>'
       );
     }).join('');
   }
@@ -249,13 +375,41 @@
     els.themeToggle.addEventListener('click', function () {
       VKStorage.toggleTheme();
       updateThemeButton();
-      renderContinueReading();
       renderGrid();
     });
 
     els.searchInput.addEventListener('input', function (e) {
       state.query = e.target.value;
+      if (els.searchClearBtn) els.searchClearBtn.hidden = !state.query;
+      syncUrlState();
       renderGrid();
+    });
+
+    if (els.searchClearBtn) {
+      els.searchClearBtn.addEventListener('click', function () {
+        state.query = '';
+        els.searchInput.value = '';
+        els.searchClearBtn.hidden = true;
+        els.searchInput.focus();
+        syncUrlState();
+        renderGrid();
+      });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        var tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+        if (tag !== 'input' && tag !== 'textarea' && tag !== 'select') {
+          e.preventDefault();
+          els.searchInput.focus();
+        }
+      } else if (e.key === 'Escape' && document.activeElement === els.searchInput && state.query) {
+        state.query = '';
+        els.searchInput.value = '';
+        if (els.searchClearBtn) els.searchClearBtn.hidden = true;
+        syncUrlState();
+        renderGrid();
+      }
     });
 
     els.fandomPills.addEventListener('click', function (e) {
@@ -267,35 +421,73 @@
         b.classList.toggle('active', isActive);
         b.setAttribute('aria-selected', String(isActive));
       });
+      populatePairingFilter();
+      syncUrlState();
       renderGrid();
     });
 
     els.authorFilter.addEventListener('change', function (e) {
       state.author = e.target.value;
+      syncUrlState();
       renderGrid();
     });
 
-    els.statusFilter.addEventListener('change', function (e) {
-      state.status = e.target.value;
-      renderGrid();
-    });
+    if (els.pairingFilter) {
+      els.pairingFilter.addEventListener('change', function (e) {
+        state.pairing = e.target.value;
+        syncUrlState();
+        renderGrid();
+      });
+    }
+
+    if (els.lengthFilter) {
+      els.lengthFilter.addEventListener('change', function (e) {
+        state.length = e.target.value;
+        syncUrlState();
+        renderGrid();
+      });
+    }
 
     els.sortSelect.addEventListener('change', function (e) {
       state.sort = e.target.value;
+      syncUrlState();
       renderGrid();
     });
+
+    if (els.seriesToggleBtn) {
+      els.seriesToggleBtn.addEventListener('click', function () {
+        state.grouped = !state.grouped;
+        updateSeriesToggleUI();
+        syncUrlState();
+        renderGrid();
+      });
+    }
+
+    if (els.randomStoryBtn) {
+      els.randomStoryBtn.addEventListener('click', function () {
+        var pool = getFilteredStories();
+        if (!pool.length) pool = state.stories;
+        if (!pool.length) return;
+        var pick = pool[Math.floor(Math.random() * pool.length)];
+        window.location.href = 'reader.html?id=' + encodeURIComponent(pick.id);
+      });
+    }
 
     els.resetFiltersBtn.addEventListener('click', function () {
       state.query = '';
       state.fandom = 'all';
       state.author = 'all';
-      state.status = 'all';
+      state.pairing = 'all';
+      state.length = 'all';
       state.sort = 'default';
       els.searchInput.value = '';
+      if (els.searchClearBtn) els.searchClearBtn.hidden = true;
       els.authorFilter.value = 'all';
-      els.statusFilter.value = 'all';
+      if (els.pairingFilter) els.pairingFilter.value = 'all';
+      if (els.lengthFilter) els.lengthFilter.value = 'all';
       els.sortSelect.value = 'default';
       populateFilters();
+      syncUrlState();
       renderGrid();
     });
   }
@@ -314,8 +506,9 @@
         if (data.site) state.site = data.site;
         state.stories = Array.isArray(data.stories) ? data.stories : [];
         populateFilters();
+        applyUrlState();
+        populateFilters();
         renderHeaderStats();
-        renderContinueReading();
         renderGrid();
       })
       .catch(function (err) {
@@ -323,7 +516,7 @@
         els.emptyState.hidden = false;
         els.resetFiltersBtn.hidden = true;
         els.emptyMessage.innerHTML =
-          'Không thể nạp danh sách tác phẩm (<code>data/stories.json</code>).<br />' +
+          'Không thể nạp danh sách bài viết (<code>data/stories.json</code>).<br />' +
           'Nếu bạn đang mở trực tiếp bằng <code>file://</code>, hãy chạy qua local server (ví dụ <code>python -m http.server</code>) hoặc triển khai lên GitHub Pages.';
       });
   }

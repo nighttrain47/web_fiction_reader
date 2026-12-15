@@ -1,5 +1,5 @@
 /* =========================================================
-   Văn Khố — LocalStorage Helper (Theme, Font Size, Progress)
+   Văn Khố — LocalStorage Helper (Theme, Font Size, Layout)
    ========================================================= */
 (function (global) {
   'use strict';
@@ -7,8 +7,8 @@
   var KEYS = {
     THEME: 'vk_theme',
     FONT_SIZE: 'vk_font_size',
-    PROGRESS: 'vk_progress_v1',
-    LAST_READ: 'vk_last_read'
+    WIDTH: 'vk_width',
+    LEADING: 'vk_leading'
   };
 
   function safeGet(key, fallback) {
@@ -25,15 +25,6 @@
       localStorage.setItem(key, value);
     } catch (e) {
       // Ignore storage quota or private mode errors
-    }
-  }
-
-  function safeGetJSON(key, fallback) {
-    try {
-      var raw = localStorage.getItem(key);
-      return raw ? JSON.parse(raw) : fallback;
-    } catch (e) {
-      return fallback;
     }
   }
 
@@ -74,39 +65,24 @@
       return clamped;
     },
 
-    getAllProgress: function () {
-      return safeGetJSON(KEYS.PROGRESS, {});
+    getWidth: function () {
+      var val = safeGet(KEYS.WIDTH, 'medium');
+      return ['narrow', 'medium', 'wide'].indexOf(val) !== -1 ? val : 'medium';
     },
-    getStoryProgress: function (storyId) {
-      var all = this.getAllProgress();
-      return all[storyId] || null;
+    setWidth: function (val) {
+      var next = ['narrow', 'medium', 'wide'].indexOf(val) !== -1 ? val : 'medium';
+      safeSet(KEYS.WIDTH, next);
+      return next;
     },
-    saveStoryProgress: function (storyId, data) {
-      var all = this.getAllProgress();
-      var prev = all[storyId] || {};
-      var pct = typeof data.percent === 'number' ? Math.round(Math.min(100, Math.max(0, data.percent))) : (prev.percent || 0);
-      var finished = typeof data.finished === 'boolean' ? data.finished : (prev.finished || pct >= 96);
 
-      all[storyId] = {
-        percent: finished && pct < 96 ? 100 : pct,
-        scrollY: typeof data.scrollY === 'number' ? Math.round(data.scrollY) : (prev.scrollY || 0),
-        finished: finished,
-        updatedAt: Date.now()
-      };
-      safeSet(KEYS.PROGRESS, JSON.stringify(all));
-      safeSet(KEYS.LAST_READ, storyId);
-      return all[storyId];
+    getLeading: function () {
+      var val = safeGet(KEYS.LEADING, 'normal');
+      return ['normal', 'relaxed'].indexOf(val) !== -1 ? val : 'normal';
     },
-    toggleFinished: function (storyId) {
-      var cur = this.getStoryProgress(storyId);
-      var nextFinished = !(cur && cur.finished);
-      return this.saveStoryProgress(storyId, {
-        finished: nextFinished,
-        percent: nextFinished ? 100 : (cur && cur.percent < 96 ? cur.percent : 0)
-      });
-    },
-    getLastReadId: function () {
-      return safeGet(KEYS.LAST_READ, null);
+    setLeading: function (val) {
+      var next = ['normal', 'relaxed'].indexOf(val) !== -1 ? val : 'normal';
+      safeSet(KEYS.LEADING, next);
+      return next;
     },
 
     encodePath: encodeStoryPath

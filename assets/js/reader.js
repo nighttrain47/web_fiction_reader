@@ -7,7 +7,6 @@
   var root = document.documentElement;
   var currentStory = null;
   var galleryIndex = 0;
-  var saveTimer = null;
   var lastScrollY = 0;
 
   var els = {
@@ -17,6 +16,8 @@
     controlsBar: document.querySelector('.controls'),
     fontDec: document.getElementById('fontDec'),
     fontInc: document.getElementById('fontInc'),
+    widthToggle: document.getElementById('widthToggle'),
+    leadingToggle: document.getElementById('leadingToggle'),
     themeToggle: document.getElementById('themeToggle'),
     loading: document.getElementById('readerLoading'),
     errorBox: document.getElementById('readerError'),
@@ -24,16 +25,11 @@
     directFallbackLink: document.getElementById('directFallbackLink'),
     storyMount: document.getElementById('storyMount'),
     footer: document.getElementById('readerFooter'),
-    markFinishedBtn: document.getElementById('markFinishedBtn'),
     originalDocLink: document.getElementById('originalDocLink'),
     openGalleryBtn: document.getElementById('openGalleryBtn'),
     standaloneLink: document.getElementById('standaloneLink'),
     prevStoryLink: document.getElementById('prevStoryLink'),
     nextStoryLink: document.getElementById('nextStoryLink'),
-    resumeToast: document.getElementById('resumeToast'),
-    resumeText: document.getElementById('resumeText'),
-    resumeJumpBtn: document.getElementById('resumeJumpBtn'),
-    resumeDismissBtn: document.getElementById('resumeDismissBtn'),
     scrollTopBtn: document.getElementById('scrollTopBtn'),
     galleryModal: document.getElementById('galleryModal'),
     galleryBackdrop: document.getElementById('galleryBackdrop'),
@@ -59,12 +55,24 @@
     root.style.setProperty('--font-size', clamped + 'px');
   }
 
-  function updateFinishedButton() {
-    if (!currentStory) return;
-    var prog = VKStorage.getStoryProgress(currentStory.id);
-    var isDone = Boolean(prog && prog.finished);
-    els.markFinishedBtn.classList.toggle('is-active', isDone);
-    els.markFinishedBtn.textContent = isDone ? '✓ Đã đọc xong' : 'Đánh dấu đã đọc xong';
+  var WIDTH_LABELS = { narrow: 'Hẹp', medium: 'Vừa', wide: 'Rộng' };
+  var WIDTH_ORDER = ['narrow', 'medium', 'wide'];
+
+  function applyWidth(widthVal) {
+    var w = VKStorage.setWidth(widthVal);
+    root.setAttribute('data-width', w);
+    if (els.widthToggle) {
+      els.widthToggle.textContent = WIDTH_LABELS[w] || 'Vừa';
+    }
+  }
+
+  function applyLeading(leadingVal) {
+    var l = VKStorage.setLeading(leadingVal);
+    root.setAttribute('data-leading', l);
+    if (els.leadingToggle) {
+      els.leadingToggle.textContent = l === 'relaxed' ? 'Thoáng' : 'Giãn';
+      els.leadingToggle.classList.toggle('is-active', l === 'relaxed');
+    }
   }
 
   function computeScrollPercent() {
@@ -99,16 +107,6 @@
       setFloatingBarsHidden(false);
     }
     lastScrollY = scrollY;
-
-    if (!currentStory) return;
-    if (saveTimer) clearTimeout(saveTimer);
-    saveTimer = setTimeout(function () {
-      VKStorage.saveStoryProgress(currentStory.id, {
-        percent: pct,
-        scrollY: scrollY
-      });
-      updateFinishedButton();
-    }, 300);
   }
 
   function showError(message, fallbackHref) {
@@ -172,38 +170,114 @@
     });
   }
 
+  function getSeriesBaseTitle(title) {
+    return String(title || '')
+      .replace(/:\s*\d+$/i, '')
+      .replace(/\s*\(\d+\)$/i, '')
+      .replace(/\s*\(Quyển\s+[^)]+\)$/i, '')
+      .trim();
+  }
+
+  function getNavDirectionLabel(cur, target, isNext) {
+    var sameAuthor = cur && target && cur.author === target.author;
+    var sameFandom = cur && target && cur.fandom === target.fandom;
+    var sameSeries = sameAuthor && sameFandom && getSeriesBaseTitle(cur.title) === getSeriesBaseTitle(target.title);
+
+    if (sameSeries) return isNext ? 'Phần tiếp theo →' : '← Phần trước';
+    if (sameFandom) return isNext ? 'Cùng fandom →' : '← Cùng fandom';
+    return isNext ? 'Bài tiếp theo →' : '← Bài trước';
+  }
+
   function setupNavigation(stories, index) {
+    var cur = stories[index];
     var prev = index > 0 ? stories[index - 1] : null;
     var next = index < stories.length - 1 ? stories[index + 1] : null;
 
     if (prev) {
       els.prevStoryLink.href = 'reader.html?id=' + encodeURIComponent(prev.id);
+      els.prevStoryLink.querySelector('.nav-dir').textContent = getNavDirectionLabel(cur, prev, false);
       els.prevStoryLink.querySelector('.nav-title').textContent = prev.title;
       els.prevStoryLink.hidden = false;
     }
 
     if (next) {
       els.nextStoryLink.href = 'reader.html?id=' + encodeURIComponent(next.id);
+      els.nextStoryLink.querySelector('.nav-dir').textContent = getNavDirectionLabel(cur, next, true);
       els.nextStoryLink.querySelector('.nav-title').textContent = next.title;
       els.nextStoryLink.hidden = false;
     }
   }
 
-  function setupResumePrompt(storyId) {
-    var prog = VKStorage.getStoryProgress(storyId);
-    if (!prog || prog.finished || prog.scrollY < 240 || prog.percent < 4) return;
+  function resolveRelativeStoryPath(baseStoryPath, href) {
+    if (!href || /^(https?:|mailto:|tel:|#|javascript:)/i.test(href)) return null;
+    var cleanHref = href.split('#')[0].split('?')[0];
+    if (!cleanHref || !/\.html?$/i.test(cleanHref)) return null;
 
-    els.resumeText.textContent = 'Đọc tiếp từ vị trí cũ (' + prog.percent + '%)';
-    els.resumeToast.hidden = false;
+    var baseParts = String(baseStoryPath || '').split('/');
+    baseParts.pop(); // remove filename
+    var relParts = cleanHref.split('/');
 
-    els.resumeJumpBtn.addEventListener('click', function () {
-      window.scrollTo({ top: prog.scrollY, behavior: 'smooth' });
-      els.resumeToast.hidden = true;
+    for (var i = 0; i < relParts.length; i++) {
+      var part = relParts[i];
+      if (!part || part === '.') continue;
+      if (part === '..') {
+        if (baseParts.length) baseParts.pop();
+      } else {
+        baseParts.push(part);
+      }
+    }
+    return baseParts.join('/');
+  }
+
+  function rewriteInternalStoryLinks(container, baseStoryPath, stories) {
+    if (!container || !Array.isArray(stories)) return;
+    var byPath = {};
+    for (var i = 0; i < stories.length; i++) {
+      if (stories[i] && stories[i].path) {
+        byPath[stories[i].path] = stories[i];
+      }
+    }
+
+    var links = container.querySelectorAll('a[href]');
+    for (var j = 0; j < links.length; j++) {
+      var a = links[j];
+      var resolved = resolveRelativeStoryPath(baseStoryPath, a.getAttribute('href'));
+      if (resolved && byPath[resolved]) {
+        a.setAttribute('href', 'reader.html?id=' + encodeURIComponent(byPath[resolved].id));
+      }
+    }
+  }
+
+  function injectSeriesSwitcher(container, story, stories) {
+    if (!container || !story || !Array.isArray(stories)) return;
+    var base = getSeriesBaseTitle(story.title);
+    var parts = stories.filter(function (s) {
+      return s.author === story.author && s.fandom === story.fandom && getSeriesBaseTitle(s.title) === base;
+    });
+    if (parts.length <= 1) return;
+
+    var nav = document.createElement('nav');
+    nav.className = 'series-switcher';
+    nav.setAttribute('aria-label', 'Chọn phần trong bộ');
+
+    var label = document.createElement('span');
+    label.className = 'series-switcher-label';
+    label.textContent = 'Bộ ' + parts.length + ' phần:';
+    nav.appendChild(label);
+
+    parts.forEach(function (part, idx) {
+      var a = document.createElement('a');
+      a.className = 'series-switcher-link' + (part.id === story.id ? ' is-current' : '');
+      a.href = 'reader.html?id=' + encodeURIComponent(part.id);
+      a.textContent = 'Phần ' + (idx + 1);
+      if (part.id === story.id) a.setAttribute('aria-current', 'page');
+      nav.appendChild(a);
     });
 
-    els.resumeDismissBtn.addEventListener('click', function () {
-      els.resumeToast.hidden = true;
-    });
+    var header = container.querySelector('.book-header');
+    if (header && header.parentNode) {
+      header.parentNode.insertBefore(nav, header.nextSibling);
+    }
   }
 
   function loadStory(story, stories, index) {
@@ -251,17 +325,13 @@
         els.storyMount.innerHTML = '';
         els.storyMount.appendChild(document.importNode(sheet, true));
 
+        injectSeriesSwitcher(els.storyMount, story, stories);
+        rewriteInternalStoryLinks(els.storyMount, story.path, stories);
+
         els.loading.hidden = true;
         els.footer.hidden = false;
 
         setupNavigation(stories, index);
-        updateFinishedButton();
-        setupResumePrompt(story.id);
-
-        // Record visit if never read before
-        if (!VKStorage.getStoryProgress(story.id)) {
-          VKStorage.saveStoryProgress(story.id, { percent: 1, scrollY: 0, finished: false });
-        }
       })
       .catch(function (err) {
         console.error('Failed to load story:', err);
@@ -282,15 +352,24 @@
       applyFontSize(VKStorage.getFontSize() + 1);
     });
 
+    if (els.widthToggle) {
+      els.widthToggle.addEventListener('click', function () {
+        var cur = VKStorage.getWidth();
+        var next = WIDTH_ORDER[(WIDTH_ORDER.indexOf(cur) + 1) % WIDTH_ORDER.length];
+        applyWidth(next);
+      });
+    }
+
+    if (els.leadingToggle) {
+      els.leadingToggle.addEventListener('click', function () {
+        var cur = VKStorage.getLeading();
+        applyLeading(cur === 'relaxed' ? 'normal' : 'relaxed');
+      });
+    }
+
     els.themeToggle.addEventListener('click', function () {
       VKStorage.toggleTheme();
       updateThemeButton();
-    });
-
-    els.markFinishedBtn.addEventListener('click', function () {
-      if (!currentStory) return;
-      VKStorage.toggleFinished(currentStory.id);
-      updateFinishedButton();
     });
 
     els.scrollTopBtn.addEventListener('click', function () {
@@ -298,12 +377,30 @@
     });
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (els.galleryModal && !els.galleryModal.hidden) return;
+      var tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+      if (e.key === '[' || e.key === '-') {
+        applyFontSize(VKStorage.getFontSize() - 1);
+      } else if (e.key === ']' || e.key === '=') {
+        applyFontSize(VKStorage.getFontSize() + 1);
+      } else if (e.key === 't' || e.key === 'T') {
+        VKStorage.toggleTheme();
+        updateThemeButton();
+      }
+    });
   }
 
   function init() {
     VKStorage.setTheme(VKStorage.getTheme());
     updateThemeButton();
     applyFontSize(VKStorage.getFontSize());
+    applyWidth(VKStorage.getWidth());
+    applyLeading(VKStorage.getLeading());
     bindControls();
 
     var storyId = getQueryParam('id');

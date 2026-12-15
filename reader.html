@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet" />
   <style id="story-vibe-style"></style>
-  <link rel="stylesheet" href="assets/css/reader.css" />
+  <link rel="stylesheet" href="assets/css/reader.css?v=3" />
   <script>
     (function () {
       try {
@@ -36,6 +36,9 @@
     <button type="button" id="fontDec" title="Thu nhỏ chữ">A−</button>
     <button type="button" id="fontInc" title="Phóng to chữ">A+</button>
     <span class="sep"></span>
+    <button type="button" id="widthToggle" title="Đổi độ rộng trang đọc (Hẹp / Vừa / Rộng)">Vừa</button>
+    <button type="button" id="leadingToggle" title="Đổi giãn dòng (Chuẩn / Thoáng)">Giãn</button>
+    <span class="sep"></span>
     <button type="button" id="themeToggle" title="Chuyển chế độ sáng/tối">Đêm</button>
   </nav>
 
@@ -57,29 +60,22 @@
 
   <section id="readerFooter" class="reader-footer-panel" hidden aria-label="Điều hướng tác phẩm">
     <div class="reader-footer-actions">
-      <button type="button" id="markFinishedBtn" class="reader-action-btn">Đánh dấu đã đọc xong</button>
       <a id="originalDocLink" href="#" target="_blank" rel="noopener" class="reader-action-btn" hidden>Xem bản gốc (AO3)</a>
       <button type="button" id="openGalleryBtn" class="reader-action-btn" hidden>Xem ảnh nguyên tác</button>
       <a id="standaloneLink" href="#" target="_blank" rel="noopener" class="reader-action-btn">Mở bản độc lập</a>
     </div>
 
-    <nav class="story-nav" aria-label="Truyện trước và tiếp theo">
+    <nav class="story-nav" aria-label="Bài trước và tiếp theo">
       <a id="prevStoryLink" href="#" class="story-nav-card is-prev" hidden>
-        <span class="nav-dir">← Truyện trước</span>
+        <span class="nav-dir">← Bài trước</span>
         <span class="nav-title"></span>
       </a>
       <a id="nextStoryLink" href="#" class="story-nav-card is-next" hidden>
-        <span class="nav-dir">Truyện tiếp theo →</span>
+        <span class="nav-dir">Bài tiếp theo →</span>
         <span class="nav-title"></span>
       </a>
     </nav>
   </section>
-
-  <div id="resumeToast" class="resume-toast" hidden>
-    <span id="resumeText">Đọc tiếp từ vị trí cũ</span>
-    <button type="button" id="resumeJumpBtn" class="toast-btn">Đi tới ↓</button>
-    <button type="button" id="resumeDismissBtn" class="toast-close" aria-label="Đóng">×</button>
-  </div>
 
   <button type="button" id="scrollTopBtn" class="scroll-top-btn" hidden title="Lên đầu trang" aria-label="Lên đầu trang">↑</button>
 
@@ -98,7 +94,7 @@
     </div>
   </div>
 
-  <script src="assets/js/storage.js"></script>
-  <script src="assets/js/reader.js"></script>
+  <script src="assets/js/storage.js?v=3"></script>
+  <script src="assets/js/reader.js?v=3"></script>
 </body>
 </html>

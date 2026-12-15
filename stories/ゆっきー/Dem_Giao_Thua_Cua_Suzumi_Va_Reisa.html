@@ -18,6 +18,12 @@
       --border: #e2ddd2;
       --shadow: 0 12px 38px rgba(28, 34, 44, 0.08);
       --font-size: 18px;
+      --bg-outer: var(--bg);
+      --bg-paper: var(--paper);
+      --ink-primary: var(--ink);
+      --ink-secondary: var(--ink-soft);
+      --paper-border: var(--border);
+      --emphasis-bg: var(--accent-soft);
     }
     [data-theme="dark"] {
       --bg: #14171c;
@@ -39,7 +45,8 @@
       line-height: 1.9;
       transition: background 0.25s ease, color 0.25s ease;
     }
-    #progress-bar {
+    #progress-bar,
+    .progress-bar {
       position: fixed;
       top: 0;
       left: 0;
@@ -48,6 +55,42 @@
       background: var(--accent);
       z-index: 1000;
       transition: width 0.08s linear;
+    }
+    .controls {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(15, 22, 38, 0.12);
+      z-index: 90;
+      font-family: "Cormorant Garamond", "Noto Serif", serif;
+    }
+    .controls button {
+      background: transparent;
+      border: none;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .controls button:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .controls .sep {
+      width: 1px;
+      height: 14px;
+      background: var(--border);
     }
     .toolbar {
       position: sticky;
@@ -126,6 +169,8 @@
       padding: 0 16px;
     }
     .book-sheet {
+      max-width: 720px;
+      margin: 0 auto;
       background: var(--paper);
       border: 1px solid var(--border);
       border-radius: 4px;

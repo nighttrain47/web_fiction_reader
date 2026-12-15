@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="vi" data-vibe="dawn-bouquet">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gần Hơn Một Chút, Cảm Nhận Hơi Ấm Của Em. | まれー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Shippori+Mincho:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-outer: #f5efe6;
+  --bg-paper: #fffcf7;
+  --ink-primary: #2d251e;
+  --ink-secondary: #756354;
+  --paper-border: #e6d8c5;
+  --emphasis-bg: #fcf3e3;
+  --accent: #c97a2b;
+  --font-size: 18px;
+}
+html[data-theme="dark"] {
+  --bg-outer: #17130f;
+  --bg-paper: #211b15;
+  --ink-primary: #efe6da;
+  --ink-secondary: #b09f8d;
+  --paper-border: #3b3025;
+  --emphasis-bg: #2c231a;
+  --accent: #eab062;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 2.5rem 1rem 4rem;
+  background: var(--bg-outer);
+  color: var(--ink-primary);
+  font-family: 'Noto Serif', 'Shippori Mincho', Georgia, serif;
+  font-size: var(--font-size);
+  line-height: 1.9;
+  transition: background .25s, color .25s;
+}
+.progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  width: 0%;
+  height: 3px;
+  background: var(--accent);
+  z-index: 1000;
+  transition: width .1s linear;
+}
+.controls {
+  position: fixed;
+  top: 1rem; right: 1rem;
+  display: flex;
+  gap: .4rem;
+  z-index: 999;
+  background: var(--bg-paper);
+  border: 1px solid var(--paper-border);
+  padding: .35rem .5rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 16px rgba(40, 28, 16, .12);
+}
+.controls button {
+  background: transparent;
+  border: none;
+  color: var(--ink-primary);
+  font-family: 'Noto Serif', serif;
+  font-size: .82rem;
+  font-weight: 600;
+  padding: .28rem .55rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.controls button:hover { background: var(--emphasis-bg); color: var(--accent); }
+.toc-wrap {
+  position: fixed;
+  bottom: 1.2rem; right: 1.2rem;
+  z-index: 998;
+}
+.toc-toggle {
+  background: var(--bg-paper);
+  color: var(--ink-primary);
+  border: 1px solid var(--paper-border);
+  border-radius: 999px;
+  padding: .45rem .9rem;
+  font-family: 'Noto Serif', serif;
+  font-size: .85rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(40, 28, 16, .14);
+}
+.toc-panel {
+  display: none;
+  position: absolute;
+  bottom: 2.8rem; right: 0;
+  width: 245px;
+  background: var(--bg-paper);
+  border: 1px solid var(--paper-border);
+  border-radius: 10px;
+  padding: .85rem 1rem;
+  box-shadow: 0 10px 28px rgba(40, 28, 16, .18);
+}
+.toc-panel.open { display: block; }
+.toc-panel h4 {
+  margin: 0 0 .5rem;
+  font-size: .85rem;
+  color: var(--accent);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.toc-panel a {
+  display: block;
+  color: var(--ink-secondary);
+  text-decoration: none;
+  font-size: .88rem;
+  padding: .25rem 0;
+}
+.toc-panel a:hover { color: var(--accent); }
+.book-sheet {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--bg-paper);
+  border: 1px solid var(--paper-border);
+  border-radius: 4px;
+  padding: 3.5rem 3.2rem 3rem;
+  box-shadow: 0 12px 36px rgba(45, 32, 18, .09);
+}
+.bunko-header {
+  text-align: center;
+  padding-bottom: 2rem;
+  margin-bottom: 2.2rem;
+  border-bottom: 1px solid var(--paper-border);
+}
+.vibe-emblem {
+  width: 76px;
+  height: 46px;
+  color: var(--accent);
+  margin-bottom: .75rem;
+}
+.vi-title {
+  font-family: 'Cormorant Garamond', 'Noto Serif', serif;
+  font-size: 2.05rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 .45rem;
+  color: var(--ink-primary);
+}
+.jp-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: .96rem;
+  color: var(--ink-secondary);
+  margin: 0 0 .65rem;
+}
+.meta-line {
+  font-size: .88rem;
+  color: var(--ink-secondary);
+}
+.meta-line .dot { margin: 0 .45rem; }
+.author-note {
+  background: var(--emphasis-bg);
+  border-left: 3px solid var(--accent);
+  padding: .95rem 1.15rem;
+  margin: 0 0 2rem;
+  font-size: .92rem;
+  color: var(--ink-secondary);
+  border-radius: 0 4px 4px 0;
+}
+.author-note strong { color: var(--ink-primary); }
+.story p {
+  margin: 0 0 1.05rem;
+  text-align: justify;
+  text-justify: inter-word;
+}
+.scene-break {
+  border: none;
+  border-top: 1px solid var(--paper-border);
+  margin: 2.2rem auto;
+  width: 55%;
+}
+.pause-gap {
+  margin-top: 2rem !important;
+}
+.colophon {
+  margin-top: 2.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px dashed var(--paper-border);
+  font-size: .84rem;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+}
+.colophon a { color: var(--accent); text-decoration: none; }
+.colophon a:hover { text-decoration: underline; }
+@media (max-width: 640px) {
+  body { padding: 1.2rem .5rem 3rem; }
+  .book-sheet { padding: 2.2rem 1.35rem 2rem; }
+  .vi-title { font-size: 1.65rem; }
+}
+@media print {
+  body { background: #fff; color: #000; padding: 0; }
+  .controls, .progress-bar, .toc-wrap { display: none !important; }
+  .book-sheet { box-shadow: none; border: none; padding: 1rem; max-width: 100%; }
+}
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<div class="controls">
+  <button type="button" onclick="changeFont(-1)" title="Giảm cỡ chữ">A−</button>
+  <button type="button" onclick="changeFont(1)" title="Tăng cỡ chữ">A+</button>
+  <button type="button" onclick="toggleTheme()" id="themeBtn">Đêm</button>
+</div>
+<div class="toc-wrap">
+  <div class="toc-panel" id="tocPanel">
+    <h4>Mục lục</h4>
+    <a href="#top" onclick="toggleToc()">Đầu trang</a>
+    <a href="#phan-1" onclick="toggleToc()">Niềm vui mỗi ngày</a>
+    <a href="#phan-2" onclick="toggleToc()">Lời hẹn cuối tuần</a>
+    <a href="#phan-3" onclick="toggleToc()">Chăm sóc người ốm</a>
+    <a href="#phan-4" onclick="toggleToc()">Hương vị bát cháo của Serina</a>
+    <a href="#phan-5" onclick="toggleToc()">Đêm ngủ lại &amp; Hơi ấm</a>
+    <a href="#colophon" onclick="toggleToc()">Thông tin nguyên tác</a>
+  </div>
+  <button type="button" class="toc-toggle" onclick="toggleToc()">Mục lục</button>
+</div>
+
+<main class="book-sheet" id="top">
+  <header class="bunko-header">
+    <svg class="vibe-emblem" viewBox="0 0 88 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M14 38 H74" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M26 38 A18 18 0 0 1 62 38" stroke="currentColor" stroke-width="1.5" fill="none"/>
+      <circle cx="44" cy="24" r="3" stroke="currentColor" stroke-width="1.3"/>
+      <path d="M44 12 V16 M31 18 L34 21 M57 18 L54 21" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+    </svg>
+    <h1 class="vi-title">Gần Hơn Một Chút, Cảm Nhận Hơi Ấm Của Em.</h1>
+    <div class="jp-title">いつもより近くで、あなたの温かさを。</div>
+    <div class="meta-line">Nguyên tác: まれー<span class="dot">·</span>Blue Archive<span class="dot">·</span>Suzumi × Reisa</div>
+  </header>
+
+  <aside class="author-note">
+    <strong>Lời tác giả:</strong> Đây là tác phẩm đầu tay của mình!! Chắc cỡ chữ nhỏ sẽ dễ đọc nhất đấy! Xin hãy cho mình thêm thật nhiều hàng SuzuRei nữa đi……… Nhân vật mình thích nhất là Suzumi và Haruna!
+  </aside>
+
+  <article class="story">
+    <section id="phan-1">
+      <p>Tôi, Morizuki Suzumi, gần đây có một niềm vui nho nhỏ.</p>
+      <p>“Chị Suzumi! Em chào chị ạ!!”</p>
+      <p>“Ừ, chào em, Reisa. Hôm nay em cũng tràn đầy sức sống nhỉ.”</p>
+      <p>“Vâng! Át chủ bài kiêm siêu sao của Đội Tự vệ này, Uzawa Reisa hôm nay cũng đã có mặt vì hòa bình của Trinity rồi đây ạ!!!”</p>
+      <p>“Phụt, chị trông cậy vào em đấy.”</p>
+      <p>“E he he…// Vâng ạ!!”</p>
+      <p>Đó chính là việc được đi tuần tra cùng cô em khóa dưới vừa đáng yêu, vừa đáng tin cậy, niềm tự hào của tôi.</p>
+      <p>“………Thế rồi nha chị! Lúc đó Kyouyama Kazusa ấy ạ!”</p>
+      <p>Mỗi khi trò chuyện cùng Reisa, lòng tôi lại bình yên lạ thường. Đó là một cảm giác kỳ diệu, khác hẳn với lúc nghe bản nhạc yêu thích hay khi nói chuyện cùng Thầy. Tôi trân trọng khoảng thời gian này……… và có lẽ, tôi yêu thích nó mất rồi.</p>
+      <p>“…chị… mi……? Chị Suzumi!”</p>
+      <p>“………Hở… xin lỗi em. Em nói lại lần nữa giúp chị được không?”</p>
+      <p>“Dạ không sao đâu ạ… nhưng chị đang nghĩ ngợi chuyện gì thế? ………Nếu có chuyện phiền lòng thì chị cứ kể hết cho Uzawa Reisa này nghe nhé!”</p>
+      <p>“Phụt… không có gì đâu. Mình đi tiếp nhé.”</p>
+      <p>Dạo này lòng tôi an yên đến mức nhiều khi cứ nghĩ vẩn vơ như thế đấy.</p>
+      <p>Khẽ ngoái sang bên cạnh, hạ thấp ánh nhìn một chút, là thấy ngay nụ cười đáng yêu ấy.</p>
+      <p>Khóe miệng tôi bất giác muốn giãn ra.</p>
+      <p>Lẽ ra không có Đội Tự vệ mới là điều tốt, bởi điều đó đồng nghĩa với việc Trinity đang thật sự bình yên.</p>
+      <p>Thế nhưng dạo gần đây. Được sánh bước bên cạnh người này đi tuần tra, có rắc rối thì cùng nhau hợp sức giải quyết, giúp đỡ những người gặp khó khăn và các em nhỏ. Rồi lúc nghỉ chân ghé vào quán cà phê quen thuộc, tôi gọi ly café au lait thường lệ, còn em ấy thì lần nào cũng phân vân chẳng biết chọn món đồ ngọt nào.</p>
+      <p>Khoảng thời gian này, dạo gần đây. Khoảng thời gian này, đã tô vẽ nên từng mảng màu rõ nét trong thế giới của tôi.</p>
+      <p>Tôi, lúc này đây, đang sống cùng với một nỗi mâu thuẫn trong lòng.</p>
+    </section>
+
+    <hr class="scene-break">
+
+    <section id="phan-2">
+      <p>“Ngày mai mình sẽ đi xem buổi chiếu cổ vũ Heavy Caliber cùng Reisa nhỉ.”</p>
+      <p>Sau khi kết thúc tuần tra và chia tay Reisa, tôi trở về phòng riêng ở ký túc xá rồi khẽ lẩm bẩm.</p>
+      <p>Lúc giải tán hôm nay, Reisa đã rủ tôi đi.</p>
+      <p>Kể từ ngày ấy, được Reisa giới thiệu nên tôi bắt đầu xem <em>Heavy Caliber</em>, và thấy nhân vật chính White có nhiều điểm giống mình nên cứ thế bị cuốn vào lúc nào không hay.</p>
+      <p>Khoảng thời gian còn thuộc Ủy ban Thực thi Chính nghĩa. Khoảng thời gian chỉ biết để ý ánh nhìn của xung quanh, lo sợ bị ghét bỏ, lo xem mình có cư xử bình thường không. Khoảng thời gian không chịu nổi áp lực vô hình đó nên rời khỏi ủy ban. Và khoảng thời gian bắt đầu giúp đỡ mọi người với tư cách Đội Tự vệ.</p>
+      <p><em>“Cô cũng khác gì bọn tôi đâu chứ hả!”</em></p>
+      <p>Tôi nhớ lại lời mà một nữ sinh bất lương từng nói với mình.</p>
+      <p>Tôi đã từng hoang mang. Đã từng hoài nghi những việc bản thân mình làm bấy lâu nay. Và lúc ấy, tôi thậm chí đã từng nghĩ đến chuyện từ bỏ hoạt động Đội Tự vệ.</p>
+      <p>Nhưng giờ thì ổn rồi.</p>
+      <p>Tôi sẽ không còn do dự về lựa chọn của mình nữa. Không hối hận nữa. Và sau này, chắc chắn cũng sẽ ổn thôi.</p>
+      <p>Bởi vì bên cạnh tôi có Reisa, có Thầy, có những người đồng đội….</p>
+      <p>Và có cả bản thân tôi mà tôi yêu quý.</p>
+      <p>Có thể nghĩ được như vậy cũng là nhờ có Reisa — người đã mang đến cho tôi quyết tâm bằng sự hoạt bát rạng rỡ hơn bất kỳ ai tại nơi ấy vào ngày hôm đó. Cảm ơn bao nhiêu cũng chẳng đủ.</p>
+      <p>Đang mải suy nghĩ như thế thì thông báo MomoTalk vang lên.</p>
+      <p><em>“Chị Suzumi, chào buổi tối ạ!! Ngày mai nhờ chị giúp đỡ nhé ạ!!!”</em></p>
+      <p>Chỉ qua từng con chữ thôi cũng cảm nhận được sự phấn khởi ngút trời. Và chắc hẳn em ấy cũng đang háo hức chẳng kém gì sự nhiệt huyết ấy đâu.</p>
+      <p><em>“Chào buổi tối em. Chị cũng rất mong chờ đấy. Ngày mai hẹn gặp em nhé.”</em></p>
+      <p>Nhìn chăm chú vào dòng tin nhắn vừa gửi đi, tôi chợt nhận ra một điều.</p>
+      <p>“‘Chị cũng rất mong chờ đấy’………?”</p>
+      <p>…Hỏng rồi. Đúng là Reisa hẳn đang mong chờ lắm, nhưng trong tin nhắn em ấy gửi đâu có viết câu đó đâu. Dùng từ “Chị cũng” thế kia, chẳng khác nào…………</p>
+      <p>Mặt tôi hơi nóng lên. Tin nhắn đã hiện chữ “Đã xem” mất rồi. Nếu giờ xóa đi viết lại thì khéo lại làm Reisa tổn thương mất. Phải làm sao đây.</p>
+      <p>Đang luống cuống một mình thì tin nhắn hồi âm của Reisa tới. Tôi hơi chần chừ một chút khi mở ra xem.</p>
+      <p><em>“Em cũng!!! Rấttttttttt là mong chờ luôn ạ!!!!!”</em></p>
+      <p>…………………</p>
+      <p>Tự dưng thấy bản thân vừa nãy ngốc thật đấy.</p>
+      <p>Lại có thêm tin nhắn gửi tới.</p>
+      <p><em>“Vậy thì, bây giờ em đi cày lại anime từ tập 1 đây ạ!! Hẹn gặp chị ngày mai!!!!!”</em></p>
+      <p>Tôi nhắn chúc Reisa ngủ ngon rồi đóng MomoTalk lại.</p>
+      <p>Giá mà được nói chuyện thêm chút nữa nhỉ.</p>
+      <p>Nghĩ vậy, tôi ăn bữa tối tự nấu và tắm rửa sớm, rồi xem lại anime trên tivi ở phòng khách. Hôm nay tôi thức khuya hơn thường lệ một chút.</p>
+    </section>
+
+    <hr class="scene-break">
+
+    <section id="phan-3">
+      <p>Ngày hôm sau. Vì giờ hẹn là quá trưa nên buổi sáng tôi vẫn đi tuần tra như thường lệ. Không thể lấy cớ ngày nghỉ mà lơ là tuần tra được. Ngược lại, chính vào ngày nghỉ thì rắc rối lại càng dễ phát sinh. Cơ mà hôm nay mong sao đừng có chuyện phiền phức nào xảy ra nhé.</p>
+      <p>Đang nghĩ thầm như thế trong lúc tuần tra thì điện thoại rung lên.</p>
+      <p>Là cuộc gọi từ Reisa. Không biết có chuyện gì thế nhỉ?</p>
+      <p>“……Khụ, á… alo, chị Suzumi, chào buổi sáng ạ….”</p>
+      <p>“Chào buổi sáng, Reisa. Có chuyện gì thế em?”</p>
+      <p>Giọng em ấy nghe có vẻ thiếu sức sống lạ thường.</p>
+      <p>“………Ờm… sáng nay ngủ dậy, em thấy buồn nôn với đau đầu, lại còn bị sốt nữa… buổi chiếu cổ vũ hôm nay, chắc em không đi được rồi ạ……. Ư ư… hức……… em xin lỗi chị Suzumi, <em>sụt sịt</em>……… em xin lỗi chị nhiều lắm………”</p>
+      <p>“Reisa, bình tĩnh nào. Chị không sao đâu. Hôm khác mình sắp xếp đi lại là được mà. Quan trọng hơn là sức khỏe của em ấy.”</p>
+      <p>Thú thật thì tôi đã rất mong chờ buổi chiếu cổ vũ, và hơn hết là vui vì ngày nghỉ cũng được gặp Reisa. Nhưng lúc này tôi không nghĩ tới chuyện đó nữa. Những điều định nói còn chưa kịp qua suy nghĩ đã bật ra khỏi miệng trước.</p>
+      <p>“……Reisa này, bây giờ chị sang phòng em ngay nhé.”</p>
+      <p>“<em>Sụt sịt</em>……………… hả… ngay bây giờ sao ạ?!”</p>
+      <p>“Ừ. Nếu không có chuyện gì nghiêm trọng thì chẳng bao giờ Reisa chịu nghỉ ngơi đâu, nên chị lo lắm. ……Không được sao em?”</p>
+      <p>“Kh… không phải là không được, nhưng mà…… phòng em hơi bừa bộn một chút, với lại lỡ lây bệnh cho chị thì ngại lắm…”</p>
+      <p>“…Không sao đâu, Reisa. Chỉ cần được ở bên cạnh em thì chị không bận tâm mấy chuyện đó đâu.”</p>
+      <p>“……………………………~~~?! ////////////”</p>
+      <p>Qua đầu dây bên kia vọng lại tiếng rên rỉ như đang quằn quại vì ngượng. Có chuyện gì thế nhỉ?</p>
+      <p>“V-Vậy thì, nhờ chị giúp đỡ ạ…///”</p>
+      <p>“Ừ. Vậy chị cúp máy đây. Em nhớ nằm yên nghỉ ngơi nhé.”</p>
+      <p>“……Vâng ạ//”</p>
+      <p>………Chẳng hiểu sao nghe giọng em ấy lại có vẻ khỏe khoắn hơn một chút rồi thì phải.</p>
+      <p>Không bận tâm nhiều nữa, tôi ghé qua siêu thị trước để mua thạch, nước bù khoáng Pocari, miếng dán hạ sốt và những thứ cần thiết mang theo.</p>
+      <p>“………………Phải nhanh lên mới được.”</p>
+      <p>Chắc chắn là tôi đang vội vì lo cho sức khỏe của Reisa, nhưng nơi góc nhỏ trong tim vẫn có một phần tôi đang vui mừng vì sắp được gặp em ấy.</p>
+      <p>Không muốn bắt em ấy gắng sức đâu, nhưng tôi đã nhờ em ấy mở sẵn khóa cửa chính rồi nên chắc có thể vào thẳng phòng được.</p>
+
+      <hr class="scene-break">
+
+      <p>Cửa quả nhiên đã mở sẵn, tôi thuận lợi bước vào trong. Tôi gõ nhẹ cửa căn phòng nơi em ấy có lẽ đang nằm.</p>
+      <p>“…Reisa, chị vào nhé.”</p>
+      <p>“………Khụ, á, chị Suzumi…! Em cảm ơn chị đã tới ạ…! Em đợi chị mãi…!!”</p>
+      <p>Reisa thậm chí còn pha sẵn trà đặt trên bàn cho tôi.</p>
+      <p>Chắc hẳn mới nãy em ấy còn cố dọn dẹp phòng, cửa sổ đang mở toang và máy hút bụi vẫn dựng ở đó.</p>
+      <p>“Xin lỗi chị vì phòng hơi bừa bộn, nhưng chị cứ tự nhiên nhé…!”</p>
+      <p>Nói đoạn, cô bé gượng nhếch khóe miệng mỉm cười.</p>
+      <p>Sắc mặt em ấy tệ kinh khủng. Mồ hôi vã ra đầm đìa. Dù cố cất giọng tươi tỉnh, nhưng chẳng phải giọng thường ngày mà là kiểu gồng mình tỏ ra khỏe khoắn.</p>
+      <p>Cảm giác trách nhiệm đè nặng lên vai tôi. Chẳng lẽ vì mình bảo sẽ sang phòng nên Reisa mới cố gắng gượng dậy dọn dẹp? Khiến bệnh tình của em ấy nặng thêm rồi sao? Nghĩ vậy tôi lại thấy hối hận. Nhưng không được do dự.</p>
+      <p>“………Reisa, cảm ơn em đã cất công chuẩn bị. Hôm nay cả ngày chị sẽ ở bên cạnh em suốt, nên em yên tâm nghỉ ngơi đi nhé.”</p>
+      <p>“……Ở, ở bên cạnh em suốt sao……”</p>
+      <p>“Ừ…. À, hay là làm phiền em—” “Kh-Không hề có chuyện đó đâu ạ!! X-Xin chị giúp đỡ em ạ!! //”</p>
+      <p>“Ừ, ừ. Chị cũng vậy… hử? …Mặt em hơi đỏ lên rồi đấy. Reisa, em nằm xuống đi nào.”</p>
+      <p>“Cái… cái này là do sốt đấy ạ, đại loại thế…… //”</p>
+      <p>……? Không hiểu lắm nhưng trước mắt tôi cứ đỡ em ấy nằm xuống giường đã.</p>
+      <p>“Reisa này, em đã uống đủ nước chưa? Lúc ốm thì trước hết phải nằm yên nghỉ ngơi và bổ sung nước đầy đủ đấy. Chị có mua Pocari về đây, em tự uống được không?”</p>
+      <p>“E-Em cảm ơn chị…. Vâng, em ổn……</p>
+      <p>Xin lỗi chị, ờm, chị đút cho em uống có được không ạ… //”</p>
+      <p>“Ừ, được chứ. Vậy chị xin phép nhé.”</p>
+      <p>Tôi khẽ nâng nhẹ cằm Reisa lên, rồi nghiêng chiếc cốc đã rót đầy Pocari cho em ấy uống từng ngụm.</p>
+      <p>“……Reisa ơi, mặt em càng lúc càng nóng lên rồi đấy.”</p>
+      <p>“……?! Á á, ờm… hình như em tự uống được rồi ạ…!”</p>
+      <p>Nói rồi Reisa tự cầm lấy cốc Pocari uống tiếp.</p>
+      <p>……….Đáng yêu thật đấy.</p>
+      <p>“Reisa này, em ra nhiều mồ hôi quá rồi. Thay đồ nhé. Để chị lau mồ hôi trước cho, em cởi áo ra được không? Tự làm một mình được chứ?”</p>
+      <p>“…………………Nhờ chị giúp em ạ……”</p>
+      <p>Reisa im lặng một nhịp rồi khẽ nhờ tôi.</p>
+      <p>“Ừ, vậy chị xin phép nhé. …Em giơ tay lên được không……?”</p>
+      <p>“Vâ, vâng ạ…”</p>
+      <p>Tôi gấp gọn bộ quần áo đặt sang một bên rồi dùng khăn bắt đầu lau mồ hôi cho em ấy.</p>
+      <p>Nhìn thế này mới thấy Reisa quả thực nhỏ nhắn thật. Nghĩ tới việc bằng cơ thể nhỏ hơn tôi cả một vòng này, em ấy luôn cố gắng hoạt động vì Đội Tự vệ nhiều hơn bất kỳ ai, thật sự đáng trân trọng biết bao. Thế nên tôi nhất định muốn bảo vệ lấy cơ thể nhỏ bé quý giá không gì thay thế được này.</p>
+      <p>“………Chị Suzumi ơi?”</p>
+      <p>Hình như tay tôi vừa khựng lại giữa lúc lau mồ hôi mất rồi.</p>
+      <p>“…Xin lỗi em, chị lau tiếp đây.”</p>
+      <p>Sau khi lau khô ráo xong xuôi, tôi mặc bộ đồ thay mới vào cho em ấy.</p>
+      <p>“Reisa này, em có đói bụng không?”</p>
+      <p>“Để xem…… vâng, em đói ạ!”</p>
+      <p>“Thế à. Còn thèm ăn là tốt lắm rồi. Chị định nấu cháo cho em, ăn cháo trứng nhẹ bụng được không?”</p>
+      <p>“……Hả, đồ ăn chị Suzumi tự tay nấu sao ạ?!! Vâng!! Em ăn được ạ!!”</p>
+      <p>“Chỉ là món cháo đơn giản nên chẳng biết có xứng gọi là đồ tự nấu không nữa……… Vậy chị ra bếp làm đây. Cho chị mượn bếp nhé. Nhớ uống nước đều đặn đấy.”</p>
+      <p>“Vâng ạ!!”</p>
+      <p>Thấy em ấy dần có sức sống trở lại khiến tôi nhẹ cả lòng.</p>
+    </section>
+
+    <hr class="scene-break">
+
+    <section id="phan-4">
+      <p>Hình như hồi năm nhất thì phải, trong một lần làm nhiệm vụ Đội Tự vệ tôi bị thương khá nặng, nên đã được Hội Hiệp sĩ Cứu hộ… tức chị Serina chăm sóc suốt khoảng một tuần lễ.</p>
+      <p><em>“Su-zu-mi-san!!! Đây là lần thứ mấy rồi hả?! Rõ ràng chị đã dặn đi dặn lại là đừng để bị thương rồi cơ mà!!!”</em></p>
+      <p>Vừa quấn băng lên cánh tay tôi, chị Serina vừa nghiêm giọng mắng.</p>
+      <p><em>“E-Em xin lỗi chị Serina…… nhưng với tư cách Đội Tự vệ thì vết thương cỡ này coi như hy sinh cần thiết…”</em></p>
+      <p><em>“Không thể lấy cớ Đội Tự vệ để làm lý do cho việc Suzumi bị thương được!!! Hơn nữa thế nào là ‘cỡ này’ hả?! Vết thương lần này nặng hơn mọi khi nhiều đấy!! Lỡ để lại di chứng thì em tính sao hả?!”</em></p>
+      <p><em>“E-Em không còn lời nào để bào chữa ạ…”</em></p>
+      <p><em>“Từ giờ suốt 1 tuần!! Cấm tiệt hoạt động Đội Tự vệ, em phải nằm viện ở đây cho chị!!”</em></p>
+      <p><em>“M-Một tuần luôn sao ạ…? Thế thì hơi quá rồi………”</em></p>
+      <p><em>“………Suzumi-san? (Cười hiền)”</em></p>
+      <p><em>“……………Xin nhờ chị chăm sóc ạ.”</em></p>
+      <p>Chị Serina hồi đó thú thực đáng sợ thật, nhưng ngoài ba bữa chính ra, món cháo chị ấy hay nấu thêm làm bữa phụ cho tôi lại mang hương vị vô cùng dịu nhẹ và ngon tuyệt vời.</p>
+      <p><em>“Suzumi có thói quen ăn uống qua loa cho xong bữa, thế nên phải tự nấu nướng bổ sung dinh dưỡng cân bằng vào mới được nhé! Em nhẹ cân quá mức rồi đấy! Chị rất cảm kích việc em tiếp tục hoạt động Đội Tự vệ, nhưng nếu vì thế mà một ngày nào đó em gục ngã thì chị sẽ buồn lắm! Chị không muốn nhìn thấy dáng vẻ đó của em đâu……!”</em></p>
+      <p><em>“Chị Serina… em cảm ơn chị đã lo lắng cho em. Em sẽ cố gắng tự nấu ăn nhiều nhất có thể. …Món cháo chị Serina nấu thật sự ngon lắm ạ. Ngon tới mức em muốn ăn mỗi ngày luôn…”</em></p>
+      <p><em>“…………………Th-Thôi được rồi, mau ăn nhanh lên rồi nằm nghỉ đi đấy!! Nhớ phải nhai kỹ vào nhé! //”</em></p>
+      <p>Tôi đã tự nhủ mình không muốn quên đi hương vị bát cháo chị Serina nấu cho ngày hôm ấy. Kể từ đó tôi tập tành tự nấu thử vài lần, và cuối cùng cũng nấu được bát cháo có hương vị na ná như vậy. Dù vẫn chưa thể sánh bằng chị Serina được.</p>
+      <p>Và bây giờ, tôi sắp nấu món cháo ấy cho cô hậu bối quan trọng của mình.</p>
+      <p>Liệu mình có làm tốt không? Có nấu ngon được không?</p>
+      <p>Liệu có giúp Reisa hồi phục lại chút sức lực nào không?</p>
+      <p>Chẳng biết từ lúc nào, trên tay tôi đã là khay gỗ đặt bát cháo nóng hổi.</p>
+      <p>“Reisa ơi, để em đợi lâu rồi. ………Em tự ăn một mình được chứ?”</p>
+      <p>“………Em muốn chị đút cho ăn cơ ạ.”</p>
+      <p>“…Ừ.”</p>
+      <p>“Vậy thì Reisa này, ờm… a, a~ nào…?”</p>
+      <p>“A, a~ ưm………… <em>nhoàm</em>……”</p>
+      <p>…………Chắc vì mệt nên em ấy cố gắng nhai chầm chậm trông thương ghê.</p>
+      <p>……………Đáng yêu quá đi mất.</p>
+      <p>“…………Chị Suzumi ơi, thật sự, ngon lắm ạ………”</p>
+      <p>Reisa khẽ mỉm cười e thẹn.</p>
+      <p>“…Thế à. May quá rồi.”</p>
+      <p>Trong lòng tôi thầm cảm ơn chị Serina. Em cảm ơn chị nhiều lắm, chị Serina. Nhờ có chị mà em đã có thể mang lại nụ cười cho người em trân quý.</p>
+    </section>
+
+    <hr class="scene-break">
+
+    <section>
+      <p>“Reisa này, em đi tắm một chút nhé.”</p>
+      <p>“……Á, hả, vâng ạ…”</p>
+      <p>Nếu để người đẫm mồ hôi rồi lạnh toát như thế mà đi ngủ thì cảm sẽ càng nặng hơn mất. Nghĩ vậy nên tôi bảo với Reisa.</p>
+      <p>“Chị xả sẵn nước ấm rồi đấy.”</p>
+      <p>“E-Em cảm ơn chị……… Nh-Nhưng mà tắm thì tất nhiên em tự tắm một mình được mà chị………?!”</p>
+      <p>“Ừ, chị biết rồi.”</p>
+      <p>Tất nhiên không thể vào tắm chung được. Xem ra em ấy cũng nghĩ thế.</p>
+      <p>…Thú thực thì cũng có hơi lo một chút đấy.</p>
+      <p>“Vậy chị ra nấu bữa tối đợi em nhé. Em cứ ngâm mình thư giãn từ từ đi.”</p>
+      <p>“Vâ, vâng ạ… em cảm ơn chị…”</p>
+      <p>Đợi Reisa vào phòng tắm xong xuôi, tôi ra bếp nấu món cháo hành lá và mơ muối để giúp em ấy nạp thêm nhiều năng lượng hơn.</p>
+      <p>Thực sự đứng vào vị trí người nấu mới thấy, việc dọn món ăn mình làm cho người khác thưởng thức đòi hỏi không ít can đảm. Tất nhiên không thể dọn món dở ra được, lại còn băn khoăn không biết món ăn ấy có mang lại cảm giác an tâm cho người ăn như bát cháo của chị Serina hay không. Đủ thứ nỗi lo hiện lên.</p>
+      <p>Thế nhưng, nhớ lại nụ cười của Reisa ban nãy, mọi bất an ấy liền tan biến sạch. Ổn cả thôi, mình đã giúp em ấy yên tâm được rồi.</p>
+      <p>Tự dưng lại thèm được ăn cơm chị Serina nấu ghê.</p>
+      <p>Đang nghĩ vẩn vơ thế thì Reisa đã tắm xong bước ra.</p>
+      <p>“Chị Suzumi ơi, cảm ơn chị đã chuẩn bị nước tắm giúp em nhé. Nhờ vậy em thấy nhẹ nhõm hẳn ra luôn ạ!”</p>
+      <p>“Không có gì đâu. Thấy khỏe hơn là tốt rồi. Cháo chị cũng chuẩn bị xong rồi đây.”</p>
+      <p>“Vâng! Em cảm ơn ạ!”</p>
+      <p>Vừa tắm xong nên người em ấy hơi ửng hồng ấm nóng. Đáng yêu ghê.</p>
+      <p>“Nào, Reisa ơi, a~ nào.”</p>
+      <p>“Hả?! Á,, ờm… giờ em tự ăn được rồi mà………”</p>
+      <p>“……? Reisa…?”</p>
+      <p>“……………A~ ưm///”</p>
+      <p>Mặt em ấy lại nóng bừng lên nữa rồi.</p>
+      <p>“Lạ nhỉ…. Đáng lẽ cơn sốt phải hạ nhiều rồi chứ….”</p>
+      <p>Tôi áp trán mình sát vào trán Reisa để kiểm tra nhiệt độ.</p>
+      <p>“…………?!?!?! Ch-Chị, chị Suzumi ơi//////”</p>
+      <p>“……Quả nhiên vẫn nóng thật. Ngày mai vẫn phải tuyệt đối nghỉ ngơi tĩnh dưỡng rồi.”</p>
+      <p>“Á hiu……”</p>
+      <p>Chẳng hiểu sao cơn sốt của Reisa cứ lên xuống thất thường khiến tôi hơi lo lắng, nhưng mà……… thật sự rất đáng yêu.</p>
+    </section>
+
+    <hr class="scene-break">
+
+    <section id="phan-5">
+      <p>“Chị Suzumi ơi, hôm nay chị ngủ lại đây nhé………?”</p>
+      <p>“Được sao em?”</p>
+      <p>“Vâng! Tại hôm nay chị bảo… sẽ ở bên cạnh em suốt mà………?”</p>
+      <p>“Ừ. Về phía chị, vì lo cho Reisa nên nếu được chị cũng muốn ở lại trông em. Vậy tối nay chị xin phép làm phiền nhé.”</p>
+      <p>“Vâng ạ! …Á, chị Suzumi, chị vào tắm đi ạ!”</p>
+      <p>“Cảm ơn em. Vậy chị xin phép dùng phòng tắm nhé.”</p>
+      <p>Chuyện này…… liệu có ổn không nhỉ? Ngủ lại qua đêm thế này…</p>
+      <p>Cố không nghĩ ngợi sâu xa nữa, tôi đi vào tắm rửa.</p>
+      <p>Còn đồ thay thì vì trong lúc hoạt động Đội Tự vệ đôi khi quần áo bị bẩn nên tôi vẫn mang theo bộ đồ thể dục bên mình, đành mặc tạm bộ đó vậy.</p>
+
+      <hr class="scene-break">
+
+      <p>“Reisa này, đến giờ đi ngủ rồi đấy.”</p>
+      <p>Vì Reisa bảo muốn trò chuyện trước khi ngủ, nên tôi vừa để ý tình trạng sức khỏe của em ấy vừa tâm sự cùng, thoáng chốc kim đồng hồ đã chỉ 10 giờ đêm.</p>
+      <p>“………Ưm…… vâng ạ…”</p>
+      <p>Có lẽ đã buồn ngủ, đôi mắt em ấy lờ đờ hẳn đi. Đáng yêu quá.</p>
+      <p>“Chị Suzumi, mời chị vào đây…”</p>
+      <p>Reisa vén một nửa chăn trên chiếc giường em ấy đang nằm rồi vẫy tay gọi tôi. Chuyện này là………</p>
+      <p>“Reisa, chị không sao đâu. Chị nằm tạm trên ghế sofa đằng kia cũng được.”</p>
+      <p>“Làm sao em để chị Suzumi ngủ ở chỗ như thế được chứ…… hay là… chị ghét ngủ chung với em ạ…?”</p>
+      <p>Bị nói tới mức ấy rồi thì làm sao tôi nỡ ra ghế sofa ngủ cho đành.</p>
+      <p>“…Phụt, xin lỗi em, vậy chị xin phép nhé.”</p>
+      <p>Dù có chút ngại ngùng, tôi vẫn chui vào chiếc giường nơi Reisa đang nằm.</p>
+      <p>“E he he… chị Suzumi……….”</p>
+      <p>Hơi… đáng yêu quá mức cho phép rồi đấy.</p>
+      <p>“Cơn sốt hạ hẳn rồi nhỉ.”</p>
+      <p>“Vâng ạ……! Giờ em khỏe rồi……….”</p>
+      <p>“Thế thì tốt quá rồi, thật đấy.”</p>
+      <p>Nghe giọng nói của Reisa, cơn buồn ngủ cũng dần kéo tới với tôi.</p>
+      <p>“…………Chị Suzumi ơi, em xin phép làm nũng một chút xíu thôi được không ạ?”</p>
+      <p>“…Chuyện gì thế em?”</p>
+      <p>Reisa mà cũng đòi làm nũng cơ đấy. Hiếm thấy thật. Chắc cũng tại ảnh hưởng của cơn sốt thôi.</p>
+      <p>“………………Ờm…………… chị… ôm em thật chặt… được không ạ……?”</p>
+      <p>Ôm thật chặt…. Ôm thật chặt…? Tức là cái ôm ấy hả…. Tôi, ôm Reisa sao? Làm thế có được không nhỉ? Cảm giác như đang làm chuyện gì đó không nên làm, nhưng tôi buồn ngủ quá… không thể suy nghĩ tỉnh táo nổi nữa rồi….</p>
+      <p>Đến khi kịp nhận ra thì trong vòng tay tôi đã là một hơi ấm dịu dàng.</p>
+      <p>“E he he……… chị Suzumi ấm quá đi ạ…”</p>
+      <p>“Reisa cũng… ấm áp lắm.”</p>
+      <p>Tiếng thì thầm pha lẫn hơi thở của Reisa ở cự ly gần sát bên tai vang vọng thẳng vào tâm trí tôi.</p>
+      <p>Cảm giác như sắp phát điên mất thôi.</p>
+      <p>“Thêm một điều cuối cùng nữa thôi, được không ạ……?”</p>
+      <p>“…Gì cũng được, em nói đi…”</p>
+      <p>Tôi chẳng còn biết mình đang nói gì nữa rồi, nhưng chắc chắn là ổn thôi.</p>
+      <p>“Chị xoa đầu em… thật nhiều nhé ạ……”</p>
+      <p>“……Hôm nay em đúng là một cô bé hay làm nũng thật đấy.”</p>
+      <p>Vừa cảm nhận rõ rệt hơi ấm cơ thể em, tôi cứ thế dịu dàng xoa đầu sinh linh quý giá hơn bất kỳ điều gì trong vòng tay mình cho đến tận khoảnh khắc chìm vào giấc ngủ.</p>
+
+      <hr class="scene-break">
+
+      <p class="pause-gap">“Át chủ bài kiêm siêu sao của Đội Tự vệ Trinity, Uzawa Reisa đã hoàn toàn hồi sinh tại đây rồi đâyyyyyy!!!!!!!!!!”</p>
+      <p>Ngay lúc tôi đang vo gạo, đổ nước chuẩn bị bắc lên bếp nấu cơm sáng thì Reisa lao vọt ra phòng khách, cất giọng vang dội đầy nội lực hô lớn.</p>
+      <p>“Chào buổi sáng, Reisa………… á!”</p>
+      <p>“………Chị Suzumi, chào buổi sáng ạ!!!”</p>
+      <p>Đỡ lấy em ấy đang lao tới ôm chầm lấy mình kẻo cả hai cùng ngã, tôi dịu dàng ôm đáp lại và thầm nghĩ:</p>
+      <p>“………Đáng yêu thật đấy.”</p>
+      <p class="pause-gap">Cô bé trong vòng tay tôi bỗng đỏ bừng mặt dữ dội.</p>
+      <p class="pause-gap">Xem ra cuối cùng tôi lại lỡ buột miệng nói thành lời mất rồi.</p>
+    </section>
+  </article>
+
+  <footer class="colophon" id="colophon">
+    <strong>Thông tin nguyên tác:</strong><br>
+    Tên tác phẩm: <a href="https://www.pixiv.net/novel/show.php?id=28926199" target="_blank" rel="noopener">いつもより近くで、あなたの温かさを。 (Pixiv Novel #28926199)</a><br>
+    Tác giả: <a href="https://www.pixiv.net/en/users/103067982" target="_blank" rel="noopener">まれー</a>
+  </footer>
+</main>
+
+<script>
+const root = document.documentElement;
+let fontSize = Number(localStorage.getItem('bunko_font') || 18);
+root.style.setProperty('--font-size', fontSize + 'px');
+if (localStorage.getItem('bunko_theme') === 'dark') {
+  root.setAttribute('data-theme', 'dark');
+  document.getElementById('themeBtn').textContent = 'Sáng';
+}
+function changeFont(delta) {
+  fontSize = Math.min(24, Math.max(14, fontSize + delta));
+  root.style.setProperty('--font-size', fontSize + 'px');
+  localStorage.setItem('bunko_font', fontSize);
+}
+function toggleTheme() {
+  const isDark = root.getAttribute('data-theme') === 'dark';
+  if (isDark) {
+    root.removeAttribute('data-theme');
+    localStorage.setItem('bunko_theme', 'light');
+    document.getElementById('themeBtn').textContent = 'Đêm';
+  } else {
+    root.setAttribute('data-theme', 'dark');
+    localStorage.setItem('bunko_theme', 'dark');
+    document.getElementById('themeBtn').textContent = 'Sáng';
+  }
+}
+function toggleToc() {
+  document.getElementById('tocPanel').classList.toggle('open');
+}
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+  document.getElementById('progressBar').style.width = Math.min(100, Math.max(0, pct)) + '%';
+});
+</script>
+</body>
+</html>

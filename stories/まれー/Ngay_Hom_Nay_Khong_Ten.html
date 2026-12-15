@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="vi" data-vibe="dawn-bouquet">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày Hôm Nay Không Tên | まれー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Shippori+Mincho:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-outer: #f5efe6;
+  --bg-paper: #fffcf7;
+  --ink-primary: #2d251e;
+  --ink-secondary: #756354;
+  --paper-border: #e6d8c5;
+  --emphasis-bg: #fcf3e3;
+  --accent: #c97a2b;
+  --font-size: 18px;
+}
+html[data-theme="dark"] {
+  --bg-outer: #17130f;
+  --bg-paper: #211b15;
+  --ink-primary: #efe6da;
+  --ink-secondary: #b09f8d;
+  --paper-border: #3b3025;
+  --emphasis-bg: #2c231a;
+  --accent: #eab062;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 2.5rem 1rem 4rem;
+  background: var(--bg-outer);
+  color: var(--ink-primary);
+  font-family: 'Noto Serif', 'Shippori Mincho', Georgia, serif;
+  font-size: var(--font-size);
+  line-height: 1.9;
+  transition: background .25s, color .25s;
+}
+.progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  width: 0%;
+  height: 3px;
+  background: var(--accent);
+  z-index: 1000;
+  transition: width .1s linear;
+}
+.controls {
+  position: fixed;
+  top: 1rem; right: 1rem;
+  display: flex;
+  gap: .4rem;
+  z-index: 999;
+  background: var(--bg-paper);
+  border: 1px solid var(--paper-border);
+  padding: .35rem .5rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 16px rgba(40, 28, 16, .12);
+}
+.controls button {
+  background: transparent;
+  border: none;
+  color: var(--ink-primary);
+  font-family: 'Noto Serif', serif;
+  font-size: .82rem;
+  font-weight: 600;
+  padding: .28rem .55rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.controls button:hover { background: var(--emphasis-bg); color: var(--accent); }
+.toc-wrap {
+  position: fixed;
+  bottom: 1.2rem; right: 1.2rem;
+  z-index: 998;
+}
+.toc-toggle {
+  background: var(--bg-paper);
+  color: var(--ink-primary);
+  border: 1px solid var(--paper-border);
+  border-radius: 999px;
+  padding: .45rem .9rem;
+  font-family: 'Noto Serif', serif;
+  font-size: .85rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(40, 28, 16, .14);
+}
+.toc-panel {
+  display: none;
+  position: absolute;
+  bottom: 2.8rem; right: 0;
+  width: 245px;
+  background: var(--bg-paper);
+  border: 1px solid var(--paper-border);
+  border-radius: 10px;
+  padding: .85rem 1rem;
+  box-shadow: 0 10px 28px rgba(40, 28, 16, .18);
+}
+.toc-panel.open { display: block; }
+.toc-panel h4 {
+  margin: 0 0 .5rem;
+  font-size: .85rem;
+  color: var(--accent);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.toc-panel a {
+  display: block;
+  color: var(--ink-secondary);
+  text-decoration: none;
+  font-size: .88rem;
+  padding: .25rem 0;
+}
+.toc-panel a:hover { color: var(--accent); }
+.book-sheet {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--bg-paper);
+  border: 1px solid var(--paper-border);
+  border-radius: 4px;
+  padding: 3.5rem 3.2rem 3rem;
+  box-shadow: 0 12px 36px rgba(45, 32, 18, .09);
+}
+.bunko-header {
+  text-align: center;
+  padding-bottom: 2rem;
+  margin-bottom: 2.2rem;
+  border-bottom: 1px solid var(--paper-border);
+}
+.vibe-emblem {
+  width: 76px;
+  height: 46px;
+  color: var(--accent);
+  margin-bottom: .75rem;
+}
+.vi-title {
+  font-family: 'Cormorant Garamond', 'Noto Serif', serif;
+  font-size: 2.15rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 .45rem;
+  color: var(--ink-primary);
+}
+.jp-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: .96rem;
+  color: var(--ink-secondary);
+  margin: 0 0 .65rem;
+}
+.meta-line {
+  font-size: .88rem;
+  color: var(--ink-secondary);
+}
+.meta-line .dot { margin: 0 .45rem; }
+.author-note {
+  background: var(--emphasis-bg);
+  border-left: 3px solid var(--accent);
+  padding: .95rem 1.15rem;
+  margin: 0 0 2rem;
+  font-size: .92rem;
+  color: var(--ink-secondary);
+  border-radius: 0 4px 4px 0;
+}
+.author-note strong { color: var(--ink-primary); }
+.story p {
+  margin: 0 0 1.05rem;
+  text-align: justify;
+  text-justify: inter-word;
+}
+.scene-break {
+  border: none;
+  border-top: 1px solid var(--paper-border);
+  margin: 2.2rem auto;
+  width: 55%;
+}
+.center-line {
+  text-align: center !important;
+  letter-spacing: .12em;
+  color: var(--accent);
+  font-style: italic;
+  margin: 1.4rem 0 !important;
+}
+.colophon {
+  margin-top: 2.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px dashed var(--paper-border);
+  font-size: .84rem;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+}
+.colophon a { color: var(--accent); text-decoration: none; }
+.colophon a:hover { text-decoration: underline; }
+@media (max-width: 640px) {
+  body { padding: 1.2rem .5rem 3rem; }
+  .book-sheet { padding: 2.2rem 1.35rem 2rem; }
+  .vi-title { font-size: 1.7rem; }
+}
+@media print {
+  body { background: #fff; color: #000; padding: 0; }
+  .controls, .progress-bar, .toc-wrap { display: none !important; }
+  .book-sheet { box-shadow: none; border: none; padding: 1rem; max-width: 100%; }
+}
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<div class="controls">
+  <button type="button" onclick="changeFont(-1)" title="Giảm cỡ chữ">A−</button>
+  <button type="button" onclick="changeFont(1)" title="Tăng cỡ chữ">A+</button>
+  <button type="button" onclick="toggleTheme()" id="themeBtn">Đêm</button>
+</div>
+<div class="toc-wrap">
+  <div class="toc-panel" id="tocPanel">
+    <h4>Mục lục</h4>
+    <a href="#top" onclick="toggleToc()">Đầu trang</a>
+    <a href="#phan-1" onclick="toggleToc()">Ánh bình minh trên đường đến trường</a>
+    <a href="#phan-2" onclick="toggleToc()">Que kem mùa hè sau giờ học</a>
+    <a href="#phan-3" onclick="toggleToc()">Trên vòng đu quay khổng lồ</a>
+    <a href="#phan-4" onclick="toggleToc()">Bó hoa vàng trên lối về</a>
+    <a href="#colophon" onclick="toggleToc()">Thông tin nguyên tác</a>
+  </div>
+  <button type="button" class="toc-toggle" onclick="toggleToc()">Mục lục</button>
+</div>
+
+<main class="book-sheet" id="top">
+  <header class="bunko-header">
+    <svg class="vibe-emblem" viewBox="0 0 88 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M14 38 H74" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M26 38 A18 18 0 0 1 62 38" stroke="currentColor" stroke-width="1.5" fill="none"/>
+      <circle cx="44" cy="24" r="3" stroke="currentColor" stroke-width="1.3"/>
+      <path d="M44 12 V16 M31 18 L34 21 M57 18 L54 21" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+    </svg>
+    <h1 class="vi-title">Ngày Hôm Nay Không Tên</h1>
+    <div class="jp-title">題名のない今日</div>
+    <div class="meta-line">Nguyên tác: まれー<span class="dot">·</span>Blue Archive<span class="dot">·</span>Suzumi × Reisa</div>
+  </header>
+
+  <aside class="author-note">
+    <strong>Lời tác giả:</strong> Mình rất thích Hirai Dai.<br>
+    Xin hãy đọc với cỡ chữ nhỏ nhé!<br>
+    Gửi tới Morizuki Suzumi, với tất cả tình yêu.
+  </aside>
+
+  <article class="story">
+    <section id="phan-1">
+      <p>“Ma pháp…… thiếu nữ, sao….”</p>
+      <p>Tôi nhớ lại chuyện ở công viên giải trí.</p>
+      <p>Khi nghe nhắc tới hai chữ phép thuật, hình ảnh hiện lên trong đầu mỗi người hẳn đều khác nhau.</p>
+      <p>Trang phục dễ thương hay những món bảo bối độc đáo. ……Một người anh hùng lộng lẫy mà vẫn xinh đẹp, được tất cả mọi người ngưỡng mộ.</p>
+      <p>Nói thế thôi chứ chính bản thân tôi…… hồi ấy hình như cũng từng mơ ước về những cô gái Ma Pháp Thiếu Nữ lấp lánh ấy…… thì phải. Dù trong ký ức chẳng còn đọng lại bao nhiêu.</p>
+      <p>………Nếu như, không chỉ dừng lại ở bộ trang phục, mà thực sự trở thành một Ma Pháp Thiếu Nữ. Nếu nắm trong tay sức mạnh phép thuật có thể vẽ nên bất kỳ lý tưởng nào, thì tôi sẽ vẽ ra một thế giới như thế nào đây? ……Liệu tôi có vẽ nên một bản thân…… sở hữu khả năng giao tiếp tuyệt vời không? ………Hay sẽ tạo ra một thế giới chẳng còn cần tới Đội Tự vệ nữa?</p>
+      <p>“…………Đẹp thật, nhỉ.”</p>
+      <p>Bên vệ đường, những bông hoa nhỏ màu vàng đang nở rộ. ………Tôi bắt gặp một nụ hoa duy nhất vẫn chưa chịu nở. …Có lẽ chiếc nụ này cũng giống như tôi, có chút lạc nhịp so với mọi người xung quanh.</p>
+      <p>“……Bắt đầu tuần tra thôi.”</p>
+      <p>Sáng sớm tinh mơ. Nơi góc nhỏ của thế giới vẫn chỉ vọng lại thanh âm của tự nhiên, ngày hôm nay của Morizuki Suzumi bắt đầu như thế.</p>
+
+      <hr class="scene-break">
+
+      <p>“……!! …Chị Suzumi!! Em chào buổi sáng chị ạ!!!”</p>
+      <p>Hết cả hồn……. Sáng sớm thế này mà đã cất tiếng chào đầy năng lượng như vậy, có lẽ chỉ có mỗi em ấy thôi.</p>
+      <p>“……Chào buổi sáng em, Reisa.”</p>
+      <p>“Vâng! Em chào buổi sáng ạ!!!”</p>
+      <p>Phụt, quả nhiên. Đoán trúng phóc.</p>
+      <p>“À ừm…… Reisa này. Đột ngột gọi từ phía sau thế này, quả thực khiến chị giật mình đấy…….”</p>
+      <p>“Á… em xin lỗi ạ…!! Tại mới sáng sớm đã được gặp chị Suzumi nên em vui quá…… lỡ miệng mất…!”</p>
+      <p>“R-Ra vậy sao…….”</p>
+      <p>Nghe em ấy nói thế thì tôi chẳng tài nào nhắc nhở nổi nữa rồi.</p>
+      <p>“Chị Suzumi cũng đang đi tuần tra ạ? Em cũng đang đi tuần tra sáng sớm đây!!”</p>
+      <p>“Reisa chăm chỉ thật đấy. ……Chị cũng thế thôi.”</p>
+      <p>“Quả nhiên là vậy mà! Thế thì chị Suzumi cũng chăm chỉ tuyệt vời luôn ạ!!!”</p>
+      <p>“…………Chăm chỉ, sao.”</p>
+      <p>Tôi đâu có ý tự khen bản thân đâu……. Hơn nữa hoạt động Đội Tự vệ là do tự nguyện mà. ………Nhưng mà.</p>
+      <p>“Ừ nhỉ, rất đáng khen. Cả hai chúng ta đều thế.”</p>
+      <p>“…………!!! …Vâng ạ!!!!!”</p>
+      <p>Nếu Reisa đã nói vậy thì cứ coi như thế đi nhỉ. ……Bởi vì khi ở bên cạnh em, tôi cảm thấy có thể tự hào hơn một chút về bản thân mình đang sống trong ngày hôm nay.</p>
+
+      <hr class="scene-break">
+
+      <p>“Giờ này không khí trong lành dễ chịu quá đi mất!!”</p>
+      <p>Chúng tôi quyết định vừa đi tuần tra vừa cùng nhau tới trường. Em ấy sải bước đầy vui vẻ ngay bên cạnh tôi. Tiếng chim hót líu lo cùng chút hơi thở nhộn nhịp thưa thớt của con người. ……Bây giờ chắc mới tầm 6 giờ sáng thôi nhỉ.</p>
+      <p>“Đúng…… vậy nhỉ.”</p>
+      <p>Nếu như thực sự có thể sử dụng phép thuật. ……Không biết Reisa sẽ mong ước một tương lai như thế nào?</p>
+      <p>…………Chắc hẳn em ấy sẽ vẽ nên một thế giới mà tôi chẳng thể nào tưởng tượng nổi. Hùng vĩ, choáng ngợp, huyền bí, và có chút gì đó ngộ nghĩnh. …………Dẫu vậy chẳng hiểu sao, tôi lại có thể khẳng định chắc chắn. Rằng đó nhất định sẽ là một thế giới tuyệt đẹp…….</p>
+      <p>“………Chị Suzumi? Chị có chuyện gì thế ạ?”</p>
+      <p>“Phụt. ……Không, không có gì đâu….”</p>
+      <p>“Thế ạ! Nếu có chuyện gì thì chị cứ trông cậy vào Siêu Sao của Đội Tự vệ là em đây nhé!!”</p>
+      <p>“Ừ, tất nhiên rồi.”</p>
+      <p>Đắm mình trong ánh sáng rực rỡ của ngôi sao sáng nhất mà tôi yêu quý, mọi suy tưởng mông lung kia bỗng trở nên chẳng còn quan trọng nữa.</p>
+
+      <hr class="scene-break">
+
+      <p>“………Đẹp quá.”</p>
+      <p>“………Reisa?”</p>
+      <p>“Á! E-Em lỡ nói thành tiếng sao ạ? Em xin lỗi…”</p>
+      <p>“Không, đâu có gì phải xin lỗi…… nhưng mà cái gì đẹp cơ?”</p>
+      <p>Đang đi bỗng dưng đứng khựng lại, ngước nhìn lên bầu trời một chút rồi thốt lên câu “đẹp quá”.</p>
+      <p>“Ờm……… ánh ráng bình minh…… đẹp quá chị nhỉ….”</p>
+      <p>Vẻ mặt hơi ngượng ngùng của em khi nói câu ấy.</p>
+      <p>Trong mắt tôi, lại đẹp gấp bội phần so với cả thế giới đang được bao phủ trong ánh ráng bình minh mà em khen ngợi.</p>
+      <p>“A, a ha ha…… ờm, nghe kỳ cục quá chị nhỉ…!”</p>
+      <p>Tôi chợt muốn tặng một bó hoa. Cho những ngày bình dị tưởng chừng chẳng có gì đặc biệt này. ……Ngay cả khung cảnh chỉ có hai người cùng ngắm nhìn lúc này, tôi cũng muốn lồng vào khung kính để trân trọng lưu giữ.</p>
+      <p>Ngày hôm nay bình dị như mọi khi, nơi có em mỉm cười.</p>
+      <p>Sẽ trở thành kiệt tác tuyệt vời nhất trong cuộc đời tôi, tính đến tận ngày hôm nay tôi vẫn đang sống hết mình.</p>
+      <p>“……………đấy.”</p>
+      <p>“……Hả, ch-chị vừa nói gì thế ạ…? Chị Suzumi…”</p>
+      <p>Tôi có thể tin tưởng vào tương lai của chính mình. Tin tưởng không chút do dự. Dù có chuyện gì đau khổ xảy ra. Dù có gặp phải trắc trở nào. Dù bị ai nói ra nói vào, hay bị hiểu lầm cũng chẳng sao cả. ………Bởi vì “sức mạnh” của chính bản thân tôi — thứ có thể bảo vệ được ai đó — sẽ dẫn lối đưa tôi đi tới một nơi thật xa…….</p>
+      <p>Và quyết tâm này……… chính sự hoạt bát của em đã ban tặng cho tôi đấy.</p>
+      <p>“Reisa này. Đẹp lắm. ……Đẹp hơn bất kỳ thứ gì trên thế giới này.”</p>
+      <p>“………Hở?”</p>
+      <p>Ánh mắt trong veo của em ấy khẽ dao động khi ngước nhìn tôi.</p>
+      <p>“………Ư á, ý chị là ánh ráng bình minh đúng không ạ!? A ha ha…, làm em giật cả mình!! Ai lại nhìn chằm chằm người ta mà nói thế chứ……. ……Đ-Đúng thế nhỉ……?”</p>
+      <p>“………Reisa này. Hôm nay sau giờ học mình lại đi tuần tra cùng nhau nhé?”</p>
+      <p>“…Hả! Được sao ạ!! Nhất định luôn ạ!!! …………Ủa chị bơ em luôn đấy à!?”</p>
+      <p>“A ha ha…! Reisa ơi, sắp tới giờ vào học viện rồi đấy.”</p>
+      <p>………Vui quá. Lúc này vui không sao tả xiết. …Tôi cảm nhận rõ rệt thế nào là hạnh phúc.</p>
+      <p>Từng sợ hãi ánh nhìn chú ý và kỳ vọng từ xung quanh. Càng sợ hãi việc bị chê trách hay làm người khác thất vọng. Tôi của ngày xưa không thể hòa nhập vào tập thể, luôn phải sống dè chừng ánh mắt người đời. ……Tôi của ngày xưa từng mang trong mình sự yếu đuối để rồi trăn trở vì lời nói của ai đó.</p>
+      <p>Không sao đâu, cứ yên tâm mà sống nhé. ……Tương lai tươi sáng sau này của em, chị nhất định sẽ bảo vệ cho xem. ……Bởi giờ đây đã có chị — người dù từng yếu đuối nhưng đã nắm giữ được “sức mạnh” thực sự. Hơn nữa…… luôn có ngôi sao sáng nhất mãi mãi tỏa sáng ở ngay bên cạnh rồi.</p>
+      <p>Có lẽ cũng sắp 7 giờ rồi nhỉ.</p>
+      <p>Tiếng ồn ào náo nhiệt của phố phường ngày càng tăng lên, phải một lúc lâu sau tôi mới chợt nhận ra.</p>
+    </section>
+
+    <hr class="scene-break">
+
+    <section id="phan-2">
+      <p>“Chị Suzumi!! Em chào chị ạ!!! Từ sáng tới giờ mới gặp lại chị đấy!”</p>
+      <p>“Chào em, Reisa. …Phụt, đúng là từ sáng tới giờ nhỉ.”</p>
+      <p>Sau giờ học. Tôi đã hội ngộ thành công với Reisa tại điểm hẹn.</p>
+      <p>“Kể từ nhiệm vụ lần trước tới giờ luôn chị nhỉ! Mình mới lại cùng đi tuần tra thế này!”</p>
+      <p>“Ừ, đúng thế. Sáng nay là tình cờ gặp thôi mà……. Với lại, lần đó toàn là được Reisa giúp đỡ cả. Thật sự cảm ơn em rất nhiều.”</p>
+      <p>“Hảaa? Đâu có chuyện đó đâu ạ!! Em chỉ làm điều đương nhiên với tư cách Đội Tự vệ thôi mà!! ……Giống như những gì chị Suzumi đã làm cho em vậy!”</p>
+      <p>“Ch-Chị thì có làm được gì đâu……… ờm, chị muốn cảm ơn em một chút mà.”</p>
+      <p>Liệu mình có thể làm gì được không nhỉ? Tôi muốn đền đáp lại Reisa dù chỉ một chút.</p>
+      <p>“Thật sự không cần đâu ạ!! ……Quả nhiên việc chị Suzumi vẫn tiếp tục ở lại Đội Tự vệ chính là điều khiến em vui nhất rồi mà!!”</p>
+      <p>“À, cảm ơn em…”</p>
+      <p>“Nhưng mà, dù sao chị vẫn muốn cảm ơn em một món gì đó……”</p>
+      <p>Thật tình, người này lúc nào cũng vô thức nói ra những điều khiến tôi vui sướng. Lúc nào cũng làm nhịp điệu của tôi bị đảo lộn hết cả vì Reisa mất thôi.</p>
+      <p>“Ê hê……. Ưmmmmm. …………Á! Vậy thì em muốn ăn kem ạ!!”</p>
+      <p>“Kem, sao?”</p>
+      <p>“Vâng! Hôm trước Kyouyama Kazusa có chỉ cho em một tiệm kem nghe đồn ngon lắm, mà em vẫn chưa có dịp ghé qua!!”</p>
+      <p>“Ra là vậy. Thế thì lúc nghỉ giải lao giữa buổi tuần tra mình ghé qua đó nhé.”</p>
+      <p>Xem chừng mối quan hệ giữa em ấy và bạn Kyouyama Kazusa dạo này cũng rất tốt đẹp, tôi thấy yên tâm hẳn.</p>
+      <p>“E he he…! Em háo hức quá đi mấttttt!!”</p>
+      <p>Có lẽ dù tôi có nài nỉ đòi trả ơn thêm nữa em ấy cũng chẳng chịu nghe đâu. Ngược lại làm em ấy khó xử thì lại thấy có lỗi…….</p>
+      <p>“Vậy hôm nay mình đi từ hướng này trước nhé.”</p>
+      <p>“Vâng ạ!! Bắt đầu tuần tra nào!!!”</p>
+      <p>Hãy cùng bắt đầu lại một “ngày hôm nay” bình dị như thường lệ nào.</p>
+
+      <hr class="scene-break">
+
+      <p>“May quá nhỉ, vừa khéo còn dư đúng một cây.”</p>
+      <p>“Đúng thật ạ! Em tới đây là để ăn đúng món này mà!!”</p>
+      <p>Món kem mà Reisa nhắm tới sau lượt của người đứng trước chỉ còn sót lại đúng một phần. Việc còn dư lại đúng một cây thế này chắc hẳn cũng là nhờ ăn ở hiền lành thường ngày của em ấy đây.</p>
+      <p>“Nào Reisa, của em đây.”</p>
+      <p>“Em cảm ơn chị Suzumi ạ! Em xin phép mời!!”</p>
+      <p>Không biết có được ngắm gương mặt vui sướng của Reisa không nhỉ. Đang nghĩ thầm thế thì—</p>
+      <p>“O-Oaaaaa!!!”</p>
+      <p>“……?! Chị Suzumi ơi, có em nhỏ đang khóc kìa! Đến lượt Đội Tự vệ ra tay rồi ạ!!”</p>
+      <p>“Ừ, mình qua đó thôi!”</p>
+      <p>Đứa trẻ đứng xếp hàng phía trước lúc nãy đang khóc nức nở. Nhìn xuống xung quanh thì thấy cây kem đã rơi bệt dưới đất. Chắc hẳn em ấy lỡ tay làm rơi mất rồi.</p>
+      <p>…Được rồi, lại bắt chuyện dỗ dành thôi. Vừa ngoái nhìn về phía em nhỏ thì ở đó đã có mặt Siêu Sao của Đội Tự vệ mất rồi.</p>
+      <p>“Cô bé đằng kia ơi! Có chuyện gì thế em?!”</p>
+      <p>“Hức……! Ch-Chị ơi, chị là ai thế?”</p>
+      <p>“Chị á?! Chị là át chủ bài của Đội Tự vệ kiêm thần tượng của mọi nhà, Uzawa Reisa đây! ……Và đây là bí mật nhé, thực ra chị còn là Thermite Pink của ‘MahoReva’ nữa đấy!!”</p>
+      <p>“Hảaa?! Chị là ‘Thermite Pink’ nổi tiếng đó thật sao ạ?!”</p>
+      <p>“Vâng! Chính xác là thế đấy ạ!!! Nếu không phiền, em kể cho chị nghe xem có chuyện gì xảy ra được không?”</p>
+      <p>Sau đó, Reisa trò chuyện rất thân mật với cô bé một lúc.</p>
+      <p>………Thật sự, ở Reisa có biết bao điều tôi cần phải học hỏi. Tôi chẳng tự tin mình có thể nói chuyện khéo léo với trẻ con được như vậy đâu. ……Biết lôi đề tài Ma Pháp Thiếu Nữ mà trẻ con yêu thích ra để bắt chuyện cho dễ gần, rồi thân thiết ngay lập tức…. Lại còn ngồi xổm xuống cho ngang tầm mắt nữa chứ. Cũng chính nhờ sự ứng biến linh hoạt tại chỗ như thế mà lần trước tôi đã được em ấy cứu giúp đấy.</p>
+      <p>“Tại vì á, cây kem mà em cố gắng tiết kiệm tiền tiêu vặt để mua, bị rơi mất tiêu rồi…… <em>sụt sịt</em>…… hu hu,”</p>
+      <p>“Ra là chuyện đó sao! Thế em đã mua vị kem nào vậy?”</p>
+      <p>“Cái loại ngọt lịm phiên bản giới hạn ấy ạ…… <em>hức</em>.”</p>
+      <p>“Ồ…! Hiểu rồi! ………Tèn ten! Em đoán xem đây là cái gì nào?!”</p>
+      <p>“………Á! Giống hệt cây kem em vừa mua luôn!!”</p>
+      <p>Reisa ngoái nhìn về phía tôi. Vừa chạm mắt nhau, em ấy đã lộ vẻ hơi luống cuống rồi cúi đầu xin lỗi tôi. ……Để hôm khác mình lại cùng nhau đi mua kem bù nhé.</p>
+      <p>“Đây là minh chứng cho việc hôm nay chị và em đã trở thành bạn tốt nhé! ………Dù hơi bị chảy một chút rồi nhưng mà! Em nhận lấy giúp chị nhé!!”</p>
+      <p>“…Được thật sao ạ?! Thật sự luôn ạ!!?”</p>
+      <p>“Vâng, tất nhiên rồi ạ!!”</p>
+      <p>Nếu trên đời này có anh hùng, tôi nghĩ đó chính là những người như Reisa.</p>
+      <p>Giống như lúc này đây, luôn đặt mọi người lên trước bản thân mình. Đối với em ấy, việc được cùng mọi người cười đùa như thế hẳn chính là niềm hạnh phúc lớn lao nhất.</p>
+      <p>Chắc chắn rồi. Không, không thể sai được. ……Một thế giới nơi những người như em ấy được gọi là anh hùng mới thật tuyệt vời biết bao.</p>
+      <p>“Hơn nữa, đây không chỉ là quà của mình chị đâu, mà còn là món quà từ chị gái đằng kia nữa đấy ạ!!!”</p>
+      <p>“Thế ạ? Vậy không lẽ chị gái đằng kia là……”</p>
+      <p>Reisa đang ra sức múa tay múa chân ra hiệu điều gì đó cho tôi…….</p>
+      <p>Tại đã xem anime rồi nên tôi nhìn là hiểu ngay. ……Đó là động tác của White.</p>
+      <p>“(Chị Suzumi!! Nhờ chị đấy ạ!!!)” </p>
+      <p>“…………Phù.”</p>
+      <p>Tôi hít một hơi thật sâu. Lựa chọn sắp thực hiện đây tuyệt đối không sai lầm chút nào. Nên đừng do dự. ……Dù quả thực có hơi ngượng một chút.</p>
+      <p>“……Bolt Catch…! Th-Thermite White…!!”</p>
+      <p>“…………”</p>
+      <p>Ơ, ơ kìa, sao thế nhỉ? Đứa trẻ bỗng im bặt mất rồi……. M-Mình làm sai chỗ nào sao……. Sao Reisa cũng chẳng nói lời nào thế này……. Ng-Ngại chết mất……….</p>
+      <p>“~~~~~~…… Oaaaa!! Là chị White thật kìa!!!”</p>
+      <p>“~~~Chậc! Chị Suzumi ơi! Động tác của chị còn dứt khoát hơn cả lần trước nữa!! Chị có tập luyện ở nhà đúng không?! Đúng thế đúng không ạ?!!”</p>
+      <p>“……?!”</p>
+      <p>Đột nhiên mắt cả hai đứa sáng long lanh lên, rồi cả hai đồng loạt hưng phấn tột độ.</p>
+      <p>“Chị ơi, chị ngầu quá đi mấtttt!”</p>
+      <p>“Hả, á, cảm ơn em…… //”</p>
+      <p>“Chị Suzumi đỉnh của chóp luôn ạ!! Biết thế em đã mang theo bộ trang phục rồi!!!”</p>
+      <p>“Reisa này, ch-chuyện đó thì hơi quá rồi đấy……!”</p>
+      <p>Kết cục là bị cả hai khen ngợi tới tấp, tôi ngượng đến mức chẳng nói nên lời.</p>
+
+      <hr class="scene-break">
+
+      <p>“Hai chị ơi, không lẽ các chị là người trong buổi diễn ở công viên giải trí hôm ấy……?”</p>
+      <p>Trò chuyện với cô bé một lúc, bất ngờ em ấy hỏi câu đó.</p>
+      <p>Tôi và Reisa quay sang nhìn nhau. ……Ngoài Thầy, cô Shimiko và cô Mashiro, cùng đám người Băng Mũ Bảo Hiểm ra, chẳng còn ai biết sự thật rằng Pink và White ngày hôm ấy chính là chúng tôi cả. Sao cô bé lại phát hiện ra được nhỉ……. Reisa bèn cất tiếng trả lời.</p>
+      <p>“A ha ha, bị em phát hiện mất tiêu rồi sao! ……Đúng thế! Bọn chị chính là Pink và White ngày hôm ấy đấy!! Cứ tưởng hóa trang khéo lắm rồi, vậy mà vẫn bị nhận ra! Em giỏi thật đấy nhé!! Em có tố chất làm Ma Pháp Thiếu Nữ đấy!!”</p>
+      <p>“E he he!! Em cảm ơn chị! ……Tại vì Pink và White hồi đó giống hệt hai chị bây giờ, ngầu ơi là ngầu luôn ấy ạ!!!”</p>
+      <p>Vừa ăn kem, cô bé vừa nói thế.</p>
+      <p>“Hừm! Đương nhiên rồi!! Dù sao thì bọn chị cũng là cặp bài trùng mạnh nhất và tuyệt vời nhất mà!!! ……Đúng không nào? White!!”</p>
+      <p>Chắc là em ấy nói thế cho đúng với thiết lập nhân vật thôi. ……Nhưng mà Reisa ơi. Tôi thì…….</p>
+      <p>“………Ừ. Là ‘đương nhiên’, nhỉ.”</p>
+      <p>……Đây chính là lời thật lòng của tôi.</p>
+    </section>
+
+    <hr class="scene-break">
+
+    <section id="phan-3">
+      <p>Sau đó nữa, trong lúc tuần tra tôi và Reisa đã cùng nhau đối mặt và giải quyết thêm biết bao nhiêu rắc rối.</p>
+      <p>“Chị Suzumi!! Đây là vụ cuối cùng rồi ạ!!”</p>
+      <p>“Ừ, em vất vả rồi.”</p>
+      <p>Nếu như thế giới này tràn ngập sự dịu dàng và sẻ chia……….</p>
+      <p>Khi ấy hẳn chúng tôi sẽ chẳng cần làm công việc Đội Tự vệ nữa, mà có thể tận hưởng những ngày tháng bình yên thư thái.</p>
+      <p>Thế nhưng thực tế đâu có như vậy……. Tranh đấu, rồi cướp đoạt lẫn nhau. Cứ lặp đi lặp lại mãi. Mỗi lần như thế lại có người bị thương, lại có người đau buồn.</p>
+      <p>Chỉ cần nghĩ tới thôi cũng thấy hơi—</p>
+      <p>“…………Chị Suzumi?”</p>
+      <p>Ngay cả tâm trạng có phần chùng xuống ấy. Chỉ cần có em ở ngay bên cạnh…… là tôi lại có thể hướng về phía trước.</p>
+      <p>“Reisa này.”</p>
+      <p>Trải qua bao ngày tháng dài bên nhau, tôi đã cảm nhận được. ……Khi ở bên em….</p>
+      <p>“Dạ vâng!”</p>
+      <p>Rằng mình có thể trở nên dịu dàng hơn khi ở một mình.</p>
+      <p>“Em có muốn đi vòng đu quay không?”</p>
+
+      <hr class="scene-break">
+
+      <p>“………!!! Cao quá đi mất! Chị Suzumi ơi!!”</p>
+      <p>“Phụt, cao thật nhỉ.”</p>
+      <p>Công viên giải trí — nơi chúng tôi vẫn luôn ghé qua cuối mỗi buổi tuần tra. Hôm nay cả hai kết thúc sớm hơn một chút, cùng ngồi trong cabin vòng đu quay ngắm nhìn thành phố bên dưới. ……Mới lên chưa được một phần tư vòng mà Reisa đã tỏ ra thích thú vô cùng.</p>
+      <p>“Hôm nay cảm giác như hai đứa mình ở bên nhau suốt cả ngày luôn ấy chị nhỉ!!”</p>
+      <p>“Em nói mới để ý, đúng thế thật.”</p>
+      <p>……Reisa nói vậy thôi chứ thực tế hôm nay ngoài giờ học trên lớp ra, hai đứa đã ở cạnh nhau suốt còn gì. Buổi chiều tan học còn là chính tôi chủ động rủ em ấy nữa mà.</p>
+      <p>“Vâng!! Em vui lắm luôn ạ!!!”</p>
+      <p>Chắc hẳn em ấy thực lòng nghĩ vậy. Bởi vì bản thân tôi cũng mang chung một cảm xúc như thế.</p>
+      <p>Reisa không ngồi phía đối diện mà ngồi ngay bên cạnh tôi. ……Đối với một người hay bị mang ấn tượng lạnh lùng và toàn nói những chuyện nhạt nhẽo như tôi…… em ấy vẫn luôn tiếp xúc ở một khoảng cách gần gũi hơn hẳn những người khác. ………Điều đó khiến tôi vui sướng đến mức chẳng thể kìm nén nổi.</p>
+      <p>“…………………Xin lỗi em nhé, Reisa…….”</p>
+      <p>“……? Có chuyện gì thế ạ…… chị Su…… zumi……?”</p>
+      <p>Tôi thử tựa người sang. Tựa vào bờ vai của Reisa — cô bé nhỏ hơn tôi cả một vòng.</p>
+      <p>Nghe thấy cả tiếng tim đập. Nhanh quá. Là nhịp tim của ai thế nhỉ?</p>
+      <p>Một lát sau, một bàn tay ấm áp dịu dàng đặt lên đầu tôi.</p>
+      <p>Khi tôi khẽ nhắm mắt lại, hơi ấm ấy nhẹ nhàng vuốt ve mái tóc tôi.</p>
+      <p>“………Em luôn biết ơn chị lắm đấy ạ, chị Suzumi.”</p>
+      <p>………À, quả nhiên em ấy đã đón nhận tôi rồi.</p>
+      <p>Đừng nói lời cảm ơn chứ em. ……Chỉ một câu nói nhẹ nhàng ấy thôi cũng khiến chị muốn làm nũng em nhiều hơn nữa mất.</p>
+      <p>“Nếu là người như em mà chị không chê……… thì lúc này chị cứ làm nũng em thật nhiều vào nhé……!”</p>
+      <p>Trước sự dịu dàng tự nhiên ấy, tôi như muốn khẽ reo lên trong lòng…….</p>
+      <p>“………”</p>
+      <p>Tôi tách ra một chút. …………Rồi vòng tay ôm lấy em ấy thật dịu dàng.</p>
+      <p>“…………~Ư, a, a ha ha……… h-hôm nay chị làm sao thế ạ……”</p>
+      <p>Xem ra em ấy cũng bối rối thật rồi. Thế nhưng……</p>
+      <p>“…………Chị dịu dàng hơn bất kỳ ai, lại mạnh mẽ. Điềm tĩnh và đáng tin cậy vô cùng. ……Chị Suzumi chính là siêu anh hùng của em đấy…!”</p>
+      <p>Vừa cất giọng nhỏ hơn thường ngày một chút để nói câu ấy, một tay em vòng ra sau lưng tôi, còn tay kia vẫn dịu dàng xoa đầu tôi.</p>
+      <p>Rõ ràng vóc dáng tôi lớn hơn em ấy nhiều. Vậy mà hơi ấm cơ thể em lại truyền đến cho tôi cảm giác về một bờ vai thật vững chãi.</p>
+      <p>Có lẽ cabin đã lên tới điểm cao nhất rồi nhỉ. Thế nhưng mùi hương ngọt dịu cùng hơi ấm dễ chịu khiến người ta buồn ngủ ấy đã che mờ cả khung cảnh bên ngoài mất rồi.</p>
+      <p>“……Reisa này.”</p>
+      <p>“……Vâng ạ.”</p>
+      <p>“Chị đã được em cứu rỗi đấy.”</p>
+      <p>Nỗi lòng chợt trào dâng. Không…… là tôi đã để nó tuôn trào ra.</p>
+      <p>“………Ờm, vì thế nên em đâu có làm được gì……”</p>
+      <p>“Chính là điểm đó đấy.”</p>
+      <p>“Th-Thế sao ạ………”</p>
+      <p>“……Bởi vì em lúc nào cũng tràn đầy sức sống……….”</p>
+      <p>“Những day dứt mà chị luôn ôm ấp nơi sâu thẳm con tim…….”</p>
+      <p>“Chính nghĩa tựa ánh sáng rực rỡ… chiếu rọi cả bầu trời xanh của em……”</p>
+      <p>“Đã giúp chị có thể bước tiếp về phía ngày mai.”</p>
+      <p>“Nếu là cùng với Reisa……… chị có cảm giác mình sẽ thực hiện được.”</p>
+      <p>“………Nếu chỉ có chị và Reisa…… từng chút một. Chậm rãi, nhưng chắc chắn. Cảm giác như hai đứa mình có thể cứu rỗi được vì sao nhỏ bé này…………….”</p>
+      <p>“Dẫu chẳng có phép thuật. Dẫu chẳng thể lưu danh trong ký ức của bất kỳ ai.”</p>
+      <p>“Chúng ta của tương lai — những người đang sống trọn vẹn cho hiện tại — cùng với nhau.”</p>
+      <p class="center-line">“ Một ngày nào đó, nhất định sẽ. ”</p>
+      <p>“Có cảm giác như mình có thể bảo vệ trọn vẹn ‘ngày hôm nay’.”</p>
+      <p>“…………Xin lỗi em. Chị hơi làm nũng quá đà mất rồi.”</p>
+      <p>Chậm rãi, thật khẽ khàng, tôi buông Reisa ra.</p>
+      <p>Ngay lập tức, đôi tay tôi được đôi tay của Reisa bao bọc lấy.</p>
+      <p>“………Reisa?”</p>
+      <p>“Em cũng luôn tin vào tương lai đấy ạ.”</p>
+      <p>“Dù sau này có chuyện gì xảy ra đi nữa…!”</p>
+      <p>“Dù có bị cuốn vào rắc rối nào đi nữa……!!”</p>
+      <p>“Dù có bị ai nói thế nào đi chăng nữa………!!!”</p>
+      <p><em>Siết chặt</em> — lực bàn tay đang nắm lấy tay tôi càng thêm phần kiên định.</p>
+      <p>“Chỉ cần có hai người cùng chị Suzumi, nhất định mọi chuyện đều sẽ ổn thôi ạ………!!!!”</p>
+      <p>“Ma Pháp Thiếu Nữ thì không thể thiếu cộng sự được! ……Và anh hùng cũng thế đấy ạ!!!”</p>
+      <p>“Chị Suzumi ơi.”</p>
+      <p>“Em cũng chẳng cần những ngày tháng đặc biệt nào đâu.”</p>
+      <p>“Chỉ cần những ngày bình dị cùng chia sẻ một bên tai nghe thưởng thức âm nhạc……”</p>
+      <p>“Cùng trò chuyện về những điều hai đứa yêu thích!”</p>
+      <p>“Khoảnh khắc ngay lúc này đây!!”</p>
+      <p>“Và cả ‘ngày hôm nay’ bình dị vô tận ở tương lai phía trước nữa!!!”</p>
+      <p>“…………Chị có sẵn lòng cùng em tiếp tục bảo vệ lấy nó không ạ?”</p>
+      <p>Tôi khẽ siết chặt lại những ngón tay đã đan vào nhau tự lúc nào.</p>
+      <p>“Ừ………… chị rất sẵn lòng…!”</p>
+    </section>
+
+    <hr class="scene-break">
+
+    <section id="phan-4">
+      <p>Sức mạnh có thể bảo vệ được em lúc này.</p>
+      <p>Sẽ sớm cho tôi biết câu trả lời về quãng đường tôi đã sống suốt bấy lâu nay,</p>
+      <p>và cả tương lai mà chúng tôi sẽ cùng nhau bảo vệ trọn vẹn.</p>
+      <p>Trên con đường về trong làn không khí se lạnh, tôi khẽ liếc nhìn xuống đôi bàn tay đang nắm chặt.</p>
+      <p>Ấm áp đến lạ kỳ, cứ như thể vừa được yểm một phép màu vậy.</p>
+      <p>Bất chợt, ánh mắt tôi bắt gặp những khóm hoa vàng nhỏ nhắn… nhưng đầy kiêu hãnh đang nở rộ rực rỡ.</p>
+      <p>“Tuần tra……… hoàn tất.”</p>
+    </section>
+  </article>
+
+  <footer class="colophon" id="colophon">
+    <strong>Thông tin nguyên tác:</strong><br>
+    Tên tác phẩm: <a href="https://www.pixiv.net/novel/show.php?id=29845361" target="_blank" rel="noopener">題名のない今日 (Pixiv Novel #29845361)</a><br>
+    Tác giả: <a href="https://www.pixiv.net/en/users/103067982" target="_blank" rel="noopener">まれー</a>
+  </footer>
+</main>
+
+<script>
+const root = document.documentElement;
+let fontSize = Number(localStorage.getItem('bunko_font') || 18);
+root.style.setProperty('--font-size', fontSize + 'px');
+if (localStorage.getItem('bunko_theme') === 'dark') {
+  root.setAttribute('data-theme', 'dark');
+  document.getElementById('themeBtn').textContent = 'Sáng';
+}
+function changeFont(delta) {
+  fontSize = Math.min(24, Math.max(14, fontSize + delta));
+  root.style.setProperty('--font-size', fontSize + 'px');
+  localStorage.setItem('bunko_font', fontSize);
+}
+function toggleTheme() {
+  const isDark = root.getAttribute('data-theme') === 'dark';
+  if (isDark) {
+    root.removeAttribute('data-theme');
+    localStorage.setItem('bunko_theme', 'light');
+    document.getElementById('themeBtn').textContent = 'Đêm';
+  } else {
+    root.setAttribute('data-theme', 'dark');
+    localStorage.setItem('bunko_theme', 'dark');
+    document.getElementById('themeBtn').textContent = 'Sáng';
+  }
+}
+function toggleToc() {
+  document.getElementById('tocPanel').classList.toggle('open');
+}
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+  document.getElementById('progressBar').style.width = Math.min(100, Math.max(0, pct)) + '%';
+});
+</script>
+</body>
+</html>

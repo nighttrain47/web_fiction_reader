@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="vi" data-vibe="thermite-caliber">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chúng Tôi Là Ma Pháp Thiếu Nữ | コトカネ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Shippori+Mincho:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-outer: #f5edf1;
+  --bg-paper: #fffdfd;
+  --ink-primary: #2a2026;
+  --ink-secondary: #705b66;
+  --paper-border: #e8d5df;
+  --emphasis-bg: #fceef4;
+  --accent: #c73e73;
+  --font-size: 18px;
+}
+html[data-theme="dark"] {
+  --bg-outer: #171014;
+  --bg-paper: #21171c;
+  --ink-primary: #f2e4eb;
+  --ink-secondary: #b599a7;
+  --paper-border: #3d2a34;
+  --emphasis-bg: #2c1e26;
+  --accent: #f07aa6;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 2.5rem 1rem 4rem;
+  background: var(--bg-outer);
+  color: var(--ink-primary);
+  font-family: 'Noto Serif', 'Shippori Mincho', Georgia, serif;
+  font-size: var(--font-size);
+  line-height: 1.9;
+  transition: background .25s, color .25s;
+}
+.progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  width: 0%;
+  height: 3px;
+  background: var(--accent);
+  z-index: 1000;
+  transition: width .1s linear;
+}
+.controls {
+  position: fixed;
+  top: 1rem; right: 1rem;
+  display: flex;
+  gap: .4rem;
+  z-index: 999;
+  background: var(--bg-paper);
+  border: 1px solid var(--paper-border);
+  padding: .35rem .5rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 16px rgba(42, 20, 32, .12);
+}
+.controls button {
+  background: transparent;
+  border: none;
+  color: var(--ink-primary);
+  font-family: 'Noto Serif', serif;
+  font-size: .82rem;
+  font-weight: 600;
+  padding: .28rem .55rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.controls button:hover { background: var(--emphasis-bg); color: var(--accent); }
+.toc-wrap {
+  position: fixed;
+  bottom: 1.2rem; right: 1.2rem;
+  z-index: 998;
+}
+.toc-toggle {
+  background: var(--bg-paper);
+  color: var(--ink-primary);
+  border: 1px solid var(--paper-border);
+  border-radius: 999px;
+  padding: .45rem .9rem;
+  font-family: 'Noto Serif', serif;
+  font-size: .85rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(42, 20, 32, .14);
+}
+.toc-panel {
+  display: none;
+  position: absolute;
+  bottom: 2.8rem; right: 0;
+  width: 250px;
+  background: var(--bg-paper);
+  border: 1px solid var(--paper-border);
+  border-radius: 10px;
+  padding: .85rem 1rem;
+  box-shadow: 0 10px 28px rgba(42, 20, 32, .18);
+}
+.toc-panel.open { display: block; }
+.toc-panel h4 {
+  margin: 0 0 .5rem;
+  font-size: .85rem;
+  color: var(--accent);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.toc-panel a {
+  display: block;
+  color: var(--ink-secondary);
+  text-decoration: none;
+  font-size: .88rem;
+  padding: .25rem 0;
+}
+.toc-panel a:hover { color: var(--accent); }
+.book-sheet {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--bg-paper);
+  border: 1px solid var(--paper-border);
+  border-radius: 4px;
+  padding: 3.5rem 3.2rem 3rem;
+  box-shadow: 0 12px 36px rgba(48, 22, 36, .09);
+}
+.bunko-header {
+  text-align: center;
+  padding-bottom: 2rem;
+  margin-bottom: 2.2rem;
+  border-bottom: 1px solid var(--paper-border);
+}
+.vibe-emblem {
+  width: 72px;
+  height: 46px;
+  color: var(--accent);
+  margin-bottom: .75rem;
+}
+.vi-title {
+  font-family: 'Cormorant Garamond', 'Noto Serif', serif;
+  font-size: 2.15rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 .45rem;
+  color: var(--ink-primary);
+}
+.jp-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: .96rem;
+  color: var(--ink-secondary);
+  margin: 0 0 .65rem;
+}
+.meta-line {
+  font-size: .88rem;
+  color: var(--ink-secondary);
+}
+.meta-line .dot { margin: 0 .45rem; }
+.story p {
+  margin: 0 0 1.05rem;
+  text-align: justify;
+  text-justify: inter-word;
+}
+.scene-break {
+  border: none;
+  border-top: 1px solid var(--paper-border);
+  margin: 2.2rem auto;
+  width: 55%;
+}
+.story-end {
+  text-align: right;
+  font-style: italic;
+  color: var(--accent);
+  margin-top: 2rem !important;
+  font-weight: 600;
+}
+.colophon {
+  margin-top: 2.4rem;
+  padding-top: 1.2rem;
+  border-top: 1px dashed var(--paper-border);
+  font-size: .84rem;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+}
+.colophon a { color: var(--accent); text-decoration: none; }
+.colophon a:hover { text-decoration: underline; }
+@media (max-width: 640px) {
+  body { padding: 1.2rem .5rem 3rem; }
+  .book-sheet { padding: 2.2rem 1.35rem 2rem; }
+  .vi-title { font-size: 1.7rem; }
+}
+@media print {
+  body { background: #fff; color: #000; padding: 0; }
+  .controls, .progress-bar, .toc-wrap { display: none !important; }
+  .book-sheet { box-shadow: none; border: none; padding: 1rem; max-width: 100%; }
+}
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<div class="controls">
+  <button type="button" onclick="changeFont(-1)" title="Giảm cỡ chữ">A−</button>
+  <button type="button" onclick="changeFont(1)" title="Tăng cỡ chữ">A+</button>
+  <button type="button" onclick="toggleTheme()" id="themeBtn">Đêm</button>
+</div>
+<div class="toc-wrap">
+  <div class="toc-panel" id="tocPanel">
+    <h4>Mục lục</h4>
+    <a href="#top" onclick="toggleToc()">Đầu trang</a>
+    <a href="#phan-1" onclick="toggleToc()">Lời nhờ cậy của Reisa</a>
+    <a href="#phan-2" onclick="toggleToc()">Câu chữ còn đọng lại</a>
+    <a href="#phan-3" onclick="toggleToc()">Thermite White xuất hiện</a>
+    <a href="#phan-4" onclick="toggleToc()">Bước tiến của Ma Pháp Thiếu Nữ</a>
+    <a href="#colophon" onclick="toggleToc()">Thông tin nguyên tác</a>
+  </div>
+  <button type="button" class="toc-toggle" onclick="toggleToc()">Mục lục</button>
+</div>
+
+<main class="book-sheet" id="top">
+  <header class="bunko-header">
+    <svg class="vibe-emblem" viewBox="0 0 88 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M28 28 C18 24, 12 16, 10 10 C18 14, 24 18, 30 24" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M60 28 C70 24, 76 16, 78 10 C70 14, 64 18, 58 24" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      <polygon points="44,10 47.4,19.2 57.2,19.8 49.6,26 52.1,35.6 44,30.2 35.9,35.6 38.4,26 30.8,19.8 40.6,19.2" stroke="currentColor" stroke-width="1.5" fill="none"/>
+      <line x1="44" y1="36" x2="44" y2="48" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    </svg>
+    <h1 class="vi-title">Chúng Tôi Là Ma Pháp Thiếu Nữ</h1>
+    <div class="jp-title">私たちは魔法少女</div>
+    <div class="meta-line">Nguyên tác: コトカネ<span class="dot">·</span>Blue Archive<span class="dot">·</span>Suzumi &amp; Reisa</div>
+  </header>
+
+  <article class="story">
+    <section id="phan-1">
+      <p>“Chị Suzumi ơi! Xin chị hãy cùng em trở thành Ma Pháp Thiếu Nữ thêm một lần nữa đi ạ!”</p>
+      <p>Một ngày đi tuần tra chẳng có rắc rối nào lớn xảy ra. Giữa lúc Morizuki Suzumi đang sải bước trên một trong những tuyến đường tuần tra quen thuộc như mọi khi, thứ phá vỡ sự tĩnh lặng của cô không phải tiếng súng hay tiếng nổ, mà là lời thỉnh cầu từ cô em khóa dưới.</p>
+      <p>“Ờm……”</p>
+      <p>“Á, phải chào hỏi trước đã nhỉ! Em chào chị Suzumi ạ!”</p>
+      <p>Người vừa cất tiếng chào đầy năng lượng là Uzawa Reisa, hậu bối của cô trong Đội Tự vệ Trinity. Nhìn cô bé đang cúi gập người chào thật sâu, Suzumi thử hỏi lại về câu nói vừa rồi mà cô ngỡ mình nghe nhầm.</p>
+      <p>“Chào em, Reisa. Vừa rồi…… em nói là Ma Pháp Thiếu Nữ đúng không?”</p>
+      <p>“Vâng, là Ma Pháp Thiếu Nữ đấy ạ! Hiện tại chúng ta đang cần tới sức mạnh của Heavy Calibers!”</p>
+      <p>Quả nhiên không phải nghe nhầm. Reisa với ánh mắt rực cháy quyết tâm đang muốn Suzumi hóa thân thành Ma Pháp Thiếu Nữ.</p>
+      <p>Thứ mà Reisa gọi là Ma Pháp Thiếu Nữ chính là bộ anime lấy đề tài thiếu nữ phép thuật mang tên <em>Ma Pháp Thiếu Nữ Heavy Caliber</em>. Trước đây, khi cùng Reisa thực hiện nhiệm vụ nằm vùng ở công viên giải trí, Suzumi từng mặc trang phục Ma Pháp Thiếu Nữ trong bộ phim ấy để ngụy trang. Dù giờ nghĩ lại đó là một trải nghiệm mang lại nhiều bài học quý giá, nhưng đến tận bây giờ Suzumi vẫn thấy bộ váy trắng hồng kia quá đỗi dễ thương so với mình.</p>
+      <p>Reisa là người hâm mộ cuồng nhiệt của Heavy Caliber, thế nhưng kể từ lần đó, em ấy chưa từng đòi hỏi Suzumi phải mặc lại bộ đồ Ma Pháp Thiếu Nữ nữa. Việc cô bé trịnh trọng nhờ vả như thế này hẳn phải có một lý do hệ trọng nào đó.</p>
+      <p>“Reisa này, trước hết em giải thích đầu đuôi cho chị nghe được không? Lại là nhiệm vụ nằm vùng tương tự sao?”</p>
+      <p>“Dạ không, không phải chuyện đó ạ. Chuyện là hôm qua, trên đường đi tuần tra về em có ghé đi mua sắm thì——”</p>
+
+      <hr class="scene-break">
+
+      <p>Lời đề nghị hóa thân thành Ma Pháp Thiếu Nữ của Reisa hóa ra là vì một người mẹ và đứa con của cô ấy.</p>
+      <p>“Ban đầu cô ấy hỏi em xem có món đồ lưu niệm nào đáng mua không. Sau đó nghe kể hoàn cảnh thì em mới biết chuyện về con gái cô ấy ạ.”</p>
+      <p>Cô bé con gái của người mẹ ấy mắc bệnh nặng, nhưng nếu phẫu thuật ngay thì vẫn có thể cứu chữa được. Thế nhưng cô bé lại sợ đau, nên nhất quyết từ chối không chịu lên bàn mổ.</p>
+      <p>Người mẹ đã mua những món đồ Heavy Caliber mà con gái yêu thích để dỗ dành thuyết phục, nhưng cô bé vẫn không chịu nghe. Người mẹ túng quẫn đành chạy khắp các cửa hàng tìm xem còn thứ gì thuyết phục được con nữa không, và tình cờ trên đường đi lại hỏi trúng Reisa.</p>
+      <p>“‘White và Pink sẽ không bao giờ bảo cháu phải chịu đau đâu’…… Nghe bảo dù có giơ đồ chơi ra khuyên đi phẫu thuật thế nào, cô bé cũng chỉ khăng khăng nói đúng câu đó thôi ạ. Thế nên em mới nghĩ ra: nếu chính Ma Pháp Thiếu Nữ tới gặp và nói chuyện, biết đâu cô bé sẽ chịu nghe lời thì sao.”</p>
+      <p>“Vậy là chị và Reisa sẽ hóa thân thành Ma Pháp Thiếu Nữ để giúp cô bé đó đồng ý phẫu thuật…… ý em là vậy đúng không?”</p>
+      <p>“Giúp đỡ mọi người là sứ mệnh của Đội Tự vệ, và cũng là của Ma Pháp Thiếu Nữ mà chị! Chị Suzumi ơi, mình cùng làm đi ạ!”</p>
+      <p>Vì hai mẹ con cô bé ấy, lời nói của Ma Pháp Thiếu Nữ là điều cần thiết. Bản thân hai người cũng có sẵn phương tiện để làm điều đó. Và mục đích của việc làm ấy cũng nằm trên đường nối dài của nhiệm vụ Đội Tự vệ. Suy xét thấu đáo mọi lẽ xong, Suzumi mới cất lời.</p>
+      <p>“……Hãy để chị suy nghĩ một chút đã.”</p>
+      <p>“Vâng ạ! Đã quyết định thế thì mình tới bệnh viện ngay…… ơ?”</p>
+      <p>Chắc hẳn Reisa đinh ninh Suzumi sẽ gật đầu đồng ý ngay. Vừa nghe đáp lời cô bé đã toan chạy vọt đi, nhưng rồi nhận ra ý nghĩa thực sự của câu nói nên đứng khựng lại. Reisa quay trở lại chỗ Suzumi, ngước mắt nhìn thẳng vào cô.</p>
+      <p>“Chị Suzumi thấy ghét việc làm Ma Pháp Thiếu Nữ sao ạ?”</p>
+      <p>“Mặc lại bộ trang phục đó đúng là có hơi ngượng ngùng và ngại thật…… nhưng riêng chuyện lần này thì không liên quan tới điều đó đâu.”</p>
+      <p>“Vậy thì tại sao thế ạ?”</p>
+      <p>“……Cách hóa thân thành Ma Pháp Thiếu Nữ để trò chuyện đúng là có thể hiệu quả thật. Nhưng có lẽ đó là phương sách cuối cùng trước khi phải cưỡng chế phẫu thuật. Nếu lỡ thất bại, dù ca mổ có thành công đi nữa thì trong lòng cô bé ấy vẫn sẽ lưu lại một vết thương lớn.”</p>
+      <p>Vừa nói, Suzumi vừa hồi tưởng lại những chuyện trong quá khứ. Mỗi khi Suzumi giải quyết một vấn đề nào đó, phương thức của cô hầu như luôn là chiến đấu. Chuyện dùng lời nói để giúp ích được cho ai đó thật sự hiếm hoi vô cùng.</p>
+      <p>Khi lắng nghe nỗi khổ tâm của những nữ sinh bất lương không chốn dung thân, mãi cho đến khi người khác chìa tay ra giúp, Suzumi vẫn chẳng thốt nổi một lời nào. Ngay cả với Reisa ở ngay bên cạnh, khi Suzumi cố gắng hóa giải hiểu lầm về đối thủ của em ấy, về sau cô mới biết mọi chuyện chẳng hề suôn sẻ chút nào.</p>
+      <p>Đối với kỳ vọng về hành động tác chiến, cô vẫn có thể đáp lại bằng cách chiến đấu. Thế nhưng với một Suzumi luôn tự nhận mình vụng về trong ăn nói, sự kỳ vọng đặt lên lời nói lại trở thành gánh nặng đặc biệt lớn. Lớn đến mức trở thành một trong những lý do khiến cô từng rời khỏi Ủy ban Thực thi Chính nghĩa.</p>
+      <p>“……Chị không tự tin rằng với tư cách Ma Pháp Thiếu Nữ, mình có thể nói ra được những lời giúp cô bé ấy hướng về phía trước.”</p>
+      <p>“Ra…… vậy sao ạ. Em hiểu rồi.”</p>
+      <p>Khi Suzumi dứt lời, Reisa hơi cúi đầu rồi ngẩng lên. Đó là một nụ cười pha lẫn nét căng thẳng như thể đã hạ quyết tâm.</p>
+      <p>“Lần này, em sẽ thử làm một mình xem sao ạ. Điều chị nói về phương sách cuối cùng cũng rất có lý, nên em sẽ chuẩn bị thật kỹ những gì cần nói rồi mới đi. Em xin lỗi vì đã ép buộc chị nhé.”</p>
+      <p>“Phía chị mới phải xin lỗi vì không giúp được gì cho em. Nếu là sự tươi sáng của Reisa, chị tin chắc lời nói của em sẽ chạm tới được trái tim cô bé đó thôi.”</p>
+      <p>Nói là giao cho người phù hợp thì nghe thật xuôi tai. Nhưng thực chất chỉ là đùn đẩy trách nhiệm cho người khác, Suzumi cảm thấy chán ghét sự vô trách nhiệm của chính bản thân mình.</p>
+      <p>“Vâng, em sẽ cố gắng! Nhưng chị Suzumi này, xin chị hãy nhớ lấy điều này nhé.”</p>
+      <p>Nói đoạn, Reisa đặt tay lên ngực mình. Và khi cô bé cất lời tiếp theo, sắc thái căng thẳng trên nụ cười của Reisa đã tan biến, nhường chỗ cho một ánh nhìn dịu dàng.</p>
+      <p>“Ngày đi tuần tra hôm ấy. Những lời chị Suzumi từng nói với em về Đội Tự vệ, đến tận bây giờ vẫn luôn nằm trong trái tim em đấy ạ.”</p>
+    </section>
+
+    <hr class="scene-break">
+
+    <section id="phan-2">
+      <p>Đã vài ngày trôi qua kể từ khi từ chối lời nhờ vả của Reisa. Trong tâm trí Suzumi lúc này vẫn còn vương vấn mãi câu nói cuối cùng của cô bé.</p>
+      <p><em>“Những lời chị Suzumi từng nói với em, đến tận bây giờ vẫn luôn nằm trong trái tim em đấy ạ.”</em></p>
+      <p>Câu nói của chính mình mà lại còn đọng lại trong lòng Reisa. Rốt cuộc đó là câu nói nào, được thốt ra vào lúc nào và ở đâu, Suzumi hoàn toàn không nhớ nổi.</p>
+      <p>“Ái ái! Này, cô buộc chặt quá rồi đấy!”</p>
+      <p>“Á, xin lỗi.”</p>
+      <p>Suzumi khẽ cúi đầu xin lỗi rồi nới lỏng sợi dây đang trói cô nữ sinh bất lương. Cô ta là một trong nhóm người vừa bị phát hiện đang gây rối và bị Suzumi khống chế.</p>
+      <p>“Vừa trói người ta vừa ngẩn ngơ suy nghĩ gì thế hả. Nghĩ cái gì vậy?”</p>
+      <p>“Để xem…… có lẽ là tại sao các cô lại cứ thích làm chuyện xấu mãi thế nhỉ.”</p>
+      <p>Biết rằng đi tâm sự nỗi lòng với kẻ gây rối vừa bị trói là điều chẳng nên, Suzumi bèn buột miệng hỏi một thắc mắc khác vừa thoáng qua. Ngỡ rằng sẽ bị cười nhạo, nào ngờ cô nữ sinh bất lương kia lại tỏ vẻ suy tư thật sự nghiêm túc.</p>
+      <p>“Tại sao lại làm chuyện xấu…… à. Vì thấy sướng…… nói thế cũng chưa hẳn đúng. Chắc là vì không quên được cảm giác khoái trá lần đầu tiên làm điều xấu, đại loại thế.”</p>
+      <p>“Cảm giác khoái trá lần đầu tiên sao?”</p>
+      <p>“Hồi xưa, tự dưng tôi ngáng chân cho một người ngã lăn quay chẳng vì lý do gì. Xong rồi bỏ chạy thẳng. Dù cũng thấy tội lỗi đấy, nhưng cái cảm giác tim đập thình thịch vì biết mình vừa làm chuyện không được phép, tới giờ tôi vẫn còn nhớ mãi.”</p>
+      <p>“……Tôi không tài nào hiểu nổi.”</p>
+      <p>Vừa trói nốt những kẻ gây rối khác đang ngất xỉu, Suzumi thẳng thắn thốt lên cảm nhận của mình. Thế rồi lần này, chính cô nữ sinh bất lương lại quay sang hỏi vặn cô.</p>
+      <p>“Thế còn cô, tại sao lại đi làm cái Đội Tự vệ này hả?”</p>
+      <p>“……Ý cô là việc tôi không thuộc Ủy ban Thực thi Chính nghĩa, hay việc dùng vũ lực của Đội Tự vệ cũng chẳng khác gì bạo lực của bọn đầu gấu chứ gì?”</p>
+      <p>Trước đây, Suzumi từng bị một nữ sinh bất lương khác chất vấn về hoạt động Đội Tự vệ mà cô đang làm. Chuyện xảy ra ngay trước khi Suzumi lần đầu mặc trang phục Ma Pháp Thiếu Nữ để làm nhiệm vụ nằm vùng.</p>
+      <p>Khi ấy Suzumi đã trăn trở vô cùng, nhưng giờ đây cô đã tìm ra câu trả lời rằng điều cốt yếu nằm ở niềm tin dùng sức mạnh của bản thân một cách đúng đắn. Dù có bị hỏi lại câu tương tự, cô cũng không còn dao động vì điều đó nữa.</p>
+      <p>“Gì thế, tôi chưa từng nghĩ tới mấy chuyện cao siêu đó luôn.”</p>
+      <p>“Hả?”</p>
+      <p>“Không phải chuyện đó, tôi chỉ hỏi đơn thuần là cơ duyên nào khiến cô muốn tham gia Đội Tự vệ thôi. Tại vì chuyện vì đời vì người tôi chẳng hiểu nổi, nên tò mò không biết có chuyện gì xảy ra mới khiến người ta nghĩ được như vậy ấy mà.”</p>
+      <p>“À, ra là vậy sao……”</p>
+      <p>Hơi ngượng vì đã hiểu lầm, Suzumi hồi tưởng lại cơ duyên khi mình bắt đầu hoạt động trong Đội Tự vệ. Tuy nhiên, chẳng có một biến cố đặc biệt nào cả.</p>
+      <p>“Chẳng có cơ duyên nào rõ ràng đâu. Chỉ là tôi nghĩ việc bảo vệ các học sinh khỏi những sự cố là điều mình có thể làm, và là điều mình nên làm——”</p>
+      <p><em>“Quả nhiên chị Suzumi ngầu thật đấy ạ.”</em></p>
+      <p>Giữa lúc đang trả lời câu hỏi của cô nữ sinh bất lương, từ tận đáy ký ức của Suzumi chợt vọng lại một giọng nói.</p>
+
+      <hr class="scene-break">
+
+      <p>Đó là vào một buổi tuần tra nào đó khi Suzumi cùng Reisa sải bước qua khu tự trị. Cô không nhớ chính xác là ngày nào, chỉ mang máng đó là khoảng thời gian không lâu sau khi mới quen biết Reisa.</p>
+      <p><em>“Phải làm thế nào mới có thể hoạt động ngầu lòi như chị Suzumi đây ạ?”</em></p>
+      <p>Reisa khi ấy mới gia nhập Đội Tự vệ chưa lâu đã hỏi Suzumi như thế. Giờ nghĩ lại, có lẽ khi đó Reisa cũng mang nỗi bất an về công việc vừa mới bắt đầu.</p>
+      <p><em>“Chị chưa từng để ý tới chuyện ngầu hay không đâu……”</em></p>
+      <p><em>“Thế ạ? Vậy bình thường khi hoạt động ở Đội Tự vệ, chị thường suy nghĩ những điều gì vậy ạ?”</em></p>
+      <p>Trước câu hỏi mang tính học hỏi kinh nghiệm ấy của Reisa, Suzumi đã đáp lại ra sao? Cô nhớ ra ngay lập tức.</p>
+      <p><em>“Chị chẳng nghĩ điều gì đặc biệt cả. Chỉ là để bảo vệ an toàn cho mọi người, chị luôn cố gắng không đánh mất những điều bản thân có thể làm và những điều bản thân nên làm…… chỉ có thế thôi.”</em></p>
+      <p><em>“Không đánh mất những điều bản thân có thể làm và nên làm…… quả nhiên chị Suzumi ngầu thật đấy ạ.”</em></p>
+      <p>(Lời nói mà Reisa bảo vẫn còn đọng lại trong em ấy, không lẽ nào là……)</p>
+      <p>Về phía Suzumi, cô chẳng hề có ý định nói điều gì to tát, thậm chí còn quên bẵng đi chuyện mình từng nói câu ấy cho đến tận lúc này. Suzumi chỉ đơn giản truyền đạt lại niềm tin sẵn có trong lòng mình thành lời nói gửi tới Reisa mà thôi.</p>
+      <p>Một câu nói tưởng chừng buột miệng thốt ra lại chạm được tới Reisa. Tâm niệm bình dị của bản thân cô lại trở thành báu vật đối với cô bé. Và giờ đây, chính câu nói ấy lại quay trở về với cô.</p>
+      <p>(Hành động hay lời nói, có lẽ đều giống nhau cả nhỉ.)</p>
+      <p>Không cần phải gồng mình gượng ép bản thân trở nên đặc biệt hay hoàn hảo. Chỉ cần làm theo những gì mình tin tưởng và cho là nên làm. Và điều đó sẽ trở thành sức mạnh cho chính mình hoặc cho một ai khác. Giống như những cô gái Ma Pháp Thiếu Nữ trong câu chuyện mà Reisa từng kể cho cô nghe.</p>
+      <p>“Này, sao tự dưng im bặt thế hả?”</p>
+      <p>“Á, xin lỗi. Tôi lại mải suy nghĩ……”</p>
+      <p>Nhận ra thì có vẻ mình đã trầm ngâm hơi lâu, cô nữ sinh bất lương đang nhăn mặt khó chịu vì bị bơ. Suzumi định xin lỗi rồi nói tiếp câu trả lời, nhưng đúng lúc đó chiếc điện thoại lại reo chuông thông báo. Là tin nhắn từ Reisa.</p>
+      <p><em>“Bây giờ em tới bệnh viện đây ạ.”</em></p>
+      <p>Chỉ một câu ngắn ngủi ấy thôi, Suzumi cũng hiểu ngay ý nghĩa là em ấy đang đi thuyết phục cô bé từ chối phẫu thuật. Reisa nhắn tin báo cho Suzumi chắc là vì nghĩ nên cho cô — người biết rõ đầu đuôi sự việc — hay tin một tiếng. Và việc em ấy nhắn trước khi bắt đầu chứ không phải báo cáo sau khi xong việc, mang ý nghĩa gì chứ.</p>
+      <p>“Thật tình xin lỗi cô lần nữa. Tôi xin phép đi trước đây.”</p>
+      <p>“Này, khoan đã! Trói người ta xong rồi định bỏ đi đâu thế hả!!”</p>
+      <p>“Cô hãy chịu khó ngồi yên ở đây đợi người của Ủy ban Thực thi Chính nghĩa tới nhé. Tạm biệt.”</p>
+      <p>Khẽ gật đầu chào cô nữ sinh bất lương xong, Suzumi guồng chân chạy vụt đi. Về tới phòng riêng ở ký túc xá, cô mở tung cánh tủ quần áo và đưa tay vào trong.</p>
+      <p>“Nói không thấy xấu hổ thì là nói dối. Nhưng dẫu vậy, điều lúc này mình cần phải làm chính là—”</p>
+      <p>Cùng với quyết tâm trong lòng, Suzumi nắm chặt lấy thứ chính nghĩa lấp lánh hai sắc trắng hồng. Bộ trang phục của Thermite White — Ma Pháp Thiếu Nữ Heavy Caliber.</p>
+    </section>
+
+    <hr class="scene-break">
+
+    <section id="phan-3">
+      <p>Khi tới bệnh viện và trình bày lý do, Suzumi lập tức được dẫn thẳng tới phòng thay đồ dành cho nhân viên. Nhìn cách mình được cho qua dễ dàng mà không cần giải thích cặn kẽ, hẳn là Reisa tới trước đã trình bày rõ sự tình với bệnh viện rồi.</p>
+      <p>Suzumi thay bộ đồng phục ra, khoác lên mình trang phục Ma Pháp Thiếu Nữ rồi ngắm nhìn bản thân trong gương. Dù vẫn thấy bộ đồ này quá đỗi dễ thương so với mình, nhưng thiết kế gửi gắm ước nguyện về chính nghĩa ấy dường như đang tiếp thêm sức mạnh đẩy lưng cô tiến bước.</p>
+      <p>Cô bước dọc theo hành lang, cố không bận tâm đến ánh nhìn xung quanh để tìm tới phòng bệnh được chỉ dẫn. Và ngay khoảnh khắc Suzumi tìm thấy số phòng, từ bên trong vọng ra tiếng nói.</p>
+      <p>“Cháu không muốn nghe lời nhờ vả của Pink khi chị nói những điều như thế đâu!”</p>
+      <p>“Đ-Đừng nói thế mà em. Không sao đâu thật đấy.”</p>
+      <p>Một giọng nói lớn như đang giận dỗi. Giọng còn lại là chất giọng quen thuộc đang lúng túng. Cô bé đang chiến đấu ở bên trong kia chắc chắn đang chờ đợi mình.</p>
+      <p>Hít một hơi thật sâu, Suzumi gõ cửa rồi mở cánh cửa phòng bệnh riêng ra. Cô bé trên giường, người phụ nữ có lẽ là mẹ của em, cùng với Reisa trong hình dạng Thermite Pink đồng loạt ngoái nhìn về phía Suzumi.</p>
+      <p>““Thermite White!””</p>
+      <p>Cô bé và Reisa cùng lúc thốt lên. Suzumi cúi đầu chào người mẹ thật trang trọng, rồi trước tiên hướng về phía Reisa đang lộ vẻ bất an mà lên tiếng.</p>
+      <p>“Thermite Pink, xin lỗi vì đã để em phải đợi lâu.”</p>
+      <p>“Không sao đâu ạ, White. Nhưng em vẫn luôn tin là chị sẽ tới mà.”</p>
+      <p>“Phần còn lại cứ giao cho chị.”</p>
+      <p>Nói với Reisa xong, Suzumi quay sang phía cô bé đang ngồi trên giường và đưa tay ra.</p>
+      <p>“Xin chào em. Chị nghe mẹ em kể rằng em là người hâm mộ của bọn chị. Cảm ơn em vì đã luôn ủng hộ nhé.”</p>
+      <p>“D-Dạ không. Cháu mới là người phải cảm ơn…… Cháu đặc biệt thích Thermite White nhất đấy ạ. Chị thật sự rất đẹp.”</p>
+      <p>“Chị thật lấy làm hân hạnh. Và…… chị nghe nói em sợ đau nên không muốn làm phẫu thuật phải không?”</p>
+      <p>Cô bé vừa bắt tay Suzumi vẫn nở nụ cười rạng rỡ, nhưng hễ nhắc tới chuyện phẫu thuật là gương mặt lại sa sầm xuống. Ánh mắt ấy như đang chất vấn rằng: chẳng lẽ không chỉ mẹ và bác sĩ, mà ngay cả những Ma Pháp Thiếu Nữ em yêu quý nhất cũng nói cùng một lời hay sao?</p>
+      <p>“Chị không có ý định ép buộc em đâu. Chỉ là chị muốn được trò chuyện cùng em một chút thôi.”</p>
+      <p>Suzumi hạ thấp người cho ngang tầm mắt với cô bé, mỉm cười dịu dàng. Và rồi, tin tưởng vào những lời từ tận đáy lòng mình sắp tuôn ra, cô khẽ cất tiếng.</p>
+      <p>“Đối với em, Ma Pháp Thiếu Nữ là một tồn tại như thế nào?”</p>
+      <p>“Hả? Ờm…… là những người vừa mạnh mẽ, vừa dễ thương, vừa ngầu lại vừa lấp lánh. Là một tồn tại vô cùng đặc biệt của cháu ạ.”</p>
+      <p>“Ra vậy. Thế em đã từng ước mình được trở thành Ma Pháp Thiếu Nữ bao giờ chưa?”</p>
+      <p>“Có ạ. Vì cháu luôn ngưỡng mộ các chị mà.”</p>
+      <p>Dù vẻ mặt lộ rõ sự thắc mắc không hiểu dụng ý câu hỏi của Suzumi, cô bé vẫn ngoan ngoãn trả lời. Đón nhận tâm tình ấy, Suzumi liền đưa ra một đề nghị.</p>
+      <p>“Vậy thì, em có muốn thử trở thành Ma Pháp Thiếu Nữ không?”</p>
+      <p>“Cháu trở thành được sao ạ?”</p>
+      <p>“Được chứ. Bởi vì đối với chị, Ma Pháp Thiếu Nữ chính là ‘những người có thể dũng cảm bước lên một bước vì người khác’ mà.”</p>
+      <p>Đội Tự vệ mà cô vẫn gắn bó bấy lâu nay. Và hình tượng Ma Pháp Thiếu Nữ mà cô đang khoác lên mình lúc này. Gói ghém tâm niệm sâu xa nằm ở gốc rễ của cả hai điều ấy, Suzumi tiếp tục cất lời.</p>
+      <p>“Cả chị và Thermite Pink đều đã bước lên một bước để bảo vệ mọi người khỏi cái ác, và trở thành Heavy Calibers. Theo ý nghĩa đó, bất kỳ ai trong chúng ta cũng có thể trở thành Ma Pháp Thiếu Nữ. Các bác sĩ đang cố gắng bảo vệ mọi người khỏi bệnh tật cũng thế, và cả em nữa.”</p>
+      <p>“Cả cháu cũng trở thành Ma Pháp Thiếu Nữ……”</p>
+      <p>“Đúng vậy, em cũng có thể sử dụng phép thuật đấy. Phép thuật của riêng em — đó là đối mặt với bệnh tật để bảo vệ nụ cười của mẹ. Thế nên…… với tư cách là một Ma Pháp Thiếu Nữ, em có muốn thử bước lên một bước không?”</p>
+      <p>“Bước chân vì mẹ chính là phép thuật……”</p>
+      <p>Dùng cả hai tay bao bọc lấy bàn tay nhỏ bé của cô bé, nhìn thẳng vào mắt em, Suzumi chậm rãi hỏi lại. Đón nhận những lời ấy từ vị Ma Pháp Thiếu Nữ, cô bé ngước lên nhìn mẹ mình, rồi gật đầu thật mạnh.</p>
+      <p>“Cháu hiểu rồi ạ. Cháu cũng sẽ trở thành Ma Pháp Thiếu Nữ.”</p>
+      <p>Nghe câu trả lời của con gái, người mẹ bật khóc nức nở trong niềm nhẹ nhõm; đứng bên cạnh, Reisa mỉm cười rạng rỡ, còn Suzumi thì dịu dàng gật đầu đáp lại cô bé.</p>
+    </section>
+
+    <hr class="scene-break">
+
+    <section id="phan-4">
+      <p>“Mọi chuyện giải quyết êm đẹp rồi chị Suzumi nhỉ!”</p>
+      <p>“Ừ, thật sự may quá.”</p>
+      <p>Đến khi Suzumi và Reisa giải trừ biến thân rồi bước ra khỏi bệnh viện, bầu trời xung quanh đã nhá nhem tối. Hai người xách túi giấy đựng trang phục, sánh bước bên nhau trên con phố đã bắt đầu lên đèn.</p>
+      <p>“Chị bảo không tự tin mình có thể nói ra lời khuyên giúp cô bé ấy, hóa ra đâu có phải thế đâu ạ. Lời nói của chị Suzumi vang vọng tới tận tim em luôn ấy chứ!”</p>
+      <p>“Ít nhất thì lúc đó là lời thật lòng của chị. Nhưng mà…… ‘Để không đánh mất những điều bản thân có thể làm và nên làm’.”</p>
+      <p>“Hả? Chị Suzumi, câu nói đó chẳng lẽ là—”</p>
+      <p>“Quả nhiên điều em nhắc tới hôm ấy chính là câu này đúng không? Lời nói của chị vẫn nằm trong lòng Reisa…… chính nhờ có câu nói ấy, chị mới nhớ ra điều quan trọng để bước lên một bước. Thế nên lời của chị chạm tới được cô bé ấy đều là nhờ có Reisa đấy.”</p>
+      <p>Suzumi nở một nụ cười dịu dàng, gửi lời cảm ơn chân thành nhất tới Reisa. Reisa cười ngượng ngùng, rồi nắm chặt hai tay thành quyền trước ngực.</p>
+      <p>“Em cảm ơn chị ạ. Nhưng mà quả nhiên người tuyệt vời vẫn là chị Suzumi mà. Em cũng phải cố gắng nhiều hơn nữa mới được.”</p>
+      <p>“Reisa trong buổi giao lưu sau đó cũng hoạt động xuất sắc lắm còn gì. Bị bao quanh bởi biết bao nhiêu em nhỏ mà em vẫn giữ nguyên sự năng nổ hoạt bát, trông đáng tin cậy vô cùng.”</p>
+      <p>Vốn dĩ, Suzumi và Reisa dự định sẽ rút lui ngay khi cô bé đồng ý phẫu thuật. Thế nhưng trên đường quay lại phòng thay đồ, hai người bị các bệnh nhi khác bắt gặp, và theo sự sắp xếp của phía bệnh viện, cả hai đã tham gia một buổi giao lưu cùng các Ma Pháp Thiếu Nữ. Việc hai người rời khỏi bệnh viện muộn như thế chính là vì lý do ấy.</p>
+      <p>“Dù vậy thì em vẫn thua chị Suzumi — người đã mở được cánh cửa lòng của cô bé kia ạ.”</p>
+      <p>“Không đâu, Reisa dễ dàng hòa đồng với mọi người ngay lập tức mới là……”</p>
+      <p>Suzumi và Reisa cứ thế khen ngợi điểm xuất sắc của đối phương suốt một hồi lâu. Và ngay khi lời nói vừa dứt, cả hai cùng nhìn nhau bật cười.</p>
+      <p>“Chẳng cần nghĩ sâu xa cũng thấy, đây đâu phải chuyện so xem ai hơn ai đâu nhỉ.”</p>
+      <p>“Đúng thế ạ! Cả em và chị Suzumi đều đã cố gắng hết sức rồi!”</p>
+      <p>Reisa vừa gật đầu nói xong bỗng dừng chân, ngoái đầu nhìn lại phía sau. Suzumi cũng làm theo, nhìn thấy ánh sáng đang hắt ra từ khung cửa sổ bệnh viện lúc này đã trở nên nhỏ bé nơi xa.</p>
+      <p>“Chúng ta đã giúp ích được cho mọi người rồi chị nhỉ?”</p>
+      <p>“Ừ, chắc chắn rồi.”</p>
+      <p>Những em nhỏ tham gia buổi giao lưu đều là bệnh nhân nội trú giống như cô bé mà hai người tới thăm. Dù mức độ thương tích hay bệnh tật khác nhau, tất cả các em đều đang phải mang trong mình những nỗi đau và sự khổ sở riêng.</p>
+      <p>Nếu có thể trở thành chỗ dựa dù chỉ một chút cho những đứa trẻ ấy, thì chẳng còn gì tuyệt vời hơn thế nữa — Suzumi thầm nghĩ. Dù là với tư cách Đội Tự vệ, hay với tư cách Ma Pháp Thiếu Nữ.</p>
+      <p>“Chị Suzumi này. Sau này nếu có lúc nào cần tới sức mạnh của Ma Pháp Thiếu Nữ, chị vẫn sẽ cùng làm với em chứ ạ?”</p>
+      <p>Gương mặt Reisa ngước nhìn Suzumi tràn ngập sự tin tưởng dành cho cô. Trông như em ấy đã biết trước câu trả lời sẽ nhận được là gì rồi vậy.</p>
+      <p>“Để xem…… chuyện mặc bộ trang phục này chị vẫn còn thấy ngại lắm. Cảm giác xấu hổ đâu phải thứ dễ dàng xóa bỏ ngay được. Nhưng dẫu vậy—”</p>
+      <p>Suzumi ôm chặt lấy bộ trang phục Thermite White qua lớp túi giấy, rồi cất lời nói tiếp câu trả lời của mình.</p>
+      <p>“Nếu sức mạnh này được cần tới, và đó là điều chị có thể làm, điều chị nên làm…… thì khi ấy, chị sẽ làm cùng với Reisa.”</p>
+      <p>“Vâng ạ, từ nay về sau cũng xin nhờ chị chỉ giáo! Vậy thì cuối tuần sau có một sự kiện cosplay đấy, chúng ta cùng đi tuần tra với tư cách Ma Pháp Thiếu Nữ nhé chị!”</p>
+      <p>“V-Vội vàng thế sao. Chị không rõ sự kiện đó có cần thiết phải mặc đồ Ma Pháp Thiếu Nữ không nữa…… nhưng mình cùng cố gắng nhé.”</p>
+      <p>Điều có thể làm với tư cách Đội Tự vệ. Điều có thể làm với tư cách Ma Pháp Thiếu Nữ. Cả hai thứ đó đều là những điều thuộc về khả năng của chính mình.</p>
+      <p>Dẫu có lúc hoang mang, dẫu sự do dự chẳng thể nào tan biến hoàn toàn. Nhưng chỉ cần không đánh mất điều bản thân cần làm, từ nay về sau cô vẫn sẽ tiếp tục bước lên một bước vì một ai đó.</p>
+      <p>Bên cạnh Reisa đang nâng niu ôm lấy bộ trang phục Ma Pháp Thiếu Nữ, Suzumi lại một lần nữa khắc ghi quyết tâm ấy vào lòng.</p>
+    </section>
+
+    <p class="story-end">Chúng tôi là Ma Pháp Thiếu Nữ — Hết.</p>
+  </article>
+
+  <footer class="colophon" id="colophon">
+    <strong>Thông tin nguyên tác:</strong><br>
+    Tên tác phẩm: <a href="https://www.pixiv.net/novel/show.php?id=29882705" target="_blank" rel="noopener">私たちは魔法少女 (Pixiv Novel #29882705)</a><br>
+    Tác giả: <a href="https://www.pixiv.net/en/users/79188557" target="_blank" rel="noopener">コトカネ</a>
+  </footer>
+</main>
+
+<script>
+const root = document.documentElement;
+let fontSize = Number(localStorage.getItem('bunko_font') || 18);
+root.style.setProperty('--font-size', fontSize + 'px');
+if (localStorage.getItem('bunko_theme') === 'dark') {
+  root.setAttribute('data-theme', 'dark');
+  document.getElementById('themeBtn').textContent = 'Sáng';
+}
+function changeFont(delta) {
+  fontSize = Math.min(24, Math.max(14, fontSize + delta));
+  root.style.setProperty('--font-size', fontSize + 'px');
+  localStorage.setItem('bunko_font', fontSize);
+}
+function toggleTheme() {
+  const isDark = root.getAttribute('data-theme') === 'dark';
+  if (isDark) {
+    root.removeAttribute('data-theme');
+    localStorage.setItem('bunko_theme', 'light');
+    document.getElementById('themeBtn').textContent = 'Đêm';
+  } else {
+    root.setAttribute('data-theme', 'dark');
+    localStorage.setItem('bunko_theme', 'dark');
+    document.getElementById('themeBtn').textContent = 'Sáng';
+  }
+}
+function toggleToc() {
+  document.getElementById('tocPanel').classList.toggle('open');
+}
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+  document.getElementById('progressBar').style.width = Math.min(100, Math.max(0, pct)) + '%';
+});
+</script>
+</body>
+</html>

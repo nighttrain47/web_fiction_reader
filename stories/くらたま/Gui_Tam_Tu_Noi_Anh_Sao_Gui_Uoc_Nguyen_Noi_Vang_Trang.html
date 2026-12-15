@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="vi" data-vibe="starlit-vigilante">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gửi Tâm Tư Nơi Ánh Sao, Gửi Ước Nguyện Nơi Vầng Trăng | くらたま</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Shippori+Mincho:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-outer: #efeaf4;
+  --bg-paper: #fdfbfe;
+  --ink-primary: #272230;
+  --ink-secondary: #685f78;
+  --paper-border: #dfd6ea;
+  --emphasis-bg: #f3edf9;
+  --accent: #7a4ea3;
+  --font-size: 18px;
+}
+html[data-theme="dark"] {
+  --bg-outer: #131019;
+  --bg-paper: #1b1724;
+  --ink-primary: #e7e1f0;
+  --ink-secondary: #a196b5;
+  --paper-border: #312a40;
+  --emphasis-bg: #241e30;
+  --accent: #b88ce6;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 2.5rem 1rem 4rem;
+  background: var(--bg-outer);
+  color: var(--ink-primary);
+  font-family: 'Noto Serif', 'Shippori Mincho', Georgia, serif;
+  font-size: var(--font-size);
+  line-height: 1.9;
+  transition: background .25s, color .25s;
+}
+.progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  width: 0%;
+  height: 3px;
+  background: var(--accent);
+  z-index: 1000;
+  transition: width .1s linear;
+}
+.controls {
+  position: fixed;
+  top: 1rem; right: 1rem;
+  display: flex;
+  gap: .4rem;
+  z-index: 999;
+  background: var(--bg-paper);
+  border: 1px solid var(--paper-border);
+  padding: .35rem .5rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 16px rgba(24, 16, 36, .12);
+}
+.controls button {
+  background: transparent;
+  border: none;
+  color: var(--ink-primary);
+  font-family: 'Noto Serif', serif;
+  font-size: .82rem;
+  font-weight: 600;
+  padding: .28rem .55rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.controls button:hover { background: var(--emphasis-bg); color: var(--accent); }
+.toc-wrap {
+  position: fixed;
+  bottom: 1.2rem; right: 1.2rem;
+  z-index: 998;
+}
+.toc-toggle {
+  background: var(--bg-paper);
+  color: var(--ink-primary);
+  border: 1px solid var(--paper-border);
+  border-radius: 999px;
+  padding: .45rem .9rem;
+  font-family: 'Noto Serif', serif;
+  font-size: .85rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(24, 16, 36, .14);
+}
+.toc-panel {
+  display: none;
+  position: absolute;
+  bottom: 2.8rem; right: 0;
+  width: 240px;
+  background: var(--bg-paper);
+  border: 1px solid var(--paper-border);
+  border-radius: 10px;
+  padding: .85rem 1rem;
+  box-shadow: 0 10px 28px rgba(24, 16, 36, .18);
+}
+.toc-panel.open { display: block; }
+.toc-panel h4 {
+  margin: 0 0 .5rem;
+  font-size: .85rem;
+  color: var(--accent);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.toc-panel a {
+  display: block;
+  color: var(--ink-secondary);
+  text-decoration: none;
+  font-size: .88rem;
+  padding: .25rem 0;
+}
+.toc-panel a:hover { color: var(--accent); }
+.book-sheet {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--bg-paper);
+  border: 1px solid var(--paper-border);
+  border-radius: 4px;
+  padding: 3.5rem 3.2rem 3rem;
+  box-shadow: 0 12px 36px rgba(28, 18, 44, .09);
+}
+.bunko-header {
+  text-align: center;
+  padding-bottom: 2rem;
+  margin-bottom: 2.2rem;
+  border-bottom: 1px solid var(--paper-border);
+}
+.vibe-emblem {
+  width: 64px;
+  height: 44px;
+  color: var(--accent);
+  margin-bottom: .75rem;
+}
+.vi-title {
+  font-family: 'Cormorant Garamond', 'Noto Serif', serif;
+  font-size: 2.05rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 .45rem;
+  color: var(--ink-primary);
+}
+.jp-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: .96rem;
+  color: var(--ink-secondary);
+  margin: 0 0 .65rem;
+}
+.meta-line {
+  font-size: .88rem;
+  color: var(--ink-secondary);
+}
+.meta-line .dot { margin: 0 .45rem; }
+.author-note {
+  background: var(--emphasis-bg);
+  border-left: 3px solid var(--accent);
+  padding: .95rem 1.15rem;
+  margin: 0 0 2rem;
+  font-size: .92rem;
+  color: var(--ink-secondary);
+  border-radius: 0 4px 4px 0;
+}
+.author-note strong { color: var(--ink-primary); }
+.story p {
+  margin: 0 0 1.05rem;
+  text-align: justify;
+  text-justify: inter-word;
+}
+.chat-block {
+  background: var(--emphasis-bg);
+  border-radius: 6px;
+  padding: 1rem 1.2rem;
+  margin: 1.4rem 0;
+  font-size: .95rem;
+}
+.chat-block p { margin: 0 0 .45rem; }
+.chat-block p:last-child { margin-bottom: 0; }
+.scene-aster {
+  text-align: center;
+  color: var(--accent);
+  letter-spacing: .5em;
+  margin: 2rem 0 !important;
+  font-size: 1.05rem;
+}
+.colophon {
+  margin-top: 2.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px dashed var(--paper-border);
+  font-size: .84rem;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+}
+.colophon a { color: var(--accent); text-decoration: none; }
+.colophon a:hover { text-decoration: underline; }
+@media (max-width: 640px) {
+  body { padding: 1.2rem .5rem 3rem; }
+  .book-sheet { padding: 2.2rem 1.35rem 2rem; }
+  .vi-title { font-size: 1.65rem; }
+}
+@media print {
+  body { background: #fff; color: #000; padding: 0; }
+  .controls, .progress-bar, .toc-wrap { display: none !important; }
+  .book-sheet { box-shadow: none; border: none; padding: 1rem; max-width: 100%; }
+}
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<div class="controls">
+  <button type="button" onclick="changeFont(-1)" title="Giảm cỡ chữ">A−</button>
+  <button type="button" onclick="changeFont(1)" title="Tăng cỡ chữ">A+</button>
+  <button type="button" onclick="toggleTheme()" id="themeBtn">Đêm</button>
+</div>
+<div class="toc-wrap">
+  <div class="toc-panel" id="tocPanel">
+    <h4>Mục lục</h4>
+    <a href="#top" onclick="toggleToc()">Đầu trang</a>
+    <a href="#phan-1" onclick="toggleToc()">Cảm xúc lạ lẫm của Suzumi</a>
+    <a href="#phan-2" onclick="toggleToc()">Lời tỏ tình dưới ánh chiều</a>
+    <a href="#phan-3" onclick="toggleToc()">Nỗi bất an của Reisa</a>
+    <a href="#phan-4" onclick="toggleToc()">Câu trả lời gửi lại</a>
+    <a href="#colophon" onclick="toggleToc()">Thông tin nguyên tác</a>
+  </div>
+  <button type="button" class="toc-toggle" onclick="toggleToc()">Mục lục</button>
+</div>
+
+<main class="book-sheet" id="top">
+  <header class="bunko-header">
+    <svg class="vibe-emblem" viewBox="0 0 80 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M36 12 A16 16 0 1 0 36 44 A12 12 0 1 1 36 12 Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+      <polygon points="54,16 56.2,21.5 62,22 57.5,25.8 58.9,31.5 54,28.4 49.1,31.5 50.5,25.8 46,22 51.8,21.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+      <path d="M14 42 Q40 48 66 42" stroke="currentColor" stroke-width="1.1" stroke-dasharray="2 3"/>
+    </svg>
+    <h1 class="vi-title">Gửi Tâm Tư Nơi Ánh Sao, Gửi Ước Nguyện Nơi Vầng Trăng</h1>
+    <div class="jp-title">星に想いを、月に願いを</div>
+    <div class="meta-line">Nguyên tác: くらたま<span class="dot">·</span>Blue Archive<span class="dot">·</span>Suzumi × Reisa</div>
+  </header>
+
+  <aside class="author-note">
+    <strong>Lời tác giả:</strong> Câu chuyện về việc Suzumi và Reisa đến với nhau.<br><br>
+    Các bạn đã nghe bản đầy đủ của ca khúc <em>Someday Certainly</em> chưa? Bài hát đó tuyệt vời lắm đấy, bởi trong đó gói trọn tất cả mọi thứ về Suzumi và Reisa mà.<br><br>
+    Trong lúc nghe đi nghe lại bài hát tuyệt diệu ấy, trong đầu tôi chợt nảy ra suy nghĩ: “Phải chăng Suzumi cũng chẳng thể hòa nhập được với lớp học của mình?”. Suzumi từng rời khỏi Ủy ban Thực thi Chính nghĩa vì “không thể hòa nhập”. Vốn dĩ bình thường Suzumi đã luôn dùng kính ngữ, cách nói chuyện cũng có phần cứng nhắc…… chắc chắn cô ấy tỏa ra một bầu không khí khá khó gần. Có lẽ cô ấy cũng không giỏi bắt chuyện về sở thích của người khác (như kiểu chỉ biết nhận xét nhạt nhẽo về Cardell chẳng hạn), còn sở thích của bản thân lại là mấy bản nhạc hoài cổ đến mức bị gọi là “ông chú hoài niệm”, nên đương nhiên chẳng hợp gu nói chuyện với ai. Vì vậy mà có khi ngay cả ở trong lớp, cô ấy cũng không hòa nhập được…….<br><br>
+    Và người cứu rỗi Suzumi chính là Reisa. Điều đó thể hiện rõ ở lời hai, từ đoạn “Từ ngày đầu tiên gặp gỡ” đến “Cảm thấy mình có thể trở nên dịu dàng hơn”. Đoạn này chắc chắn là lời hát viết về Suzumi và Reisa rồi. Gặp gỡ Reisa, trải qua từng ngày bên nhau, để rồi trở thành một người mà cô ấy có thể mở lòng tin cậy……. Để cư xử dịu dàng thì trong lòng phải có sự thư thái mới làm được. Sự tươi sáng vô tư lự cùng tấm lòng sẵn sàng đón nhận Suzumi của Reisa chắc chắn đã cứu rỗi cô ấy. Nghĩ tới việc Đội Tự vệ không thể thành lập nếu thiếu một trong hai, cả hai luôn nâng đỡ lẫn nhau mà hoạt động, chẳng phải đó là một mối quan hệ vô cùng trân quý sao? Cả hai đều là anh hùng trong mắt nhau. Thật tuyệt vời, quá đỉnh luôn. Cầu chúc cho tương lai của hai đứa sẽ ngập tràn ánh sáng rực rỡ~!!
+  </aside>
+
+  <article class="story">
+    <section id="phan-1">
+      <p>Hôm nay cũng thật bình yên…… nhỉ. Không có sự cố nào xảy ra là điều tốt. Đội Tự vệ rảnh rỗi chính là bằng chứng cho thấy hòa bình đang hiện hữu. Giá như những ngày như thế này cứ kéo dài mãi thì tốt biết mấy…… nhưng đó hẳn là điều ước chẳng thể thành hiện thực.</p>
+      <p>“Ái chà!! Kyouyama Kazusaaa!!”</p>
+      <p>Ôi chà…… giọng nói tràn đầy năng lượng vang tận tới đây thế kia, chắc chắn không sai được, là Reisa rồi. Hình như ở quán cà phê đằng kia thì phải.</p>
+      <p>“Lại quyết đấu à? Thế thì để sau đi.”</p>
+      <p>“Không ạ! Em chỉ thấy chị nên cất tiếng chào thôi!”</p>
+      <p>“Thế à, vậy thì được. ……Đã mất công gặp nhau rồi, em có muốn vào uống trà cùng không?”</p>
+      <p>“Ơ, m-mọi người thấy ổn chứ ạ?”</p>
+      <p>“Ừ. Nếu là Reisa-chan thì lúc nào cũng hoan nghênh mà.”</p>
+      <p>“Những buổi thế này càng đông người càng vui ấy chứ!”</p>
+      <p>“Hiếm khi mới có duyên hội ngộ. Hãy cùng quây quần bên đồ ngọt và đàm đạo nào. ……Phải rồi, ví dụ như những trò nghịch ngợm thời quá khứ của Cath Palug chẳng hạn.”</p>
+      <p>“Natsu……!”</p>
+      <p>“V-Vậy thì em xin phép không khách sáo nữa ạ!!”</p>
+      <p>……Xem ra Reisa sẽ đi uống trà cùng mọi người trong Câu lạc bộ Đồ ngọt Sau giờ học rồi. …………Thật không công bằng. Tôi cũng muốn cùng Reisa mở tiệc trà cơ mà. Rõ ràng khoảng cách giữa tôi và Reisa còn gần hơn thế nhiều, vậy mà tại sao………….</p>
+      <p>“……Hở!”</p>
+      <p>Ơ kìa, vừa nãy mình vừa nghĩ gì thế……? Cảnh Reisa uống trà cùng các bạn Câu lạc bộ Đồ ngọt Sau giờ học trước đây tôi cũng từng thấy rồi, khi ấy tôi chẳng mảy may bận tâm, từ trước tới nay tôi chưa từng mang thứ cảm xúc này bao giờ……. Vậy mà sao lúc này…… ngực lại nhói đau đến thế. Tôi…… có gì đó không ổn rồi……. Phải làm sao đây…… rốt cuộc thứ cảm xúc này là gì thế này…….</p>
+      <p>“Ư……”</p>
+      <p>Đứng nhìn cảnh ấy khiến lòng tôi quặn thắt, nên tôi đã chạy vội rời khỏi nơi đó. ……Rốt cuộc là sao chứ…… chuyện này…….</p>
+    </section>
+
+    <p class="scene-aster">＊</p>
+
+    <section>
+      <div class="chat-block">
+        <p><em>“Chào Thầy, em là Suzumi. Sau giờ này Thầy có chút thời gian không ạ?”</em></p>
+        <p><em>“Thầy rảnh đấy.”</em></p>
+        <p><em>“Em cảm ơn Thầy. Vậy em xin phép ghé qua Schale nhé ạ.”</em></p>
+        <p><em>“Ừ. Thầy đợi nhé.”</em></p>
+      </div>
+      <p>“Em xin phép……”</p>
+      <p>“Chào em, Suzumi.”</p>
+      <p>Thầy vẫn ngồi làm việc bên bàn giấy như thường lệ. Giờ này hẳn Thầy đang trong giờ làm việc, nhưng cứ mang tâm trạng này suốt cả ngày thì khổ sở lắm, mà người tôi có thể tâm sự cũng chỉ có mỗi Thầy thôi…….</p>
+      <p>“……Hôm nay em có chuyện gì cần tâm sự à?”</p>
+      <p>“Ơ……”</p>
+      <p>Chưa kịp nói ra chuyện chính thì Thầy đã đoán trúng trước mất rồi.</p>
+      <p>“Ồ, trúng tim đen à? Tại thấy sắc mặt em trầm hơn bình thường nên Thầy đoán thế.”</p>
+      <p>“Thể hiện rõ lên mặt vậy sao ạ……?”</p>
+      <p>“Ừ. Trước mắt mình chuyển chỗ chút nhé. Ở đây học sinh khác cũng hay ra vào lắm. Đi theo Thầy nào.”</p>
+      <p>“Vâng ạ……”</p>
+      <p>Nơi Thầy dẫn tôi tới là phòng trao đổi riêng. Thầy bảo đã treo biển “Đang sử dụng” lên rồi nên sẽ không có ai vào đâu.</p>
+      <p>“Thầy đã cất công thế này, em cảm ơn Thầy ạ.”</p>
+      <p>“Không có gì đâu. Thế…… em đang phiền lòng chuyện gì vậy?”</p>
+      <p>“……Em cảm thấy bản thân mình có gì đó kỳ lạ ạ.”</p>
+      <p>“Kỳ lạ?”</p>
+      <p>“Vâng……. Hôm nay em tình cờ thấy Reisa đi uống trà cùng mọi người trong Câu lạc bộ Đồ ngọt Sau giờ học. Lúc đó…… chẳng hiểu sao em lại thấy hơi khó chịu trong lòng. Em cứ nghĩ ‘Thật không công bằng’, rồi ‘Rõ ràng mình với Reisa thân nhau hơn mà’……”</p>
+      <p>“……Em ghen rồi đấy à.”</p>
+      <p>“Vâng. Trước đây chưa bao giờ có chuyện này cả. Trước kia có nhìn thấy thì em cũng chỉ nghĩ ‘Reisa trông vui vẻ quá nhỉ’ thôi. Vậy mà…… tại sao lại thành ra thế này chứ ạ?”</p>
+      <p>“Ừm……. Suzumi này.”</p>
+      <p>“Dạ.”</p>
+      <p>“Em có thích Reisa không?”</p>
+      <p>“……Dạaaaa!?”</p>
+      <p>Tôi bất giác buột miệng thốt lên một tiếng lạc giọng đến mức chính mình cũng nhận ra. Thầy ơi…… tự dưng Thầy hỏi chuyện gì thế ạ…….</p>
+      <p>“Tại vì có thích hay không thì câu chuyện sẽ rẽ sang hướng khác mà. Yên tâm đi, chuyện nói ở đây Thầy tuyệt đối không tiết lộ với ai đâu.”</p>
+      <p>“Ư……。 ……Em thích ạ. Dù hiện tại vẫn chỉ là đơn phương từ phía em thôi.”</p>
+      <p>“Ra vậy. Vẫn đang là tình cảm đơn phương à. ……Nếu thế thì sao em không thử thẳng thắn bày tỏ lòng mình một lần xem?”</p>
+      <p>“Chuyện đó…… có phải là hơi đột ngột quá không ạ?”</p>
+      <p>“Biết đâu lại không đột ngột như em nghĩ đâu. Hồi xảy ra sự việc ở công viên giải trí Thầy đã nghĩ rồi. Rằng Suzumi và Reisa luôn rất trân trọng lẫn nhau. Thiếu một trong hai người thì Đội Tự vệ cũng chẳng thể thành hình. Chính nhờ hai đứa nâng đỡ nhau mới có Đội Tự vệ Trinity đấy. Reisa thì…… nói thế nào nhỉ, em ấy có nét hơi trẻ con, nên có lẽ chưa tự nhận ra tình cảm thật của bản thân thôi.”</p>
+      <p>“Vậy thì…… Reisa cũng có tình cảm với em……”</p>
+      <p>“Trong mắt Thầy thì trông là như thế đấy. Vậy nên hãy thử xác nhận xem sao. Tỏ tình vốn dĩ là để kiểm chứng xem hai người có thích nhau hay không…… hình như trước đây Thầy từng thấy câu đó ở đâu rồi. Đợi khi nào em sắp xếp ổn thỏa tâm tư rồi hãy làm cũng được, thử một lần thẳng thắn truyền đạt tấm lòng của mình xem nhé?”</p>
+      <p>……Đúng thật, hình như tôi ít khi chủ động bày tỏ từ phía mình. Không phải hoàn toàn không có, mà là rất ít…… vâng, hẳn là tôi cũng có đôi lần gợi ý rồi. Nhưng phần lớn vẫn là Reisa chủ động bắt chuyện đủ điều, còn tôi thì chỉ đáp lại mà thôi. Nếu thế thì việc Reisa không nhận ra tình cảm của tôi cũng là điều dễ hiểu.</p>
+      <p>“……Em hiểu rồi ạ. Em sẽ thử làm xem sao.”</p>
+      <p>“Thầy ủng hộ em nhé. ……Có chuyện gì nữa thì cứ liên lạc cho Thầy nha.”</p>
+      <p>“Em cảm ơn Thầy ạ.”</p>
+      <p>Tôi thấy lòng mình nhẹ nhõm đi đôi chút. Bày tỏ tình cảm với Reisa…… tức là tỏ tình đấy nhỉ. Cần rất nhiều dũng khí…… nhưng nếu không làm để rồi lại phải trải qua cảm giác bức rứt như ban nãy thì tôi không muốn chút nào.</p>
+    </section>
+
+    <p class="scene-aster">＊</p>
+
+    <section id="phan-2">
+      <p>“……Phù.”</p>
+      <p>Chiều hôm đó, tôi hẹn Reisa ra công viên.</p>
+      <p>“Chị Suzumi ơiii!”</p>
+      <p>“Reisa.”</p>
+      <p>Ổn cả thôi, mày làm được mà Morizuki Suzumi…….</p>
+      <p>“Chị có chuyện gì muốn nói với em thế ạ?”</p>
+      <p>“Ờm…… Reisa này.”</p>
+      <p>“Dạ vâng!”</p>
+      <p>Cố lên tôi ơi…… cố lên…… hãy nói ra tâm tư của mình đi……!</p>
+      <p>“Chị…… chị thích em, Reisa………… chị rất thích em!”</p>
+      <p>“……Hở!?”</p>
+      <p>“Thế nên Reisa ơi! Chị muốn được ở bên em…… mãi mãi. Xin em…… xin em hãy đồng ý nhé!”</p>
+    </section>
+
+    <hr class="scene-aster" style="border:none;">
+
+    <section id="phan-3">
+      <p>Chuyện quan trọng mà chị Suzumi muốn nói, hóa ra lại là lời tỏ tình dành cho tôi. ……Tôi vui lắm. Việc chị Suzumi — người mà tôi luôn ngưỡng mộ — lại thích mình…… cứ như một giấc mơ vậy. Bản thân tôi cũng thích chị Suzumi mà, nên nếu được ở bên chị ấy thì hẳn sẽ hạnh phúc lắm.</p>
+      <p>“…………”</p>
+      <p>Thế nhưng, tôi lại không thể thẳng thắn đáp lại “Em cũng xin nhờ chị chỉ giáo nhiều hơn” được. Trước mặt tôi, chị Suzumi đang cúi đầu thật sâu, vậy mà tôi chẳng nghĩ nổi lời nào để thốt ra. …………Tôi thấy bất an lắm. Chị Suzumi chẳng có gì đáng chê trách cả. Chị ấy ngầu, lại dịu dàng, mạnh mẽ, ngay từ lần đầu gặp gỡ chị ấy đã luôn là anh hùng của tôi rồi. Tôi không nghĩ một người như mình lại xứng đôi với chị Suzumi đâu……. Tôi vẫn còn non nớt, lúc nào cũng làm hỏng chuyện, thậm chí còn từng kéo chân chị Suzumi nữa. Hơn nữa, chữ “thích” của tôi và chữ “thích” của chị Suzumi có khi mang ý nghĩa khác nhau thì sao. Liệu tôi có thực sự thích chị Suzumi không? Không, việc tôi thích chị ấy là điều chắc chắn. Nhưng đó là tình cảm dành cho người yêu? Hay dành cho bạn bè? Chính tôi cũng không rõ nữa. ……Ngay cả lòng mình còn chưa hiểu thấu, lại vẫn còn non dại thế này…… tôi không nghĩ mình có thể làm người yêu ở bên chị Suzumi lâu dài được.</p>
+      <p>“Chị Suzumi ơi……”</p>
+      <p>“……Ừ.”</p>
+      <p>“……Một người như em thì…………”</p>
+      <p>……Không muốn đâu. Tôi muốn ở bên chị Suzumi cơ. Muốn từ nay về sau trở thành người yêu và gắn bó với chị ấy hơn nữa. Tôi không muốn từ chối lời tỏ tình này.</p>
+      <p>“Không, ý em là……”</p>
+      <p>Làm sao bây giờ. Tôi không xứng với chị Suzumi, nhưng tôi cũng không muốn buông tay chị ấy. Những lúc thế này, tôi phải trả lời thế nào mới phải………….</p>
+      <p>“…………Hiện tại…… em chưa thể đưa ra câu trả lời được ạ. Em xin lỗi chị……”</p>
+      <p>“Hả…………”</p>
+      <p>……Đã non nớt lại còn hèn nhát nữa. Vậy mà lại dám trì hoãn câu trả lời trước lời tỏ tình của chị Suzumi……. Chính vì thế nên tôi mới không xứng với chị ấy…… thế nhưng sự ích kỷ trong tôi lại chẳng cho phép tôi chọn cách từ chối.</p>
+      <p>“Em xin lỗi, em thật quá đáng quá chị nhỉ……”</p>
+      <p>“……Không, phía chị cũng…… đột ngột nói chuyện này quá……”</p>
+      <p>Ngay cả trong lúc thế này, chị Suzumi vẫn chu đáo quan tâm đến tôi. Nhưng khác với mọi khi, trông chị ấy có vẻ nghẹn lòng lắm. Giọng nói không còn trôi chảy như thường ngày nữa. Là tại tôi đã làm chị ấy tổn thương rồi…….</p>
+      <p>“Reisa……”</p>
+      <p>“Vâ, vâng ạ……”</p>
+      <p>“……Hôm nay chị về trước nhé. Xin lỗi em, tự dưng lại nói mấy chuyện kỳ cục……”</p>
+      <p>“Á……”</p>
+      <p>Làm sao đây, tôi đã làm chị Suzumi…….</p>
+      <p>“……Xin lỗi em nhé, Reisa!”</p>
+      <p>“Chị Suzumi ơi!”</p>
+      <p>Trong công viên chỉ còn lại một mình tôi. ……Phải làm sao bây giờ. Tôi…… có muốn chuyện thành ra thế này đâu……. Giá như tôi thẳng thắn từ chối thì đã chẳng đến nỗi…… không, không phải. Rõ ràng tôi muốn được ở bên chị Suzumi cơ mà. Chia lìa thế này thì…… tôi không chịu đâu…….</p>
+      <p>“Ư…… ư ư……”</p>
+      <p>……Tại sao người khóc lại là tôi chứ. Người muốn khóc lúc này đáng lẽ phải là chị Suzumi mới đúng mà…….</p>
+    </section>
+
+    <p class="scene-aster">＊</p>
+
+    <section>
+      <div class="chat-block">
+        <p><em>“Chào buổi tối Thầy, em là Reisa ạ. Sau giờ này Thầy có rảnh không ạ?”</em></p>
+        <p><em>“Ừ, Thầy rảnh đấy.”</em></p>
+        <p><em>“Vậy em qua Schale được không ạ……”</em></p>
+        <p><em>“Được chứ. Thầy đợi nhé.”</em></p>
+      </div>
+      <p>“Em xin…… phép ạ.”</p>
+      <p>“……Reisa?”</p>
+      <p>“Dạ……”</p>
+      <p>“……Trông em ủ rũ quá vậy.”</p>
+      <p>Thầy vẫn ở trong phòng làm việc như mọi khi.</p>
+      <p>“Em thấy không khỏe trong người à?”</p>
+      <p>“Dạ không ạ……”</p>
+      <p>“Vậy thì…… có lẽ nào em đang gặp chuyện phiền muộn gì sao?”</p>
+      <p>“……Vâng ạ.”</p>
+      <p>“Ra vậy. ……Thầy hiểu rồi. Reisa, đi theo Thầy nào.”</p>
+      <p>“Vâ, vâng ạ……?”</p>
+      <p>Thầy dẫn tôi tới phòng nghỉ. Ở đó Thầy mua cho tôi một ly cacao nóng. ……Lúc này tâm trạng chẳng thiết tha gì uống nước, nhưng từ chối thì thất lễ quá, nên tôi nhận lấy rồi ngồi xuống ghế sofa cùng Thầy.</p>
+      <p>“Xem chừng em đang ôm tâm sự lớn lắm nhỉ?”</p>
+      <p>“……Thầy nhìn ra ngay sao ạ?”</p>
+      <p>“Bởi vì cô bé Uzawa Reisa mà Thầy biết vốn là người lạc quan rạng rỡ vô cùng mà. Thấy em ỉu xìu nhất từ trước tới nay thế này làm Thầy giật mình đấy. Thế…… em đang phiền lòng chuyện gì vậy?”</p>
+      <p>“Thầy ơi…… hu hu, Thầy ơiii……”</p>
+      <p>“Cứ từ từ thôi. Lộn xộn cũng được, cứ trút hết ra xem nào?”</p>
+      <p>“Hức…… Thầy ơi, em…… em……!”</p>
+      <p>Tôi ôm chầm lấy Thầy, vừa khóc nức nở vừa kể lại chuyện ban nãy. Thầy vừa nhẹ giọng lắng nghe đáp lời, vừa xoa đầu dỗ dành tôi…… khiến tôi cảm thấy yên tâm hơn một chút.</p>
+      <p>“Em phải làm sao bây giờ…… Thầy ơi, em chẳng biết phải làm thế nào nữa……”</p>
+      <p>“……Nghe này, Reisa. Nghe kỹ lời Thầy nhé.”</p>
+      <p>“Vâng ạ……”</p>
+      <p>Thầy vẫn ôm lấy tôi và nói tiếp.</p>
+      <p>“Trước tiên, tình cảm ‘thích’ của Reisa cũng giống hệt như Suzumi thôi. Muốn được ở bên cạnh người đó, muốn mãi mãi bên nhau — suy nghĩ ấy có thể gọi là tình yêu rồi đấy.”</p>
+      <p>“……Vâng ạ.”</p>
+      <p>“Thứ hai…… không hề có chuyện Reisa không xứng với Suzumi đâu nhé. Chính Suzumi đã chọn Reisa để tỏ tình cơ mà. Thế nên hãy tự tin lên.”</p>
+      <p>“Vâng ạ……”</p>
+      <p>“Và điều nữa…… là phải truyền đạt thật rõ ràng tình cảm của bản thân. Đừng tự mặc định rằng ‘mình như thế này nên chắc chắn không được đâu’. Ích kỷ một chút cũng chẳng sao, hãy nói ra lời thật lòng của mình. Nếu không, sau này em sẽ phải sống trong hối hận đấy.”</p>
+      <p>“Vâng ạ……. Em cảm ơn Thầy nhiều lắm ạ.”</p>
+      <p>“Không có gì đâu. Tâm trạng em đã nhẹ nhõm hơn chút nào chưa?”</p>
+      <p>“Vâng, nhẹ nhõm hơn nhiều lắm rồi ạ.”</p>
+      <p>Nhờ có Thầy mà câu trả lời của tôi cũng đã vững chắc rồi.</p>
+      <p>“Thầy ơi, em đi đây ạ.”</p>
+      <p>“Hả? Đi đâu cơ?”</p>
+      <p>“Đến chỗ chị Suzumi ạ!”</p>
+      <p>“Ơ, Thầy thấy để ngày mai cũng được mà……”</p>
+      <p>“Không được đâu ạ! Em phải nói rõ lòng mình cho chị Suzumi biết ngay lập tức!”</p>
+      <p>Tôi không thể đi ngủ khi cứ để chị Suzumi chịu tổn thương như thế được. Phải nói cho chị ấy biết ngay bây giờ. Phòng ký túc xá của chị ấy tôi biết đường rồi. Chỉ cần chạy một mạch tới đó là……………… á, ly cacao.</p>
+      <p>“……”</p>
+      <p>“M-Mừng em quay lại……”</p>
+      <p>“A ha…… em để quên ly cacao mất. Em xin phép mang đi uống nhé ạ……. Em đi đây!!”</p>
+    </section>
+
+    <hr class="scene-aster" style="border:none;">
+
+    <section id="phan-4">
+      <p>Kể từ sau khi nói chuyện với Reisa, tôi cứ rơi vào trạng thái rã rời mất hết sức sống. Từ lúc đó tới giờ cơm cũng chẳng nuốt nổi, nằm bẹp trên giường không nhúc nhích. ……Dù tất cả đều là tự chuốc lấy thôi. Quả nhiên vẫn là chưa đúng thời điểm rồi.</p>
+      <p>“Ư ư……”</p>
+      <p>Cứ nhớ lại là nước mắt lại trào ra…… phải chấn chỉnh lại thôi…… ngày mai vẫn còn phải đi học, lại còn chạm mặt Reisa nữa chứ…….</p>
+      <p>“Chị Suzumi ơiii!!”</p>
+      <p>“……Hở?”</p>
+      <p>Reisa…… sao?</p>
+      <p>“……Reisa.”</p>
+      <p>“Chị Suzumi…… may quá…… chị có ở đây……”</p>
+      <p>Trước cửa phòng là Reisa đang đứng thở dốc từng hơi.</p>
+      <p>“Chị Suzumi…… em tới để trả lời chị đây ạ!”</p>
+      <p>“Hả?”</p>
+      <p>“Ngay bây giờ, em sẽ nói cho chị biết!”</p>
+      <p>“R-Reisa! Đứng ngoài này sẽ bị người khác nghe thấy mất……”</p>
+      <p>“Á…… e, em xin lỗi ạ.”</p>
+      <p>Tôi mời em ấy vào phòng rồi đóng cửa lại lắng nghe.</p>
+      <p>“……Chị Suzumi ơi.”</p>
+      <p>“……Ừ.”</p>
+      <p>“Em xin lỗi vì ban nãy đã trì hoãn câu trả lời ạ. Lúc đó em thấy bất an lắm. Em cứ nghĩ mình không xứng với chị Suzumi, nên không thể nhận lời tỏ tình được…… nhưng mà em vẫn muốn ở bên chị Suzumi. Em không muốn rời xa chị đâu……”</p>
+      <p>“Reisa……”</p>
+      <p>“……Tấm lòng thật sự của em chính là những gì em vừa nói đấy ạ. Em cũng…… thích chị Suzumi lắm……. Em thích chị rất nhiều! Dù em vẫn còn non nớt và nhiều thiếu sót, một người như em…… chị Suzumi ơi, từ nay về sau em có thể mãi mãi ở bên cạnh chị được không ạ!?”</p>
+      <p>“……Reisa……”</p>
+      <p>Tôi bất giác ôm chầm lấy em ấy. Nghe được tiếng lòng thật sự của Reisa, biết rằng Reisa cũng thích mình, cùng vô vàn niềm hạnh phúc chẳng thể diễn tả thành lời đang lấp đầy lồng ngực tôi.</p>
+      <p>“Tất nhiên rồi……! Chị cũng…… về phía chị cũng xin nhờ em nhiều hơn nhé!”</p>
+      <p>Khi tôi lau khô nước mắt, nụ cười em ấy nở trên môi vẫn là nụ cười rạng rỡ chói lòa như thường ngày — nụ cười đã từng khiến tôi phải lòng.</p>
+    </section>
+
+    <p class="scene-aster">＊</p>
+
+    <section>
+      <p>“Chị Suzumi này.”</p>
+      <p>“Ừ.”</p>
+      <p>“Tại sao chị lại chọn em thế ạ?”</p>
+      <p>“……Khi ở bên cạnh Reisa, lòng chị thấy nhẹ nhõm hẳn đi.”</p>
+      <p>“Hả…… thật thế sao ạ?”</p>
+      <p>“Ừ. Ở cùng Reisa khiến chị cảm thấy dễ chịu hơn hẳn ngày thường…… tâm trí cũng có thêm khoảng lặng thư thái hơn, nên chị mới có thể cư xử dịu dàng hơn được.”</p>
+      <p>“……Cuộc sống thường ngày ở trường…… khó khăn với chị lắm sao ạ?”</p>
+      <p>“Ừ. ……Tính cách và cách ăn nói của chị thế này mà, nên ở lớp chị cũng chẳng hòa nhập được mấy……”</p>
+      <p>“Á……”</p>
+      <p>“Thế nhưng Reisa lại đón nhận một người như chị và luôn ở bên cạnh chị. ……Việc em giữ chị lại không cho chị rời khỏi Đội Tự vệ, chị đã vui lắm đấy. Lúc ấy, trong mắt chị, Reisa…… đích thực là một người anh hùng.”</p>
+      <p>“Chị Suzumi ơi……”</p>
+      <p>“Reisa này, từ nay về sau cũng nhờ em nhé.”</p>
+      <p>“Vâ, vâng ạ! Tất nhiên rồi ạ! Uzawa Reisa này, dẫu cho toàn bộ Trinity…… không, dẫu cho cả Kivotos có trở thành kẻ thù của chị Suzumi đi nữa, em vẫn sẽ đứng bên cạnh chị!!”</p>
+      <p>“……Phụt, cảm ơn em. Quả nhiên Reisa…… đúng là anh hùng của chị mà.”</p>
+    </section>
+  </article>
+
+  <footer class="colophon" id="colophon">
+    <strong>Thông tin nguyên tác:</strong><br>
+    Tên tác phẩm: <a href="https://www.pixiv.net/novel/show.php?id=26818449" target="_blank" rel="noopener">星に想いを、月に願いを (Pixiv Novel #26818449)</a><br>
+    Tác giả: <a href="https://www.pixiv.net/en/users/64554182" target="_blank" rel="noopener">くらたま</a>
+  </footer>
+</main>
+
+<script>
+const root = document.documentElement;
+let fontSize = Number(localStorage.getItem('bunko_font') || 18);
+root.style.setProperty('--font-size', fontSize + 'px');
+if (localStorage.getItem('bunko_theme') === 'dark') {
+  root.setAttribute('data-theme', 'dark');
+  document.getElementById('themeBtn').textContent = 'Sáng';
+}
+function changeFont(delta) {
+  fontSize = Math.min(24, Math.max(14, fontSize + delta));
+  root.style.setProperty('--font-size', fontSize + 'px');
+  localStorage.setItem('bunko_font', fontSize);
+}
+function toggleTheme() {
+  const isDark = root.getAttribute('data-theme') === 'dark';
+  if (isDark) {
+    root.removeAttribute('data-theme');
+    localStorage.setItem('bunko_theme', 'light');
+    document.getElementById('themeBtn').textContent = 'Đêm';
+  } else {
+    root.setAttribute('data-theme', 'dark');
+    localStorage.setItem('bunko_theme', 'dark');
+    document.getElementById('themeBtn').textContent = 'Sáng';
+  }
+}
+function toggleToc() {
+  document.getElementById('tocPanel').classList.toggle('open');
+}
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+  document.getElementById('progressBar').style.width = Math.min(100, Math.max(0, pct)) + '%';
+});
+</script>
+</body>
+</html>

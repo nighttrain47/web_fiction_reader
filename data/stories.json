@@ -354,6 +354,48 @@
                         "excerpt":  "Chẳng rõ đã là mùa xuân thứ bao nhiêu trong đời nữa vừa ghé sang."
                     },
                     {
+                        "id":  "gui-tam-tu-noi-anh-sao-gui-uoc-nguyen-noi-vang-trang",
+                        "title":  "Gửi Tâm Tư Nơi Ánh Sao, Gửi Ước Nguyện Nơi Vầng Trăng",
+                        "originalTitle":  "星に想いを、月に願いを",
+                        "author":  "くらたま",
+                        "fandom":  "Blue Archive",
+                        "pairing":  "Suzumi × Reisa",
+                        "path":  "stories/くらたま/Gui_Tam_Tu_Noi_Anh_Sao_Gui_Uoc_Nguyen_Noi_Vang_Trang.html",
+                        "vibe":  "starlit-vigilante",
+                        "accent":  "#7a4ea3",
+                        "accentDark":  "#b88ce6",
+                        "words":  3449,
+                        "excerpt":  "Hôm nay cũng thật bình yên…… nhỉ. Không có sự cố nào xảy ra là điều tốt. Đội Tự vệ rảnh rỗi chính là bằng chứng cho thấy hòa bình đang hiện hữu. Giá như những ngày như thế này cứ kéo dài..."
+                    },
+                    {
+                        "id":  "muon-hieu-them-ve-em",
+                        "title":  "Muốn Hiểu Thêm Về Em",
+                        "originalTitle":  "あなたの事を知りたくて",
+                        "author":  "くらたま",
+                        "fandom":  "Blue Archive",
+                        "pairing":  "Suzumi × Reisa",
+                        "path":  "stories/くらたま/Muon_Hieu_Them_Ve_Em.html",
+                        "vibe":  "starlit-vigilante",
+                        "accent":  "#7a4ea3",
+                        "accentDark":  "#b88ce6",
+                        "words":  1363,
+                        "excerpt":  "Tôi có cảm giác mình vẫn chưa biết nhiều về Reisa cho lắm. Đến cả việc em ấy là người hâm mộ của Ma Pháp Thiếu Nữ Heavy Caliber tôi cũng chẳng hề hay biết, thậm chí sở thích của Reisa là..."
+                    },
+                    {
+                        "id":  "nang-am-khoang-cach-am-ap",
+                        "title":  "Nắng Ấm, Khoảng Cách Ấm Áp",
+                        "originalTitle":  "暖かな陽気、温かな距離",
+                        "author":  "くらたま",
+                        "fandom":  "Blue Archive",
+                        "pairing":  "Suzumi × Reisa",
+                        "path":  "stories/くらたま/Nang_Am_Khoang_Cach_Am_Ap.html",
+                        "vibe":  "starlit-vigilante",
+                        "accent":  "#7a4ea3",
+                        "accentDark":  "#b88ce6",
+                        "words":  1780,
+                        "excerpt":  "Hôm nay thời tiết đẹp tuyệt. Một ngày dễ chịu đến mức nếu cứ ngồi yên là mắt sẽ díp lại ngủ gật mất. Vào những ngày như thế này, ngồi trên băng ghế công viên nghe vài bản nhạc yêu thích c..."
+                    },
+                    {
                         "id":  "cho-den-khi-con-sot-ha-xuong",
                         "title":  "Cho Đến Khi Cơn Sốt Hạ Xuống",
                         "originalTitle":  "熱が冷めるまで",

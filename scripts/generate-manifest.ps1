@@ -65,7 +65,7 @@ foreach ($file in $htmlFiles) {
   $metaParts = @($metaRaw -split '\|' | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne '' })
 
   $author = if ($metaParts.Count -ge 1) { ($metaParts[0] -replace '^Nguyên tác:\s*', '').Trim() } else { $file.Directory.Name }
-  $fandom = if ($prev -and $prev.fandom) {
+  $fandom = if ($prev -and $prev.fandom -and $prev.fandom -ne 'Khác') {
     [System.Net.WebUtility]::HtmlDecode($prev.fandom)
   } elseif ($metaParts.Count -ge 2 -and $metaParts[1] -notmatch 'Bản dịch') {
     $metaParts[1]
